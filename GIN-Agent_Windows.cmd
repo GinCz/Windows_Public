@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-Agent v044
+title GIN-Agent v046
 
 :: Parse all arguments robustly across %1, %2, %3, %4
 set "GIN_ARG1=%~1"
@@ -109,7 +109,7 @@ if "%GIN_AGENT_MODE%"=="INSTALL" (
 exit /b %PS_ERR%
 #>
 # ==============================================================================
-# GIN-Agent Windows Service v044 (Single File CMD Hybrid)
+# GIN-Agent Windows Service v046 (Single File CMD Hybrid)
 # Author: Vladimir Bulantsev (GinCz) & Antigravity
 # Permanent Background Windows Service (Auto-Start, Watchdog Recovery, No Console Window)
 # Primary Identifier: 9-Digit Hardware GIN-PIN
@@ -117,7 +117,11 @@ exit /b %PS_ERR%
 # Regional Gateways:
 #   - Europe: Server_222 (152.53.182.222:9876), Global (remote.gincz.com)
 #   - Russia: Server_109 (212.109.223.109), RU-FastNode (195.158.255.208)
-# Key v044 Fixes:
+# Key v045 Fixes:
+#   - Official RustDesk Default Preservation: Strictly zero custom server redirection; default public servers preserved
+#   - Automated Stale Redirect Cleanup: Deep removal of legacy 212.109.223.109 overrides from user and service TOMLs
+#   - Zero Session Interruptions: Zero service restarts, seamless technician connection retention
+# Key v045 Fixes:
 #   - Purely Non-Intrusive RustDesk: Zero config tampering, zero password edits, zero dropped sessions
 #   - Fixed Singleton Mutex handling via WaitOne (prevents immediate exit on restart)
 #   - Fixed self-deletion of installer in temp directory during deep cleanup
@@ -162,7 +166,7 @@ try {
 
     $installDir = "$env:ProgramFiles\GIN-Agent"
     $targetCmd = "$installDir\GIN-Agent.cmd"
-    $targetCmdVer = "$installDir\GIN-Agent_Windows_v044.cmd"
+    $targetCmdVer = "$installDir\GIN-Agent_Windows_v046.cmd"
     $uninstallerCmd = "$installDir\uninstall.cmd"
     $serviceName = "GIN-Agent"
     $serviceDisplayName = "GIN-Agent Remote Support Service"
@@ -634,9 +638,38 @@ try {
 
     function Ensure-RustDeskInstalled {
         param([string]$activeRegion = "EU")
-        # Purely non-intrusive: Never modify RustDesk config, never restart service, never touch password.
-        # RustDesk remains on its original/official server and active sessions are 100% preserved.
-        return
+        # Official RustDesk Server Standard (v045):
+        # 1. Zero Custom Server Redirection: RustDesk strictly communicates with its original official servers.
+        # 2. Automated Stale Redirect Cleanup: Deep removal of legacy 212.109.223.109 overrides from user and service TOMLs.
+        # 3. Zero-Drop Session Architecture: Never restarts the rustdesk service; preserves active technician sessions.
+        try {
+            $cfgTargets = @(
+                "C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\config\RustDesk2.toml",
+                "C:\Windows\System32\config\systemprofile\AppData\Roaming\RustDesk\config\RustDesk2.toml",
+                "C:\Windows\ServiceProfiles\LocalService\AppData\Roaming\RustDesk\config\RustDesk.toml",
+                "C:\Windows\System32\config\systemprofile\AppData\Roaming\RustDesk\config\RustDesk.toml"
+            )
+            if (Test-Path "C:\Users") {
+                Get-ChildItem "C:\Users" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(Public|Default|Default User|All Users)$' } | ForEach-Object {
+                    $cfgTargets += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk2.toml"
+                    $cfgTargets += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk.toml"
+                }
+            }
+            foreach ($cp in $cfgTargets) {
+                if (Test-Path $cp) {
+                    try {
+                        $raw = Get-Content -Path $cp -Raw -ErrorAction SilentlyContinue
+                        if ($raw -match '(?m)^\s*(custom-rendezvous-server|relay-server|rendezvous_server|key)\s*=' -or $raw -match '212\.109\.223\.109') {
+                            $cleaned = ($raw -split "`r?`n" | Where-Object { 
+                                $_ -notmatch '^\s*(custom-rendezvous-server|relay-server|rendezvous_server|api[-_]server|key)\s*=' -and
+                                $_ -notmatch '212\.109\.223\.109'
+                            }) -join "`r`n"
+                            Set-Content -Path $cp -Value $cleaned -Encoding UTF8 -Force -ErrorAction SilentlyContinue
+                        }
+                    } catch {}
+                }
+            }
+        } catch {}
     }
 
     function Check-GINAgentUpdate {
@@ -742,7 +775,7 @@ try {
             }
         }
         if (-not $reg -or ($reg -ne "RU" -and $reg -ne "EU")) { $reg = "EU" }
-        Check-GINAgentUpdate -currentVer "v044" -activeRegion $reg
+        Check-GINAgentUpdate -currentVer "v046" -activeRegion $reg
         [System.Environment]::Exit(0)
     }
 
@@ -774,6 +807,80 @@ try {
         exit 0
     }
 
+    
+    function Get-HardwarePin {
+        $pin = "100-000-001"
+        try {
+            $uuid = (Get-CimInstance Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID
+            $board = (Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber
+            if (-not $uuid) { $uuid = $env:COMPUTERNAME }
+            if (-not $board) { $board = "DefaultBoard" }
+            $rawPin = "hw_win_${uuid}_${board}"
+            $sha = [System.Security.Cryptography.SHA256]::Create()
+            $bytes = [System.Text.Encoding]::UTF8.GetBytes($rawPin)
+            $digest = $sha.ComputeHash($bytes)
+            if ([BitConverter]::IsLittleEndian) { [Array]::Reverse($digest, 0, 8) }
+            $num = [Math]::Abs([BitConverter]::ToInt64($digest, 0))
+            $code = ($num % 900000000) + 100000000
+            $dStr = $code.ToString("D9")
+            $pin = "$($dStr.Substring(0,3))-$($dStr.Substring(3,3))-$($dStr.Substring(6,3))"
+        } catch {}
+        return $pin
+    }
+
+    function Get-UniversalGateways {
+        return @(
+            @{ Name = "Russia (RU-109)"; Url = "http://212.109.223.109/agent-api"; Region = "RU" },
+            @{ Name = "Russia (RU-FastNode)"; Url = "http://195.158.255.208/agent-api"; Region = "RU" },
+            @{ Name = "Europe (Server_222)"; Url = "http://152.53.182.222:9876"; Region = "EU" },
+            @{ Name = "Global (remote.gincz.com)"; Url = "https://remote.gincz.com/agent-api"; Region = "EU" }
+        )
+    }
+
+    function Probe-BestGateway {
+        param([string]$targetRegion = "AUTO")
+        $allGw = Get-UniversalGateways
+        $testList = @()
+        if ($targetRegion -eq "RU") {
+            $testList = @($allGw[0], $allGw[1], $allGw[2], $allGw[3])
+        } elseif ($targetRegion -eq "EU") {
+            $testList = @($allGw[2], $allGw[3], $allGw[0], $allGw[1])
+        } else {
+            $testList = $allGw
+        }
+
+        $token = "GinCz-Remote-2026"
+        $probeHdr = @{ "Token" = $token; "X-Host" = $env:COMPUTERNAME }
+        $bestGw = $null
+        $bestLat = 999999
+
+        foreach ($gw in $testList) {
+            try {
+                $sw = [System.Diagnostics.Stopwatch]::StartNew()
+                $resp = Invoke-RestMethod -Uri "$($gw.Url)/status" -Headers $probeHdr -TimeoutSec 2 -ErrorAction Stop
+                $sw.Stop()
+                if ($resp) {
+                    $lat = [int]$sw.ElapsedMilliseconds
+                    if ($lat -lt $bestLat) {
+                        $bestGw = @{ Name = $gw.Name; Url = $gw.Url; Region = $gw.Region; Latency = $lat }
+                        $bestLat = $lat
+                    }
+                    if ($targetRegion -ne "AUTO" -and $gw.Region -eq $targetRegion) {
+                        return @{ Name = $gw.Name; Url = $gw.Url; Region = $gw.Region; Latency = $lat }
+                    }
+                }
+            } catch {}
+        }
+        if (-not $bestGw) {
+            if ($targetRegion -eq "RU") {
+                $bestGw = @{ Name = "Russia (RU-109 Fallback)"; Url = "http://212.109.223.109/agent-api"; Region = "RU"; Latency = -1 }
+            } else {
+                $bestGw = @{ Name = "Europe (Server_222 Fallback)"; Url = "http://152.53.182.222:9876"; Region = "EU"; Latency = -1 }
+            }
+        }
+        return $bestGw
+    }
+
     # ==========================================================================
     # MODE 1: INSTALLER (Interactive / Silent Deployment)
     # ==========================================================================
@@ -783,7 +890,7 @@ try {
         if (-not $isSilent) {
             Write-Host ""
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v043 - REGION / GATEWAY SELECTION               " -ForegroundColor Cyan
+            Write-Host "         GIN-AGENT v046 - MULTI-GATEWAY AUTO-PROBE & SELECTION               " -ForegroundColor Cyan
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "  [1] Europe (Server_222 / Global)   [Default in 5 sec]" -ForegroundColor Green
             Write-Host "  [2] Russia  (Server 109 FirstVDS)" -ForegroundColor Yellow
@@ -844,7 +951,7 @@ try {
             Write-Host ""
 
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v043 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
+            Write-Host "         GIN-AGENT v046 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "[*] Stopping and updating all previous agent versions..." -ForegroundColor Yellow
         }
@@ -899,7 +1006,7 @@ try {
             $uninstallKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\GIN-Agent"
             if (-not (Test-Path $uninstallKey)) { New-Item -Path $uninstallKey -Force -ErrorAction SilentlyContinue | Out-Null }
             $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayName" -Value "GIN-Agent Remote Support" -Force -ErrorAction SilentlyContinue
-            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v044" -Force -ErrorAction SilentlyContinue
+            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v046" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "Publisher" -Value "VladiMIR+AI" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "InstallLocation" -Value $installDir -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "UninstallString" -Value "`"$uninstallerCmd`"" -Force -ErrorAction SilentlyContinue
@@ -992,7 +1099,7 @@ try {
 
         # Instant Initial Registration Dispatch to rd.gincz.com and Gateways
         try {
-            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v044&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
+            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v046&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
             Invoke-RestMethod -Uri $regRdUrl -Method Get -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
         } catch {}
 
@@ -1022,7 +1129,7 @@ try {
             $regDesc = if ($selectedRegion -eq "RU") { "RUSSIA (Server 109: 212.109.223.109)" } else { "EUROPE (Server_222: 152.53.182.222)" }
             Write-Host ""
             Write-Host "--------------------------------------------------------------------" -ForegroundColor DarkGray
-            Write-Host "  [+] GIN-Agent v044 deployed cleanly in Program Files!" -ForegroundColor Green
+            Write-Host "  [+] GIN-Agent v046 deployed cleanly in Program Files!" -ForegroundColor Green
             Write-Host "  [+] Location: $installDir" -ForegroundColor White
             Write-Host "  [+] Uninstaller: $uninstallerCmd" -ForegroundColor White
             Write-Host "  [+] Active region: $regDesc" -ForegroundColor Cyan
@@ -1072,44 +1179,11 @@ try {
     }
     if ($region -ne "RU") { $region = "EU" }
 
-    # Resilient Regional Gateways
-    if ($region -eq "RU") {
-        $gateways = @(
-            @{ Name = "Russia (RU-109)"; Url = "http://212.109.223.109/agent-api" },
-            @{ Name = "Russia (RU-FastNode)"; Url = "http://195.158.255.208/agent-api" },
-            @{ Name = "Europe (Server_222)"; Url = "http://152.53.182.222:9876" },
-            @{ Name = "Global (remote.gincz.com)"; Url = "https://remote.gincz.com/agent-api" }
-        )
-    } else {
-        $gateways = @(
-            @{ Name = "Europe (Server_222)"; Url = "http://152.53.182.222:9876" },
-            @{ Name = "Global (remote.gincz.com)"; Url = "https://remote.gincz.com/agent-api" },
-            @{ Name = "Russia (RU-109)"; Url = "http://212.109.223.109/agent-api" },
-            @{ Name = "Russia (RU-FastNode)"; Url = "http://195.158.255.208/agent-api" }
-        )
-    }
-
-    $serverUrl = ""
-    $activeGatewayName = ""
-    foreach ($gw in $gateways) {
-        try {
-            $resp = Invoke-RestMethod -Uri "$($gw.Url)/status" -Headers $headers -TimeoutSec 3 -ErrorAction Stop
-            if ($resp) {
-                $serverUrl = $gw.Url
-                $activeGatewayName = $gw.Name
-                break
-            }
-        } catch {}
-    }
-    if (-not $serverUrl) {
-        if ($region -eq "RU") {
-            $serverUrl = "http://212.109.223.109/agent-api"
-            $activeGatewayName = "RU-109 Fallback"
-        } else {
-            $serverUrl = "http://152.53.182.222:9876"
-            $activeGatewayName = "Server_222 Fallback"
-        }
-    }
+    # Universal Multi-Gateway Auto-Probe (RU-109, FastNode, Server_222, Global)
+    $gateways = Get-UniversalGateways
+    $activeGwObj = Probe-BestGateway -targetRegion $region
+    $serverUrl = $activeGwObj.Url
+    $activeGatewayName = $activeGwObj.Name
 
     # Ensure RDP, TermService, Firewall & Shadow Policy
     Enable-RemoteDesktopSupport
@@ -1117,29 +1191,14 @@ try {
     
     # Initialize 90-Day Rolling Log
     Prune-GINLogs
-    Write-GINLog "GIN-Agent v044 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
+    Write-GINLog "GIN-Agent v046 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
     Write-GINLog "Active Gateway: $activeGatewayName ($serverUrl)" "INFO"
 
     # Hardware GIN-PIN calculation (Deterministic WMI)
-    $pin = "100-000-001"
-    try {
-        $uuid = (Get-CimInstance Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID
-        $board = (Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber
-        if (-not $uuid) { $uuid = $env:COMPUTERNAME }
-        if (-not $board) { $board = "DefaultBoard" }
-        $rawPin = "hw_win_${uuid}_${board}"
-        $sha = [System.Security.Cryptography.SHA256]::Create()
-        $bytes = [System.Text.Encoding]::UTF8.GetBytes($rawPin)
-        $digest = $sha.ComputeHash($bytes)
-        if ([BitConverter]::IsLittleEndian) { [Array]::Reverse($digest, 0, 8) }
-        $num = [Math]::Abs([BitConverter]::ToInt64($digest, 0))
-        $code = ($num % 900000000) + 100000000
-        $dStr = $code.ToString("D9")
-        $pin = "$($dStr.Substring(0,3))-$($dStr.Substring(3,3))-$($dStr.Substring(6,3))"
-    } catch {}
+    $pin = Get-HardwarePin
 
     $headers["X-Pin"] = $pin
-    $headers["X-Version"] = "v044"
+    $headers["X-Version"] = "v046"
 
     
     # Ensure RustDesk is permanently installed and running (Official server, zero session drops)
@@ -1191,7 +1250,7 @@ try {
             rdp_ready       = $true
             region          = $region
             gateway         = $activeGatewayName
-            version         = "v044"
+            version         = "v046"
             first_connect   = $isFirstRegistration
         } | ConvertTo-Json
         Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $regPayload -TimeoutSec 6 -ErrorAction SilentlyContinue | Out-Null
@@ -1220,7 +1279,7 @@ try {
             $targetGw = if ($global:hbActiveGatewayName) { $global:hbActiveGatewayName } else { $activeGatewayName }
             $targetReg = if ($global:hbRegion) { $global:hbRegion } else { $region }
             if ($targetPin) {
-                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$targetPin&v=v044&rd_id=$targetRd&gw=$([System.Uri]::EscapeDataString($targetGw))&region=$targetReg"
+                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$targetPin&v=v046&rd_id=$targetRd&gw=$([System.Uri]::EscapeDataString($targetGw))&region=$targetReg"
                 Invoke-RestMethod -Uri $rdPingUrl -Method Get -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             }
         } catch {}
@@ -1230,7 +1289,7 @@ try {
             $targetPin = if ($global:hbPin) { $global:hbPin } else { $pin }
             $targetReg = if ($global:hbRegion) { $global:hbRegion } else { $region }
             if ($targetServer -and $targetPin) {
-                $reRegPayload = @{ pin = $targetPin; host = $env:COMPUTERNAME; region = $targetReg; version = "v044" } | ConvertTo-Json
+                $reRegPayload = @{ pin = $targetPin; host = $env:COMPUTERNAME; region = $targetReg; version = "v046" } | ConvertTo-Json
                 Invoke-RestMethod -Uri "$targetServer/register" -Method Post -Headers $targetHdr -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             }
         } catch {}
@@ -1289,7 +1348,7 @@ try {
                             }
                         } catch {}
                     }
-                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v044" } | ConvertTo-Json
+                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v046" } | ConvertTo-Json
                     Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
                 } catch {}
                 Start-Sleep -Seconds 10
@@ -1306,11 +1365,11 @@ try {
             }
             $loopCount = 0
             try {
-                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v044&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
+                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v046&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
                 Invoke-RestMethod -Uri $rdPingUrl -Method Get -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             } catch {}
             try {
-                $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v044" } | ConvertTo-Json
+                $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v046" } | ConvertTo-Json
                 Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             } catch {}
         }
@@ -1322,7 +1381,7 @@ try {
         }
         if ($updateCheckCounter -eq 4 -or $updateCheckCounter -ge 4320) {
             if ($updateCheckCounter -ge 4320) { $updateCheckCounter = 5 }
-            Check-GINAgentUpdate -currentVer "v044" -activeRegion $region
+            Check-GINAgentUpdate -currentVer "v046" -activeRegion $region
         }
 
         Start-Sleep -Seconds 5
