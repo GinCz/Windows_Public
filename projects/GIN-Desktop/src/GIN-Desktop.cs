@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v060")]
-[assembly: AssemblyDescription("GIN-Desktop_v060")]
+[assembly: AssemblyTitle("GIN-Desktop_v061")]
+[assembly: AssemblyDescription("GIN-Desktop_v061")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v060")]
+[assembly: AssemblyProduct("GIN-Desktop_v061")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.60.0.0")]
-[assembly: AssemblyFileVersion("0.60.0.0")]
+[assembly: AssemblyVersion("0.61.0.0")]
+[assembly: AssemblyFileVersion("0.61.0.0")]
 
 namespace GINDesktop {
 
@@ -1789,6 +1789,9 @@ namespace GINDesktop {
                         IntPtr[] hLarge = new IntPtr[1];
                         IntPtr[] hSmall = new IntPtr[1];
                         int count = NativeMethods.ExtractIconEx(customIconPath, customIconIndex, hLarge, hSmall, 1);
+                        if (count <= 0 && customIconIndex < 0) {
+                            count = NativeMethods.ExtractIconEx(customIconPath, Math.Abs(customIconIndex), hLarge, hSmall, 1);
+                        }
                         if (count > 0) {
                             IntPtr hIco = large ? (hLarge[0] != IntPtr.Zero ? hLarge[0] : hSmall[0]) : (hSmall[0] != IntPtr.Zero ? hSmall[0] : hLarge[0]);
                             if (hIco != IntPtr.Zero) {
@@ -1833,9 +1836,23 @@ namespace GINDesktop {
                 } catch { }
             }
 
-            // 4. Safe fallback for broken shortcuts or non-existent files:
-            // CRITICAL: NEVER call SHGetFileInfo on a broken .lnk without SHGFI_USEFILEATTRIBUTES!
-            // Without USEFILEATTRIBUTES, Windows hangs for 30s searching the network or unresolved paths.
+            // 4. Try SHGetFileInfo directly on the local shortcut file (path) - this extracts the exact Windows Explorer icon
+            // (e.g. PC - Off, PC - Restart, PLANY, etc. with their custom shell32/imageres icons)
+            if (img == null && File.Exists(path) && IsSafeLocalPath(path)) {
+                try {
+                    NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
+                    uint flags = NativeMethods.SHGFI_ICON | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
+                    NativeMethods.SHGetFileInfo(path, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
+                    if (shinfo.hIcon != IntPtr.Zero) {
+                        using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
+                            img = CleanIconToBitmap(ico, targetSize);
+                        }
+                        NativeMethods.DestroyIcon(shinfo.hIcon);
+                    }
+                } catch { }
+            }
+
+            // 5. Safe fast fallback for non-existent files or generic extensions (never hangs)
             if (img == null) {
                 try {
                     NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
@@ -1903,6 +1920,16 @@ namespace GINDesktop {
                     }
                 }
             } catch { }
+
+            if (!string.IsNullOrEmpty(iconPath)) {
+                try {
+                    iconPath = Environment.ExpandEnvironmentVariables(iconPath);
+                    if (!File.Exists(iconPath)) {
+                        string sys = Path.Combine(Environment.SystemDirectory, Path.GetFileName(iconPath));
+                        if (File.Exists(sys)) iconPath = sys;
+                    }
+                } catch { }
+            }
 
             if (string.IsNullOrEmpty(targetPath)) {
                 targetPath = ResolveLnkTarget(lnkPath);
@@ -3521,9 +3548,10 @@ namespace GINDesktop {
                         btn.Width = zoomedIconSz + pad * 2;
                     }
                 } else {
+                    int btnH = iconSz + pad * 2;
                     btn.Width = itemSpan;
-                    btn.Height = showLabel ? (zoomedIconSz + 20) : itemSpan;
-                    btn.Text = showLabel ? itm.Name : "";
+                    btn.Height = btnH;
+                    btn.Text = "";
                 }
 
                 _toolTip.SetToolTip(btn, itm.Name);
@@ -3572,7 +3600,8 @@ namespace GINDesktop {
 
                 _dockControls.Add(btn);
                 _itemsPanel.Controls.Add(btn);
-                cursor += (isTop ? btn.Width : btn.Height) + 4;
+                int gap = Math.Max(1, pad / 2);
+                cursor += (isTop ? btn.Width : btn.Height) + gap;
             }
 
             if (useSeparateFolders) {
@@ -3618,9 +3647,10 @@ namespace GINDesktop {
                         btn.Width = zoomedIconSz + pad * 2;
                     }
                 } else {
+                    int btnH = iconSz + pad * 2;
                     btn.Width = itemSpan;
-                    btn.Height = showLabel ? (zoomedIconSz + 20) : itemSpan;
-                    btn.Text = showLabel ? item.Name : "";
+                    btn.Height = btnH;
+                    btn.Text = "";
                 }
 
                 _toolTip.SetToolTip(btn, item.Name);
@@ -3648,7 +3678,8 @@ namespace GINDesktop {
                 btn.SetParentDock(this);
                 _dockControls.Add(btn);
                 _itemsPanel.Controls.Add(btn);
-                cursor += (isTop ? btn.Width : btn.Height) + 3;
+                int gap2 = Math.Max(1, pad / 2);
+                cursor += (isTop ? btn.Width : btn.Height) + gap2;
             }
             } // end if (useSeparateFolders)
 
@@ -3690,7 +3721,8 @@ namespace GINDesktop {
                 _itemsPanel.Width = this.Width - (pad + 4) * 2;
                 _itemsPanel.Height = barSize;
             } else if (_config.DockPosition == "Right") {
-                int desiredHeight = _totalItemsLength + (pad + 4) * 2;
+                int topBottomMargin = Math.Max(2, pad);
+                int desiredHeight = _totalItemsLength + topBottomMargin * 2;
                 if (desiredHeight > screen.Bounds.Height - 20) desiredHeight = screen.Bounds.Height - 20;
                 if (desiredHeight < 80) desiredHeight = 80;
 
@@ -3700,11 +3732,12 @@ namespace GINDesktop {
                 int posX = screen.Bounds.Right - this.Width;
                 int posY = screen.Bounds.Top + (screen.Bounds.Height - desiredHeight) / 2;
                 this.Location = new Point(posX, posY);
-                _itemsPanel.Location = new Point(pad / 2, pad + 4);
+                _itemsPanel.Location = new Point(pad / 2, topBottomMargin);
                 _itemsPanel.Width = barSize;
-                _itemsPanel.Height = this.Height - (pad + 4) * 2;
+                _itemsPanel.Height = this.Height - topBottomMargin * 2;
             } else { // "Left"
-                int desiredHeight = _totalItemsLength + (pad + 4) * 2;
+                int topBottomMargin = Math.Max(2, pad);
+                int desiredHeight = _totalItemsLength + topBottomMargin * 2;
                 if (desiredHeight > screen.Bounds.Height - 20) desiredHeight = screen.Bounds.Height - 20;
                 if (desiredHeight < 80) desiredHeight = 80;
 
@@ -3714,9 +3747,9 @@ namespace GINDesktop {
                 int posX = screen.Bounds.Left;
                 int posY = screen.Bounds.Top + (screen.Bounds.Height - desiredHeight) / 2;
                 this.Location = new Point(posX, posY);
-                _itemsPanel.Location = new Point(pad / 2, pad + 4);
+                _itemsPanel.Location = new Point(pad / 2, topBottomMargin);
                 _itemsPanel.Width = barSize;
-                _itemsPanel.Height = this.Height - (pad + 4) * 2;
+                _itemsPanel.Height = this.Height - topBottomMargin * 2;
             }
 
             try {
@@ -3732,9 +3765,11 @@ namespace GINDesktop {
             foreach (Control c in _dockControls) {
                 int basePos = (int)c.Tag;
                 if (isTop) {
-                    c.Location = new Point(basePos - _scrollOffset, 5);
+                    int centerY = Math.Max(0, (_itemsPanel.Height - c.Height) / 2);
+                    c.Location = new Point(basePos - _scrollOffset, centerY);
                 } else {
-                    c.Location = new Point(5, basePos - _scrollOffset);
+                    int centerX = Math.Max(0, (_itemsPanel.Width - c.Width) / 2);
+                    c.Location = new Point(centerX, basePos - _scrollOffset);
                 }
             }
         }
@@ -4060,7 +4095,7 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v060");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v061");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -5975,7 +6010,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v060";
+        public const string CURRENT_VERSION = "v061";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -6210,7 +6245,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v060");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v061");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;

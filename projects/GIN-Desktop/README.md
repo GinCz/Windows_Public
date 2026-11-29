@@ -1,4 +1,4 @@
-# ⚡ GIN-Desktop `v060` (Universal Release)
+# ⚡ GIN-Desktop `v061` (Universal Release)
 
 <div align="center">
 
@@ -14,7 +14,7 @@
 
 <br/>
 
-[Download GIN-Desktop v060 Setup.exe](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/GIN-Desktop_v060_Setup.exe)
+[Download GIN-Desktop v061 Setup.exe](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/GIN-Desktop_v061_Setup.exe)
 
 </div>
 

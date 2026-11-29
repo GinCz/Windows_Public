@@ -1,5 +1,25 @@
 # 📋 CHANGELOG — GIN-Desktop
 
+## [v061] — 2026-11-29
+### 📌 Local Shortcut (.lnk) Full Shell Icon Extraction & Symmetrical Vertical Dock Height Fitting
+- **Local Shortcut (.lnk) Full Shell Icon Extraction (Zero White Squares)**:
+  - Fixed issue where local shortcuts (e.g. `PC - Off`, `PC - Restart`, `PC - LogOff`, `PLANY`) rendered as generic white square boxes:
+    1. Added environment variable expansion (`Environment.ExpandEnvironmentVariables`) for shortcut icon paths (e.g. `%SystemRoot%\System32\shell32.dll`) and fallback lookup in `Environment.SystemDirectory`.
+    2. Added negative resource ID handling in `ExtractIconEx`.
+    3. Added direct `SHGetFileInfo(path)` query for local `.lnk` shortcut files: Windows Shell reads the local shortcut and extracts the authentic high-resolution icon (power icon, restart icon, etc.) as shown in Explorer.
+- **Symmetrical Dock Margins & Vertical Height Fitting (Left/Right Docks)**:
+  - Fixed issue where dock padding setting only affected horizontal width from the right edge, while vertical spacing did not decrease and items overflowed the screen height:
+    1. Eliminated hardcoded `+ 20px` height bloat on vertical docks: button height is now compact and strictly scales with `iconSz + pad * 2` (e.g. 28px for 24px icon with Tight 2px padding, down from 52px).
+    2. Scaled inter-item gap dynamically (`gap = Math.Max(1, pad / 2)`): 1px for Tight, 2px for Compact, 4px for Standard, 6px for Spacious.
+    3. Scaled top and bottom panel margins dynamically (`Math.Max(2, pad)`).
+    4. Centered buttons horizontally in `_itemsPanel` (`centerX = (_itemsPanel.Width - c.Width) / 2`).
+    5. Result: 22+ items comfortably fit within screen height (~640px total height, down from 1144px), eliminating height clipping and screen overflow.
+- **Release Packaging & Cloud Deployment**:
+  - Compiled `GIN-Desktop_v061_Setup.exe` (882,176 bytes, SHA-256: `4a93fc832558e28d0e961bd9c6ff210810569a9f3e2383364fc90c377ec3951a`).
+  - Uploaded to `/MEGA/DOCS/desktop/` (strictly 1 active version: v061).
+  - Uploaded to `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/` (strictly 2 versions: v060, v061).
+  - Mirrored to `projects/GIN-Wallpaper` and root `GIN-Desktop/`.
+
 ## [v060] — 2026-11-29
 ### 📌 Instant Folder Hover, Explorer Folders from Shortcuts, Clean Settings Layout & Manual Sorting
 - **Instant Folder Hover & Zero UI Freeze (20-40s Hang Fix)**:
