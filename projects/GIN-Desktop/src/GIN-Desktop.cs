@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v058")]
-[assembly: AssemblyDescription("GIN-Desktop_v058")]
+[assembly: AssemblyTitle("GIN-Desktop_v059")]
+[assembly: AssemblyDescription("GIN-Desktop_v059")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v058")]
+[assembly: AssemblyProduct("GIN-Desktop_v059")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.58.0.0")]
-[assembly: AssemblyFileVersion("0.58.0.0")]
+[assembly: AssemblyVersion("0.59.0.0")]
+[assembly: AssemblyFileVersion("0.59.0.0")]
 
 namespace GINDesktop {
 
@@ -210,7 +210,7 @@ namespace GINDesktop {
 
             try {
                 using (WebClient wc = new WebClient()) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v058 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
                     wc.Encoding = Encoding.UTF8;
 
                     if (string.Equals(source, "wttr.in", StringComparison.OrdinalIgnoreCase)) {
@@ -349,6 +349,27 @@ namespace GINDesktop {
     // ==========================================
     // THEMES & STYLING
     // ==========================================
+    // ==========================================
+    // ROCKETDOCK STYLE DEFINITION (18 SIGNATURE SKINS)
+    // ==========================================
+    public class DockStyleDefinition {
+        public string Id;
+        public string NameEn;
+        public string NameRu;
+        public string NameCs;
+        public Color BgTop;
+        public Color BgBottom;
+        public Color Border;
+        public Color GlassHighlight;
+        public Color Shadow;
+        public Color HoverPill;
+        public Color HoverBorder;
+        public Color TextColor;
+        public bool HasBevel;
+        public bool HasGlossLens;
+        public bool IsLight;
+    }
+
     public class ColorTheme {
         public string Id;
         public string Name;
@@ -556,21 +577,21 @@ namespace GINDesktop {
                 BrandText = Color.FromArgb(220, 220, 220)
             });
 
-            // 12. Daylight Light Mode
+            // 12. Daylight Light Mode (Soft Pastel Sky Blue / Небесно-голубой)
             Register(new ColorTheme {
                 Id = "DaylightLight",
-                Name = "Daylight Light Mode (День / Светлый)",
+                Name = "Daylight Light Mode (День / Светлый Небесный)",
                 IsDark = false,
-                Background = Color.FromArgb(245, 247, 250),
+                Background = Color.FromArgb(243, 248, 253),
                 CardBackground = Color.FromArgb(255, 255, 255),
-                Border = Color.FromArgb(203, 213, 225),
-                Accent = Color.FromArgb(180, 100, 35),
-                AccentHover = Color.FromArgb(200, 120, 50),
-                TextPrimary = Color.FromArgb(15, 23, 42),
-                TextSecondary = Color.FromArgb(71, 85, 105),
-                Separator = Color.FromArgb(226, 232, 240),
-                BrandBadge = Color.FromArgb(235, 230, 220),
-                BrandText = Color.FromArgb(160, 90, 25)
+                Border = Color.FromArgb(186, 215, 238),
+                Accent = Color.FromArgb(56, 142, 212),
+                AccentHover = Color.FromArgb(88, 172, 240),
+                TextPrimary = Color.FromArgb(24, 40, 64),
+                TextSecondary = Color.FromArgb(90, 115, 145),
+                Separator = Color.FromArgb(220, 232, 244),
+                BrandBadge = Color.FromArgb(225, 240, 252),
+                BrandText = Color.FromArgb(40, 120, 190)
             });
         }
 
@@ -623,7 +644,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Wallpaper & Calendar" },
                 { "TabDock", "⚡ Dock Bar" },
                 { "TabAbout", "About" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v058" },
+                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
                 { "AboutDesc", "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD" },
                 { "GitHubRepo", "🌐 GitHub Open Source Repository" },
                 { "DockTop", "Top" },
@@ -699,13 +720,31 @@ namespace GINDesktop {
                 { "SortDateModified", "By Date Modified" },
                 { "ShowLabels", "Show Item Labels:" },
                 { "ShowItemLabels", "Show item labels (icons only when disabled)" },
-                { "DockStyle", "Dock Bar Style:" },
-                { "StyleAeroGlass", "Aero Glass (Glossy Shelf)" },
+                { "AlwaysShowDock", "Always Show Dock (Disable Auto-Hide)" },
+                { "DockMarginPadding", "Dock Size & Margin Padding:" },
+                { "PadTight", "Tight (2px)" },
+                { "PadCompact", "Compact (4px)" },
+                { "PadStandard", "Standard (8px)" },
+                { "PadSpacious", "Spacious (12px)" },
+                { "DockStyle", "Dock Bar Style (18 RocketDock Skins):" },
+                { "StyleAeroGlass", "Aero Glass (Glossy Glass)" },
                 { "StyleMacFrosted", "macOS Frosted (Matte Glass)" },
                 { "StyleDarkStealth", "Dark Stealth (Carbon Matte)" },
                 { "StyleCrystalClear", "Crystal Clear (Floating Dock)" },
                 { "StyleClassicMetal", "Classic Metal (3D Bevel)" },
-                { "StyleNeonCyber", "Neon Cyber (Glow Accent)" },
+                { "StyleNeonCyber", "Neon Cyber (Cyan-Magenta Glow)" },
+                { "StyleDaylightSky", "Daylight Sky (Soft Blue / Небесный)" },
+                { "StyleSoftMint", "Soft Mint (Pastel Spring / Мята)" },
+                { "StyleLavenderMist", "Lavender Mist (Pastel / Лаванда)" },
+                { "StyleRocketBevel", "RocketDock 3D (Original Shelf)" },
+                { "StyleGlossyWhite", "White Pearl (Белый жемчуг)" },
+                { "StyleGoldenAmber", "Warm Amber & Gold (Янтарь)" },
+                { "StyleEmeraldJade", "Emerald Jade (Изумрудный)" },
+                { "StyleRoyalSapphire", "Royal Sapphire (Королевский сапфир)" },
+                { "StyleRubyCrimson", "Ruby Velvet (Рубиновый глянец)" },
+                { "StyleTitaniumDark", "Titanium Graphite (Оружейный титан)" },
+                { "StyleNordicAurora", "Nordic Aurora (Северное сияние)" },
+                { "StyleCyberViolet", "Neon Violet (Кибер-фиолет)" },
                 { "DockEffectsHeader", "RocketDock Effects & Animation:" },
                 { "EnableDockZoom", "Icon zoom on mouse hover (RocketDock effect)" },
                 { "DockZoomFactor", "Zoom Scale:" },
@@ -756,7 +795,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Обои и Календарь" },
                 { "TabDock", "⚡ Панель Докер" },
                 { "TabAbout", "О программе" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v058" },
+                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
                 { "AboutDesc", "Автор: Владимир Буланцев (@GinCz) и Antigravity\nOpen Source / Лицензия MIT\nУниверсальная 32/64-битная архитектура для Windows 10 и 11\nПлатформа: Native WinAPI и GDI+ (~2-4 МБ ОЗУ в фоне)\n\nДва интегрированных движка:\n• Выезжающая панель Dock для папок и приложений из горячего угла\n• Автозагрузчик 4K обоев с живым полупрозрачным календарем HUD" },
                 { "GitHubRepo", "🌐 Открытый репозиторий на GitHub" },
                 { "DockTop", "Вверху" },
@@ -832,13 +871,31 @@ namespace GINDesktop {
                 { "SortDateModified", "По дате изменения" },
                 { "ShowLabels", "Подписи значков:" },
                 { "ShowItemLabels", "Отображать названия (только иконки при выключении)" },
-                { "DockStyle", "Внешний вид докера (стиль оформления):" },
+                { "AlwaysShowDock", "Всегда отображать панель (отключить автоскрытие)" },
+                { "DockMarginPadding", "Размер и отступы полей докера:" },
+                { "PadTight", "Узкий (2px)" },
+                { "PadCompact", "Компактный (4px)" },
+                { "PadStandard", "Стандартный (8px)" },
+                { "PadSpacious", "Просторный (12px)" },
+                { "DockStyle", "Внешний вид докера (18 скинов RocketDock):" },
                 { "StyleAeroGlass", "Aero Glass (Глянцевое стекло)" },
                 { "StyleMacFrosted", "macOS Frosted (Матовое стекло)" },
                 { "StyleDarkStealth", "Dark Stealth (Тёмный карбон)" },
                 { "StyleCrystalClear", "Crystal Clear (Парящий док)" },
                 { "StyleClassicMetal", "Classic Metal (3D Металл)" },
                 { "StyleNeonCyber", "Neon Cyber (Неоновый кибер)" },
+                { "StyleDaylightSky", "Daylight Sky (Небесно-голубой мягкий)" },
+                { "StyleSoftMint", "Soft Mint (Мятная пастель)" },
+                { "StyleLavenderMist", "Lavender Mist (Лавандовый туман)" },
+                { "StyleRocketBevel", "RocketDock 3D (Рельефная полочка)" },
+                { "StyleGlossyWhite", "White Pearl (Белый жемчуг)" },
+                { "StyleGoldenAmber", "Warm Amber & Gold (Теплый янтарь)" },
+                { "StyleEmeraldJade", "Emerald Jade (Изумрудный нефрит)" },
+                { "StyleRoyalSapphire", "Royal Sapphire (Королевский сапфир)" },
+                { "StyleRubyCrimson", "Ruby Velvet (Рубиновый бархат)" },
+                { "StyleTitaniumDark", "Titanium Graphite (Оружейный титан)" },
+                { "StyleNordicAurora", "Nordic Aurora (Северное сияние)" },
+                { "StyleCyberViolet", "Neon Violet (Кибер-фиолет)" },
                 { "DockEffectsHeader", "Эффекты и анимация RocketDock:" },
                 { "EnableDockZoom", "Увеличение иконок при наведении (эффект RocketDock)" },
                 { "DockZoomFactor", "Масштаб:" },
@@ -889,7 +946,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Tapeta a Kalendář" },
                 { "TabDock", "⚡ Panel Dock" },
                 { "TabAbout", "O aplikaci" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v058" },
+                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
                 { "AboutDesc", "Autor: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / Licence MIT\nUniverzální 32/64-bitová architektura pro Windows 10 a 11\nPlatforma: Native WinAPI a GDI+ (~2-4 MB RAM na pozadí)\n\nDva integrované motory:\n• Vysouvací dokovací panel pro složky a aplikace z aktivního rohu\n• Stahovač 4K tapet s živým poloprůhledným kalendářem HUD" },
                 { "GitHubRepo", "🌐 Otevřený repozitář na GitHubu" },
                 { "DockTop", "Nahoře" },
@@ -965,13 +1022,31 @@ namespace GINDesktop {
                 { "SortDateModified", "Podle data změny" },
                 { "ShowLabels", "Zobrazení popisků:" },
                 { "ShowItemLabels", "Zobrazovat popisky (pouze ikony při vypnutí)" },
-                { "DockStyle", "Vzhled doku (styl zobrazení):" },
+                { "AlwaysShowDock", "Vždy zobrazovat panel (vypnout skrývání)" },
+                { "DockMarginPadding", "Velikost a okraje panelu Dock:" },
+                { "PadTight", "Těsný (2px)" },
+                { "PadCompact", "Kompaktní (4px)" },
+                { "PadStandard", "Standardní (8px)" },
+                { "PadSpacious", "Prostorný (12px)" },
+                { "DockStyle", "Vzhled doku (18 skinů RocketDock):" },
                 { "StyleAeroGlass", "Aero Glass (Lesklé sklo)" },
                 { "StyleMacFrosted", "macOS Frosted (Matné sklo)" },
                 { "StyleDarkStealth", "Dark Stealth (Tmavý karbon)" },
                 { "StyleCrystalClear", "Crystal Clear (Plovoucí dok)" },
                 { "StyleClassicMetal", "Classic Metal (3D Kov)" },
                 { "StyleNeonCyber", "Neon Cyber (Neonový akcent)" },
+                { "StyleDaylightSky", "Daylight Sky (Jemná modrá)" },
+                { "StyleSoftMint", "Soft Mint (Pastelová máta)" },
+                { "StyleLavenderMist", "Lavender Mist (Levandulová mlha)" },
+                { "StyleRocketBevel", "RocketDock 3D (Původní police)" },
+                { "StyleGlossyWhite", "White Pearl (Bílá perla)" },
+                { "StyleGoldenAmber", "Warm Amber & Gold (Teplý jantar)" },
+                { "StyleEmeraldJade", "Emerald Jade (Smaragdový)" },
+                { "StyleRoyalSapphire", "Royal Sapphire (Královský safír)" },
+                { "StyleRubyCrimson", "Ruby Velvet (Rubínový samet)" },
+                { "StyleTitaniumDark", "Titanium Graphite (Grafitový titan)" },
+                { "StyleNordicAurora", "Nordic Aurora (Polární záře)" },
+                { "StyleCyberViolet", "Neon Violet (Kyber fialová)" },
                 { "DockEffectsHeader", "Efekty a animace RocketDock:" },
                 { "EnableDockZoom", "Zvětšení ikon při najetí myší (RocketDock efekt)" },
                 { "DockZoomFactor", "Měřítko:" },
@@ -1075,6 +1150,8 @@ namespace GINDesktop {
         public string DockStyle = "AeroGlass";
         public bool EnableDockZoom = true;
         public float DockZoomFactor = 1.35f;
+        public bool DockAlwaysVisible = false;
+        public int DockPadding = 4;
         public int AutoHideDelayMs = 450;
         public int HotCornerWidth = 15;
         public int HotCornerHeight = 15;
@@ -1205,6 +1282,8 @@ namespace GINDesktop {
                 cfg.DockStyle = GetString(json, "DockStyle", cfg.DockStyle);
                 cfg.EnableDockZoom = GetBool(json, "EnableDockZoom", cfg.EnableDockZoom);
                 cfg.DockZoomFactor = GetFloat(json, "DockZoomFactor", cfg.DockZoomFactor);
+                cfg.DockAlwaysVisible = GetBool(json, "DockAlwaysVisible", cfg.DockAlwaysVisible);
+                cfg.DockPadding = GetInt(json, "DockPadding", cfg.DockPadding);
                     cfg.AutoHideDelayMs = GetInt(json, "AutoHideDelayMs", cfg.AutoHideDelayMs);
                     cfg.HotCornerWidth = GetInt(json, "HotCornerWidth", cfg.HotCornerWidth);
                     cfg.HotCornerHeight = GetInt(json, "HotCornerHeight", cfg.HotCornerHeight);
@@ -1260,6 +1339,8 @@ namespace GINDesktop {
             sb.AppendLine("  \"DockStyle\": \"" + Escape(DockStyle) + "\",");
             sb.AppendLine("  \"EnableDockZoom\": " + (EnableDockZoom ? "true" : "false") + ",");
             sb.AppendLine("  \"DockZoomFactor\": " + DockZoomFactor.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",");
+            sb.AppendLine("  \"DockAlwaysVisible\": " + (DockAlwaysVisible ? "true" : "false") + ",");
+            sb.AppendLine("  \"DockPadding\": " + DockPadding + ",");
                 sb.AppendLine("  \"AutoHideDelayMs\": " + AutoHideDelayMs + ",");
                 sb.AppendLine("  \"HotCornerWidth\": " + HotCornerWidth + ",");
                 sb.AppendLine("  \"HotCornerHeight\": " + HotCornerHeight + ",");
@@ -1584,14 +1665,36 @@ namespace GINDesktop {
         private static Bitmap ScaleBitmap(Bitmap raw, int targetSize) {
             if (raw == null) return null;
             if (raw.Width == targetSize && raw.Height == targetSize) return raw;
-            Bitmap scaled = new Bitmap(targetSize, targetSize);
+            Bitmap scaled = new Bitmap(targetSize, targetSize, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
             using (Graphics g = Graphics.FromImage(scaled)) {
                 g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 g.SmoothingMode = SmoothingMode.HighQuality;
                 g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.Clear(Color.Transparent);
                 g.DrawImage(raw, 0, 0, targetSize, targetSize);
             }
             return scaled;
+        }
+
+        private static Bitmap CleanIconToBitmap(Icon ico, int targetSize) {
+            if (ico == null) return null;
+            try {
+                Bitmap bmp = new Bitmap(targetSize, targetSize, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+                using (Graphics g = Graphics.FromImage(bmp)) {
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    g.SmoothingMode = SmoothingMode.HighQuality;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                    g.Clear(Color.Transparent);
+                    g.DrawIcon(ico, new Rectangle(0, 0, targetSize, targetSize));
+                }
+                return bmp;
+            } catch {
+                try {
+                    return ScaleBitmap(ico.ToBitmap(), targetSize);
+                } catch {
+                    return null;
+                }
+            }
         }
 
         public static Image GetIconImage(string path, int targetSize) {
@@ -1615,7 +1718,7 @@ namespace GINDesktop {
                 try {
                     if (customIconPath.EndsWith(".ico", StringComparison.OrdinalIgnoreCase)) {
                         using (Icon ico = new Icon(customIconPath, targetSize, targetSize)) {
-                            img = ScaleBitmap(ico.ToBitmap(), targetSize);
+                            img = CleanIconToBitmap(ico, targetSize);
                         }
                     } else {
                         IntPtr[] hLarge = new IntPtr[1];
@@ -1625,7 +1728,7 @@ namespace GINDesktop {
                             IntPtr hIco = large ? (hLarge[0] != IntPtr.Zero ? hLarge[0] : hSmall[0]) : (hSmall[0] != IntPtr.Zero ? hSmall[0] : hLarge[0]);
                             if (hIco != IntPtr.Zero) {
                                 using (Icon ico = (Icon)Icon.FromHandle(hIco).Clone()) {
-                                    img = ScaleBitmap(ico.ToBitmap(), targetSize);
+                                    img = CleanIconToBitmap(ico, targetSize);
                                 }
                             }
                             if (hLarge[0] != IntPtr.Zero) NativeMethods.DestroyIcon(hLarge[0]);
@@ -1641,7 +1744,7 @@ namespace GINDesktop {
                     if (File.Exists(targetPath) && targetPath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) {
                         using (Icon ico = Icon.ExtractAssociatedIcon(targetPath)) {
                             if (ico != null) {
-                                img = ScaleBitmap(ico.ToBitmap(), targetSize);
+                                img = CleanIconToBitmap(ico, targetSize);
                             }
                         }
                     }
@@ -1656,7 +1759,7 @@ namespace GINDesktop {
                     IntPtr res = NativeMethods.SHGetFileInfo(targetPath, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
                     if (shinfo.hIcon != IntPtr.Zero) {
                         using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
-                            img = ScaleBitmap(ico.ToBitmap(), targetSize);
+                            img = CleanIconToBitmap(ico, targetSize);
                         }
                         NativeMethods.DestroyIcon(shinfo.hIcon);
                     }
@@ -1671,7 +1774,7 @@ namespace GINDesktop {
                     IntPtr res = NativeMethods.SHGetFileInfo(path, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
                     if (shinfo.hIcon != IntPtr.Zero) {
                         using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
-                            img = ScaleBitmap(ico.ToBitmap(), targetSize);
+                            img = CleanIconToBitmap(ico, targetSize);
                         }
                         NativeMethods.DestroyIcon(shinfo.hIcon);
                     }
@@ -2117,7 +2220,7 @@ namespace GINDesktop {
             // Tier 1: Wallhaven Search API
             try {
                 using (TimeoutWebClient wc = new TimeoutWebClient(8000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v058 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
                     string json = wc.DownloadString(apiUrl);
                     int pIdx = json.IndexOf("\"path\":\"");
                     if (pIdx != -1) {
@@ -2139,7 +2242,7 @@ namespace GINDesktop {
                 int seedVal = new Random().Next(1, 100000);
                 string picsumUrl = "https://picsum.photos/seed/" + seedVal + "/2560/1440";
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v058 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
                     wc.DownloadFile(picsumUrl, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         return targetJpg;
@@ -2163,7 +2266,7 @@ namespace GINDesktop {
             try {
                 string randUnsplash = unsplashPool[new Random().Next(unsplashPool.Length)];
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v058 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
                     wc.DownloadFile(randUnsplash, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         return targetJpg;
@@ -2674,84 +2777,9 @@ namespace GINDesktop {
 
             Rectangle rect = this.ClientRectangle;
             string style = _config.DockStyle ?? "AeroGlass";
-            Color shelfColor = DockBarForm.GetShelfBackgroundColor(style, _theme);
 
-            // 1. Completely fill button background with clean opaque shelf color (Zero noise / Zero uninitialized memory)
-            using (SolidBrush bgBrush = new SolidBrush(shelfColor)) {
-                g.FillRectangle(bgBrush, rect);
-            }
-
-            // 2. Draw Hover Pill if hovered
-            if (_isHovered) {
-                Rectangle pill = new Rectangle(rect.X + 2, rect.Y + 2, rect.Width - 4, rect.Height - 4);
-                int radius = 10;
-                switch (style) {
-                    case "MacFrosted":
-                        using (SolidBrush pb = new SolidBrush(Color.FromArgb(170, 255, 255, 255))) {
-                            FillRoundedRectangle(g, pb, pill, radius);
-                        }
-                        using (Pen pp = new Pen(Color.FromArgb(120, 180, 190, 205), 1f)) {
-                            DrawRoundedRectangle(g, pp, pill, radius);
-                        }
-                        break;
-                    case "DarkStealth":
-                        using (SolidBrush pb = new SolidBrush(Color.FromArgb(140, 45, 48, 58))) {
-                            FillRoundedRectangle(g, pb, pill, radius);
-                        }
-                        using (Pen pp = new Pen(Color.FromArgb(70, 255, 255, 255), 1f)) {
-                            DrawRoundedRectangle(g, pp, pill, radius);
-                        }
-                        break;
-                    case "CrystalClear":
-                        using (SolidBrush pb = new SolidBrush(Color.FromArgb(70, 255, 255, 255))) {
-                            FillRoundedRectangle(g, pb, pill, radius);
-                        }
-                        break;
-                    case "ClassicMetal":
-                        using (LinearGradientBrush mb = new LinearGradientBrush(pill, Color.FromArgb(190, 255, 255, 255), Color.FromArgb(120, 160, 165, 175), LinearGradientMode.Vertical)) {
-                            FillRoundedRectangle(g, mb, pill, radius);
-                        }
-                        using (Pen pp = new Pen(Color.FromArgb(180, 40, 45, 55), 1f)) {
-                            DrawRoundedRectangle(g, pp, pill, radius);
-                        }
-                        break;
-                    case "NeonCyber":
-                        using (SolidBrush pb = new SolidBrush(Color.FromArgb(80, 0, 220, 255))) {
-                            FillRoundedRectangle(g, pb, pill, radius);
-                        }
-                        using (Pen pp = new Pen(Color.FromArgb(200, 0, 240, 255), 1.2f)) {
-                            DrawRoundedRectangle(g, pp, pill, radius);
-                        }
-                        break;
-                    case "AeroGlass":
-                    default:
-                        using (SolidBrush pb = new SolidBrush(Color.FromArgb(65, 255, 255, 255))) {
-                            FillRoundedRectangle(g, pb, pill, radius);
-                        }
-                        using (Pen pp = new Pen(Color.FromArgb(90, 255, 255, 255), 1f)) {
-                            DrawRoundedRectangle(g, pp, pill, radius);
-                        }
-                        break;
-                }
-            } else if (_isFolder) {
-                Rectangle pill = new Rectangle(rect.X + 2, rect.Y + 2, rect.Width - 4, rect.Height - 4);
-                int radius = 8;
-                if (style == "MacFrosted") {
-                    using (SolidBrush pb = new SolidBrush(Color.FromArgb(60, 255, 255, 255))) {
-                        FillRoundedRectangle(g, pb, pill, radius);
-                    }
-                    using (Pen pp = new Pen(Color.FromArgb(60, 160, 170, 185), 1f)) {
-                        DrawRoundedRectangle(g, pp, pill, radius);
-                    }
-                } else {
-                    using (SolidBrush pb = new SolidBrush(_theme.CardBackground)) {
-                        FillRoundedRectangle(g, pb, pill, radius);
-                    }
-                    using (Pen pp = new Pen(_theme.Border, 1f)) {
-                        DrawRoundedRectangle(g, pp, pill, radius);
-                    }
-                }
-            }
+            // 1. Draw matching seamless shelf slice with gradient, gloss lens, and hover pill!
+            DockBarForm.DrawShelfBackground(g, rect, style, _theme, true, _isHovered, _isFolder);
 
             // 2. Draw Icon (with zoom scale if hovered)
             int baseIconSz = Math.Max(16, Math.Min(64, _config.DockIconSize));
@@ -2775,7 +2803,8 @@ namespace GINDesktop {
 
             // 3. Draw Text Label (if enabled)
             if (showLabel) {
-                Color textColor = (style == "MacFrosted") ? Color.FromArgb(28, 32, 42) : _theme.TextPrimary;
+                DockStyleDefinition def = DockBarForm.GetStyleDefinition(style);
+                Color textColor = def.TextColor;
                 using (SolidBrush textBrush = new SolidBrush(textColor)) {
                     int textX = iconX + targetIconSz + 6;
                     string labelText = _isFolder ? (_item.Name + " ▾") : _item.Name;
@@ -2854,22 +2883,273 @@ namespace GINDesktop {
             }
         }
 
-        public static Color GetShelfBackgroundColor(string style, ColorTheme theme) {
-            switch (style) {
-                case "MacFrosted":
-                    return Color.FromArgb(236, 240, 246);
-                case "DarkStealth":
-                    return Color.FromArgb(14, 15, 18);
-                case "CrystalClear":
-                    return Color.FromArgb(20, 22, 28);
-                case "ClassicMetal":
-                    return Color.FromArgb(52, 56, 64);
-                case "NeonCyber":
-                    return Color.FromArgb(18, 14, 28);
-                case "AeroGlass":
-                default:
-                    return Color.FromArgb(22, 24, 30);
+        public static readonly Dictionary<string, DockStyleDefinition> DockStyles = new Dictionary<string, DockStyleDefinition>(StringComparer.OrdinalIgnoreCase);
+
+        static DockBarForm() {
+            // 1. Aero Glass (RocketDock Vista Glass)
+            RegisterStyle(new DockStyleDefinition {
+                Id = "AeroGlass", NameEn = "Aero Glass (Glossy Glass)", NameRu = "Aero Glass (Глянцевое стекло)", NameCs = "Aero Glass (Lesklé sklo)",
+                BgTop = Color.FromArgb(45, 52, 65), BgBottom = Color.FromArgb(18, 20, 26),
+                Border = Color.FromArgb(80, 255, 255, 255), GlassHighlight = Color.FromArgb(140, 255, 255, 255), Shadow = Color.FromArgb(10, 12, 16),
+                HoverPill = Color.FromArgb(70, 255, 255, 255), HoverBorder = Color.FromArgb(110, 255, 255, 255),
+                TextColor = Color.FromArgb(245, 248, 252), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 2. macOS Frosted Acrylic
+            RegisterStyle(new DockStyleDefinition {
+                Id = "MacFrosted", NameEn = "macOS Frosted (Matte Glass)", NameRu = "macOS Frosted (Матовое стекло)", NameCs = "macOS Frosted (Matné sklo)",
+                BgTop = Color.FromArgb(248, 250, 254), BgBottom = Color.FromArgb(222, 228, 238),
+                Border = Color.FromArgb(170, 185, 205), GlassHighlight = Color.FromArgb(255, 255, 255), Shadow = Color.FromArgb(180, 190, 208),
+                HoverPill = Color.FromArgb(180, 255, 255, 255), HoverBorder = Color.FromArgb(130, 170, 200),
+                TextColor = Color.FromArgb(25, 32, 45), HasBevel = false, HasGlossLens = true, IsLight = true
+            });
+
+            // 3. Dark Stealth Carbon
+            RegisterStyle(new DockStyleDefinition {
+                Id = "DarkStealth", NameEn = "Dark Stealth (Carbon Matte)", NameRu = "Dark Stealth (Тёмный карбон)", NameCs = "Dark Stealth (Tmavý karbon)",
+                BgTop = Color.FromArgb(28, 30, 36), BgBottom = Color.FromArgb(10, 12, 15),
+                Border = Color.FromArgb(50, 56, 68), GlassHighlight = Color.FromArgb(80, 255, 255, 255), Shadow = Color.FromArgb(6, 6, 8),
+                HoverPill = Color.FromArgb(140, 48, 52, 64), HoverBorder = Color.FromArgb(90, 255, 255, 255),
+                TextColor = Color.FromArgb(240, 244, 250), HasBevel = true, HasGlossLens = false, IsLight = false
+            });
+
+            // 4. Crystal Clear Floating Dock
+            RegisterStyle(new DockStyleDefinition {
+                Id = "CrystalClear", NameEn = "Crystal Clear (Floating Dock)", NameRu = "Crystal Clear (Парящий док)", NameCs = "Crystal Clear (Plovoucí dok)",
+                BgTop = Color.FromArgb(32, 38, 50), BgBottom = Color.FromArgb(16, 20, 28),
+                Border = Color.FromArgb(90, 130, 170), GlassHighlight = Color.FromArgb(160, 255, 255, 255), Shadow = Color.FromArgb(12, 14, 18),
+                HoverPill = Color.FromArgb(75, 255, 255, 255), HoverBorder = Color.FromArgb(120, 205, 255),
+                TextColor = Color.FromArgb(245, 248, 255), HasBevel = false, HasGlossLens = true, IsLight = false
+            });
+
+            // 5. Classic Metal (3D Bevel)
+            RegisterStyle(new DockStyleDefinition {
+                Id = "ClassicMetal", NameEn = "Classic Metal (3D Bevel)", NameRu = "Classic Metal (3D Металл)", NameCs = "Classic Metal (3D Kov)",
+                BgTop = Color.FromArgb(95, 102, 116), BgBottom = Color.FromArgb(46, 50, 58),
+                Border = Color.FromArgb(112, 120, 135), GlassHighlight = Color.FromArgb(215, 225, 240), Shadow = Color.FromArgb(24, 26, 32),
+                HoverPill = Color.FromArgb(180, 255, 255, 255), HoverBorder = Color.FromArgb(50, 55, 65),
+                TextColor = Color.FromArgb(255, 255, 255), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 6. Neon Cyber
+            RegisterStyle(new DockStyleDefinition {
+                Id = "NeonCyber", NameEn = "Neon Cyber (Cyan-Magenta Glow)", NameRu = "Neon Cyber (Неоновый кибер)", NameCs = "Neon Cyber (Neonový akcent)",
+                BgTop = Color.FromArgb(32, 18, 48), BgBottom = Color.FromArgb(12, 8, 22),
+                Border = Color.FromArgb(0, 240, 255), GlassHighlight = Color.FromArgb(0, 255, 255), Shadow = Color.FromArgb(255, 0, 128),
+                HoverPill = Color.FromArgb(90, 0, 230, 255), HoverBorder = Color.FromArgb(255, 0, 128),
+                TextColor = Color.FromArgb(225, 250, 255), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 7. Daylight Sky (Soft Sky Blue / Небесно-голубой)
+            RegisterStyle(new DockStyleDefinition {
+                Id = "DaylightSky", NameEn = "Daylight Sky (Soft Blue)", NameRu = "Daylight Sky (Небесно-голубой мягкий)", NameCs = "Daylight Sky (Jemná modrá)",
+                BgTop = Color.FromArgb(240, 247, 255), BgBottom = Color.FromArgb(212, 232, 250),
+                Border = Color.FromArgb(145, 192, 232), GlassHighlight = Color.FromArgb(255, 255, 255), Shadow = Color.FromArgb(160, 205, 240),
+                HoverPill = Color.FromArgb(200, 255, 255, 255), HoverBorder = Color.FromArgb(70, 155, 225),
+                TextColor = Color.FromArgb(20, 48, 80), HasBevel = false, HasGlossLens = true, IsLight = true
+            });
+
+            // 8. Soft Mint
+            RegisterStyle(new DockStyleDefinition {
+                Id = "SoftMint", NameEn = "Soft Mint (Pastel Spring)", NameRu = "Soft Mint (Мятная пастель)", NameCs = "Soft Mint (Pastelová máta)",
+                BgTop = Color.FromArgb(238, 252, 246), BgBottom = Color.FromArgb(205, 238, 224),
+                Border = Color.FromArgb(135, 205, 180), GlassHighlight = Color.FromArgb(255, 255, 255), Shadow = Color.FromArgb(150, 215, 190),
+                HoverPill = Color.FromArgb(200, 255, 255, 255), HoverBorder = Color.FromArgb(60, 170, 135),
+                TextColor = Color.FromArgb(18, 55, 42), HasBevel = false, HasGlossLens = true, IsLight = true
+            });
+
+            // 9. Lavender Mist
+            RegisterStyle(new DockStyleDefinition {
+                Id = "LavenderMist", NameEn = "Lavender Mist (Pastel)", NameRu = "Lavender Mist (Лавандовый туман)", NameCs = "Lavender Mist (Levandulová mlha)",
+                BgTop = Color.FromArgb(248, 245, 255), BgBottom = Color.FromArgb(226, 218, 246),
+                Border = Color.FromArgb(175, 160, 215), GlassHighlight = Color.FromArgb(255, 255, 255), Shadow = Color.FromArgb(190, 175, 225),
+                HoverPill = Color.FromArgb(210, 255, 255, 255), HoverBorder = Color.FromArgb(140, 115, 200),
+                TextColor = Color.FromArgb(40, 28, 65), HasBevel = false, HasGlossLens = true, IsLight = true
+            });
+
+            // 10. RocketDock 3D Bevel Shelf
+            RegisterStyle(new DockStyleDefinition {
+                Id = "RocketBevel", NameEn = "RocketDock 3D (Original Shelf)", NameRu = "RocketDock 3D (Рельефная полочка)", NameCs = "RocketDock 3D (Původní police)",
+                BgTop = Color.FromArgb(70, 76, 88), BgBottom = Color.FromArgb(26, 30, 38),
+                Border = Color.FromArgb(135, 145, 165), GlassHighlight = Color.FromArgb(225, 235, 252), Shadow = Color.FromArgb(15, 18, 24),
+                HoverPill = Color.FromArgb(170, 255, 255, 255), HoverBorder = Color.FromArgb(45, 52, 65),
+                TextColor = Color.FromArgb(250, 252, 255), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 11. White Pearl Glass
+            RegisterStyle(new DockStyleDefinition {
+                Id = "GlossyWhite", NameEn = "White Pearl (Glass)", NameRu = "White Pearl (Белый жемчуг)", NameCs = "White Pearl (Bílá perla)",
+                BgTop = Color.FromArgb(255, 255, 255), BgBottom = Color.FromArgb(232, 236, 242),
+                Border = Color.FromArgb(195, 205, 218), GlassHighlight = Color.FromArgb(255, 255, 255), Shadow = Color.FromArgb(185, 195, 210),
+                HoverPill = Color.FromArgb(220, 240, 248, 255), HoverBorder = Color.FromArgb(140, 165, 195),
+                TextColor = Color.FromArgb(20, 26, 36), HasBevel = true, HasGlossLens = true, IsLight = true
+            });
+
+            // 12. Warm Amber & Gold
+            RegisterStyle(new DockStyleDefinition {
+                Id = "GoldenAmber", NameEn = "Warm Amber & Gold", NameRu = "Warm Amber & Gold (Теплый янтарь)", NameCs = "Warm Amber & Gold (Teplý jantar)",
+                BgTop = Color.FromArgb(75, 50, 25), BgBottom = Color.FromArgb(32, 20, 10),
+                Border = Color.FromArgb(190, 130, 48), GlassHighlight = Color.FromArgb(255, 218, 145), Shadow = Color.FromArgb(18, 10, 4),
+                HoverPill = Color.FromArgb(120, 245, 185, 95), HoverBorder = Color.FromArgb(255, 210, 120),
+                TextColor = Color.FromArgb(255, 246, 225), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 13. Emerald Jade
+            RegisterStyle(new DockStyleDefinition {
+                Id = "EmeraldJade", NameEn = "Emerald Jade", NameRu = "Emerald Jade (Изумрудный нефрит)", NameCs = "Emerald Jade (Smaragdový)",
+                BgTop = Color.FromArgb(24, 60, 45), BgBottom = Color.FromArgb(10, 28, 20),
+                Border = Color.FromArgb(60, 168, 122), GlassHighlight = Color.FromArgb(140, 248, 198), Shadow = Color.FromArgb(6, 18, 12),
+                HoverPill = Color.FromArgb(100, 52, 211, 153), HoverBorder = Color.FromArgb(110, 231, 183),
+                TextColor = Color.FromArgb(236, 253, 245), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 14. Royal Sapphire
+            RegisterStyle(new DockStyleDefinition {
+                Id = "RoyalSapphire", NameEn = "Royal Sapphire", NameRu = "Royal Sapphire (Королевский сапфир)", NameCs = "Royal Sapphire (Královský safír)",
+                BgTop = Color.FromArgb(22, 45, 90), BgBottom = Color.FromArgb(8, 18, 42),
+                Border = Color.FromArgb(58, 135, 240), GlassHighlight = Color.FromArgb(145, 198, 255), Shadow = Color.FromArgb(4, 10, 25),
+                HoverPill = Color.FromArgb(90, 59, 130, 246), HoverBorder = Color.FromArgb(125, 185, 255),
+                TextColor = Color.FromArgb(240, 248, 255), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 15. Ruby Crimson Velvet
+            RegisterStyle(new DockStyleDefinition {
+                Id = "RubyCrimson", NameEn = "Ruby Velvet", NameRu = "Ruby Velvet (Рубиновый бархат)", NameCs = "Ruby Velvet (Rubínový samet)",
+                BgTop = Color.FromArgb(72, 18, 32), BgBottom = Color.FromArgb(32, 8, 14),
+                Border = Color.FromArgb(198, 52, 78), GlassHighlight = Color.FromArgb(255, 155, 178), Shadow = Color.FromArgb(16, 4, 8),
+                HoverPill = Color.FromArgb(110, 244, 63, 94), HoverBorder = Color.FromArgb(255, 135, 165),
+                TextColor = Color.FromArgb(255, 241, 242), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 16. Titanium Dark Graphite
+            RegisterStyle(new DockStyleDefinition {
+                Id = "TitaniumDark", NameEn = "Titanium Graphite", NameRu = "Titanium Graphite (Оружейный титан)", NameCs = "Titanium Graphite (Grafitový titan)",
+                BgTop = Color.FromArgb(48, 50, 56), BgBottom = Color.FromArgb(20, 22, 26),
+                Border = Color.FromArgb(88, 94, 108), GlassHighlight = Color.FromArgb(185, 195, 215), Shadow = Color.FromArgb(12, 14, 16),
+                HoverPill = Color.FromArgb(90, 140, 150, 168), HoverBorder = Color.FromArgb(200, 210, 225),
+                TextColor = Color.FromArgb(245, 245, 245), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 17. Nordic Aurora Teal-Indigo
+            RegisterStyle(new DockStyleDefinition {
+                Id = "NordicAurora", NameEn = "Nordic Aurora", NameRu = "Nordic Aurora (Северное сияние)", NameCs = "Nordic Aurora (Polární záře)",
+                BgTop = Color.FromArgb(16, 55, 68), BgBottom = Color.FromArgb(18, 24, 54),
+                Border = Color.FromArgb(45, 215, 195), GlassHighlight = Color.FromArgb(120, 255, 238), Shadow = Color.FromArgb(99, 102, 241),
+                HoverPill = Color.FromArgb(95, 20, 184, 166), HoverBorder = Color.FromArgb(94, 234, 212),
+                TextColor = Color.FromArgb(240, 253, 250), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+
+            // 18. Cyber Violet Neon
+            RegisterStyle(new DockStyleDefinition {
+                Id = "CyberViolet", NameEn = "Neon Violet", NameRu = "Neon Violet (Кибер-фиолет)", NameCs = "Neon Violet (Kyber fialová)",
+                BgTop = Color.FromArgb(50, 16, 62), BgBottom = Color.FromArgb(22, 8, 32),
+                Border = Color.FromArgb(220, 72, 242), GlassHighlight = Color.FromArgb(248, 162, 255), Shadow = Color.FromArgb(14, 4, 18),
+                HoverPill = Color.FromArgb(100, 192, 38, 211), HoverBorder = Color.FromArgb(240, 145, 255),
+                TextColor = Color.FromArgb(253, 244, 255), HasBevel = true, HasGlossLens = true, IsLight = false
+            });
+        }
+
+        private static void RegisterStyle(DockStyleDefinition def) {
+            DockStyles[def.Id] = def;
+        }
+
+        public static DockStyleDefinition GetStyleDefinition(string styleId) {
+            if (!string.IsNullOrEmpty(styleId) && DockStyles.ContainsKey(styleId)) {
+                return DockStyles[styleId];
             }
+            return DockStyles["AeroGlass"];
+        }
+
+        public static Color GetShelfBackgroundColor(string style, ColorTheme theme) {
+            DockStyleDefinition def = GetStyleDefinition(style);
+            return def.BgBottom;
+        }
+
+        public static void DrawShelfBackground(Graphics g, Rectangle rect, string style, ColorTheme theme, bool isDockButton, bool isHovered, bool isFolder) {
+            if (rect.Width <= 0 || rect.Height <= 0) return;
+            DockStyleDefinition def = GetStyleDefinition(style);
+
+            // 1. Vertical Gradient Shelf Fill
+            using (LinearGradientBrush lgb = new LinearGradientBrush(new Rectangle(rect.X, rect.Y, rect.Width, rect.Height), def.BgTop, def.BgBottom, LinearGradientMode.Vertical)) {
+                g.FillRectangle(lgb, rect);
+            }
+
+            // 2. Glossy Lens Reflection
+            if (def.HasGlossLens && rect.Height > 8) {
+                int glossH = Math.Max(4, rect.Height * 9 / 20);
+                int glossAlpha = def.IsLight ? 50 : 70;
+                using (LinearGradientBrush gloss = new LinearGradientBrush(new Rectangle(rect.X, rect.Y, rect.Width, glossH), Color.FromArgb(glossAlpha, 255, 255, 255), Color.FromArgb(6, 255, 255, 255), LinearGradientMode.Vertical)) {
+                    g.FillRectangle(gloss, new Rectangle(rect.X, rect.Y, rect.Width, glossH));
+                }
+            }
+
+            if (!isDockButton) {
+                // 3. Top Glass / Bevel Highlight Line
+                using (Pen topPen = new Pen(def.GlassHighlight, 1.5f)) {
+                    g.DrawLine(topPen, rect.X + 8, rect.Y + 1, rect.Right - 8, rect.Y + 1);
+                }
+
+                // 4. Bottom Bevel / Shadow Line
+                if (def.HasBevel) {
+                    using (Pen btmPen = new Pen(def.Shadow, 1.5f)) {
+                        g.DrawLine(btmPen, rect.X + 8, rect.Bottom - 2, rect.Right - 8, rect.Bottom - 2);
+                    }
+                }
+
+                // 5. Outer Perimeter Border
+                using (Pen borderPen = new Pen(def.Border, 1.2f)) {
+                    g.DrawRectangle(borderPen, rect.X, rect.Y, rect.Width - 1, rect.Height - 1);
+                }
+            } else {
+                if (isHovered) {
+                    Rectangle pill = new Rectangle(rect.X + 2, rect.Y + 2, rect.Width - 4, rect.Height - 4);
+                    int r = Math.Min(8, Math.Min(pill.Width, pill.Height) / 2);
+                    using (SolidBrush pb = new SolidBrush(def.HoverPill)) {
+                        FillRoundedRect(g, pb, pill, r);
+                    }
+                    using (Pen pp = new Pen(def.HoverBorder, 1.2f)) {
+                        DrawRoundedRect(g, pp, pill, r);
+                    }
+                } else if (isFolder) {
+                    Rectangle pill = new Rectangle(rect.X + 2, rect.Y + 2, rect.Width - 4, rect.Height - 4);
+                    int r = Math.Min(6, Math.Min(pill.Width, pill.Height) / 2);
+                    Color fBg = def.IsLight ? Color.FromArgb(60, 255, 255, 255) : Color.FromArgb(50, 255, 255, 255);
+                    Color fBorder = def.IsLight ? Color.FromArgb(70, 160, 175, 195) : Color.FromArgb(70, 255, 255, 255);
+                    using (SolidBrush pb = new SolidBrush(fBg)) {
+                        FillRoundedRect(g, pb, pill, r);
+                    }
+                    using (Pen pp = new Pen(fBorder, 1f)) {
+                        DrawRoundedRect(g, pp, pill, r);
+                    }
+                }
+            }
+        }
+
+        public static void FillRoundedRect(Graphics g, Brush brush, Rectangle r, int d) {
+            using (GraphicsPath path = CreateRoundRectPath(r, d)) {
+                g.FillPath(brush, path);
+            }
+        }
+
+        public static void DrawRoundedRect(Graphics g, Pen pen, Rectangle r, int d) {
+            using (GraphicsPath path = CreateRoundRectPath(r, d)) {
+                g.DrawPath(pen, path);
+            }
+        }
+
+        public static GraphicsPath CreateRoundRectPath(Rectangle r, int d) {
+            GraphicsPath path = new GraphicsPath();
+            if (d <= 0) {
+                path.AddRectangle(r);
+                return path;
+            }
+            int d2 = Math.Min(d, Math.Min(r.Width, r.Height));
+            path.AddArc(r.X, r.Y, d2, d2, 180, 90);
+            path.AddArc(r.Right - d2, r.Y, d2, d2, 270, 90);
+            path.AddArc(r.Right - d2, r.Bottom - d2, d2, d2, 0, 90);
+            path.AddArc(r.X, r.Bottom - d2, d2, d2, 90, 90);
+            path.CloseFigure();
+            return path;
         }
 
         public DockBarForm(Config config, Action openSettingsAction) {
@@ -2916,7 +3196,7 @@ namespace GINDesktop {
             
             SetupFileSystemWatcher();
             LoadItems();
-            HideDockImmediate();
+            if (_config.DockAlwaysVisible) ShowDock(); else HideDockImmediate();
         }
 
         private void ItemsPanel_MouseWheel(object sender, MouseEventArgs e) {
@@ -2968,8 +3248,29 @@ namespace GINDesktop {
             if (Directory.Exists(_config.RootFolder)) {
                 try {
                     string[] entries = Directory.GetFileSystemEntries(_config.RootFolder);
+                    string myExe = Path.GetFileNameWithoutExtension(Application.ExecutablePath);
                     foreach (string entry in entries) {
                         try {
+                            string baseName = Path.GetFileNameWithoutExtension(entry);
+                            if (baseName.Equals("GIN-Dock", StringComparison.OrdinalIgnoreCase) ||
+                                baseName.Equals("GIN-Desktop", StringComparison.OrdinalIgnoreCase) ||
+                                baseName.Equals("GIN-Dock-Wallpaper", StringComparison.OrdinalIgnoreCase) ||
+                                baseName.Equals(myExe, StringComparison.OrdinalIgnoreCase)) {
+                                continue;
+                            }
+                            if (entry.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) {
+                                string target = ShellHelper.ResolveLnkTarget(entry);
+                                if (!string.IsNullOrEmpty(target)) {
+                                    string tName = Path.GetFileNameWithoutExtension(target);
+                                    if (tName.Equals("GIN-Dock", StringComparison.OrdinalIgnoreCase) ||
+                                        tName.Equals("GIN-Desktop", StringComparison.OrdinalIgnoreCase) ||
+                                        tName.Equals("GIN-Dock-Wallpaper", StringComparison.OrdinalIgnoreCase) ||
+                                        tName.Equals(myExe, StringComparison.OrdinalIgnoreCase) ||
+                                        target.Equals(Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) {
+                                        continue;
+                                    }
+                                }
+                            }
                             DockItem item = DockItem.FromPath(entry);
                             if (item.IsFolder) _folders.Add(item);
                             else _shortcuts.Add(item);
@@ -3012,18 +3313,19 @@ namespace GINDesktop {
 
             bool isTop = (_config.DockPosition == "Top");
             int cursor = 0;
+            int pad = Math.Max(2, Math.Min(20, _config.DockPadding));
             int iconSz = Math.Max(16, Math.Min(64, _config.DockIconSize));
             float maxZoom = _config.EnableDockZoom ? Math.Max(1.1f, Math.Min(1.6f, _config.DockZoomFactor)) : 1.0f;
             int zoomedIconSz = (int)(iconSz * maxZoom);
-            int itemSpan = Math.Max(42, zoomedIconSz + 10);
-            int barSize = Math.Max(46, itemSpan + 8);
+            int itemSpan = zoomedIconSz + pad * 2;
+            int barSize = itemSpan + pad;
             _config.BarHeight = barSize;
 
             if (isTop) {
-                _itemsPanel.Location = new Point(12, 4);
+                _itemsPanel.Location = new Point(pad + 4, pad / 2);
                 _itemsPanel.Height = barSize;
             } else {
-                _itemsPanel.Location = new Point(4, 12);
+                _itemsPanel.Location = new Point(pad / 2, pad + 4);
                 _itemsPanel.Width = barSize;
             }
 
@@ -3046,7 +3348,7 @@ namespace GINDesktop {
                         }
                     } else {
                         btn.Text = "";
-                        btn.Width = Math.Max(itemSpan, zoomedIconSz + 12);
+                        btn.Width = zoomedIconSz + pad * 2;
                     }
                 } else {
                     btn.Width = itemSpan;
@@ -3133,7 +3435,7 @@ namespace GINDesktop {
                         }
                     } else {
                         btn.Text = "";
-                        btn.Width = Math.Max(itemSpan, zoomedIconSz + 12);
+                        btn.Width = zoomedIconSz + pad * 2;
                     }
                 } else {
                     btn.Width = itemSpan;
@@ -3183,152 +3485,61 @@ namespace GINDesktop {
 
             Rectangle bounds = this.ClientRectangle;
             string style = _config.DockStyle ?? "AeroGlass";
-            Color shelfColor = GetShelfBackgroundColor(style, null);
-
-            switch (style) {
-                case "MacFrosted":
-                    // Soft frosted white/silver matte shelf
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // Crisp top reflection line
-                    using (Pen topPen = new Pen(Color.FromArgb(255, 255, 255), 1.5f)) {
-                        g.DrawLine(topPen, 15, 1, this.Width - 15, 1);
-                    }
-                    // Delicate silver-gray border
-                    using (Pen borderPen = new Pen(Color.FromArgb(160, 175, 190), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-
-                case "DarkStealth":
-                    // Deep OLED carbon matte shelf
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // Ultra-subtle graphite border
-                    using (Pen borderPen = new Pen(Color.FromArgb(40, 45, 55), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-
-                case "CrystalClear":
-                    // Ultra-transparent floating dock shelf
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // Faint ethereal border
-                    using (Pen borderPen = new Pen(Color.FromArgb(45, 50, 60), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-
-                case "ClassicMetal":
-                    // Classic RocketDock 3D brushed metallic shelf with top bevel and bottom shadow
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // Top 3D bevel highlight
-                    using (Pen bevelPen = new Pen(Color.FromArgb(160, 170, 185), 2f)) {
-                        g.DrawLine(bevelPen, 12, 1, this.Width - 12, 1);
-                    }
-                    // Bottom 3D bezel shadow
-                    using (Pen shadowPen = new Pen(Color.FromArgb(25, 28, 35), 2f)) {
-                        g.DrawLine(shadowPen, 12, this.Height - 2, this.Width - 12, this.Height - 2);
-                    }
-                    // Outer metal border
-                    using (Pen borderPen = new Pen(Color.FromArgb(70, 75, 85), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-
-                case "NeonCyber":
-                    // Deep neon cyberpunk shelf
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // Glowing neon cyan top line
-                    using (Pen neonTop = new Pen(Color.FromArgb(0, 245, 255), 2f)) {
-                        g.DrawLine(neonTop, 15, 1, this.Width - 15, 1);
-                    }
-                    // Magenta bottom accent
-                    using (Pen neonBottom = new Pen(Color.FromArgb(255, 0, 128), 1.5f)) {
-                        g.DrawLine(neonBottom, 15, this.Height - 2, this.Width - 15, this.Height - 2);
-                    }
-                    // Subtle neon border
-                    using (Pen borderPen = new Pen(Color.FromArgb(0, 200, 255), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-
-                case "AeroGlass":
-                default:
-                    // Translucent glass shelf background
-                    using (SolidBrush bg = new SolidBrush(shelfColor)) {
-                        g.FillRectangle(bg, bounds);
-                    }
-                    // 1.5px subtle white glass reflection across top
-                    using (Pen topPen = new Pen(Color.FromArgb(85, 255, 255, 255), 1.5f)) {
-                        g.DrawLine(topPen, 15, 1, this.Width - 15, 1);
-                    }
-                    // Subtle 1px shelf border
-                    using (Pen borderPen = new Pen(Color.FromArgb(50, 255, 255, 255), 1f)) {
-                        g.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-                    }
-                    break;
-            }
+            DrawShelfBackground(g, bounds, style, null, false, false, false);
         }
 
         public void UpdateDockGeometry() {
             Screen screen = Screen.PrimaryScreen;
-            int barSize = Math.Max(44, _config.BarHeight);
+            int pad = Math.Max(2, Math.Min(20, _config.DockPadding));
+            int barSize = Math.Max(32, _config.BarHeight);
 
             if (_config.DockPosition == "Top") {
-                int desiredWidth = _totalItemsLength + 24;
-                if (desiredWidth > screen.Bounds.Width - 30) desiredWidth = screen.Bounds.Width - 30;
-                if (desiredWidth < 120) desiredWidth = 120;
+                int desiredWidth = _totalItemsLength + (pad + 4) * 2;
+                if (desiredWidth > screen.Bounds.Width - 20) desiredWidth = screen.Bounds.Width - 20;
+                if (desiredWidth < 80) desiredWidth = 80;
 
                 this.Width = desiredWidth;
-                this.Height = barSize + 8;
+                this.Height = barSize + pad;
 
                 int posX = screen.Bounds.Left + (screen.Bounds.Width - desiredWidth) / 2;
                 int posY = screen.Bounds.Top;
                 this.Location = new Point(posX, posY);
-                _itemsPanel.Location = new Point(12, 4);
-                _itemsPanel.Width = this.Width - 24;
+                _itemsPanel.Location = new Point(pad + 4, pad / 2);
+                _itemsPanel.Width = this.Width - (pad + 4) * 2;
                 _itemsPanel.Height = barSize;
             } else if (_config.DockPosition == "Right") {
-                int desiredHeight = _totalItemsLength + 24;
-                if (desiredHeight > screen.Bounds.Height - 30) desiredHeight = screen.Bounds.Height - 30;
-                if (desiredHeight < 120) desiredHeight = 120;
+                int desiredHeight = _totalItemsLength + (pad + 4) * 2;
+                if (desiredHeight > screen.Bounds.Height - 20) desiredHeight = screen.Bounds.Height - 20;
+                if (desiredHeight < 80) desiredHeight = 80;
 
-                this.Width = barSize + 8;
+                this.Width = barSize + pad;
                 this.Height = desiredHeight;
 
                 int posX = screen.Bounds.Right - this.Width;
                 int posY = screen.Bounds.Top + (screen.Bounds.Height - desiredHeight) / 2;
                 this.Location = new Point(posX, posY);
-                _itemsPanel.Location = new Point(4, 12);
+                _itemsPanel.Location = new Point(pad / 2, pad + 4);
                 _itemsPanel.Width = barSize;
-                _itemsPanel.Height = this.Height - 24;
+                _itemsPanel.Height = this.Height - (pad + 4) * 2;
             } else { // "Left"
-                int desiredHeight = _totalItemsLength + 24;
-                if (desiredHeight > screen.Bounds.Height - 30) desiredHeight = screen.Bounds.Height - 30;
-                if (desiredHeight < 120) desiredHeight = 120;
+                int desiredHeight = _totalItemsLength + (pad + 4) * 2;
+                if (desiredHeight > screen.Bounds.Height - 20) desiredHeight = screen.Bounds.Height - 20;
+                if (desiredHeight < 80) desiredHeight = 80;
 
-                this.Width = barSize + 8;
+                this.Width = barSize + pad;
                 this.Height = desiredHeight;
 
                 int posX = screen.Bounds.Left;
                 int posY = screen.Bounds.Top + (screen.Bounds.Height - desiredHeight) / 2;
                 this.Location = new Point(posX, posY);
-                _itemsPanel.Location = new Point(4, 12);
+                _itemsPanel.Location = new Point(pad / 2, pad + 4);
                 _itemsPanel.Width = barSize;
-                _itemsPanel.Height = this.Height - 24;
+                _itemsPanel.Height = this.Height - (pad + 4) * 2;
             }
 
             try {
-                IntPtr hRgn = NativeMethods.CreateRoundRectRgn(0, 0, this.Width, this.Height, 20, 20);
+                int rgnRadius = Math.Max(6, Math.Min(18, pad * 2 + 4));
+                IntPtr hRgn = NativeMethods.CreateRoundRectRgn(0, 0, this.Width, this.Height, rgnRadius, rgnRadius);
                 this.Region = Region.FromHrgn(hRgn);
                 NativeMethods.DeleteObject(hRgn);
             } catch { }
@@ -3503,12 +3714,37 @@ namespace GINDesktop {
             }
 
             if (!_isDockVisible) {
-                if (inHotCorner) {
+                if (inHotCorner || _config.DockAlwaysVisible) {
                     ShowDock();
                 }
             } else {
                 bool overDock = this.Bounds.Contains(cursor);
                 bool overDropDown = IsCursorOverDropDownHierarchy(_activeDropDown, cursor);
+
+                if (_config.DockAlwaysVisible) {
+                    _outOfBoundsTicks = 0;
+                    if (overDock) {
+                        Point clientPt = _itemsPanel.PointToClient(cursor);
+                        if (_itemsPanel.ClientRectangle.Contains(clientPt)) {
+                            Control child = _itemsPanel.GetChildAtPoint(clientPt);
+                            Button fBtn = child as Button;
+                            if (fBtn != null && _folderMap.ContainsKey(fBtn)) {
+                                DockItem fItem = _folderMap[fBtn];
+                                if (_hoveredFolder != fItem) {
+                                    OpenFolderDropDown(fBtn, fItem);
+                                }
+                            } else if (child != null) {
+                                Button b = child as Button;
+                                if (b == null || !_folderMap.ContainsKey(b)) {
+                                    if (_activeDropDown != null && !overDropDown) {
+                                        CloseActiveDropDown();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return;
+                }
 
                 if (!overDock && !overDropDown && Control.MouseButtons != MouseButtons.None) {
                     CloseActiveDropDown();
@@ -3629,11 +3865,24 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v058");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v059");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
             menu.Items.Add(title);
+
+            menu.Items.Add(new ToolStripSeparator());
+
+            ToolStripMenuItem alwaysShow = new ToolStripMenuItem("📌 " + I18n.T("AlwaysShowDock"));
+            alwaysShow.Checked = _config.DockAlwaysVisible;
+            alwaysShow.Click += (s, e) => {
+                _config.DockAlwaysVisible = !_config.DockAlwaysVisible;
+                _config.Save();
+                if (_config.DockAlwaysVisible) {
+                    ShowDock();
+                }
+            };
+            menu.Items.Add(alwaysShow);
 
             menu.Items.Add(new ToolStripSeparator());
 
@@ -4058,6 +4307,9 @@ namespace GINDesktop {
         private CheckBox _chkShowLabels;
         private Label _lblDelay;
         private TrackBar _tbDelay;
+        private CheckBox _chkAlwaysShowDock;
+        private Label _lblDockPad;
+        private List<Button> _dockPadButtons = new List<Button>();
         private Label _lblIconSize;
         private List<Button> _iconSizeButtons = new List<Button>();
         private Label _lblDockStyle;
@@ -4583,11 +4835,27 @@ namespace GINDesktop {
             };
             _tabDock.Controls.Add(_chkShowLabels);
 
-            // Delay & Icon Sizes
-            _lblDelay = new Label { Location = new Point(20, 116), AutoSize = true, Font = new Font("Segoe UI", 9f) };
-            _tbDelay = new TrackBar { Location = new Point(25, 134), Width = 310, Minimum = 200, Maximum = 1500, TickFrequency = 100, Value = Math.Max(200, Math.Min(1500, _config.AutoHideDelayMs)) };
+            // Always Show Dock Toggle
+            _chkAlwaysShowDock = new CheckBox {
+                Text = I18n.T("AlwaysShowDock"),
+                Checked = _config.DockAlwaysVisible,
+                Location = new Point(25, 116),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold)
+            };
+            _chkAlwaysShowDock.CheckedChanged += (s, e) => {
+                _config.DockAlwaysVisible = _chkAlwaysShowDock.Checked;
+                _config.Save();
+                if (_onConfigChanged != null) _onConfigChanged();
+            };
+            _tabDock.Controls.Add(_chkAlwaysShowDock);
+
+            // Auto-Hide Delay
+            _lblDelay = new Label { Location = new Point(20, 142), AutoSize = true, Font = new Font("Segoe UI", 9f) };
+            _tbDelay = new TrackBar { Location = new Point(25, 160), Width = 310, Minimum = 200, Maximum = 1500, TickFrequency = 100, Value = Math.Max(200, Math.Min(1500, _config.AutoHideDelayMs)) };
             _tbDelay.ValueChanged += (s, e) => _lblDelay.Text = I18n.T("AutoHideDelay") + " (" + _tbDelay.Value + " ms)";
 
+            // Icon Sizes
             _lblIconSize = new Label { Location = new Point(365, 116), AutoSize = true, Font = new Font("Segoe UI", 9f) };
             int[] sizes = new int[] { 16, 24, 32, 48, 64 };
             for (int i = 0; i < sizes.Length; i++) {
@@ -4605,9 +4873,10 @@ namespace GINDesktop {
                     _config.DockIconSize = (int)((Button)s).Tag;
                     _config.Save();
                     UpdateIconSizeButtonStyles();
-            UpdateDockStyleButtonStyles();
-            UpdateDockPosButtonStyles();
-            UpdateZoomFactorButtonStyles();
+                    UpdateDockPadButtonStyles();
+                    UpdateDockStyleButtonStyles();
+                    UpdateDockPosButtonStyles();
+                    UpdateZoomFactorButtonStyles();
                     if (_onConfigChanged != null) _onConfigChanged();
                     PlayClickSound();
                 };
@@ -4615,17 +4884,57 @@ namespace GINDesktop {
                 _tabDock.Controls.Add(bSz);
             }
 
+            // Dock Margins / Padding (Compact, Snug sizing for size 32 etc.)
+            _lblDockPad = new Label { Location = new Point(365, 166), AutoSize = true, Font = new Font("Segoe UI", 9f) };
+            int[] pads = new int[] { 2, 4, 8, 12 };
+            string[] padI18n = new string[] { "PadTight", "PadCompact", "PadStandard", "PadSpacious" };
+            for (int i = 0; i < pads.Length; i++) {
+                int pVal = pads[i];
+                Button bPad = new Button {
+                    Text = I18n.T(padI18n[i]),
+                    Tag = pVal,
+                    Size = new Size(76, 26),
+                    Location = new Point(370 + i * 80, 184),
+                    FlatStyle = FlatStyle.Flat,
+                    Cursor = Cursors.Hand,
+                    Font = new Font("Segoe UI", 8.5f)
+                };
+                bPad.Click += (s, e) => {
+                    _config.DockPadding = (int)((Button)s).Tag;
+                    _config.Save();
+                    UpdateDockPadButtonStyles();
+                    if (_onConfigChanged != null) _onConfigChanged();
+                    PlayClickSound();
+                };
+                _dockPadButtons.Add(bPad);
+                _tabDock.Controls.Add(bPad);
+            }
+
             // Separator 1: Dock Styles Section
-            Panel sepDock1 = new Panel { Location = new Point(25, 175), Size = new Size(678, 1), BackColor = theme.Separator };
+            Panel sepDock1 = new Panel { Location = new Point(25, 218), Size = new Size(678, 1), BackColor = theme.Separator };
             _separatorLines.Add(sepDock1);
             _tabDock.Controls.Add(sepDock1);
 
-            // Dock Styles (RocketDock Skins)
-            _lblDockStyle = new Label { Location = new Point(20, 185), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
+            // Dock Styles (18 RocketDock Skins)
+            _lblDockStyle = new Label { Location = new Point(20, 226), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             _tabDock.Controls.Add(_lblDockStyle);
 
-            string[] styleKeys = new string[] { "AeroGlass", "MacFrosted", "DarkStealth", "CrystalClear", "ClassicMetal", "NeonCyber" };
-            string[] styleI18n = new string[] { "StyleAeroGlass", "StyleMacFrosted", "StyleDarkStealth", "StyleCrystalClear", "StyleClassicMetal", "StyleNeonCyber" };
+            string[] styleKeys = new string[] {
+                "AeroGlass", "MacFrosted", "DarkStealth",
+                "CrystalClear", "ClassicMetal", "NeonCyber",
+                "DaylightSky", "SoftMint", "LavenderMist",
+                "RocketBevel", "GlossyWhite", "GoldenAmber",
+                "EmeraldJade", "RoyalSapphire", "RubyCrimson",
+                "TitaniumDark", "NordicAurora", "CyberViolet"
+            };
+            string[] styleI18n = new string[] {
+                "StyleAeroGlass", "StyleMacFrosted", "StyleDarkStealth",
+                "StyleCrystalClear", "StyleClassicMetal", "StyleNeonCyber",
+                "StyleDaylightSky", "StyleSoftMint", "StyleLavenderMist",
+                "StyleRocketBevel", "StyleGlossyWhite", "StyleGoldenAmber",
+                "StyleEmeraldJade", "StyleRoyalSapphire", "StyleRubyCrimson",
+                "StyleTitaniumDark", "StyleNordicAurora", "StyleCyberViolet"
+            };
 
             for (int i = 0; i < styleKeys.Length; i++) {
                 int col = i % 3;
@@ -4634,8 +4943,8 @@ namespace GINDesktop {
                 Button bStyle = new Button {
                     Text = I18n.T(styleI18n[i]),
                     Tag = sKey,
-                    Size = new Size(218, 30),
-                    Location = new Point(25 + col * 228, 208 + row * 36),
+                    Size = new Size(224, 26),
+                    Location = new Point(25 + col * 228, 248 + row * 29),
                     FlatStyle = FlatStyle.Flat,
                     Cursor = Cursors.Hand,
                     Font = new Font("Segoe UI", 8.5f)
@@ -4644,7 +4953,7 @@ namespace GINDesktop {
                     _config.DockStyle = (string)((Button)s).Tag;
                     _config.Save();
                     UpdateDockStyleButtonStyles();
-            UpdateDockPosButtonStyles();
+                    UpdateDockPosButtonStyles();
                     if (_onConfigChanged != null) _onConfigChanged();
                     PlayClickSound();
                 };
@@ -4653,17 +4962,17 @@ namespace GINDesktop {
             }
 
             // Separator 2: RocketDock Animation & Zoom Section
-            Panel sepDock2 = new Panel { Location = new Point(25, 288), Size = new Size(678, 1), BackColor = theme.Separator };
+            Panel sepDock2 = new Panel { Location = new Point(25, 430), Size = new Size(678, 1), BackColor = theme.Separator };
             _separatorLines.Add(sepDock2);
             _tabDock.Controls.Add(sepDock2);
 
-            _lblDockZoomHeader = new Label { Location = new Point(20, 298), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
+            _lblDockZoomHeader = new Label { Location = new Point(20, 438), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             _tabDock.Controls.Add(_lblDockZoomHeader);
 
             _chkDockZoom = new CheckBox {
                 Text = I18n.T("EnableDockZoom"),
                 Checked = _config.EnableDockZoom,
-                Location = new Point(25, 322),
+                Location = new Point(25, 462),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 9.5f)
             };
@@ -4674,7 +4983,7 @@ namespace GINDesktop {
             };
             _tabDock.Controls.Add(_chkDockZoom);
 
-            _lblZoomFactor = new Label { Location = new Point(430, 324), AutoSize = true, Font = new Font("Segoe UI", 9f) };
+            _lblZoomFactor = new Label { Location = new Point(430, 464), AutoSize = true, Font = new Font("Segoe UI", 9f) };
             _tabDock.Controls.Add(_lblZoomFactor);
 
             float[] zoomVals = new float[] { 1.2f, 1.35f, 1.5f };
@@ -4685,7 +4994,7 @@ namespace GINDesktop {
                     Text = zoomNames[i],
                     Tag = zVal,
                     Size = new Size(54, 26),
-                    Location = new Point(510 + i * 60, 320),
+                    Location = new Point(510 + i * 60, 460),
                     FlatStyle = FlatStyle.Flat,
                     Cursor = Cursors.Hand,
                     Font = new Font("Segoe UI", 8.5f)
@@ -4701,22 +5010,37 @@ namespace GINDesktop {
                 _tabDock.Controls.Add(bZoom);
             }
 
+            _lblShowLabels = new Label { Location = new Point(20, 494), AutoSize = true, Font = new Font("Segoe UI", 9f), Visible = false };
+            _chkShowLabels = new CheckBox {
+                Text = I18n.T("ShowItemLabels"),
+                Checked = _config.ShowItemLabels,
+                Location = new Point(25, 494),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9.5f)
+            };
+            _chkShowLabels.CheckedChanged += (s, e) => {
+                _config.ShowItemLabels = _chkShowLabels.Checked;
+                _config.Save();
+                if (_onConfigChanged != null) _onConfigChanged();
+            };
+            _tabDock.Controls.Add(_chkShowLabels);
+
             // Separator 3: Typography Section
-            Panel sepDock3 = new Panel { Location = new Point(25, 362), Size = new Size(678, 1), BackColor = theme.Separator };
+            Panel sepDock3 = new Panel { Location = new Point(25, 526), Size = new Size(678, 1), BackColor = theme.Separator };
             _separatorLines.Add(sepDock3);
             _tabDock.Controls.Add(sepDock3);
 
             // Typography sliders
-            _lblFolderFontSize = new Label { Location = new Point(20, 372), AutoSize = true, Font = new Font("Segoe UI", 9f) };
-            _tbFolderFontSize = new TrackBar { Location = new Point(25, 392), Width = 310, Minimum = 7, Maximum = 16, Value = Math.Max(7, Math.Min(16, (int)_config.DockFolderFontSize)) };
+            _lblFolderFontSize = new Label { Location = new Point(20, 536), AutoSize = true, Font = new Font("Segoe UI", 9f) };
+            _tbFolderFontSize = new TrackBar { Location = new Point(25, 556), Width = 310, Minimum = 7, Maximum = 16, Value = Math.Max(7, Math.Min(16, (int)_config.DockFolderFontSize)) };
             _tbFolderFontSize.ValueChanged += (s, e) => {
                 _lblFolderFontSize.Text = I18n.T("FolderFontSize") + " (" + _tbFolderFontSize.Value + " pt)";
                 _config.DockFolderFontSize = _tbFolderFontSize.Value;
                 if (_onConfigChanged != null) _onConfigChanged();
             };
 
-            _lblItemFontSize = new Label { Location = new Point(365, 372), AutoSize = true, Font = new Font("Segoe UI", 9f) };
-            _tbItemFontSize = new TrackBar { Location = new Point(370, 392), Width = 315, Minimum = 7, Maximum = 16, Value = Math.Max(7, Math.Min(16, (int)_config.DockItemFontSize)) };
+            _lblItemFontSize = new Label { Location = new Point(365, 536), AutoSize = true, Font = new Font("Segoe UI", 9f) };
+            _tbItemFontSize = new TrackBar { Location = new Point(370, 556), Width = 315, Minimum = 7, Maximum = 16, Value = Math.Max(7, Math.Min(16, (int)_config.DockItemFontSize)) };
             _tbItemFontSize.ValueChanged += (s, e) => {
                 _lblItemFontSize.Text = I18n.T("ItemFontSize") + " (" + _tbItemFontSize.Value + " pt)";
                 _config.DockItemFontSize = _tbItemFontSize.Value;
@@ -4726,7 +5050,7 @@ namespace GINDesktop {
             _tabDock.Controls.AddRange(new Control[] {
                 _lblRoot, _txtRoot, _btnBrowse,
                 _lblSort, _cmbSort, _lblShowLabels, _chkShowLabels,
-                _lblDelay, _tbDelay, _lblIconSize,
+                _lblDelay, _tbDelay, _lblIconSize, _lblDockPad,
                 _lblFolderFontSize, _tbFolderFontSize, _lblItemFontSize, _tbItemFontSize
             });
             _tabs.TabPages.Add(_tabDock);
@@ -4736,7 +5060,7 @@ namespace GINDesktop {
             // =====================================
             _tabAbout = new TabPage { Text = I18n.T("TabAbout") };
 
-            _lblAboutTitle = new Label { Text = "⚡ GIN Dock Wallpaper v058", Font = new Font("Segoe UI", 13f, FontStyle.Bold), Location = new Point(25, 25), AutoSize = true, ForeColor = theme.Accent };
+            _lblAboutTitle = new Label { Text = "⚡ GIN Dock Wallpaper v059", Font = new Font("Segoe UI", 13f, FontStyle.Bold), Location = new Point(25, 25), AutoSize = true, ForeColor = theme.Accent };
             _lblAboutDesc = new Label {
                 Text = "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD",
                 Location = new Point(25, 70),
@@ -4793,7 +5117,7 @@ namespace GINDesktop {
             };
 
             _lblVer = new Label {
-                Text = "v058",
+                Text = "v059",
                 Location = new Point(666, 9),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
@@ -4967,6 +5291,7 @@ namespace GINDesktop {
             
             // Icon size buttons
             UpdateIconSizeButtonStyles();
+            UpdateDockPadButtonStyles();
             UpdateDockStyleButtonStyles();
             UpdateDockPosButtonStyles();
             UpdateZoomFactorButtonStyles();
@@ -5056,6 +5381,15 @@ namespace GINDesktop {
             string curPos = _config.DockPosition ?? "Top";
             foreach (Button b in _dockPosButtons) {
                 bool isActive = string.Equals((string)b.Tag, curPos, StringComparison.OrdinalIgnoreCase);
+                StyleToggleButton(b, isActive, theme);
+            }
+        }
+
+        private void UpdateDockPadButtonStyles() {
+            ColorTheme theme = ThemeManager.GetTheme(_config.ThemeName, _config.DayEveningNightMode);
+            int curPad = _config.DockPadding;
+            foreach (Button b in _dockPadButtons) {
+                bool isActive = ((int)b.Tag == curPad);
                 StyleToggleButton(b, isActive, theme);
             }
         }
@@ -5154,6 +5488,12 @@ namespace GINDesktop {
             if (_chkShowLabels != null) {
                 _chkShowLabels.Text = I18n.T("ShowItemLabels");
             }
+            if (_chkAlwaysShowDock != null) {
+                _chkAlwaysShowDock.Text = I18n.T("AlwaysShowDock");
+            }
+            if (_lblDockPad != null) {
+                _lblDockPad.Text = I18n.T("DockMarginPadding");
+            }
 
             _lblDelay.Text = I18n.T("AutoHideDelay") + " (" + _tbDelay.Value + " ms)";
             _lblIconSize.Text = "🔍 " + I18n.T("DockIconSize");
@@ -5229,6 +5569,9 @@ namespace GINDesktop {
             if (_chkShowLabels != null) {
                 _config.ShowItemLabels = _chkShowLabels.Checked;
             }
+            if (_chkAlwaysShowDock != null) {
+                _config.DockAlwaysVisible = _chkAlwaysShowDock.Checked;
+            }
 
             _config.AutoHideDelayMs = _tbDelay.Value;
             if (_chkDockZoom != null) _config.EnableDockZoom = _chkDockZoom.Checked;
@@ -5260,7 +5603,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v058";
+        public const string CURRENT_VERSION = "v059";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -5495,7 +5838,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v058");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v059");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -5552,6 +5895,7 @@ namespace GINDesktop {
                 _dockForm.SetEnabled(_config.EnableDock);
                 _dockForm.LoadItems();
                 _dockForm.UpdateDockGeometry();
+                if (_config.DockAlwaysVisible) _dockForm.ShowDock();
                 if (_wallpaperEngine != null) _wallpaperEngine.RefreshActiveWallpaperHUD();
             }, _wallpaperEngine)) {
                 sf.ShowDialog();

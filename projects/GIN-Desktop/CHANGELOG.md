@@ -1,5 +1,46 @@
 # 📋 CHANGELOG — GIN-Desktop
 
+## [v059] — 2026-11-29
+### 📌 Always-Show Dock, 18 RocketDock Skins, Snug Sizing & Pastel Daylight Mode
+- **Always-Show Dock & Instant Context Menu Toggle**:
+  - Added option in SettingsForm (Tab «Панель Докер») and direct right-click context menu item «📌 Всегда отображать панель» allowing the dock to remain permanently visible or auto-hide seamlessly on mouse departure.
+  - When enabled, `_config.DockAlwaysVisible` locks dock visibility on screen without closing or flickering on mouse leave.
+  - Instant toggle directly from dock background right-click menu without opening settings.
+- **Adjustable Dock Margin Padding & Compact Sizing for 32px Icons**:
+  - Added configurable dock margin padding (`PadTight 2px`, `PadCompact 4px`, `PadStandard 8px`, `PadSpacious 12px`) with interactive 1-click selector buttons.
+  - Eliminated excessive empty margins around size 32 icons: dynamic shelf geometry scales proportionally with icon size, reducing shelf height from 69px to ~48px in compact mode for a tight, elegant RocketDock aesthetic.
+- **18 Signature RocketDock Visual Skins (3x Expansion)**:
+  - Tripled the visual styles from 6 to 18 diverse skins:
+    1. `AeroGlass` (RocketDock Classic Vista Glossy Glass)
+    2. `MacFrosted` (macOS Big Sur Frosted Acrylic)
+    3. `DarkStealth` (OLED Obsidian Carbon Matte)
+    4. `CrystalClear` (Floating Crystal Glass)
+    5. `ClassicMetal` (RocketDock 3D Brushed Metal Shelf)
+    6. `NeonCyber` (Cyberpunk Cyan-Magenta Glow)
+    7. `DaylightSky` (Soft Sky Blue / Небесно-голубой пастельный)
+    8. `SoftMint` (Pastel Spring Mint / Мятная пастель)
+    9. `LavenderMist` (Pastel Lavender / Лавандовый туман)
+    10. `RocketBevel` (Original RocketDock 3D Embossed Shelf)
+    11. `GlossyWhite` (Pearl White Glass / Белый жемчуг)
+    12. `GoldenAmber` (Warm Amber & Gold / Благородный янтарь)
+    13. `EmeraldJade` (Emerald Jade / Изумрудный нефрит)
+    14. `RoyalSapphire` (Royal Sapphire / Королевский сапфир)
+    15. `RubyCrimson` (Ruby Velvet / Рубиновый бархат)
+    16. `TitaniumDark` (Titanium Graphite / Оружейный титан)
+    17. `NordicAurora` (Northern Aurora Teal-Indigo / Северное сияние)
+    18. `CyberViolet` (Neon Violet Glow / Кибер-фиолет)
+  - Unified rendering engine (`DrawShelfBackground`): both `DockBarForm` and `DockButton` render matching vertical gradients, glossy lens reflections, 3D bevels, and style-specific hover pills seamlessly without flat gray/black patches.
+- **Soft Pastel Sky-Blue Daytime Theme (Daylight Light Mode)**:
+  - Redesigned `DaylightLight` theme: replaced harsh dark brown/orange tones with gentle, eye-friendly pastel sky blue (`#388ed4` / `#4096e0`) with delicate slate text and ice-blue borders, eliminating visual fatigue.
+- **Clean Icon Extraction & Zero Static Noise (DrawIconEx Pipeline)**:
+  - Replaced buggy GDI+ `ico.ToBitmap()` conversion with `CleanIconToBitmap` utilizing `DrawIconEx` onto a clean 32bpp ARGB surface, eliminating uninitialized VRAM static noise artifacts.
+- **Self-Referencing Dock Shortcut Filtering**:
+  - Automatically filters out shortcuts or executables targeting `GIN-Desktop`, `GIN-Dock`, or the active process in `LoadItems`, preventing duplicate launches.
+- **Dual-Target Delivery & Version Rotation**:
+  - Compiled and packaged `GIN-Desktop_v059_Setup.exe` (860,672 bytes, SHA-256: `202b8984f41af30ad2b41ea0a9eb205728a9c7772fc2f9e198aa85f525bea04c`).
+  - Deployed to Vladimir's Desktop via MEGA: `/MEGA/DOCS/desktop/GIN-Desktop_v059_Setup.exe` (purged `v058`, strictly 1 active latest version).
+  - Deployed to Flash Drive via MEGA: `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v059_Setup.exe` (purged `v057`, strictly 2 versions: `v058` and `v059`).
+
 ## [v058] — 2026-11-28
 ### 🛡️ Clean Opaque Dock Buffer Rendering (Zero Static Noise & Ghosting Fix)
 - **Root Cause Resolution (Uninitialized Double-Buffer Elimination)**:
