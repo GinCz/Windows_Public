@@ -1,5 +1,25 @@
 # 📋 CHANGELOG — GIN-Desktop
 
+## [v062] — 2026-11-30
+### 🌀 Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex
+- **Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD)**:
+  - Created a dedicated borderless, transparent floating HUD window (`HypnoWheelForm`, 110x110 px) positioned at the bottom-right of the desktop directly above the taskbar tray area.
+  - Implemented a mesmerizing optical illusion hypnotic wheel with an 8-arm Archimedean spiral vortex, curving power curve (`twist = 1.95f * (r/R)^1.25`), and smooth 50 FPS rotation that draws the user's focus inward into the infinite center ("эффект гипноза").
+  - Layered with an outer dark glass translucent circle (`Color.FromArgb(205, 15, 23, 42)`), radiant electric cyan-to-amethyst gradient spiral blades (`#38BDF8` to `#A855F7`), a central pulsating hypnotic orb breathing in harmony (`sin(phase)`), and an outer glowing magic ring with 12 reverse-orbiting starlight beads.
+  - Non-activating and click-through (`WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_TOPMOST`), guaranteeing zero focus theft and zero interference with user workflow.
+  - Smooth fade-in upon wallpaper download start and graceful fade-out on completion.
+- **Synchronized Animated Hypnotic Tray Icon**:
+  - Upgraded system tray animation from a static pulse to an active rotating 32x32 hypnotic vortex spiral with 6 curved blades and glowing center spinning at ~28 FPS.
+  - Implemented ironclad GDI handle management via `NativeMethods.DestroyIcon(_lastTrayHIcon)` on every frame, eliminating unmanaged HICON leaks.
+- **Double-Click Instant Sound Acknowledgment & Sync**:
+  - Added instant acoustic feedback (`SystemSounds.Asterisk.Play()`) immediately upon double-clicking the tray icon.
+  - Double-click triggers `TriggerNextWallpaperAsync(true)` ensuring `_suppressFirstChime = false` so that `GentleSound.PlayWallpaperChime()` reliably plays when the desktop wallpaper and calendar update complete.
+- **Release Packaging & Cloud Deployment**:
+  - Compiled `GIN-Desktop_v062_Setup.exe` (893,440 bytes, SHA-256: `bc019dfa35dafcbcf6410fef79c8dc916fc8479afcc9770973569289ed160418`).
+  - Uploaded to `/MEGA/DOCS/desktop/` (strictly 1 active version: v062).
+  - Uploaded to `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/` (strictly 2 versions: v061, v062).
+  - Mirrored to `projects/GIN-Wallpaper` and root `GIN-Desktop/`.
+
 ## [v061] — 2026-11-29
 ### 📌 Local Shortcut (.lnk) Full Shell Icon Extraction & Symmetrical Vertical Dock Height Fitting
 - **Local Shortcut (.lnk) Full Shell Icon Extraction (Zero White Squares)**:

@@ -10,7 +10,7 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v061"
+VERSION = "v062"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -35,14 +35,14 @@ print("==> Bumping version strings in installer_setup.cs and Uninstall.cs...")
 with open(INSTALLER_SRC, "r", encoding="utf-8") as f:
     inst_txt = f.read()
 
-inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v060")', 'AssemblyTitle("GIN-Desktop_v061")')
-inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v060 Setup")', 'AssemblyDescription("GIN-Desktop_v061 Setup")')
-inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v060")', 'AssemblyProduct("GIN-Desktop_v061")')
-inst_txt = inst_txt.replace('AssemblyVersion("0.60.0.0")', 'AssemblyVersion("0.61.0.0")')
-inst_txt = inst_txt.replace('AssemblyFileVersion("0.60.0.0")', 'AssemblyFileVersion("0.61.0.0")')
-inst_txt = inst_txt.replace('"GIN Desktop v060"', '"GIN Desktop v061"')
-inst_txt = inst_txt.replace('"DisplayVersion", "v060"', '"DisplayVersion", "v061"')
-inst_txt = inst_txt.replace('GIN Desktop v060 has been successfully installed!', 'GIN Desktop v061 has been successfully installed!')
+inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v061")', 'AssemblyTitle("GIN-Desktop_v062")')
+inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v061 Setup")', 'AssemblyDescription("GIN-Desktop_v062 Setup")')
+inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v061")', 'AssemblyProduct("GIN-Desktop_v062")')
+inst_txt = inst_txt.replace('AssemblyVersion("0.61.0.0")', 'AssemblyVersion("0.62.0.0")')
+inst_txt = inst_txt.replace('AssemblyFileVersion("0.61.0.0")', 'AssemblyFileVersion("0.62.0.0")')
+inst_txt = inst_txt.replace('"GIN Desktop v061"', '"GIN Desktop v062"')
+inst_txt = inst_txt.replace('"DisplayVersion", "v061"', '"DisplayVersion", "v062"')
+inst_txt = inst_txt.replace('GIN Desktop v061 has been successfully installed!', 'GIN Desktop v062 has been successfully installed!')
 
 with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
     f.write(inst_txt)
@@ -50,11 +50,11 @@ with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
 with open(UNINST_SRC, "r", encoding="utf-8") as f:
     uninst_txt = f.read()
 
-uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v060")', 'AssemblyTitle("GIN-Desktop_v061")')
-uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v060")', 'AssemblyDescription("GIN-Desktop_v061")')
-uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v060")', 'AssemblyProduct("GIN-Desktop_v061")')
-uninst_txt = uninst_txt.replace('AssemblyVersion("0.60.0.0")', 'AssemblyVersion("0.61.0.0")')
-uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.60.0.0")', 'AssemblyFileVersion("0.61.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v061")', 'AssemblyTitle("GIN-Desktop_v062")')
+uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v061")', 'AssemblyDescription("GIN-Desktop_v062")')
+uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v061")', 'AssemblyProduct("GIN-Desktop_v062")')
+uninst_txt = uninst_txt.replace('AssemblyVersion("0.61.0.0")', 'AssemblyVersion("0.62.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.61.0.0")', 'AssemblyFileVersion("0.62.0.0")')
 
 with open(UNINST_SRC, "w", encoding="utf-8") as f:
     f.write(uninst_txt)
@@ -155,18 +155,19 @@ v_data = {
     "version": VERSION,
     "name": "GIN-Desktop",
     "installer": f"GIN-Desktop_{VERSION}_Setup.exe",
-    "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Adjustable Dock Padding & Snug Sizing for 32px Icons, Soft Pastel Sky Blue Daylight Mode, Native Windows Shell Context Menu on Right-Click, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
+    "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
     "author": "GinCz / Vladimir Bulantsev & Antigravity",
     "github": "https://github.com/GinCz/Windows_scripts/tree/main/GIN-Desktop",
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex: Implemented mesmerizing optical-illusion hypnotic wheel animation when downloading wallpapers and generating desktop calendar HUD upon tray double-click. Features a smooth 50 FPS Archimedean spiral vortex with alternating glowing cyan/violet blades, pulsating mystic core, rotating starlight outer ring, and synchronized 32x32 tray icon spin with zero GDI handle leaks (NativeMethods.DestroyIcon cleanup)",
+        "Double-Click Instant Sound Acknowledgment & Sync: Added immediate acoustic confirmation on tray double-click and guaranteed gentle completion chime playback when desktop wallpaper and calendar are fully applied",
         "Local Shortcut (.lnk) Full Shell Icon Extraction (Zero White Squares): Fixed icon rendering for Windows shortcuts (e.g., PC - Off, PC - Restart, PLANY) by expanding environment variables (%SystemRoot%), resolving system DLLs (shell32.dll/imageres.dll), and querying the local shortcut directly via SHGetFileInfo, eliminating fallback white square boxes",
         "Symmetrical Dock Margin & Vertical Height Fitting: Dynamic height calculation for Left/Right vertical dock modes now directly respects chosen margin padding (Tight 2px, Compact 4px, Standard 8px, Spacious 12px) without bloated +20px text padding, perfectly fitting 22+ icons on screen and centering items horizontally",
         "Instant Folder Hover & Zero UI Freeze (20-40s Hang Fix): Replaced recursive directory pre-traversal with lazy-loaded on-demand submenus and eliminated blocking shell link resolution searches via SHGFI_USEFILEATTRIBUTES fallback and IsSafeLocalPath validation, guaranteeing instant 0ms folder opening even with broken or offline shortcuts",
         "Shortcuts to Folders Treated as Regular Explorer Launchers: Reconfigured .lnk shortcuts pointing to directories to behave strictly as standalone shortcut icons that launch the destination folder in a separate Windows Explorer window upon click, rather than generating dock flyout submenus",
-        "Clean Settings Layout & Skin Grid Fix: Removed duplicate 'Show item labels' checkbox that inadvertently overlapped the RocketDock visual skins grid (skins #10 and #13), ensuring clean aesthetics and unobstructed button clicking",
         "Manual Reorder Mode & Direct Dock Drag-and-Drop: Added 'Manual Order' sorting mode with real-time mouse drag-and-drop reordering directly on the dock, persistent custom item sequence saving, and a dedicated 'Reorder Icons...' modal dialog with Up/Down adjustment buttons in Settings",
         "Always-Show Dock & Instant Context Menu Toggle: Added option in Settings (Dock Bar) and direct right-click context menu item 'Always Show Dock' allowing the dock to remain permanently visible or auto-hide seamlessly on mouse departure",
         "Adjustable Dock Padding & Snug Sizing for Compact Icons: Configurable dock margin padding (Tight 2px, Compact 4px, Standard 8px, Spacious 12px) eliminating excessive gaps and oversized shelves around 32px icons",
@@ -183,7 +184,7 @@ with open(VERSION_JSON, "w", encoding="utf-8") as f:
     json.dump(v_data, f, indent=2, ensure_ascii=False)
 print(f"==> Updated {VERSION_JSON}")
 
-allowed_versions = ["v060", "v061"]
+allowed_versions = ["v061", "v062"]
 
 # Step 6: Deploy to Target 1 (Flash) and Target 2 (Desktop)
 if IS_WINDOWS:
@@ -228,17 +229,17 @@ else:
     print("==> [Target 2: Desktop] Uploading via mega-put to /MEGA/DOCS/desktop/...")
     subprocess.run(["mega-put", "-c", SETUP_EXE, "/MEGA/DOCS/desktop/"], check=True)
 
-    # Purge older version from Desktop (strictly 1 active latest: v061)
+    # Purge older version from Desktop (strictly 1 active latest: v062)
     try:
-        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v060_Setup.exe"], capture_output=True)
-        print("    [Desktop] Purged older release v060 via mega-rm (strictly 1 active version)")
+        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v061_Setup.exe"], capture_output=True)
+        print("    [Desktop] Purged older release v061 via mega-rm (strictly 1 active version)")
     except Exception as e:
         print("    [Desktop] mega-rm:", e)
 
-    # Purge obsolete v059 from Flash (strictly 2 active versions: v060, v061)
+    # Purge obsolete v060 from Flash (strictly 2 active versions: v061, v062)
     try:
-        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v059_Setup.exe"], capture_output=True)
-        print("    [Flash] Purged obsolete release v059 via mega-rm (strictly 2 active versions)")
+        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v060_Setup.exe"], capture_output=True)
+        print("    [Flash] Purged obsolete release v060 via mega-rm (strictly 2 active versions)")
     except Exception as e:
         print("    [Flash] mega-rm:", e)
 

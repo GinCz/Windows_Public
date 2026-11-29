@@ -1,4 +1,4 @@
-# ⚡ GIN-Desktop `v061` (Universal Release)
+# ⚡ GIN-Desktop `v062` (Universal Release)
 
 <div align="center">
 
@@ -9,12 +9,12 @@
 
 <br/>
 
-### 🌟 Unified Windows Desktop Companion: Hot-Corner Dock Bar with Configurable Screen Placement (Top, Left, Right), 18 Visual Skins (RocketDock Parity), RocketDock Hover Zoom & Native Windows Shell Context Menu, Manual Reorder / Drag-and-Drop, 4K Wallpaper Engine, Calendar HUD, Live Hardware Monitor & Real-Time Weather
+### 🌟 Unified Windows Desktop Companion: Hot-Corner Dock Bar with Configurable Screen Placement (Top, Left, Right), 18 Visual Skins (RocketDock Parity), Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Live Hardware Monitor & Real-Time Weather
 **Universal 32/64-bit • Native WinAPI • Independent Modular ON/OFF Engines • 18 Signature Dock Skins • 12 Languages**
 
 <br/>
 
-[Download GIN-Desktop v061 Setup.exe](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/GIN-Desktop_v061_Setup.exe)
+[Download GIN-Desktop v062 Setup.exe](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/GIN-Desktop_v062_Setup.exe)
 
 </div>
 

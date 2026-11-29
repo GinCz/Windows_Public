@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v061")]
-[assembly: AssemblyDescription("GIN-Desktop_v061")]
+[assembly: AssemblyTitle("GIN-Desktop_v062")]
+[assembly: AssemblyDescription("GIN-Desktop_v062")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v061")]
+[assembly: AssemblyProduct("GIN-Desktop_v062")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.61.0.0")]
-[assembly: AssemblyFileVersion("0.61.0.0")]
+[assembly: AssemblyVersion("0.62.0.0")]
+[assembly: AssemblyFileVersion("0.62.0.0")]
 
 namespace GINDesktop {
 
@@ -4095,7 +4095,7 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v061");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v062");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -6010,7 +6010,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v061";
+        public const string CURRENT_VERSION = "v062";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -6112,6 +6112,172 @@ namespace GINDesktop {
     }
 
     // ==========================================
+    // ==========================================
+    // HYPNOTIC MAGIC WHEEL HUD OVERLAY
+    // ==========================================
+    public class HypnoWheelForm : Form {
+        private System.Windows.Forms.Timer _animTimer;
+        private float _spinAngle = 0f;
+        private float _pulsePhase = 0f;
+        private float _fadeAlpha = 0f;
+        private bool _isClosing = false;
+        private const int WHEEL_SIZE = 110;
+        private static readonly Color TransKey = Color.FromArgb(12, 13, 14);
+
+        protected override bool ShowWithoutActivation { get { return true; } }
+
+        protected override CreateParams CreateParams {
+            get {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= 0x00000080; // WS_EX_TOOLWINDOW
+                cp.ExStyle |= 0x08000000; // WS_EX_NOACTIVATE
+                cp.ExStyle |= 0x00000020; // WS_EX_TRANSPARENT (click-through)
+                cp.ExStyle |= 0x00000008; // WS_EX_TOPMOST
+                return cp;
+            }
+        }
+
+        public HypnoWheelForm() {
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.ShowInTaskbar = false;
+            this.StartPosition = FormStartPosition.Manual;
+            this.TopMost = true;
+            this.Size = new Size(WHEEL_SIZE, WHEEL_SIZE);
+            this.BackColor = TransKey;
+            this.TransparencyKey = TransKey;
+            this.DoubleBuffered = true;
+
+            SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
+
+            _animTimer = new System.Windows.Forms.Timer { Interval = 20 };
+            _animTimer.Tick += (s, e) => {
+                _spinAngle += 0.14f; // ~8 deg per tick: smooth mesmerizing hypnotic spin
+                _pulsePhase += 0.09f;
+
+                if (!_isClosing) {
+                    if (_fadeAlpha < 1.0f) {
+                        _fadeAlpha = Math.Min(1.0f, _fadeAlpha + 0.12f);
+                    }
+                } else {
+                    _fadeAlpha = Math.Max(0f, _fadeAlpha - 0.15f);
+                    if (_fadeAlpha <= 0f) {
+                        _animTimer.Stop();
+                        this.Hide();
+                        return;
+                    }
+                }
+                this.Invalidate();
+            };
+        }
+
+        public void StartHypno() {
+            _isClosing = false;
+            _fadeAlpha = 0.1f;
+            _spinAngle = 0f;
+            _pulsePhase = 0f;
+
+            // Position gracefully at bottom-right corner directly above taskbar notification tray
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            int x = wa.Right - this.Width - 16;
+            int y = wa.Bottom - this.Height - 12;
+            this.Location = new Point(x, y);
+
+            this.Show();
+            _animTimer.Start();
+        }
+
+        public void StopHypno() {
+            _isClosing = true;
+        }
+
+        protected override void OnPaint(PaintEventArgs e) {
+            base.OnPaint(e);
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+
+            if (_fadeAlpha <= 0.01f) return;
+
+            float cx = this.Width / 2f;
+            float cy = this.Height / 2f;
+            float R = (this.Width / 2f) - 8f;
+            int alphaInt = (int)(_fadeAlpha * 255);
+
+            // 1. Outer Dark Glass backing
+            int bgAlpha = Math.Min(alphaInt, 205);
+            using (SolidBrush bgBrush = new SolidBrush(Color.FromArgb(bgAlpha, 15, 23, 42))) {
+                g.FillEllipse(bgBrush, cx - R - 3, cy - R - 3, (R + 3) * 2, (R + 3) * 2);
+            }
+
+            // 2. Hypnotic Spiral Vortex Blades (Multi-arm optical illusion)
+            int arms = 8;
+            for (int i = 0; i < arms; i++) {
+                if (i % 2 == 0) continue; // Alternate blades for hypnotic contrast
+
+                float a1 = i * (float)(2.0 * Math.PI / arms) + _spinAngle;
+                float a2 = (i + 1) * (float)(2.0 * Math.PI / arms) + _spinAngle;
+
+                using (GraphicsPath path = new GraphicsPath()) {
+                    int steps = 16;
+                    PointF[] forward = new PointF[steps + 1];
+                    PointF[] backward = new PointF[steps + 1];
+
+                    for (int s = 0; s <= steps; s++) {
+                        float r = (s / (float)steps) * R;
+                        float twist = 1.95f * (float)Math.Pow(r / R, 1.25);
+                        float ang1 = a1 + twist;
+                        float ang2 = a2 + twist;
+                        forward[s] = new PointF(cx + r * (float)Math.Cos(ang1), cy + r * (float)Math.Sin(ang1));
+                        backward[steps - s] = new PointF(cx + r * (float)Math.Cos(ang2), cy + r * (float)Math.Sin(ang2));
+                    }
+
+                    path.AddLines(forward);
+                    path.AddLines(backward);
+                    path.CloseFigure();
+
+                    int cAlpha1 = Math.Min(alphaInt, 245);
+                    int cAlpha2 = Math.Min(alphaInt, 210);
+                    // Radiant cyan to violet/amber magical hypnotic gradient
+                    Color c1 = Color.FromArgb(cAlpha1, 56, 189, 248);   // Electric cyan
+                    Color c2 = Color.FromArgb(cAlpha2, 168, 85, 247);   // Mystic purple/violet
+                    using (LinearGradientBrush b = new LinearGradientBrush(
+                        new PointF(cx - R, cy - R), new PointF(cx + R, cy + R), c1, c2)) {
+                        g.FillPath(b, path);
+                    }
+                }
+            }
+
+            // 3. Central Pulsing Hypnotic Orb
+            float pulseScale = 1.0f + 0.18f * (float)Math.Sin(_pulsePhase);
+            float orbRadius = 8f * pulseScale;
+            using (GraphicsPath orbPath = new GraphicsPath()) {
+                orbPath.AddEllipse(cx - orbRadius, cy - orbRadius, orbRadius * 2, orbRadius * 2);
+                using (PathGradientBrush pgb = new PathGradientBrush(orbPath)) {
+                    pgb.CenterColor = Color.FromArgb(Math.Min(alphaInt, 255), 255, 255, 255);
+                    pgb.SurroundColors = new Color[] { Color.FromArgb(0, 56, 189, 248) };
+                    g.FillEllipse(pgb, cx - orbRadius, cy - orbRadius, orbRadius * 2, orbRadius * 2);
+                }
+            }
+
+            // 4. Outer Glowing Magic Ring with Starlight Beads
+            using (Pen ringPen = new Pen(Color.FromArgb(Math.Min(alphaInt, 180), 56, 189, 248), 1.6f)) {
+                g.DrawEllipse(ringPen, cx - R, cy - R, R * 2, R * 2);
+            }
+
+            int beads = 12;
+            for (int b = 0; b < beads; b++) {
+                float bAng = b * (float)(2.0 * Math.PI / beads) - _spinAngle * 0.5f;
+                float bx = cx + (R + 1) * (float)Math.Cos(bAng);
+                float by = cy + (R + 1) * (float)Math.Sin(bAng);
+                int beadAlpha = (b % 2 == 0) ? Math.Min(alphaInt, 240) : Math.Min(alphaInt, 120);
+                using (SolidBrush bb = new SolidBrush(Color.FromArgb(beadAlpha, 255, 255, 255))) {
+                    g.FillEllipse(bb, bx - 1.5f, by - 1.5f, 3f, 3f);
+                }
+            }
+        }
+    }
+
+    // ==========================================
     // APPLICATION CONTEXT & TRAY ICON
     // ==========================================
     public class DockWallpaperApplicationContext : ApplicationContext {
@@ -6121,51 +6287,88 @@ namespace GINDesktop {
         private WallpaperEngine _wallpaperEngine;
 
         private Icon _baseTrayIcon;
-        private System.Windows.Forms.Timer _trayGlowTimer;
-        private int _trayGlowFrame = 0;
-        private bool _trayGlowRising = true;
+        private HypnoWheelForm _hypnoHUD;
+        private System.Windows.Forms.Timer _trayHypnoTimer;
+        private float _traySpinAngle = 0f;
+        private IntPtr _lastTrayHIcon = IntPtr.Zero;
 
-        private void StartTrayGlowAnimation() {
-            if (_trayGlowTimer == null) {
-                _trayGlowTimer = new System.Windows.Forms.Timer { Interval = 75 };
-                _trayGlowTimer.Tick += (s, e) => {
+        private void StartTrayHypnoAnimation() {
+            if (_hypnoHUD == null) {
+                _hypnoHUD = new HypnoWheelForm();
+            }
+            _hypnoHUD.StartHypno();
+
+            if (_trayHypnoTimer == null) {
+                _trayHypnoTimer = new System.Windows.Forms.Timer { Interval = 35 }; // ~28 FPS in tray
+                _trayHypnoTimer.Tick += (s, e) => {
                     try {
-                        if (_trayGlowRising) {
-                            _trayGlowFrame++;
-                            if (_trayGlowFrame >= 9) { _trayGlowFrame = 9; _trayGlowRising = false; }
-                        } else {
-                            _trayGlowFrame--;
-                            if (_trayGlowFrame <= 0) { _trayGlowFrame = 0; _trayGlowRising = true; }
-                        }
-
-                        int alpha = 40 + _trayGlowFrame * 20; // 40 to 220 pulse
+                        _traySpinAngle += 0.35f;
                         using (Bitmap bmp = new Bitmap(32, 32))
                         using (Graphics g = Graphics.FromImage(bmp)) {
                             g.SmoothingMode = SmoothingMode.AntiAlias;
+                            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                             g.Clear(Color.Transparent);
 
-                            // Pulsing cyan glow circle behind icon
-                            int glowPad = 14 - _trayGlowFrame;
-                            Rectangle glowRect = new Rectangle(glowPad / 2, glowPad / 2, 32 - glowPad, 32 - glowPad);
-                            using (SolidBrush haloBrush = new SolidBrush(Color.FromArgb(alpha, 56, 189, 248))) {
-                                g.FillEllipse(haloBrush, glowRect);
+                            float cx = 16f, cy = 16f, R = 14f;
+                            using (SolidBrush bg = new SolidBrush(Color.FromArgb(220, 10, 15, 26))) {
+                                g.FillEllipse(bg, 1, 1, 30, 30);
                             }
 
-                            // Base icon rendered over glow
-                            if (_baseTrayIcon != null) {
-                                g.DrawIcon(_baseTrayIcon, new Rectangle(4, 4, 24, 24));
+                            int arms = 6;
+                            for (int i = 0; i < arms; i++) {
+                                if (i % 2 == 0) continue;
+                                float a1 = i * (float)(2.0 * Math.PI / arms) + _traySpinAngle;
+                                float a2 = (i + 1) * (float)(2.0 * Math.PI / arms) + _traySpinAngle;
+
+                                using (GraphicsPath p = new GraphicsPath()) {
+                                    int steps = 10;
+                                    PointF[] fwd = new PointF[steps + 1];
+                                    PointF[] bwd = new PointF[steps + 1];
+                                    for (int st = 0; st <= steps; st++) {
+                                        float r = (st / (float)steps) * R;
+                                        float tw = 1.8f * (float)Math.Pow(r / R, 1.2);
+                                        fwd[st] = new PointF(cx + r * (float)Math.Cos(a1 + tw), cy + r * (float)Math.Sin(a1 + tw));
+                                        bwd[steps - st] = new PointF(cx + r * (float)Math.Cos(a2 + tw), cy + r * (float)Math.Sin(a2 + tw));
+                                    }
+                                    p.AddLines(fwd);
+                                    p.AddLines(bwd);
+                                    p.CloseFigure();
+                                    using (SolidBrush armBrush = new SolidBrush(Color.FromArgb(240, 56, 189, 248))) {
+                                        g.FillPath(armBrush, p);
+                                    }
+                                }
                             }
-                            _trayIcon.Icon = Icon.FromHandle(bmp.GetHicon());
+
+                            using (SolidBrush core = new SolidBrush(Color.White)) {
+                                g.FillEllipse(core, cx - 2.5f, cy - 2.5f, 5f, 5f);
+                            }
+                            using (Pen ring = new Pen(Color.FromArgb(200, 56, 189, 248), 1.2f)) {
+                                g.DrawEllipse(ring, 1.5f, 1.5f, 29f, 29f);
+                            }
+
+                            IntPtr hIcon = bmp.GetHicon();
+                            _trayIcon.Icon = Icon.FromHandle(hIcon);
+                            if (_lastTrayHIcon != IntPtr.Zero) {
+                                NativeMethods.DestroyIcon(_lastTrayHIcon);
+                            }
+                            _lastTrayHIcon = hIcon;
                         }
                     } catch { }
                 };
             }
-            _trayGlowTimer.Start();
+            _trayHypnoTimer.Start();
         }
 
-        private void StopTrayGlowAnimation() {
-            if (_trayGlowTimer != null) {
-                _trayGlowTimer.Stop();
+        private void StopTrayHypnoAnimation() {
+            if (_hypnoHUD != null) {
+                _hypnoHUD.StopHypno();
+            }
+            if (_trayHypnoTimer != null) {
+                _trayHypnoTimer.Stop();
+            }
+            if (_lastTrayHIcon != IntPtr.Zero) {
+                NativeMethods.DestroyIcon(_lastTrayHIcon);
+                _lastTrayHIcon = IntPtr.Zero;
             }
             if (_baseTrayIcon != null && _trayIcon != null) {
                 try { _trayIcon.Icon = _baseTrayIcon; } catch { }
@@ -6178,7 +6381,7 @@ namespace GINDesktop {
             _dockForm = new DockBarForm(_config, ShowSettings);
 
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "GIN Dock Wallpaper v054";
+            _trayIcon.Text = "⚡ GIN Desktop v062";
 
             try {
                 string icoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app.ico");
@@ -6193,12 +6396,22 @@ namespace GINDesktop {
             _baseTrayIcon = _trayIcon.Icon;
 
             _wallpaperEngine.DownloadStateChanged += (isBusy) => {
-                try {
-                    if (isBusy) StartTrayGlowAnimation();
-                    else StopTrayGlowAnimation();
-                } catch { }
-                if (_dockForm != null) {
-                    _dockForm.SetDownloadingState(isBusy);
+                if (_dockForm != null && _dockForm.InvokeRequired) {
+                    _dockForm.BeginInvoke((Action)(() => {
+                        try {
+                            if (isBusy) StartTrayHypnoAnimation();
+                            else StopTrayHypnoAnimation();
+                        } catch { }
+                        _dockForm.SetDownloadingState(isBusy);
+                    }));
+                } else {
+                    try {
+                        if (isBusy) StartTrayHypnoAnimation();
+                        else StopTrayHypnoAnimation();
+                    } catch { }
+                    if (_dockForm != null) {
+                        _dockForm.SetDownloadingState(isBusy);
+                    }
                 }
             };
 
@@ -6209,7 +6422,10 @@ namespace GINDesktop {
             // Double Click immediately triggers Next Wallpaper Now and updates calendar
             _trayIcon.DoubleClick += (s, e) => {
                 if (_wallpaperEngine != null && _config.EnableWallpaper) {
-                    _wallpaperEngine.TriggerNextWallpaperAsync();
+                    if (_config.EnableSound) {
+                        try { System.Media.SystemSounds.Asterisk.Play(); } catch { }
+                    }
+                    _wallpaperEngine.TriggerNextWallpaperAsync(true);
                 }
             };
 
@@ -6245,7 +6461,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v061");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v062");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -6258,6 +6474,13 @@ namespace GINDesktop {
             trayMenu.Items.Add(settings);
 
             ToolStripMenuItem nextWall = new ToolStripMenuItem("🖼️ " + I18n.T("NextWallpaper"));
+            nextWall.Click += (s, e) => {
+                if (_config.EnableSound) {
+                    try { System.Media.SystemSounds.Asterisk.Play(); } catch { }
+                }
+                _wallpaperEngine.TriggerNextWallpaperAsync(true);
+            };
+            trayMenu.Items.Add(nextWall);
             nextWall.Click += (s, e) => _wallpaperEngine.TriggerNextWallpaperAsync();
             trayMenu.Items.Add(nextWall);
 
