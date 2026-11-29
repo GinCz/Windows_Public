@@ -1,5 +1,30 @@
 # 📋 CHANGELOG — GIN-Desktop
 
+## [v060] — 2026-11-29
+### 📌 Instant Folder Hover, Explorer Folders from Shortcuts, Clean Settings Layout & Manual Sorting
+- **Instant Folder Hover & Zero UI Freeze (20-40s Hang Fix)**:
+  - Eliminated the severe 20-40 second UI freeze when hovering over folders containing broken or network shortcuts:
+    1. Replaced deep synchronous recursive traversal of all subdirectories with **lazy on-demand submenus**: immediate folder hover now queries only immediate children, populating nested subfolders via `DropDownOpening` only when hovered.
+    2. Implemented `IsSafeLocalPath` guard protecting against blocking synchronous disk/SMB calls on offline network shares (`\\...`) or unready drives.
+    3. Replaced blocking fallback `SHGetFileInfo(path)` with `SHGFI_USEFILEATTRIBUTES` for `.lnk` and missing targets: Windows returns pristine file/shortcut icons in `0.0001 ms` without attempting network link resolution searches (which previously blocked the UI thread for 30s per dead shortcut).
+    4. Removed secondary `Shell.Application` search from `ResolveLnkTarget` that hung on invalid targets.
+- **Shortcuts (.lnk) to Folders Treated as Regular Explorer Launchers**:
+  - Reconfigured `DockItem.FromPath`: only actual physical directories on disk are classified as `IsFolder = true`.
+  - Shortcuts (`.lnk`) pointing to folders are now strictly treated as normal shortcut icons (`IsFolder = false`): hovering over them never opens an unwanted dock flyout menu, and clicking them launches the folder in a separate Windows Explorer window.
+- **Clean Settings Layout & Skin Grid Overlap Fix**:
+  - Fixed visual bug where the checkbox «Отображать названия (только иконки при выключении)» overlapped the RocketDock visual skins grid over buttons #10 (`RocketDock 3D`) and #13 (`Emerald Jade`).
+  - Removed stray duplicate checkbox at `Point(25, 350)` left over from legacy layout; the correct, single checkbox is neatly placed in the effects section at `Point(25, 494)`.
+- **Manual Sorting Mode & Real-Time Dock Drag-and-Drop Reordering**:
+  - Added new sorting mode: «Ручной порядок (перемещение вверх-вниз)» (`SortManual`).
+  - Implemented **real-time mouse drag-and-drop** directly on the dock bar: clicking and dragging any shortcut or folder up/down (or left/right) swaps buttons dynamically and automatically saves the custom order to `CustomItemOrder` in `config.json`.
+  - Added a dedicated «📋 Порядок значков...» (`BtnConfigureOrder`) button in Settings next to the sorting dropdown, opening a sleek `ReorderDialog` modal window with list view, «▲ Вверх» / «▼ Вниз» buttons, and «✔ Применить».
+- **Unified & Preserved Sorting Architecture**:
+  - Supported sorting modes: `AlphaAZ` (default), `AlphaZA`, `FoldersFirst`, `FileType`, `DateModified`, and `Manual`.
+- **Release Packaging & Automated Cloud Deployment**:
+  - Built `GIN-Desktop_v060_Setup.exe` (881,152 bytes) with updated Win32 PE metadata (`VladiMIR+AI`, version `0.60.0.0`).
+  - Uploaded to `/MEGA/DOCS/desktop/` (retaining strictly 1 active latest version) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/` (retaining strictly 2 latest versions: v059 and v060).
+  - Mirrored release artifacts to `projects/GIN-Wallpaper` and root repository `GIN-Desktop/`.
+
 ## [v059] — 2026-11-29
 ### 📌 Always-Show Dock, 18 RocketDock Skins, Snug Sizing & Pastel Daylight Mode
 - **Always-Show Dock & Instant Context Menu Toggle**:

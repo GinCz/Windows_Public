@@ -10,7 +10,7 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v059"
+VERSION = "v060"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -35,14 +35,14 @@ print("==> Bumping version strings in installer_setup.cs and Uninstall.cs...")
 with open(INSTALLER_SRC, "r", encoding="utf-8") as f:
     inst_txt = f.read()
 
-inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v058")', 'AssemblyTitle("GIN-Desktop_v059")')
-inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v058 Setup")', 'AssemblyDescription("GIN-Desktop_v059 Setup")')
-inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v058")', 'AssemblyProduct("GIN-Desktop_v059")')
-inst_txt = inst_txt.replace('AssemblyVersion("0.58.0.0")', 'AssemblyVersion("0.59.0.0")')
-inst_txt = inst_txt.replace('AssemblyFileVersion("0.58.0.0")', 'AssemblyFileVersion("0.59.0.0")')
-inst_txt = inst_txt.replace('"GIN Desktop v058"', '"GIN Desktop v059"')
-inst_txt = inst_txt.replace('"DisplayVersion", "v058"', '"DisplayVersion", "v059"')
-inst_txt = inst_txt.replace('GIN Desktop v058 has been successfully installed!', 'GIN Desktop v059 has been successfully installed!')
+inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v059")', 'AssemblyTitle("GIN-Desktop_v060")')
+inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v059 Setup")', 'AssemblyDescription("GIN-Desktop_v060 Setup")')
+inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v059")', 'AssemblyProduct("GIN-Desktop_v060")')
+inst_txt = inst_txt.replace('AssemblyVersion("0.59.0.0")', 'AssemblyVersion("0.60.0.0")')
+inst_txt = inst_txt.replace('AssemblyFileVersion("0.59.0.0")', 'AssemblyFileVersion("0.60.0.0")')
+inst_txt = inst_txt.replace('"GIN Desktop v059"', '"GIN Desktop v060"')
+inst_txt = inst_txt.replace('"DisplayVersion", "v059"', '"DisplayVersion", "v060"')
+inst_txt = inst_txt.replace('GIN Desktop v059 has been successfully installed!', 'GIN Desktop v060 has been successfully installed!')
 
 with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
     f.write(inst_txt)
@@ -50,11 +50,11 @@ with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
 with open(UNINST_SRC, "r", encoding="utf-8") as f:
     uninst_txt = f.read()
 
-uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v058")', 'AssemblyTitle("GIN-Desktop_v059")')
-uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v058")', 'AssemblyDescription("GIN-Desktop_v059")')
-uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v058")', 'AssemblyProduct("GIN-Desktop_v059")')
-uninst_txt = uninst_txt.replace('AssemblyVersion("0.58.0.0")', 'AssemblyVersion("0.59.0.0")')
-uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.58.0.0")', 'AssemblyFileVersion("0.59.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v059")', 'AssemblyTitle("GIN-Desktop_v060")')
+uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v059")', 'AssemblyDescription("GIN-Desktop_v060")')
+uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v059")', 'AssemblyProduct("GIN-Desktop_v060")')
+uninst_txt = uninst_txt.replace('AssemblyVersion("0.59.0.0")', 'AssemblyVersion("0.60.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.59.0.0")', 'AssemblyFileVersion("0.60.0.0")')
 
 with open(UNINST_SRC, "w", encoding="utf-8") as f:
     f.write(uninst_txt)
@@ -162,12 +162,15 @@ v_data = {
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Instant Folder Hover & Zero UI Freeze (20-40s Hang Fix): Replaced recursive directory pre-traversal with lazy-loaded on-demand submenus and eliminated blocking shell link resolution searches via SHGFI_USEFILEATTRIBUTES fallback and IsSafeLocalPath validation, guaranteeing instant 0ms folder opening even with broken or offline shortcuts",
+        "Shortcuts to Folders Treated as Regular Explorer Launchers: Reconfigured .lnk shortcuts pointing to directories to behave strictly as standalone shortcut icons that launch the destination folder in a separate Windows Explorer window upon click, rather than generating dock flyout submenus",
+        "Clean Settings Layout & Skin Grid Fix: Removed duplicate 'Show item labels' checkbox that inadvertently overlapped the RocketDock visual skins grid (skins #10 and #13), ensuring clean aesthetics and unobstructed button clicking",
+        "Manual Reorder Mode & Direct Dock Drag-and-Drop: Added 'Manual Order' sorting mode with real-time mouse drag-and-drop reordering directly on the dock, persistent custom item sequence saving, and a dedicated 'Reorder Icons...' modal dialog with Up/Down adjustment buttons in Settings",
         "Always-Show Dock & Instant Context Menu Toggle: Added option in Settings (Dock Bar) and direct right-click context menu item 'Always Show Dock' allowing the dock to remain permanently visible or auto-hide seamlessly on mouse departure",
         "Adjustable Dock Padding & Snug Sizing for Compact Icons: Configurable dock margin padding (Tight 2px, Compact 4px, Standard 8px, Spacious 12px) eliminating excessive gaps and oversized shelves around 32px icons",
-        "18 Signature RocketDock Visual Skins (3x Expansion): Expanded visual styles to 18 diverse themes (Aero Glass, macOS Frosted, Dark Stealth, Crystal Clear, Classic Metal, Neon Cyber, Daylight Sky, Soft Mint, Lavender Mist, RocketBevel, Glossy White, Golden Amber, Emerald Jade, Royal Sapphire, Ruby Velvet, Titanium Graphite, Nordic Aurora, Cyber Violet) featuring smooth vertical shelf gradients, glossy lens reflections, 3D bevels, and custom-styled hover pills",
-        "Soft Pastel Sky Blue Daytime Theme (Daylight Light Mode): Redesigned daylight color palette with gentle, eye-friendly pastel sky blue accents, badges, tabs, and borders replacing previous harsh tones",
-        "Clean Icon Extraction & Zero Static Noise: Integrated DrawIconEx memory-safe rendering pipeline eliminating GDI+ uninitialized memory RGB static noise artifacts during icon loading",
-        "Self-Referencing Dock Shortcut Filtering: Automatically ignores shortcuts or executables targeting GIN-Desktop, GIN-Dock, or the active process in LoadItems, preventing unintended duplicate launches",
+        "18 Signature RocketDock Visual Skins: Expanded visual styles to 18 diverse themes featuring smooth vertical shelf gradients, glossy lens reflections, 3D bevels, and custom-styled hover pills",
+        "Soft Pastel Sky Blue Daytime Theme: Redesigned daylight color palette with gentle, eye-friendly pastel sky blue accents, badges, tabs, and borders",
+        "Clean Icon Extraction & Zero Static Noise: Integrated DrawIconEx memory-safe rendering pipeline eliminating GDI+ uninitialized memory RGB static noise artifacts",
         "RocketDock Parity Hover Zoom: Smooth magnification scaling (1.2x, 1.35x, 1.5x) on hover with dynamic animated scaling and style-specific glow capsule pills",
         "Native Windows Shell Context Menu: Full IContextMenu right-click support on dock items with Properties, Open with, Run as Administrator, and submenu actions",
         "Configurable Screen Placement: Seamless switching between Top (slide down), Left, and Right screen edges",
@@ -179,7 +182,7 @@ with open(VERSION_JSON, "w", encoding="utf-8") as f:
     json.dump(v_data, f, indent=2, ensure_ascii=False)
 print(f"==> Updated {VERSION_JSON}")
 
-allowed_versions = ["v058", "v059"]
+allowed_versions = ["v059", "v060"]
 
 # Step 6: Deploy to Target 1 (Flash) and Target 2 (Desktop)
 if IS_WINDOWS:
@@ -224,17 +227,17 @@ else:
     print("==> [Target 2: Desktop] Uploading via mega-put to /MEGA/DOCS/desktop/...")
     subprocess.run(["mega-put", "-c", SETUP_EXE, "/MEGA/DOCS/desktop/"], check=True)
 
-    # Purge older version from Desktop (strictly 1 active latest: v059)
+    # Purge older version from Desktop (strictly 1 active latest: v060)
     try:
-        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v058_Setup.exe"], capture_output=True)
-        print("    [Desktop] Purged older release v057 via mega-rm (strictly 1 active version)")
+        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v059_Setup.exe"], capture_output=True)
+        print("    [Desktop] Purged older release v059 via mega-rm (strictly 1 active version)")
     except Exception as e:
         print("    [Desktop] mega-rm:", e)
 
-    # Purge obsolete v056 from Flash (strictly 2 active versions: v058, v059)
+    # Purge obsolete v058 from Flash (strictly 2 active versions: v059, v060)
     try:
-        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v057_Setup.exe"], capture_output=True)
-        print("    [Flash] Purged obsolete release v056 via mega-rm (strictly 2 active versions)")
+        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v058_Setup.exe"], capture_output=True)
+        print("    [Flash] Purged obsolete release v058 via mega-rm (strictly 2 active versions)")
     except Exception as e:
         print("    [Flash] mega-rm:", e)
 

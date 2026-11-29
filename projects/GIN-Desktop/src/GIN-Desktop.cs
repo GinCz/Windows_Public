@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v059")]
-[assembly: AssemblyDescription("GIN-Desktop_v059")]
+[assembly: AssemblyTitle("GIN-Desktop_v060")]
+[assembly: AssemblyDescription("GIN-Desktop_v060")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v059")]
+[assembly: AssemblyProduct("GIN-Desktop_v060")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.59.0.0")]
-[assembly: AssemblyFileVersion("0.59.0.0")]
+[assembly: AssemblyVersion("0.60.0.0")]
+[assembly: AssemblyFileVersion("0.60.0.0")]
 
 namespace GINDesktop {
 
@@ -75,6 +75,9 @@ namespace GINDesktop {
         public const uint SHGFI_ICON = 0x000000100;
         public const uint SHGFI_SMALLICON = 0x000000001;
         public const uint SHGFI_LARGEICON = 0x000000000;
+        public const uint SHGFI_USEFILEATTRIBUTES = 0x000000010;
+        public const uint FILE_ATTRIBUTE_NORMAL = 0x00000080;
+        public const uint FILE_ATTRIBUTE_DIRECTORY = 0x00000010;
 
         public static void TrimMemory() {
             try {
@@ -718,6 +721,12 @@ namespace GINDesktop {
                 { "SortFoldersFirst", "Folders First, Then Alphabetical" },
                 { "SortFileType", "By File Type / Extension" },
                 { "SortDateModified", "By Date Modified" },
+                { "SortManual", "Manual Order (Move Icons Up-Down)" },
+                { "BtnConfigureOrder", "📋 Reorder Icons..." },
+                { "ReorderTitle", "Reorder Dock Icons" },
+                { "MoveUp", "▲ Move Up" },
+                { "MoveDown", "▼ Move Down" },
+                { "ApplyOrder", "✔ Apply Order" },
                 { "ShowLabels", "Show Item Labels:" },
                 { "ShowItemLabels", "Show item labels (icons only when disabled)" },
                 { "AlwaysShowDock", "Always Show Dock (Disable Auto-Hide)" },
@@ -869,6 +878,12 @@ namespace GINDesktop {
                 { "SortFoldersFirst", "Сначала папки, затем по алфавиту" },
                 { "SortFileType", "По типу и расширению файлов" },
                 { "SortDateModified", "По дате изменения" },
+                { "SortManual", "Ручной порядок (перемещение вверх-вниз)" },
+                { "BtnConfigureOrder", "📋 Порядок значков..." },
+                { "ReorderTitle", "Настройка порядка значков" },
+                { "MoveUp", "▲ Вверх" },
+                { "MoveDown", "▼ Вниз" },
+                { "ApplyOrder", "✔ Применить" },
                 { "ShowLabels", "Подписи значков:" },
                 { "ShowItemLabels", "Отображать названия (только иконки при выключении)" },
                 { "AlwaysShowDock", "Всегда отображать панель (отключить автоскрытие)" },
@@ -1020,6 +1035,12 @@ namespace GINDesktop {
                 { "SortFoldersFirst", "Nejprve složky, poté abecedně" },
                 { "SortFileType", "Podle typu souboru" },
                 { "SortDateModified", "Podle data změny" },
+                { "SortManual", "Ruční pořadí (přesouvání nahoru-dolů)" },
+                { "BtnConfigureOrder", "📋 Pořadí ikon..." },
+                { "ReorderTitle", "Nastavení pořadí ikon" },
+                { "MoveUp", "▲ Nahoru" },
+                { "MoveDown", "▼ Dolů" },
+                { "ApplyOrder", "✔ Použít" },
                 { "ShowLabels", "Zobrazení popisků:" },
                 { "ShowItemLabels", "Zobrazovat popisky (pouze ikony při vypnutí)" },
                 { "AlwaysShowDock", "Vždy zobrazovat panel (vypnout skrývání)" },
@@ -1145,6 +1166,7 @@ namespace GINDesktop {
         public string DockItemFontFamily = "Segoe UI";
         public float DockItemFontSize = 9.0f;
         public string SortingMode = "AlphaAZ";
+        public List<string> CustomItemOrder = new List<string>();
         public string ShowLabels = "FoldersOnly";
         public bool ShowItemLabels = true;
         public string DockStyle = "AeroGlass";
@@ -1277,6 +1299,7 @@ namespace GINDesktop {
                     cfg.DockItemFontFamily = GetString(json, "DockItemFontFamily", cfg.DockItemFontFamily);
                     cfg.DockItemFontSize = GetFloat(json, "DockItemFontSize", cfg.DockItemFontSize);
                     cfg.SortingMode = GetString(json, "SortingMode", cfg.SortingMode);
+                    cfg.CustomItemOrder = GetStringList(json, "CustomItemOrder");
                     cfg.ShowLabels = GetString(json, "ShowLabels", cfg.ShowLabels);
                     cfg.ShowItemLabels = GetBool(json, "ShowItemLabels", cfg.ShowItemLabels);
                 cfg.DockStyle = GetString(json, "DockStyle", cfg.DockStyle);
@@ -1334,6 +1357,14 @@ namespace GINDesktop {
                 sb.AppendLine("  \"DockItemFontFamily\": \"" + Escape(DockItemFontFamily) + "\",");
                 sb.AppendLine("  \"DockItemFontSize\": " + DockItemFontSize.ToString(CultureInfo.InvariantCulture) + ",");
                 sb.AppendLine("  \"SortingMode\": \"" + Escape(SortingMode) + "\",");
+                sb.Append("  \"CustomItemOrder\": [");
+                if (CustomItemOrder != null && CustomItemOrder.Count > 0) {
+                    for (int i = 0; i < CustomItemOrder.Count; i++) {
+                        sb.Append("\"" + Escape(CustomItemOrder[i]) + "\"");
+                        if (i < CustomItemOrder.Count - 1) sb.Append(", ");
+                    }
+                }
+                sb.AppendLine("],");
                 sb.AppendLine("  \"ShowLabels\": \"" + Escape(ShowLabels) + "\",");
                 sb.AppendLine("  \"ShowItemLabels\": " + (ShowItemLabels ? "true" : "false") + ",");
             sb.AppendLine("  \"DockStyle\": \"" + Escape(DockStyle) + "\",");
@@ -1371,6 +1402,24 @@ namespace GINDesktop {
         private static string Escape(string s) {
             if (string.IsNullOrEmpty(s)) return "";
             return s.Replace("\\", "\\\\").Replace("\"", "\\\"");
+        }
+
+        private static List<string> GetStringList(string json, string key) {
+            List<string> list = new List<string>();
+            string token = "\"" + key + "\":";
+            int idx = json.IndexOf(token);
+            if (idx == -1) return list;
+            int b1 = json.IndexOf("[", idx);
+            if (b1 == -1) return list;
+            int b2 = json.IndexOf("]", b1);
+            if (b2 == -1 || b2 <= b1) return list;
+            string arrContent = json.Substring(b1 + 1, b2 - b1 - 1);
+            string[] items = arrContent.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (string itm in items) {
+                string trimmed = itm.Trim().Trim('\"').Replace("\\\\", "\\").Trim();
+                if (!string.IsNullOrEmpty(trimmed)) list.Add(trimmed);
+            }
+            return list;
         }
 
         private static string GetString(string json, string key, string def) {
@@ -1662,6 +1711,21 @@ namespace GINDesktop {
             }
         }
 
+        public static bool IsSafeLocalPath(string p) {
+            if (string.IsNullOrEmpty(p)) return false;
+            if (p.StartsWith("\\\\")) return false; // UNC network path - unsafe for synchronous UI calls
+            if (p.Length >= 2 && p[1] == ':') {
+                char drive = char.ToUpperInvariant(p[0]);
+                if (drive >= 'A' && drive <= 'Z') {
+                    try {
+                        DriveInfo di = new DriveInfo(drive.ToString());
+                        if (di.DriveType == DriveType.Network || !di.IsReady) return false;
+                    } catch { return false; }
+                }
+            }
+            return true;
+        }
+
         private static Bitmap ScaleBitmap(Bitmap raw, int targetSize) {
             if (raw == null) return null;
             if (raw.Width == targetSize && raw.Height == targetSize) return raw;
@@ -1708,13 +1772,14 @@ namespace GINDesktop {
             string targetPath = path;
             string customIconPath = null;
             int customIconIndex = 0;
+            bool isLnk = path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase);
 
-            if (path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) {
+            if (isLnk) {
                 ResolveLnk(path, out targetPath, out customIconPath, out customIconIndex);
             }
 
             // 1. Try custom icon from shortcut if specified (ZERO shortcut arrow overlay)
-            if (!string.IsNullOrEmpty(customIconPath) && File.Exists(customIconPath)) {
+            if (!string.IsNullOrEmpty(customIconPath) && IsSafeLocalPath(customIconPath) && File.Exists(customIconPath)) {
                 try {
                     if (customIconPath.EndsWith(".ico", StringComparison.OrdinalIgnoreCase)) {
                         using (Icon ico = new Icon(customIconPath, targetSize, targetSize)) {
@@ -1738,8 +1803,8 @@ namespace GINDesktop {
                 } catch { }
             }
 
-            // 2. If target is an executable, extract pristine application icon directly from PE headers (ZERO shortcut arrow overlay!)
-            if (img == null && !string.IsNullOrEmpty(targetPath)) {
+            // 2. If target is an executable on a safe local path, extract pristine application icon directly from PE headers (ZERO shortcut arrow overlay!)
+            if (img == null && !string.IsNullOrEmpty(targetPath) && IsSafeLocalPath(targetPath)) {
                 try {
                     if (File.Exists(targetPath) && targetPath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) {
                         using (Icon ico = Icon.ExtractAssociatedIcon(targetPath)) {
@@ -1752,26 +1817,32 @@ namespace GINDesktop {
             }
 
             // 3. Try SHGetFileInfo on targetPath (clean file or directory icon, NO shortcut arrow!)
-            if (img == null && !string.IsNullOrEmpty(targetPath) && (File.Exists(targetPath) || Directory.Exists(targetPath))) {
+            if (img == null && !string.IsNullOrEmpty(targetPath) && IsSafeLocalPath(targetPath)) {
                 try {
-                    NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
-                    uint flags = NativeMethods.SHGFI_ICON | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
-                    IntPtr res = NativeMethods.SHGetFileInfo(targetPath, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
-                    if (shinfo.hIcon != IntPtr.Zero) {
-                        using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
-                            img = CleanIconToBitmap(ico, targetSize);
+                    if (File.Exists(targetPath) || Directory.Exists(targetPath)) {
+                        NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
+                        uint flags = NativeMethods.SHGFI_ICON | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
+                        NativeMethods.SHGetFileInfo(targetPath, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
+                        if (shinfo.hIcon != IntPtr.Zero) {
+                            using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
+                                img = CleanIconToBitmap(ico, targetSize);
+                            }
+                            NativeMethods.DestroyIcon(shinfo.hIcon);
                         }
-                        NativeMethods.DestroyIcon(shinfo.hIcon);
                     }
                 } catch { }
             }
 
-            // 4. Fallback to original path
+            // 4. Safe fallback for broken shortcuts or non-existent files:
+            // CRITICAL: NEVER call SHGetFileInfo on a broken .lnk without SHGFI_USEFILEATTRIBUTES!
+            // Without USEFILEATTRIBUTES, Windows hangs for 30s searching the network or unresolved paths.
             if (img == null) {
                 try {
                     NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
-                    uint flags = NativeMethods.SHGFI_ICON | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
-                    IntPtr res = NativeMethods.SHGetFileInfo(path, 0, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
+                    uint flags = NativeMethods.SHGFI_ICON | NativeMethods.SHGFI_USEFILEATTRIBUTES | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
+                    string ext = Path.GetExtension(path);
+                    if (string.IsNullOrEmpty(ext)) ext = isLnk ? ".lnk" : ".exe";
+                    NativeMethods.SHGetFileInfo(ext, NativeMethods.FILE_ATTRIBUTE_NORMAL, ref shinfo, (uint)Marshal.SizeOf(shinfo), flags);
                     if (shinfo.hIcon != IntPtr.Zero) {
                         using (Icon ico = (Icon)Icon.FromHandle(shinfo.hIcon).Clone()) {
                             img = CleanIconToBitmap(ico, targetSize);
@@ -1848,20 +1919,6 @@ namespace GINDesktop {
                     if (!string.IsNullOrEmpty(target)) return target;
                 }
             } catch { }
-
-            try {
-                string dir = Path.GetDirectoryName(lnkPath);
-                string file = Path.GetFileName(lnkPath);
-                Type shellType = Type.GetTypeFromProgID("Shell.Application");
-                if (shellType != null) {
-                    dynamic shell = Activator.CreateInstance(shellType);
-                    dynamic folder = shell.Namespace(dir);
-                    dynamic folderItem = folder.ParseName(file);
-                    dynamic link = folderItem.GetLink;
-                    string target = (string)link.Target.Path;
-                    return target;
-                }
-            } catch { }
             return null;
         }
 
@@ -1909,16 +1966,13 @@ namespace GINDesktop {
                 item.LastModified = DateTime.MinValue;
             }
 
-            if (Directory.Exists(path)) {
+            // ONLY actual physical directories are folders.
+            // Shortcuts (.lnk) to directories MUST remain regular shortcuts:
+            // they launch in a separate Explorer window when clicked and do NOT open as flyout menus.
+            if (Directory.Exists(path) && !path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) {
                 item.IsFolder = true;
                 item.TargetFolder = path;
                 item.Name = Path.GetFileName(path);
-            } else if (path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) {
-                string target = ShellHelper.ResolveLnkTarget(path);
-                if (!string.IsNullOrEmpty(target) && Directory.Exists(target)) {
-                    item.IsFolder = true;
-                    item.TargetFolder = target;
-                }
             }
 
             return item;
@@ -2693,11 +2747,20 @@ namespace GINDesktop {
         private float _targetScale = 1.0f;
         private System.Windows.Forms.Timer _animTimer;
         private bool _isHovered = false;
+        private Point _mouseDownPt;
+        private bool _isMouseDown = false;
+        private bool _isDragging = false;
+        private DockBarForm _parentDock = null;
 
         public DockItem Item { get { return _item; } }
         public bool IsFolder { get { return _isFolder; } }
         public bool IsHovered { get { return _isHovered; } }
         public float CurrentScale { get { return _currentScale; } }
+        public bool IsDragging { get { return _isDragging; } }
+
+        public void SetParentDock(DockBarForm dock) {
+            _parentDock = dock;
+        }
 
         public DockButton(DockItem item, bool isFolder, Config config, ColorTheme theme) {
             _item = item;
@@ -2766,6 +2829,44 @@ namespace GINDesktop {
                 _animTimer.Start();
             } else {
                 Invalidate();
+            }
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e) {
+            base.OnMouseDown(e);
+            if (e.Button == MouseButtons.Left) {
+                _isMouseDown = true;
+                _mouseDownPt = e.Location;
+                _isDragging = false;
+            }
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e) {
+            base.OnMouseMove(e);
+            if (_isMouseDown && !_isDragging) {
+                if (Math.Abs(e.X - _mouseDownPt.X) > 6 || Math.Abs(e.Y - _mouseDownPt.Y) > 6) {
+                    _isDragging = true;
+                    this.Capture = true;
+                    this.Cursor = Cursors.SizeAll;
+                }
+            }
+            if (_isDragging && _parentDock != null) {
+                Point screenPt = this.PointToScreen(e.Location);
+                _parentDock.HandleItemDrag(this, screenPt);
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e) {
+            base.OnMouseUp(e);
+            if (e.Button == MouseButtons.Left) {
+                bool wasDrag = _isDragging;
+                _isMouseDown = false;
+                _isDragging = false;
+                this.Capture = false;
+                this.Cursor = Cursors.Hand;
+                if (wasDrag && _parentDock != null) {
+                    _parentDock.FinishItemDrag(this);
+                }
             }
         }
 
@@ -2855,6 +2956,8 @@ namespace GINDesktop {
         private Config _config;
         private List<DockItem> _folders = new List<DockItem>();
         private List<DockItem> _shortcuts = new List<DockItem>();
+        private List<DockItem> _dockItems = new List<DockItem>();
+        private DockButton _lastSwapTarget = null;
         private List<Control> _dockControls = new List<Control>();
         private Dictionary<Button, DockItem> _folderMap = new Dictionary<Button, DockItem>();
         private DockItem _hoveredFolder = null;
@@ -3279,24 +3382,84 @@ namespace GINDesktop {
                 } catch { }
             }
 
-            ApplySorting(_folders);
-            ApplySorting(_shortcuts);
+            ApplySorting();
             BuildDockUI();
         }
 
-        private void ApplySorting(List<DockItem> list) {
-            string sort = _config.SortingMode;
-            if (sort == "AlphaZA") {
-                list.Sort((a, b) => string.Compare(b.Name, a.Name, StringComparison.OrdinalIgnoreCase));
+        public void HandleItemDrag(DockButton sourceBtn, Point screenPt) {
+            if (sourceBtn == null) return;
+            Point panelPt = _itemsPanel.PointToClient(screenPt);
+            Control child = _itemsPanel.GetChildAtPoint(panelPt);
+            DockButton targetBtn = child as DockButton;
+            if (targetBtn != null && targetBtn != sourceBtn && targetBtn != _lastSwapTarget) {
+                int idxSource = _dockItems.IndexOf(sourceBtn.Item);
+                int idxTarget = _dockItems.IndexOf(targetBtn.Item);
+                if (idxSource >= 0 && idxTarget >= 0) {
+                    _dockItems.RemoveAt(idxSource);
+                    _dockItems.Insert(idxTarget, sourceBtn.Item);
+                    _lastSwapTarget = targetBtn;
+                    _config.SortingMode = "Manual";
+                    BuildDockUI();
+                }
+            }
+        }
+
+        public void FinishItemDrag(DockButton sourceBtn) {
+            _lastSwapTarget = null;
+            _config.SortingMode = "Manual";
+            _config.CustomItemOrder.Clear();
+            foreach (DockItem itm in _dockItems) {
+                _config.CustomItemOrder.Add(itm.Name);
+            }
+            _config.Save();
+            BuildDockUI();
+        }
+
+        private void ApplySorting() {
+            _dockItems.Clear();
+            string sort = _config.SortingMode ?? "AlphaAZ";
+
+            if (sort == "FoldersFirst") {
+                _folders.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+                _shortcuts.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+                _dockItems.AddRange(_folders);
+                _dockItems.AddRange(_shortcuts);
+            } else if (sort == "Manual") {
+                List<DockItem> all = new List<DockItem>();
+                all.AddRange(_folders);
+                all.AddRange(_shortcuts);
+                if (_config.CustomItemOrder != null && _config.CustomItemOrder.Count > 0) {
+                    all.Sort((a, b) => {
+                        int idxA = _config.CustomItemOrder.IndexOf(a.Name);
+                        if (idxA < 0) idxA = _config.CustomItemOrder.IndexOf(Path.GetFileName(a.FullPath));
+                        int idxB = _config.CustomItemOrder.IndexOf(b.Name);
+                        if (idxB < 0) idxB = _config.CustomItemOrder.IndexOf(Path.GetFileName(b.FullPath));
+                        if (idxA < 0 && idxB < 0) return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+                        if (idxA < 0) return 1;
+                        if (idxB < 0) return -1;
+                        return idxA.CompareTo(idxB);
+                    });
+                }
+                _dockItems.AddRange(all);
+            } else if (sort == "AlphaZA") {
+                _dockItems.AddRange(_folders);
+                _dockItems.AddRange(_shortcuts);
+                _dockItems.Sort((a, b) => string.Compare(b.Name, a.Name, StringComparison.OrdinalIgnoreCase));
             } else if (sort == "FileType") {
-                list.Sort((a, b) => {
+                _dockItems.AddRange(_folders);
+                _dockItems.AddRange(_shortcuts);
+                _dockItems.Sort((a, b) => {
                     int c = string.Compare(a.Extension, b.Extension, StringComparison.OrdinalIgnoreCase);
                     return c != 0 ? c : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
                 });
             } else if (sort == "DateModified") {
-                list.Sort((a, b) => DateTime.Compare(b.LastModified, a.LastModified));
-            } else {
-                list.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+                _dockItems.AddRange(_folders);
+                _dockItems.AddRange(_shortcuts);
+                _dockItems.Sort((a, b) => DateTime.Compare(b.LastModified, a.LastModified));
+            } else { // "AlphaAZ"
+                _dockItems.AddRange(_folders);
+                _dockItems.AddRange(_shortcuts);
+                _dockItems.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
             }
         }
 
@@ -3332,16 +3495,23 @@ namespace GINDesktop {
             Font folderFont = new Font(_config.DockFolderFontFamily ?? "Segoe UI", _config.DockFolderFontSize, FontStyle.Regular);
             Font itemFont = new Font(_config.DockItemFontFamily ?? "Segoe UI", _config.DockItemFontSize, FontStyle.Regular);
 
-            foreach (DockItem folder in _folders) {
-                DockButton btn = new DockButton(folder, true, _config, theme);
-                btn.Font = folderFont;
+            // Build UI controls
+            bool useSeparateFolders = (_config.SortingMode == "FoldersFirst");
+            List<DockItem> itemsToRender = useSeparateFolders ? _folders : _dockItems;
+
+            foreach (DockItem itm in itemsToRender) {
+                bool isFolderItem = itm.IsFolder;
+                DockButton btn = new DockButton(itm, isFolderItem, _config, theme);
+                btn.SetParentDock(this);
+                btn.Font = isFolderItem ? folderFont : itemFont;
                 btn.Tag = cursor;
 
                 bool showLabel = _config.ShowItemLabels;
+                string labelText = isFolderItem ? (" " + itm.Name + " ▾") : (" " + itm.Name);
                 if (isTop) {
                     btn.Height = itemSpan;
                     if (showLabel) {
-                        btn.Text = " " + folder.Name + " ▾";
+                        btn.Text = labelText;
                         using (Graphics g = btn.CreateGraphics()) {
                             SizeF size = g.MeasureString(btn.Text, btn.Font);
                             btn.Width = (int)size.Width + zoomedIconSz + 24;
@@ -3353,32 +3523,41 @@ namespace GINDesktop {
                 } else {
                     btn.Width = itemSpan;
                     btn.Height = showLabel ? (zoomedIconSz + 20) : itemSpan;
-                    btn.Text = showLabel ? folder.Name : "";
+                    btn.Text = showLabel ? itm.Name : "";
                 }
 
-                _toolTip.SetToolTip(btn, folder.Name);
+                _toolTip.SetToolTip(btn, itm.Name);
 
-                DockItem fItem = folder;
-                _folderMap[btn] = fItem;
+                DockItem fItem = itm;
+                if (isFolderItem) _folderMap[btn] = fItem;
 
                 btn.MouseEnter += (s, e) => {
-                    if (_hoveredFolder != fItem) {
+                    if (btn.IsDragging) return;
+                    if (isFolderItem && _hoveredFolder != fItem) {
                         OpenFolderDropDown(btn, fItem);
                     }
                 };
                 btn.MouseMove += (s, e) => {
-                    if (_hoveredFolder != fItem || _activeDropDown == null || !_activeDropDown.Visible) {
+                    if (btn.IsDragging) return;
+                    if (isFolderItem && (_hoveredFolder != fItem || _activeDropDown == null || !_activeDropDown.Visible)) {
                         OpenFolderDropDown(btn, fItem);
                     }
                 };
                 btn.MouseDown += (s, e) => {
                     if (e.Button == MouseButtons.Middle || (e.Button == MouseButtons.Left && Control.ModifierKeys == Keys.Control)) {
-                        ShellHelper.OpenInExplorer(fItem.TargetFolder);
+                        ShellHelper.OpenInExplorer(isFolderItem ? fItem.TargetFolder : fItem.FullPath);
                         HideDock();
                     } else if (e.Button == MouseButtons.Left) {
-                        OpenFolderDropDown(btn, fItem);
+                        if (isFolderItem) OpenFolderDropDown(btn, fItem);
                     }
                 };
+                if (!isFolderItem) {
+                    btn.Click += (s, e) => {
+                        if (btn.IsDragging) return;
+                        ShellHelper.Launch(fItem.FullPath);
+                        HideDock();
+                    };
+                }
                 btn.MouseUp += (s, e) => {
                     if (e.Button == MouseButtons.Right) {
                         Point pt = btn.PointToScreen(new Point(e.X, e.Y));
@@ -3396,30 +3575,31 @@ namespace GINDesktop {
                 cursor += (isTop ? btn.Width : btn.Height) + 4;
             }
 
-            if (_folders.Count > 0 && _shortcuts.Count > 0) {
-                Label sep = new Label();
-                if (isTop) {
-                    sep.Width = 2;
-                    sep.Height = itemSpan;
-                } else {
-                    sep.Height = 2;
-                    sep.Width = itemSpan;
+            if (useSeparateFolders) {
+                if (_folders.Count > 0 && _shortcuts.Count > 0) {
+                    Label sep = new Label();
+                    if (isTop) {
+                        sep.Width = 2;
+                        sep.Height = itemSpan;
+                    } else {
+                        sep.Height = 2;
+                        sep.Width = itemSpan;
+                    }
+                    string dockStyle = _config.DockStyle ?? "AeroGlass";
+                    if (dockStyle == "MacFrosted") {
+                        sep.BackColor = Color.FromArgb(160, 175, 190);
+                    } else if (dockStyle == "NeonCyber") {
+                        sep.BackColor = Color.FromArgb(0, 220, 255);
+                    } else {
+                        sep.BackColor = theme.Separator;
+                    }
+                    sep.Tag = cursor;
+                    _dockControls.Add(sep);
+                    _itemsPanel.Controls.Add(sep);
+                    cursor += 8;
                 }
-                string dockStyle = _config.DockStyle ?? "AeroGlass";
-                if (dockStyle == "MacFrosted") {
-                    sep.BackColor = Color.FromArgb(160, 175, 190);
-                } else if (dockStyle == "NeonCyber") {
-                    sep.BackColor = Color.FromArgb(0, 220, 255);
-                } else {
-                    sep.BackColor = theme.Separator;
-                }
-                sep.Tag = cursor;
-                _dockControls.Add(sep);
-                _itemsPanel.Controls.Add(sep);
-                cursor += 8;
-            }
 
-            foreach (DockItem item in _shortcuts) {
+                foreach (DockItem item in _shortcuts) {
                 DockButton btn = new DockButton(item, false, _config, theme);
                 btn.Font = itemFont;
                 btn.Tag = cursor;
@@ -3465,10 +3645,12 @@ namespace GINDesktop {
                     }
                 };
 
+                btn.SetParentDock(this);
                 _dockControls.Add(btn);
                 _itemsPanel.Controls.Add(btn);
                 cursor += (isTop ? btn.Width : btn.Height) + 3;
             }
+            } // end if (useSeparateFolders)
 
             _totalItemsLength = cursor;
             UpdateDockGeometry();
@@ -3632,7 +3814,20 @@ namespace GINDesktop {
                     subMenuItem.Image = ShellHelper.GetIconImage(subDir, iconSz);
 
                     string currentSubDir = subDir;
-                    PopulateFolderMenu(subMenuItem.DropDownItems, currentSubDir, theme);
+                    // Lazy-load subfolder contents on demand to ensure instant 0ms hover!
+                    ToolStripMenuItem placeholder = new ToolStripMenuItem("...");
+                    subMenuItem.DropDownItems.Add(placeholder);
+                    subMenuItem.DropDownOpening += (s, e) => {
+                        if (subMenuItem.DropDownItems.Count == 1 && subMenuItem.DropDownItems[0] == placeholder) {
+                            subMenuItem.DropDownItems.Clear();
+                            PopulateFolderMenu(subMenuItem.DropDownItems, currentSubDir, theme);
+                            if (subMenuItem.DropDownItems.Count == 0) {
+                                ToolStripMenuItem empty = new ToolStripMenuItem(I18n.T("EmptyFolder"));
+                                empty.Enabled = false;
+                                subMenuItem.DropDownItems.Add(empty);
+                            }
+                        }
+                    };
 
                     subMenuItem.MouseDown += (s, e) => {
                         if (e.Button == MouseButtons.Middle) {
@@ -3865,7 +4060,7 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v059");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v060");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -4230,6 +4425,173 @@ namespace GINDesktop {
         }
     }
 
+    // ==========================================
+    // REORDER DOCK ITEMS MODAL DIALOG
+    // ==========================================
+    public class ReorderDialog : Form {
+        private Config _config;
+        private ListBox _lstItems;
+        private Button _btnUp;
+        private Button _btnDown;
+        private Button _btnApply;
+        private Button _btnCancel;
+        private Action _onSaved;
+
+        public ReorderDialog(Config config, Action onSaved) {
+            _config = config;
+            _onSaved = onSaved;
+
+            this.Text = I18n.T("ReorderTitle");
+            this.Size = new Size(380, 480);
+            this.StartPosition = FormStartPosition.CenterParent;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.ShowInTaskbar = false;
+            this.BackColor = Color.FromArgb(28, 30, 36);
+            this.ForeColor = Color.White;
+            this.Font = new Font("Segoe UI", 9.5f);
+
+            Label lblInfo = new Label {
+                Text = I18n.T("SortManual"),
+                Location = new Point(16, 12),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+                ForeColor = Color.FromArgb(235, 175, 55)
+            };
+            this.Controls.Add(lblInfo);
+
+            _lstItems = new ListBox {
+                Location = new Point(16, 38),
+                Size = new Size(244, 340),
+                BackColor = Color.FromArgb(38, 40, 48),
+                ForeColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                Font = new Font("Segoe UI", 10f),
+                ItemHeight = 22
+            };
+            this.Controls.Add(_lstItems);
+
+            _btnUp = new Button {
+                Text = I18n.T("MoveUp"),
+                Location = new Point(270, 38),
+                Size = new Size(88, 34),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(48, 52, 62),
+                ForeColor = Color.White,
+                Cursor = Cursors.Hand
+            };
+            _btnUp.Click += (s, e) => MoveSelectedItem(-1);
+            this.Controls.Add(_btnUp);
+
+            _btnDown = new Button {
+                Text = I18n.T("MoveDown"),
+                Location = new Point(270, 80),
+                Size = new Size(88, 34),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(48, 52, 62),
+                ForeColor = Color.White,
+                Cursor = Cursors.Hand
+            };
+            _btnDown.Click += (s, e) => MoveSelectedItem(1);
+            this.Controls.Add(_btnDown);
+
+            _btnApply = new Button {
+                Text = I18n.T("ApplyOrder"),
+                Location = new Point(16, 396),
+                Size = new Size(150, 34),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(46, 125, 50),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+                Cursor = Cursors.Hand
+            };
+            _btnApply.Click += (s, e) => {
+                _config.SortingMode = "Manual";
+                _config.CustomItemOrder.Clear();
+                foreach (var itm in _lstItems.Items) {
+                    string str = itm.ToString();
+                    if (str.StartsWith("📁 ")) str = str.Substring(3);
+                    _config.CustomItemOrder.Add(str);
+                }
+                _config.Save();
+                if (_onSaved != null) _onSaved();
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            };
+            this.Controls.Add(_btnApply);
+
+            _btnCancel = new Button {
+                Text = I18n.T("Cancel"),
+                Location = new Point(180, 396),
+                Size = new Size(90, 34),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(50, 52, 60),
+                ForeColor = Color.White,
+                Cursor = Cursors.Hand
+            };
+            _btnCancel.Click += (s, e) => this.Close();
+            this.Controls.Add(_btnCancel);
+
+            PopulateItems();
+        }
+
+        private void PopulateItems() {
+            _lstItems.Items.Clear();
+            List<string> items = new List<string>();
+            string root = _config.RootFolder;
+            if (Directory.Exists(root)) {
+                try {
+                    string[] entries = Directory.GetFileSystemEntries(root);
+                    string myExe = Path.GetFileNameWithoutExtension(Application.ExecutablePath);
+                    foreach (string entry in entries) {
+                        string name = Path.GetFileNameWithoutExtension(entry);
+                        if (name.Equals("GIN-Dock", StringComparison.OrdinalIgnoreCase) ||
+                            name.Equals("GIN-Desktop", StringComparison.OrdinalIgnoreCase) ||
+                            name.Equals("GIN-Dock-Wallpaper", StringComparison.OrdinalIgnoreCase) ||
+                            name.Equals(myExe, StringComparison.OrdinalIgnoreCase)) {
+                            continue;
+                        }
+                        if (Directory.Exists(entry) && !entry.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase)) {
+                            items.Add("📁 " + Path.GetFileName(entry));
+                        } else {
+                            items.Add(Path.GetFileNameWithoutExtension(entry));
+                        }
+                    }
+                } catch { }
+            }
+
+            if (_config.CustomItemOrder != null && _config.CustomItemOrder.Count > 0) {
+                items.Sort((a, b) => {
+                    string rawA = a.StartsWith("📁 ") ? a.Substring(3) : a;
+                    string rawB = b.StartsWith("📁 ") ? b.Substring(3) : b;
+                    int idxA = _config.CustomItemOrder.IndexOf(rawA);
+                    int idxB = _config.CustomItemOrder.IndexOf(rawB);
+                    if (idxA < 0 && idxB < 0) return string.Compare(rawA, rawB, StringComparison.OrdinalIgnoreCase);
+                    if (idxA < 0) return 1;
+                    if (idxB < 0) return -1;
+                    return idxA.CompareTo(idxB);
+                });
+            }
+
+            foreach (string itm in items) {
+                _lstItems.Items.Add(itm);
+            }
+            if (_lstItems.Items.Count > 0) _lstItems.SelectedIndex = 0;
+        }
+
+        private void MoveSelectedItem(int direction) {
+            int idx = _lstItems.SelectedIndex;
+            if (idx < 0) return;
+            int newIdx = idx + direction;
+            if (newIdx < 0 || newIdx >= _lstItems.Items.Count) return;
+            object item = _lstItems.Items[idx];
+            _lstItems.Items.RemoveAt(idx);
+            _lstItems.Items.Insert(newIdx, item);
+            _lstItems.SelectedIndex = newIdx;
+        }
+    }
+
     public class SettingsForm : Form {
         private Config _config;
         private Action _onConfigChanged;
@@ -4303,6 +4665,7 @@ namespace GINDesktop {
         private Button _btnBrowse;
         private Label _lblSort;
         private ComboBox _cmbSort;
+        private Button _btnReorder;
         private Label _lblShowLabels;
         private CheckBox _chkShowLabels;
         private Label _lblDelay;
@@ -4791,7 +5154,25 @@ namespace GINDesktop {
 
             // Sorting & Dock Position
             _lblSort = new Label { Location = new Point(20, 68), AutoSize = true, Font = new Font("Segoe UI", 9f) };
-            _cmbSort = new ComboBox { Location = new Point(25, 88), Width = 310, DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 9f) };
+            _cmbSort = new ComboBox { Location = new Point(25, 88), Width = 210, DropDownStyle = ComboBoxStyle.DropDownList, Font = new Font("Segoe UI", 9f) };
+            _btnReorder = new Button {
+                Text = I18n.T("BtnConfigureOrder"),
+                Location = new Point(240, 87),
+                Size = new Size(105, 26),
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                Font = new Font("Segoe UI", 8.5f)
+            };
+            _btnReorder.Click += (s, e) => {
+                using (ReorderDialog dlg = new ReorderDialog(_config, () => {
+                    _config.SortingMode = "Manual";
+                    _cmbSort.SelectedIndex = 5;
+                    if (_onConfigChanged != null) _onConfigChanged();
+                })) {
+                    dlg.ShowDialog(this);
+                }
+            };
+            _tabDock.Controls.Add(_btnReorder);
 
             _lblDockPos = new Label { Location = new Point(365, 68), AutoSize = true, Font = new Font("Segoe UI", 9.5f, FontStyle.Bold) };
             _tabDock.Controls.Add(_lblDockPos);
@@ -4820,20 +5201,7 @@ namespace GINDesktop {
                 _tabDock.Controls.Add(bPos);
             }
 
-            _lblShowLabels = new Label { Location = new Point(20, 350), AutoSize = true, Font = new Font("Segoe UI", 9f), Visible = false };
-            _chkShowLabels = new CheckBox {
-                Text = I18n.T("ShowItemLabels"),
-                Checked = _config.ShowItemLabels,
-                Location = new Point(25, 350),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 9.5f)
-            };
-            _chkShowLabels.CheckedChanged += (s, e) => {
-                _config.ShowItemLabels = _chkShowLabels.Checked;
-                _config.Save();
-                if (_onConfigChanged != null) _onConfigChanged();
-            };
-            _tabDock.Controls.Add(_chkShowLabels);
+
 
             // Always Show Dock Toggle
             _chkAlwaysShowDock = new CheckBox {
@@ -5117,7 +5485,7 @@ namespace GINDesktop {
             };
 
             _lblVer = new Label {
-                Text = "v059",
+                Text = CURRENT_VERSION,
                 Location = new Point(666, 9),
                 AutoSize = true,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
@@ -5482,6 +5850,7 @@ namespace GINDesktop {
             _lblRoot.Text = I18n.T("RootFolder");
             _btnBrowse.Text = I18n.T("Browse");
             _lblSort.Text = I18n.T("SortingMode");
+            if (_btnReorder != null) _btnReorder.Text = I18n.T("BtnConfigureOrder");
             PopulateSortList();
 
             _lblShowLabels.Text = I18n.T("ShowLabels");
@@ -5536,11 +5905,13 @@ namespace GINDesktop {
             _cmbSort.Items.Add(I18n.T("SortFoldersFirst"));
             _cmbSort.Items.Add(I18n.T("SortFileType"));
             _cmbSort.Items.Add(I18n.T("SortDateModified"));
+            _cmbSort.Items.Add(I18n.T("SortManual"));
 
             if (cur == "AlphaZA") _cmbSort.SelectedIndex = 1;
             else if (cur == "FoldersFirst") _cmbSort.SelectedIndex = 2;
             else if (cur == "FileType") _cmbSort.SelectedIndex = 3;
             else if (cur == "DateModified") _cmbSort.SelectedIndex = 4;
+            else if (cur == "Manual") _cmbSort.SelectedIndex = 5;
             else _cmbSort.SelectedIndex = 0;
         }
 
@@ -5564,6 +5935,7 @@ namespace GINDesktop {
             else if (_cmbSort.SelectedIndex == 2) _config.SortingMode = "FoldersFirst";
             else if (_cmbSort.SelectedIndex == 3) _config.SortingMode = "FileType";
             else if (_cmbSort.SelectedIndex == 4) _config.SortingMode = "DateModified";
+            else if (_cmbSort.SelectedIndex == 5) _config.SortingMode = "Manual";
             else _config.SortingMode = "AlphaAZ";
 
             if (_chkShowLabels != null) {
@@ -5603,7 +5975,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v059";
+        public const string CURRENT_VERSION = "v060";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -5838,7 +6210,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v059");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Dock Wallpaper v060");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
