@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-Agent v047
+title GIN-Agent v051
 
 :: Parse all arguments robustly across %1, %2, %3, %4
 set "GIN_ARG1=%~1"
@@ -109,7 +109,7 @@ if "%GIN_AGENT_MODE%"=="INSTALL" (
 exit /b %PS_ERR%
 #>
 # ==============================================================================
-# GIN-Agent Windows Service v047 (Autonomous Zero-Touch) (Single File CMD Hybrid)
+# GIN-Agent Windows Service v051 (Autonomous Zero-Touch) (Single File CMD Hybrid)
 # Author: Vladimir Bulantsev (GinCz) & Antigravity
 # Permanent Background Windows Service (Auto-Start, Watchdog Recovery, No Console Window)
 # Primary Identifier: 9-Digit Hardware GIN-PIN
@@ -127,7 +127,7 @@ exit /b %PS_ERR%
 #   - Fixed self-deletion of installer in temp directory during deep cleanup
 #   - Removed ExecutionTimeLimit PT0S bug in Task Scheduler to ensure continuous background operation
 #   - Guaranteed UTF-8 Without BOM and CRLF line endings on deployment
-# Key v043 Fixes:
+# Key v051 Fixes:
 #   - Fixed auto-updater execution (removed /service so updater runs full :RUN_INSTALLER)
 #   - Fixed rd.gincz.com live presence calculation for all connected agents
 #   - Zero manual intervention auto-upgrade across all remote nodes
@@ -166,7 +166,7 @@ try {
 
     $installDir = "$env:ProgramFiles\GIN-Agent"
     $targetCmd = "$installDir\GIN-Agent.cmd"
-    $targetCmdVer = "$installDir\GIN-Agent_Windows_v047.cmd"
+    $targetCmdVer = "$installDir\GIN-Agent_Windows_v051.cmd"
     $uninstallerCmd = "$installDir\uninstall.cmd"
     $serviceName = "GIN-Agent"
     $serviceDisplayName = "GIN-Agent Remote Support Service"
@@ -335,6 +335,62 @@ try {
     # ==========================================================================
     # DEEP SYSTEM PURGE FUNCTION (Zero-Clutter Standard: Auto-start, Tasks, Svc)
     # ==========================================================================
+    function Set-GINAlwaysOnPower {
+        # v051: never sleep / hibernate / spin down / suspend USB or NIC, even after logoff
+        try {
+            & powercfg.exe /h off 2>&1 | Out-Null
+            foreach ($t in @("standby-timeout-ac","standby-timeout-dc","hibernate-timeout-ac","hibernate-timeout-dc","disk-timeout-ac","disk-timeout-dc")) {
+                & powercfg.exe /change $t 0 2>&1 | Out-Null
+            }
+            $pw = @(
+                @("238c9fa8-0aad-41ed-83f4-97be242c8f20","7bc4a2f9-d8fc-4469-b07b-33eb785aaca0"),
+                @("238c9fa8-0aad-41ed-83f4-97be242c8f20","94ac6d29-73ce-41a6-809f-6363ba21b47e"),
+                @("2a737441-1930-4402-8d77-b2bebba308a3","48e6b7a6-50f5-4782-a5d4-53bb8f07e226"),
+                @("501a4d13-42af-4429-9fd1-a8218c268e20","ee12f906-d277-404b-b6da-e5fa1a576df5"),
+                @("19cbb8fa-5279-450e-9fac-8a3d5fedd0c1","12bbebe6-58d6-4636-95bb-3217ef867c1a"),
+                @("4f971e89-eebd-4455-a8de-9e59040e7347","5ca83367-6e45-459f-a27b-476b1d01c936")
+            )
+            foreach ($p in $pw) {
+                & powercfg.exe /setacvalueindex scheme_current $p[0] $p[1] 0 2>&1 | Out-Null
+                & powercfg.exe /setdcvalueindex scheme_current $p[0] $p[1] 0 2>&1 | Out-Null
+            }
+            & powercfg.exe /setactive scheme_current 2>&1 | Out-Null
+        } catch {}
+        try { Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power" -Name HiberbootEnabled -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue } catch {}
+        try {
+            Get-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object {
+                try { Disable-NetAdapterPowerManagement -Name $_.Name -NoRestart -ErrorAction SilentlyContinue } catch {}
+            }
+        } catch {}
+    }
+
+    function Register-GINTaskXml {
+        param([string]$Name, [string]$TriggersXml, [string]$Exe, [string]$Arguments, [string]$Limit = "PT1H")
+        try {
+            $xml = @"
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <Triggers>$TriggersXml</Triggers>
+  <Principals><Principal id="Author"><UserId>S-1-5-18</UserId><RunLevel>HighestAvailable</RunLevel></Principal></Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <ExecutionTimeLimit>$Limit</ExecutionTimeLimit>
+    <Enabled>true</Enabled>
+  </Settings>
+  <Actions Context="Author"><Exec><Command>$Exe</Command><Arguments>$Arguments</Arguments></Exec></Actions>
+</Task>
+"@
+            $xp = "$env:TEMP\gin_task_$Name.xml"
+            [System.IO.File]::WriteAllText($xp, $xml, [System.Text.Encoding]::Unicode)
+            & schtasks.exe /create /tn "$Name" /xml "$xp" /f 2>&1 | Out-Null
+            try { Remove-Item $xp -Force -ErrorAction SilentlyContinue } catch {}
+        } catch {}
+    }
+
     function Invoke-GINAgentDeepCleanup {
         param([switch]$FullUninstall = $false)
 
@@ -608,7 +664,7 @@ try {
             try {
                 $tempIdFile = "$env:TEMP\rd_id_probe.txt"
                 $p = Start-Process -FilePath $rdBin -ArgumentList "--get-id" -RedirectStandardOutput $tempIdFile -WindowStyle Hidden -PassThru -ErrorAction SilentlyContinue
-                if ($p) { $p.WaitForExit(3000) }
+                if ($p) { [void]$p.WaitForExit(3000) }
                 if (Test-Path $tempIdFile) {
                     $probeId = (Get-Content -Path $tempIdFile -Raw -ErrorAction SilentlyContinue).Trim()
                     if ($probeId -match '(\d{6,12})') { $foundId = $matches[1] }
@@ -633,7 +689,7 @@ try {
                 }
             }
         }
-        return $foundId
+        return [string]$foundId
     }
 
     function Ensure-RustDeskInstalled {
@@ -696,10 +752,12 @@ try {
                 @{
                     Name = "Server 109 (Russia FirstVDS RU)"
                     VersionUrls = @(
+                        "http://212.109.223.109/version.txt",
                         "http://212.109.223.109/agent/version.txt",
                         "https://rd.gincz.com/agent/version.txt"
                     )
                     DownloadUrls = @(
+                        "http://212.109.223.109/GIN-Agent_Windows.cmd",
                         "http://212.109.223.109/agent/GIN-Agent_Windows.cmd",
                         "https://rd.gincz.com/agent/GIN-Agent_Windows.cmd"
                     )
@@ -709,20 +767,19 @@ try {
             $remoteVer = ""
             $winnerTier = $null
 
-            # Fast version probe: max 5 seconds per URL in strict priority order (GitHub -> 222 -> 109)
+            # v051: probe ALL sources and take the HIGHEST version (a stale mirror can no longer block updates)
             foreach ($src in $updateSources) {
                 foreach ($vu in $src.VersionUrls) {
                     try {
-                        $rawV = (Invoke-RestMethod -Uri $vu -TimeoutSec 5 -ErrorAction Stop).Trim()
+                        $rawV = (Invoke-RestMethod -Uri $vu -TimeoutSec 6 -ErrorAction Stop).ToString().Trim()
                         if ($rawV -match '^v\d{3}$') {
-                            $remoteVer = $rawV
-                            $winnerTier = $src
+                            if ((-not $remoteVer) -or ($rawV -gt $remoteVer)) { $remoteVer = $rawV; $winnerTier = $src }
                             break
                         }
                     } catch {}
                 }
-                if ($remoteVer) { break }
             }
+            $global:GINProbeOk = [bool]$remoteVer
 
             Write-GINLog "Auto-update probe: local $currentVer vs remote $remoteVer (Winner: $($winnerTier.Name))" "INFO"
             if ($remoteVer -and ($remoteVer -gt $currentVer)) {
@@ -745,7 +802,7 @@ try {
                         Invoke-WebRequest -Uri $du -OutFile $tempUpdateFile -TimeoutSec 15 -ErrorAction Stop
                         if ((Test-Path $tempUpdateFile) -and ((Get-Item $tempUpdateFile).Length -gt 15000)) {
                             $sample = Get-Content -Path $tempUpdateFile -TotalCount 30 -Raw
-                            if ($sample -like "*GIN-Agent*") {
+                            if (($sample -like "*GIN-Agent*") -and (Select-String -Path $tempUpdateFile -Pattern ("GIN-Agent " + $remoteVer) -SimpleMatch -Quiet)) {
                                 Write-GINLog "Spawning detached installer via WMI outside Job Object: $tempUpdateFile" "INFO"
                                 try {
                                     $procClass = [wmiclass]"Win32_Process"
@@ -775,7 +832,13 @@ try {
             }
         }
         if (-not $reg -or ($reg -ne "RU" -and $reg -ne "EU")) { $reg = "EU" }
-        Check-GINAgentUpdate -currentVer "v047" -activeRegion $reg
+        # v051: retry up to 15 times (1 min apart) while no update server is reachable
+        for ($try = 1; $try -le 15; $try++) {
+            $global:GINProbeOk = $false
+            Check-GINAgentUpdate -currentVer "v051" -activeRegion $reg
+            if ($global:GINProbeOk) { break }
+            Start-Sleep -Seconds 60
+        }
         [System.Environment]::Exit(0)
     }
 
@@ -883,10 +946,10 @@ try {
     if ($mode -ne "SERVICE") {
         $isSilent = ($env:GIN_AGENT_SILENT -eq "1")
 
-        if (-not $isSilent) {
+        if ($false) {
             Write-Host ""
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v043 - REGION / GATEWAY SELECTION               " -ForegroundColor Cyan
+            Write-Host "         GIN-AGENT v051 - REGION / GATEWAY SELECTION               " -ForegroundColor Cyan
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "  [1] Europe (Server_222 / Global)   [Default in 5 sec]" -ForegroundColor Green
             Write-Host "  [2] Russia  (Server 109 FirstVDS)" -ForegroundColor Yellow
@@ -904,7 +967,7 @@ try {
             }
         }
 
-        if (-not $selectedRegion -and -not $isSilent) {
+        if ($false) {
             $selectedRegion = "EU"
             $secondsLeft = 1
             try {
@@ -947,13 +1010,29 @@ try {
             Write-Host ""
 
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v043 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
+            Write-Host "         GIN-AGENT v051 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "[*] Stopping and updating all previous agent versions..." -ForegroundColor Yellow
         }
 
         # 1-4. Deep System Cleanup: Purges legacy services, tasks, processes, autostart shortcuts & registry clutter
-        Invoke-GINAgentDeepCleanup -FullUninstall:$false
+        # v051: keep only logs, then full purge of services, tasks, autostart, folders and files
+        try {
+            if (-not (Test-Path "$installDir\logs")) { New-Item -Path "$installDir\logs" -ItemType Directory -Force | Out-Null }
+            if (Test-Path "$env:ProgramData\GIN-Agent") {
+                New-Item -Path "$installDir\logs\legacy_programdata" -ItemType Directory -Force | Out-Null
+                Get-ChildItem "$env:ProgramData\GIN-Agent" -Filter *.log -File -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName "$installDir\logs\legacy_programdata\$($_.Name)" -Force -ErrorAction SilentlyContinue }
+            }
+        } catch {}
+        Invoke-GINAgentDeepCleanup -FullUninstall
+        try {
+            $selfPath = $env:GIN_AGENT_SCRIPT
+            if (Test-Path $installDir) {
+                Get-ChildItem $installDir -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "logs" -and (-not $selfPath -or $_.FullName -ne $selfPath) } | ForEach-Object {
+                    try { Remove-Item $_.FullName -Recurse -Force -ErrorAction SilentlyContinue } catch {}
+                }
+            }
+        } catch {}
 
         # 5. Create Program Files directory
         if (-not (Test-Path $installDir)) {
@@ -1002,7 +1081,7 @@ try {
             $uninstallKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\GIN-Agent"
             if (-not (Test-Path $uninstallKey)) { New-Item -Path $uninstallKey -Force -ErrorAction SilentlyContinue | Out-Null }
             $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayName" -Value "GIN-Agent Remote Support" -Force -ErrorAction SilentlyContinue
-            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v047" -Force -ErrorAction SilentlyContinue
+            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v051" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "Publisher" -Value "VladiMIR+AI" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "InstallLocation" -Value $installDir -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "UninstallString" -Value "`"$uninstallerCmd`"" -Force -ErrorAction SilentlyContinue
@@ -1037,11 +1116,7 @@ try {
         }
 
         # Prevent laptops from dropping Wi-Fi / sleeping on AC power after user logoff or screen lock
-        try {
-            & powercfg.exe /change standby-timeout-ac 0 2>&1 | Out-Null
-            & powercfg.exe /setacvalueindex scheme_current sub_buttons lidaction 0 2>&1 | Out-Null
-            & powercfg.exe /setactive scheme_current 2>&1 | Out-Null
-        } catch {}
+        Set-GINAlwaysOnPower
 
         $taskName = "GIN-Agent-Service"
         try { schtasks.exe /end /tn "$taskName" 2>&1 | Out-Null } catch {}
@@ -1054,7 +1129,7 @@ try {
             $trigBoot = New-ScheduledTaskTrigger -AtStartup
             $trigLogon = New-ScheduledTaskTrigger -AtLogOn
             $princ = New-ScheduledTaskPrincipal -UserId "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
-            $sett = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -StartWhenAvailable -MultipleInstances IgnoreNew
+            $sett = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit ([System.TimeSpan]::FromDays(3650))
             $null = Register-ScheduledTask -TaskName "$taskName" -TaskPath "\" -Action $act -Trigger @($trigBoot, $trigLogon) -Principal $princ -Settings $sett -Force -ErrorAction Stop
             $regSuccess = $true
         } catch {
@@ -1095,42 +1170,32 @@ try {
 
         # Instant Initial Registration Dispatch to rd.gincz.com and Gateways
         try {
-            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v047&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
+            $pin = Get-HardwarePin
+            $initialRdId = ([string]$initialRdId -replace "[^0-9]","")
+            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v051&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
             Invoke-RestMethod -Uri $regRdUrl -Method Get -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
         } catch {}
 
-        # Watchdog Task: checks every 3 minutes, restarts GIN-Agent-Service if stopped
-        $watchdogName = "GIN-Agent-Watchdog"
-        try { schtasks.exe /end /tn "$watchdogName" 2>&1 | Out-Null } catch {}
-        try { schtasks.exe /delete /tn "$watchdogName" /f 2>&1 | Out-Null } catch {}
+        # v051: Watchdog (every 3 min) and Auto-Update (boot +2 min, every logon +1 min, every 4 h) registered via XML
+        $nowStart = (Get-Date).AddMinutes(1).ToString("yyyy-MM-ddTHH:mm:ss")
+        $wdArgs = '-NoProfile -NonInteractive -WindowStyle Hidden -Command "if ((Get-ScheduledTask -TaskName \'GIN-Agent-Service\').State -ne \'Running\') { Start-ScheduledTask -TaskName \'GIN-Agent-Service\' }"'
+        Register-GINTaskXml -Name "GIN-Agent-Watchdog" -Exe "powershell.exe" -Arguments $wdArgs -Limit "PT1H" -TriggersXml ("<TimeTrigger><Repetition><Interval>PT3M</Interval></Repetition><StartBoundary>$nowStart</StartBoundary><Enabled>true</Enabled></TimeTrigger>")
 
-        try {
-            $wdAct = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -Command `"if ((Get-ScheduledTask -TaskName 'GIN-Agent-Service' -TaskPath '\' -ErrorAction SilentlyContinue).State -ne 'Running') { Start-ScheduledTask -TaskName 'GIN-Agent-Service' -TaskPath '\' -ErrorAction SilentlyContinue }`""
-            $wdTrig = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 3) -RepetitionDuration ([TimeSpan]::MaxValue)
-            $wdPrinc = New-ScheduledTaskPrincipal -UserId "NT AUTHORITY\SYSTEM" -LogonType ServiceAccount -RunLevel Highest
-            $wdSett = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
-            $null = Register-ScheduledTask -TaskName "$watchdogName" -TaskPath "\" -Action $wdAct -Trigger $wdTrig -Principal $wdPrinc -Settings $wdSett -Force -ErrorAction Stop
-        } catch {
-            $wdActionCmd = "powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -Command `"if ((Get-ScheduledTask -TaskName 'GIN-Agent-Service' -ErrorAction SilentlyContinue).State -ne 'Running') { Start-ScheduledTask -TaskName 'GIN-Agent-Service' }`""
-            schtasks.exe /create /tn "$watchdogName" /tr "$wdActionCmd" /sc MINUTE /mo 3 /ru "SYSTEM" /rl HIGHEST /f 2>&1 | Out-Null
-        }
-
-        # Scheduled Auto-Update Task on User Logon (+15 minutes delay)
-        $logonTaskName = "GIN-Agent-Update-Logon"
-        try { schtasks.exe /delete /tn "$logonTaskName" /f 2>&1 | Out-Null } catch {}
-        $logonAction = "cmd.exe /c `"`"$targetCmd`" /checkupdate $selectedRegion`""
-        schtasks.exe /create /tn "$logonTaskName" /tr $logonAction /sc ONLOGON /delay 0015:00 /ru "SYSTEM" /rl HIGHEST /f 2>&1 | Out-Null
+        try { schtasks.exe /delete /tn "GIN-Agent-Update-Logon" /f 2>&1 | Out-Null } catch {}
+        $updArgs = "/c `"`"$targetCmd`" /checkupdate $selectedRegion`""
+        $updTrig = "<BootTrigger><Delay>PT2M</Delay><Enabled>true</Enabled></BootTrigger><LogonTrigger><Delay>PT1M</Delay><Enabled>true</Enabled></LogonTrigger><TimeTrigger><Repetition><Interval>PT4H</Interval></Repetition><StartBoundary>$nowStart</StartBoundary><Enabled>true</Enabled></TimeTrigger>"
+        Register-GINTaskXml -Name "GIN-Agent-Update-Logon" -Exe "cmd.exe" -Arguments $updArgs -Limit "PT2H" -TriggersXml $updTrig
 
         if (-not $isSilent) {
             $regDesc = if ($selectedRegion -eq "RU") { "RUSSIA (Server 109: 212.109.223.109)" } else { "EUROPE (Server_222: 152.53.182.222)" }
             Write-Host ""
             Write-Host "--------------------------------------------------------------------" -ForegroundColor DarkGray
-            Write-Host "  [+] GIN-Agent v047 deployed cleanly in Program Files!" -ForegroundColor Green
+            Write-Host "  [+] GIN-Agent v051 deployed cleanly in Program Files!" -ForegroundColor Green
             Write-Host "  [+] Location: $installDir" -ForegroundColor White
             Write-Host "  [+] Uninstaller: $uninstallerCmd" -ForegroundColor White
             Write-Host "  [+] Active region: $regDesc" -ForegroundColor Cyan
             Write-Host "  [+] Auto-Update: enabled (Dual-channel: RU-109 / GitHub)" -ForegroundColor Green
-            Write-Host "  [+] Tasks: GIN-Agent-Service (Auto-start on OS boot) + GIN-Agent-Watchdog (5-min watchdog)" -ForegroundColor Cyan
+            Write-Host "  [+] Tasks: GIN-Agent-Service + GIN-Agent-Watchdog (3 min) + GIN-Agent-Update-Logon (boot/logon/4h)" -ForegroundColor Cyan
             Write-Host "--------------------------------------------------------------------" -ForegroundColor DarkGray
             Write-Host ""
             Write-Host "====================================================================" -ForegroundColor Green
@@ -1187,14 +1252,16 @@ try {
     
     # Initialize 90-Day Rolling Log
     Prune-GINLogs
-    Write-GINLog "GIN-Agent v047 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
+    Write-GINLog "GIN-Agent v051 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
     Write-GINLog "Active Gateway: $activeGatewayName ($serverUrl)" "INFO"
 
     # Hardware GIN-PIN calculation (Deterministic WMI)
     $pin = Get-HardwarePin
+    Set-GINAlwaysOnPower
+    try { Add-Type -Namespace GIN -Name Pwr -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);' -ErrorAction SilentlyContinue } catch {}
 
     $headers["X-Pin"] = $pin
-    $headers["X-Version"] = "v047"
+    $headers["X-Version"] = "v051"
 
     
     # Ensure RustDesk is permanently installed and running (Official server, zero session drops)
@@ -1246,7 +1313,7 @@ try {
             rdp_ready       = $true
             region          = $region
             gateway         = $activeGatewayName
-            version         = "v047"
+            version         = "v051"
             first_connect   = $isFirstRegistration
         } | ConvertTo-Json
         Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $regPayload -TimeoutSec 6 -ErrorAction SilentlyContinue | Out-Null
@@ -1275,7 +1342,7 @@ try {
             $targetGw = if ($global:hbActiveGatewayName) { $global:hbActiveGatewayName } else { $activeGatewayName }
             $targetReg = if ($global:hbRegion) { $global:hbRegion } else { $region }
             if ($targetPin) {
-                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$targetPin&v=v047&rd_id=$targetRd&gw=$([System.Uri]::EscapeDataString($targetGw))&region=$targetReg"
+                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$targetPin&v=v051&rd_id=$targetRd&gw=$([System.Uri]::EscapeDataString($targetGw))&region=$targetReg"
                 Invoke-RestMethod -Uri $rdPingUrl -Method Get -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             }
         } catch {}
@@ -1285,7 +1352,7 @@ try {
             $targetPin = if ($global:hbPin) { $global:hbPin } else { $pin }
             $targetReg = if ($global:hbRegion) { $global:hbRegion } else { $region }
             if ($targetServer -and $targetPin) {
-                $reRegPayload = @{ pin = $targetPin; host = $env:COMPUTERNAME; region = $targetReg; version = "v047" } | ConvertTo-Json
+                $reRegPayload = @{ pin = $targetPin; host = $env:COMPUTERNAME; region = $targetReg; version = "v051" } | ConvertTo-Json
                 Invoke-RestMethod -Uri "$targetServer/register" -Method Post -Headers $targetHdr -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             }
         } catch {}
@@ -1344,7 +1411,7 @@ try {
                             }
                         } catch {}
                     }
-                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v047" } | ConvertTo-Json
+                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v051" } | ConvertTo-Json
                     Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
                 } catch {}
                 Start-Sleep -Seconds 10
@@ -1353,6 +1420,7 @@ try {
             }
         }
 
+        try { [void][GIN.Pwr]::SetThreadExecutionState([uint32]2147483649) } catch {}
         # Direct KeepAlive to rd.gincz.com every ~25 seconds (Guaranteed delivery)
         $loopCount++
         if ($loopCount -ge 5) {
@@ -1361,11 +1429,11 @@ try {
             }
             $loopCount = 0
             try {
-                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v047&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
+                $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v051&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
                 Invoke-RestMethod -Uri $rdPingUrl -Method Get -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             } catch {}
             try {
-                $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v047" } | ConvertTo-Json
+                $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; region = $region; version = "v051" } | ConvertTo-Json
                 Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 -ErrorAction SilentlyContinue | Out-Null
             } catch {}
         }
@@ -1377,7 +1445,7 @@ try {
         }
         if ($updateCheckCounter -eq 4 -or $updateCheckCounter -ge 4320) {
             if ($updateCheckCounter -ge 4320) { $updateCheckCounter = 5 }
-            Check-GINAgentUpdate -currentVer "v047" -activeRegion $region
+            Check-GINAgentUpdate -currentVer "v051" -activeRegion $region
         }
 
         Start-Sleep -Seconds 5
@@ -1386,7 +1454,7 @@ try {
 } catch {
     Write-Host ""
     Write-Host "====================================================================" -ForegroundColor Red
-    Write-Host "  [!] CRITICAL ERROR GIN-AGENT v043:" -ForegroundColor Red
+    Write-Host "  [!] CRITICAL ERROR GIN-AGENT v051:" -ForegroundColor Red
     Write-Host "  Message: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host "  Line:    $($_.InvocationInfo.ScriptLineNumber)" -ForegroundColor Red
     Write-Host "====================================================================" -ForegroundColor Red
