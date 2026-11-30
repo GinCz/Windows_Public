@@ -1,4 +1,4 @@
-# 🖼️ GIN-Wallpaper-Calend `v031` (Universal 32/64-bit)
+# 🖼️ GIN-Wallpaper-Calend `v028` (Universal 32/64-bit)
 
 <div align="center">
 
@@ -15,11 +15,25 @@
 
 <br/>
 
-[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--Wallpaper--Calend%20v031%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/GIN-Wallpaper/GIN-Wallpaper-Calend_v031_Setup.exe)
+[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--Wallpaper--Calend%20v028%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe)
 [![Official Wallhaven Website](https://img.shields.io/badge/🌐%20Wallpaper%20Source-Wallhaven.cc%20Official-1abc9c?style=for-the-badge&logo=google-chrome&logoColor=white)](https://wallhaven.cc/)
-[![GitHub Project](https://img.shields.io/badge/💻%20GitHub-Windows_scripts%2FGIN--Wallpaper-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/tree/main/GIN-Wallpaper)
+[![GitHub Project](https://img.shields.io/badge/💻%20GitHub-Windows_scripts%2FGIN--Wallpaper-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Wallpaper)
+
+---
+
+`#GINWallpaper` `#WallpaperEngine` `#DesktopCustomization` `#WallhavenAPI` `#GoLang` `#Win32API` `#Windows11` `#Windows10` `#LiveCalendar` `#UltraLowRAM` `#OpenSource` `#SysAdmin` `#VladiMIR_AI` `#GinCz`
 
 </div>
+
+---
+
+## ⚡ 1-Click PowerShell Launch & Download
+
+Copy and paste into Windows PowerShell to download and run immediately:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"
+```
 
 ---
 
@@ -56,28 +70,26 @@ Unlike bulky Electron- or Chromium-based wallpaper apps that consume 150–350 M
 
 ---
 
-## ✨ Key Features in `v031`
+## ✨ Key Features
 
 | Feature | Description |
 |---|---|
-| 🛡️ **Dual-Level Kernel Single Instance Guard** | Sys-level mutex (`Local\GIN_WALLPAPER_CALEND_SINGLE_INSTANCE_MUTEX`) and window class detection (`FindWindowW`) strictly guarantee only ONE running process. Launching a second time brings existing Settings window to the front. |
-| 🎯 **Single User Desktop Shortcut** | Detects active user desktop path (e.g. `D:\DOCS\desktop`) and creates strictly ONE shortcut, automatically cleaning up public desktop duplicates. |
-| 🧹 **Robust Clean Uninstaller** | Complete silent uninstallation: terminates running processes, wipes files, removes autostart and registry entries. |
-| ⚡ **Universal 32/64-bit Architecture** | Fully compatible with both **Windows 10/11 32-bit (x86)** and **64-bit (x64)** editions. Resolves 32-bit WinAPI compatibility via dynamic `SetWindowLongW` fallback and proper 32-bit signed offsets. |
-| 📦 **65% Smaller Installer Package** | Installer package size reduced from 13.7 MB down to **4.9 MB** via transparent, zero-dependency in-memory gzip decompression. |
-| 🛡️ **Ultra-Compact Native C Uninstaller** | High-performance C uninstaller with embedded high-resolution PE icon and version metadata. |
-| 📂 **Smart Custom Pictures Auto-Detection** | Intelligently detects custom and relocated user Pictures folders (e.g. **`D:\docs\Pictures`**, `D:\DOCS\Pictures`), queries Windows Registry `User Shell Folders` (`My Pictures` and `Personal`), and Shell `SHGetFolderPathW` APIs. Auto-creates `Pictures` inside `D:\docs` if present. |
-| 🔗 **Clickable Status Link with File Highlight** | The download confirmation status `✓ Saved to Pictures: <file>` is an interactive link with an `IDC_HAND` hover cursor. Clicking it immediately opens Windows File Explorer and selects the saved image (`explorer.exe /select,<path>`). |
-| 📥 **Direct 4K Wallpaper Download** | Added a compact **`📥 Download`** button in Settings. Saves the pristine 4K UHD wallpaper (clean, without calendar HUD) into your Pictures folder sequentially numbered as `<category>_001.jpg`, `<category>_002.jpg`, etc. |
-| 🚫 **Anti-Duplication History Cache** | Remembers a sliding window of the last 100 downloaded wallpaper IDs and queries Wallhaven with dynamic 6-character random seeds, completely eliminating repeats. |
+| 🛡️ **Dual-Level Kernel Single Instance Guard** | Kernel-level mutex (`Local\GIN_WALLPAPER_CALEND_SINGLE_INSTANCE_MUTEX`) and window class detection (`FindWindowW`) strictly guarantee only ONE running process. Launching a second time brings existing Settings window to the front. |
+| 🎯 **Single User Desktop Shortcut** | Detects active user desktop path and creates strictly ONE shortcut, automatically cleaning up any public desktop duplicates. |
+| 🧹 **Robust Clean Uninstaller** | Complete silent uninstallation: terminates running processes, wipes files, removes autostart and registry entries cleanly. |
+| ⚡ **Universal 32/64-bit Architecture** | Fully compatible with both 32-bit and 64-bit editions of Windows 10, 11, and Windows Server. |
+| 📂 **Smart Custom Pictures Auto-Detection** | Intelligently detects custom and relocated user Pictures folders, queries Windows Registry `User Shell Folders` (`My Pictures` and `Personal`), and Shell `SHGetFolderPathW` APIs. |
+| 🔗 **Interactive Clickable Status Link** | When saving wallpapers, the status bar turns into a clickable hyperlink with a pointing hand cursor (`IDC_HAND`). Clicking it instantly opens Windows Explorer and highlights the newly saved image file via `explorer.exe /select,"<file>"`. |
+| 📥 **Clean Download Button** | Dedicated **Download** button in the Settings window downloads the pristine, original 4K UHD wallpaper **without the calendar HUD** directly into your Pictures directory. |
+| 🔄 **100-Wallpaper Anti-Duplication Cache** | Maintains a sliding window history of the last 100 wallpaper IDs, completely eliminating repeats. |
 | 🚙 **Trucks & Jeeps Precision** | Tuned category specifically for commercial trucks, pickups, Wranglers, 4x4 Jeeps, and big rigs with 100% vehicle accuracy. |
-| 👗 **Girls: Models & Fashion** | Locked to Wallhaven `categories=001` (People category) with 115,000+ real portraits and fashion photography. Zero random tree fallbacks. |
-| 🔤 **16 Typography Choices (No Clipping)** | 16 distinct font styles displayed in a balanced 2-column layout. Column 2 widened to 420px so long date samples like *Century Gothic Bold* never get truncated. |
+| 👗 **Girls: Models & Fashion** | Locked to Wallhaven `categories=001` (People category) with 115,000+ real portraits and fashion photography. Zero random fallbacks. |
+| 🔤 **16 Typography Choices (No Clipping)** | 16 distinct font styles displayed in a balanced 2-column layout without truncation. |
 | 🌐 **Trilingual Interface** | Instant switching between **English (`EN` default)**, **Russian (`RU`)**, and **Czech (`CS`)**. |
 | ⏱️ **Configurable Intervals** | Automatic background wallpaper cycling: **1 hour**, **3 hours**, **6 hours**, or **Once a day**. |
 | 💧 **Gentle Organic Audio Feedback** | Velvet acoustic double bloop (220–360 Hz) on wallpaper changes and saves; optional one-click mute button. |
 | 📉 **Ultra-Low Memory Footprint** | Native WinAPI memory trimming (`SetProcessWorkingSetSize` + `debug.FreeOSMemory`) drops idle RAM consumption to **~1.5–2 MB**. |
-| 🪟 **Minimal & Silent Installer** | Ultra-clean prompt: `GIN-Wallpaper-Calend - Install?` [OK] [Cancel]. Uninstaller is 100% silent with 0 popups. |
+| 🪟 **Minimal & Silent Installer** | Ultra-clean prompt with zero bloat. Uninstaller is 100% silent with 0 popups. |
 
 ---
 
@@ -104,7 +116,7 @@ Unlike bulky Electron- or Chromium-based wallpaper apps that consume 150–350 M
 
 Live preview available directly in the Settings window:
 
-```
+```text
 Left Column (Fonts 1–8):              Right Column (Fonts 9–16):
 1. Segoe UI Bold                      9. Consolas Bold
 2. Bahnschrift                        10. Trebuchet MS Bold
@@ -122,7 +134,7 @@ Left Column (Fonts 1–8):              Right Column (Fonts 9–16):
 
 ### Option 1: Standalone Installer (Recommended)
 
-1. Download [`GIN-Wallpaper-Calend_v031_Setup.exe`](https://github.com/GinCz/Windows_scripts/raw/main/GIN-Wallpaper/GIN-Wallpaper-Calend_v031_Setup.exe).
+1. Download [`GIN-Wallpaper-Calend_v028_Setup.exe`](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe).
 2. Run the executable.
 3. Confirm the clean prompt: `GIN-Wallpaper-Calend - Install?` -> click **OK**.
 4. The application starts immediately, adds an icon to the system tray, registers Windows autostart, and places a desktop shortcut.
@@ -134,10 +146,10 @@ Requirements: Go 1.22+ and MinGW-w64 (`x86_64-w64-mingw32-windres`).
 ```bash
 # Clone the repository
 git clone https://github.com/GinCz/Windows_scripts.git
-cd Windows_scripts/GIN-Wallpaper/src
+cd Windows_scripts/Windows/GIN-Wallpaper/src
 
-# Build all binaries (Uninstall.exe, Runner, and Standalone Setup)
-./build_release.sh
+# Build the native Windows executable
+GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui" -o GIN-Wallpaper-Calend.exe .
 ```
 
 ---
@@ -149,13 +161,24 @@ cd Windows_scripts/GIN-Wallpaper/src
   - 🔄 **Change Wallpaper** — Immediate wallpaper cycle.
   - ⚙️ **Settings** — Opens the Settings window.
   - 📁 **Open Program Folder** — Reveals installation directory.
-  - ℹ️ **v027 (Check for Updates)** — Checks GitHub for new releases.
+  - ℹ️ **Check for Updates** — Checks GitHub for new releases.
   - ❌ **Exit** — Closes the applet cleanly.
 
 ---
 
-## 📄 License & Credits
+## 👤 Author & Architecture
 
-- **Author:** [Vladimir Bulantsev (GinCz) ↗](https://github.com/GinCz)
-- **Wallpaper API:** [Wallhaven.cc ↗](https://wallhaven.cc/)
-- **License:** MIT License. Free for personal and commercial use.
+* **Author & Lead Architect:** **Vladimir Bulantsev** ([@GinCz](https://github.com/GinCz)) & **VladiMIR+AI**
+* **Wallpaper API Source:** [Wallhaven.cc ↗](https://wallhaven.cc/)
+* **GitHub Profile:** [https://github.com/GinCz ↗](https://github.com/GinCz)
+* **LinkedIn:** [https://www.linkedin.com/in/gincz/ ↗](https://www.linkedin.com/in/gincz/)
+* **Repository:** [https://github.com/GinCz/Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)
+* **License:** MIT License. Free for personal and commercial use.
+
+---
+
+<div align="center">
+
+`#GINWallpaper` `#WallpaperEngine` `#DesktopCustomization` `#WallhavenAPI` `#GoLang` `#Win32API` `#Windows11` `#Windows10` `#LiveCalendar` `#UltraLowRAM` `#OpenSource` `#SysAdmin` `#VladiMIR_AI` `#GinCz`
+
+</div>
