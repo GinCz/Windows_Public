@@ -46,6 +46,20 @@ The application intercepts the global **`[ F4 ]`** hardware hotkey at the Win32 
 
 ---
 
+## 🛠️ Technology Stack & Open Source Architecture
+
+| Component | Technology | Technical Architecture & Implementation |
+| :--- | :--- | :--- |
+| **Core Language** | **Go (GoLang 1.22+)** | Native compilation via Go toolchain producing a standalone 64-bit Windows PE binary (`GIN-Voice.exe`). |
+| **GUI Framework** | **Native Win32 API & GDI** | Pure Win32 windowing with double-buffered floating HUD window, thread-pinned via `runtime.LockOSThread()`. Zero Electron. |
+| **Hardware Interception** | **Low-Level Win32 Hooks** | Global keyboard hook (`RegisterHotKey`) capturing `[ F4 ]` keypresses with zero OS latency. |
+| **Audio Capture** | **Windows Multimedia API** | Direct PCM audio streaming (`winmm.dll` / `waveInOpen`) at 16 kHz in-memory with zero disk I/O. |
+| **AI Transcription** | **Groq Whisper Large v3 + Qwen 27B** | Sub-second speech recognition (~0.2s) coupled with LPU LLM post-processing for real-time multilingual code-switching (EN/CS/RU). |
+| **Keystroke Synthesis** | **Win32 `SendInput` API** | Programmatic instant typing of normalized text directly into active terminal, browser, or code editor cursors. |
+| **Open Source** | **MIT License** | 100% Free & Open Source for developers, translators, and sysadmins. |
+
+---
+
 ## 🌟 Key Features
 
 1. **⚡ Sub-Second Dictation (0.15–0.30s Response Time):**

@@ -54,6 +54,19 @@ Unlike bulky Electron- or Chromium-based wallpaper apps that consume 150–350 M
 
 ---
 
+## 🛠️ Technology Stack & Open Source Architecture
+
+| Component | Technology | Technical Architecture & Implementation |
+| :--- | :--- | :--- |
+| **Core Language** | **Go (GoLang 1.22+)** | Native compilation via Go toolchain producing a standalone single executable (`GIN-Wallpaper-Calend_v028_Setup.exe`). |
+| **Graphics & HUD Engine** | **Native WinAPI & GDI+** | Pixel-perfect hardware scaling and image compositing overlaying dynamic anti-aliased live calendar HUD onto 4K UHD desktop wallpapers. |
+| **Wallpaper API** | **Wallhaven.cc REST API v1** | Real-time querying of high-resolution 4K/5K/8K photography (`purity=100` Safe-For-Work) with 14 curated themes and 100-item anti-duplication cache. |
+| **Shell Integration** | **Windows Shell & Registry** | Native Win32 System Tray NotifyIcon, dynamic hover menus, user Shell folder auto-discovery, and zero-flicker background transitions. |
+| **Memory Optimization** | **Kernel Working Set Trimming** | Direct memory reclamation (`SetProcessWorkingSetSize` + `debug.FreeOSMemory`) achieving ultra-low idle footprint of **~1.5–2.0 MB RAM**. |
+| **Open Source** | **MIT License** | 100% Free & Open Source for personal and commercial desktop environments. |
+
+---
+
 ## 🌐 Wallpaper Sources, API & Image Pipeline
 
 ### Where do the wallpapers come from?

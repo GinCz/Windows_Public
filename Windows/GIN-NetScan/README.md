@@ -3,7 +3,7 @@
 <div align="center">
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts)
-[![Language](https://img.shields.io/badge/Language-Go%201.22%2B%20Native%20WinAPI-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
+[![Language](https://img.shields.io/badge/Language-Go%20%2F%20GoLang%201.22%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
 [![UI Architecture](https://img.shields.io/badge/UI-Native%20Win32%20GDI-success?style=for-the-badge)](https://github.com/GinCz/Windows_scripts)
 [![Release](https://img.shields.io/badge/Release-v035%20(Latest)-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe)
 [![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-~2.5--3.5%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_scripts)
@@ -12,7 +12,7 @@
 <br/>
 
 ### ⚡ Enterprise Multi-Subnet LAN Scanner, Latency Profiler & 36-Port Security Auditor
-**100% Standalone • Pure Go Native Win32 GDI • Hardware ARP Cache Probing • Zero External Dependencies • Sub-Second Discovery**
+**100% Open Source • Built with Go (GoLang 1.22+) • Native Win32 GDI • Hardware ARP Cache Probing • Zero External Dependencies**
 
 <br/>
 
@@ -22,7 +22,7 @@
 
 ---
 
-`#GINNetScan` `#NetworkScanner` `#LANDiscovery` `#PortScanner` `#Win32API` `#GoLang` `#Windows11` `#Windows10` `#SysAdmin` `#DevOps` `#NetworkDiagnostics` `#SubnetScanner` `#CyberSecurity` `#ZeroDependencies` `#OpenSource` `#VladiMIR_AI` `#GinCz`
+`#GINNetScan` `#NetworkScanner` `#LANDiscovery` `#PortScanner` `#Win32API` `#GoLang` `#Go` `#Windows11` `#Windows10` `#SysAdmin` `#DevOps` `#NetworkDiagnostics` `#SubnetScanner` `#CyberSecurity` `#ZeroDependencies` `#OpenSource` `#VladiMIR_AI` `#GinCz`
 
 </div>
 
@@ -38,11 +38,26 @@ Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Window
 
 ---
 
-## 💡 Overview & Architecture
+## 💡 Overview & Engineering Philosophy
 
-**GIN-NetScan** is an ultra-fast, standalone hardware network discovery and diagnostic desktop engine engineered in native **Go (1.22+)** using direct **Win32 API** and **GDI** drawing. It operates completely independently without requiring .NET Framework, Java, Python, packet-filter drivers (no WinPcap or Npcap required), or third-party background services.
+**GIN-NetScan** is an ultra-fast, standalone hardware network discovery and diagnostic desktop engine engineered from scratch in **Go (GoLang 1.22+)** with direct **Windows Win32 API and GDI** rendering. 
 
-By combining low-level Windows Socket APIs, asynchronous hardware ARP cache queries (`SendARP`), and concurrent multi-threaded ICMP ping routines, GIN-NetScan scans entire `/24` (254 hosts) and `/16` (65,534 hosts) subnets in sub-second cycles with an idle memory footprint of only **~2.5 to 3.5 MB RAM**.
+Developed as a lightweight, zero-bloat open-source alternative to bulky commercial scanners, GIN-NetScan requires **zero external runtimes** — no .NET Framework, no Java, no Python, and no intrusive kernel packet-filtering drivers (such as WinPcap or Npcap).
+
+By combining concurrent goroutines with native Windows Socket APIs, asynchronous kernel ARP cache probes (`SendARP`), and multi-threaded ICMP ping routines, GIN-NetScan scans entire `/24` (254 hosts) and `/16` (65,534 hosts) subnets in sub-second cycles while consuming only **~2.5 to 3.5 MB of idle RAM**.
+
+---
+
+## 🛠️ Technology Stack & Open Source Architecture
+
+| Component | Technology | Technical Architecture & Implementation |
+| :--- | :--- | :--- |
+| **Core Language** | **Go (GoLang 1.22+)** | Native compilation via Go toolchain producing a single standalone 64-bit Windows PE binary (`-ldflags="-s -w -H=windowsgui"`). |
+| **GUI Framework** | **Native Win32 API & GDI** | Pure Win32 windowing (`CreateWindowExW`, message loops) with custom double-buffered GDI drawing. Zero Electron, zero webviews, zero bloated UI frameworks. |
+| **Network Probing** | **Winsock2 & IP Helper API** | Low-level hardware ARP inspection (`iphlpapi.dll` / `SendARP`) bypassing firewall ICMP drops; concurrent non-blocking ICMP ping sweeps. |
+| **Port Inspection** | **Asynchronous TCP Sockets** | High-concurrency goroutine worker pool executing non-blocking TCP 3-way handshakes with sub-millisecond connection timeouts. |
+| **Memory Efficiency** | **Direct Memory Management** | Aggressive working set optimization yielding an ultra-low idle memory footprint of **~2.5–3.5 MB RAM**. |
+| **Open Source** | **MIT License** | 100% Free & Open Source for personal, academic, and enterprise infrastructure management. |
 
 ---
 
@@ -138,6 +153,6 @@ Developed with zero third-party telemetry, zero advertisement frameworks, and ze
 
 <div align="center">
 
-`#GINNetScan` `#NetworkScanner` `#LANDiscovery` `#PortScanner` `#Win32API` `#GoLang` `#Windows11` `#Windows10` `#SysAdmin` `#DevOps` `#NetworkDiagnostics` `#SubnetScanner` `#CyberSecurity` `#ZeroDependencies` `#OpenSource` `#VladiMIR_AI` `#GinCz`
+`#GINNetScan` `#NetworkScanner` `#LANDiscovery` `#PortScanner` `#Win32API` `#GoLang` `#Go` `#Windows11` `#Windows10` `#SysAdmin` `#DevOps` `#NetworkDiagnostics` `#SubnetScanner` `#CyberSecurity` `#ZeroDependencies` `#OpenSource` `#VladiMIR_AI` `#GinCz`
 
 </div>

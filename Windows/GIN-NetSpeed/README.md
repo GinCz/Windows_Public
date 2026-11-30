@@ -49,6 +49,19 @@ Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Window
 
 ---
 
+## 🛠️ Technology Stack & Open Source Architecture
+
+| Component | Technology | Technical Architecture & Implementation |
+| :--- | :--- | :--- |
+| **Core Language** | **Go (GoLang 1.22+)** | Native compilation via Go toolchain producing a single standalone 64-bit Windows portable binary (`GIN-NetSpeed_v003.exe`). |
+| **GUI Engine** | **Native Win32 API & GDI** | Pure Win32 windowing with double-buffered GDI graphics rendering real-time rolling waveform graphs with zero flicker. Zero Electron bloat. |
+| **Network Telemetry** | **Windows IP Helper APIs** | Low-level kernel API queries (`GetExtendedTcpTable`, `GetExtendedUdpTable`, `GetPerTcpConnectionEStats`, `GetIfTable2`) capturing per-process network throughput without kernel drivers. |
+| **Multi-Cloud Benchmark** | **Concurrent Go HTTP Client** | Multi-threaded HTTP/2 and TLS 1.3 engine measuring real TCP handshake, latency, small file (100 KB) and large file (10 MB) throughput across global CDNs. |
+| **Process Lifecycle** | **Clean Exit (`ExitProcess`)** | 100% portable with zero lingering background services, daemons, or scheduled tasks upon exit (~3.8 MB RAM idle). |
+| **Open Source** | **MIT License** | 100% Free & Open Source for personal, academic, and commercial productivity. |
+
+---
+
 ## 🌟 Key Features
 
 ### 📈 1. Interactive 15-Minute Multi-Application Rolling Graph
