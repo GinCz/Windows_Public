@@ -1,0 +1,11 @@
+﻿*.log
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
+public/
+data/
+uploads/
+server.js
+db.js
+upd.js
