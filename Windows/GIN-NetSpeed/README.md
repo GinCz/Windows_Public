@@ -36,7 +36,9 @@
 
 <div align="center">
 
-### 🌐 [⬇️ Click Here to Download GIN-NetSpeed_v003.exe](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe)
+[![⬇️ Download GIN-NetSpeed v003](https://img.shields.io/badge/⬇️%20Download-GIN--NetSpeed__v003.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe)
+
+### 🌐 [⬇️ Click Here to Download GIN-NetSpeed_v003.exe](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe)
 *Single standalone 64-bit portable executable (4.8 MB) • Zero installation required • Zero background services on exit*
 
 </div>
@@ -44,7 +46,7 @@
 ### ⚡ 1-Click PowerShell Launch
 Copy and paste into Windows PowerShell to download and launch immediately:
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe" -OutFile "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"; Start-Process "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe" -OutFile "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"; Start-Process "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"
 ```
 
 ---
@@ -139,7 +141,7 @@ Click the **`☁ Cloud Speed Test`** button on the top toolbar to open the dedic
 
 * **Author:** **Vladimir Bulantsev** ([GinCz ↗](https://github.com/GinCz/)) & **VladiMIR+AI**
 * **GitHub Profile:** [https://github.com/GinCz/ ↗](https://github.com/GinCz/)
-* **Repository:** [https://github.com/GinCz/Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)
+* **Repository:** [https://github.com/GinCz/Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 * **License:** MIT License — 100% Free & Open Source.
 
 ---

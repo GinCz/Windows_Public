@@ -1,7 +1,7 @@
 # 📜 GIN-NetScan: Changelog & Architecture Evolution
 
 > **Project:** GIN-NetScan by VladiMIR+AI  
-> **Repository:** [Windows_scripts / GIN-NetScan ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-NetScan)  
+> **Repository:** [Windows_scripts / GIN-NetScan ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-NetScan)  
 > **Author:** Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz))  
 > **Purpose:** Comprehensive chronological release history, network optimizations, and Win32 engine evolutions.
 

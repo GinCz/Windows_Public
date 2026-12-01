@@ -30,24 +30,24 @@ Direct download links for the latest standalone Windows binaries (.exe) and one-
 ### 🪟 Standalone Executables & Flagship Products (.exe / .cmd)
 | Application | Version | Direct Download | Platform | Key Architecture |
 | :--- | :---: | :--- | :--- | :--- |
-| 🤖 **[GIN-Agent](projects/GIN-Agent/)** | `v043` | [⬇️ **Download GIN-Agent.cmd**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Agent_Windows.cmd) • [ZIP](https://github.com/GinCz/Windows_scripts/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.zip) | Win 10/11 / Server | Autonomous remote systems management agent, multi-tier self-updater |
-| 🎙️ **[GIN-Voice](Windows/GIN-Voice/)** | `v041` | [⬇️ **Download GIN-Voice.exe**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Voice/GIN-Voice.exe) • [Setup](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Voice/GIN-Voice_Setup.exe) | Win 10/11 x64 | Ultra-fast multilingual voice-to-text, whisper AI code-switching engine |
-| 🔍 **[GIN-NetScan](Windows/GIN-NetScan/)** | `v036` | [⬇️ **Download GIN-NetScan.exe**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-NetScan/GIN-NetScan.exe) | Win 10/11 x64/x86 | High-speed multi-threaded Win32 LAN host discovery & TCP port scanner |
-| 📊 **[GIN-NetSpeed](Windows/GIN-NetSpeed/)** | `v003` | [⬇️ **Download GIN-NetSpeed_v003.exe**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe) | Win 10/11 x64 | 100% Portable per-app bandwidth monitor, 15-min multi-app graph & Cloud Speed Benchmark |
-| 🛡️ **[GIN-VPN](Windows/GIN-VPN/)** | `v094` | [⬇️ **Download GIN-VPN.exe**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-VPN/GIN-VPN.exe) • [Installer](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-VPN/GIN-VPN_Installer.exe) | Win 10/11 x64 | Standalone Xray VLESS-Reality client with dynamic tray sentinel & killswitch |
-| 🎨 **[GIN-Wallpaper](projects/GIN-Wallpaper/)** | `v012` | [⬇️ **Download GIN-Wallpaper.exe**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/projects/GIN-Wallpaper/GIN-Wallpaper-Calend.exe) | Win 10/11 x64 | Dynamic desktop wallpaper switcher with live embedded calendar |
-| ⚡ **[GIN-Win-Optimizer](Windows/GIN-Win-Optimizer/)** | `v045` | [⬇️ **Download GIN-Win-Optimizer.cmd**](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v045.cmd) | Win 10/11 / Server | Enterprise Windows debloater, telemetry disable, and RAM footprint optimizer |
+| 🤖 **[GIN-Agent](projects/GIN-Agent/)** | `v043` | [⬇️ **Download GIN-Agent.cmd**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Agent_Windows.cmd) • [ZIP](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.zip) | Win 10/11 / Server | Autonomous remote systems management agent, multi-tier self-updater |
+| 🎙️ **[GIN-Voice](Windows/GIN-Voice/)** | `v052` | [⬇️ **Download GIN-Voice_Setup_v052.exe**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v052.exe) • [Portable](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice.exe) | Win 10/11 x64 | Ultra-fast multilingual voice-to-text, whisper AI code-switching engine |
+| 🔍 **[GIN-NetScan](Windows/GIN-NetScan/)** | `v036` | [⬇️ **Download GIN-NetScan.exe**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-NetScan/GIN-NetScan.exe) | Win 10/11 x64/x86 | High-speed multi-threaded Win32 LAN host discovery & TCP port scanner |
+| 📊 **[GIN-NetSpeed](Windows/GIN-NetSpeed/)** | `v003` | [⬇️ **Download GIN-NetSpeed_v003.exe**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe) | Win 10/11 x64 | 100% Portable per-app bandwidth monitor, 15-min multi-app graph & Cloud Speed Benchmark |
+| 🛡️ **[GIN-VPN](Windows/GIN-VPN/)** | `v097` | [⬇️ **Download GIN-VPN_v097.exe**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v097.exe) • [Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_Installer.exe) | Win 10/11 x64 | Standalone Xray VLESS-Reality client with dynamic tray sentinel & killswitch |
+| 🎨 **[GIN-Wallpaper](Windows/GIN-Wallpaper/)** | `v028` | [⬇️ **Download GIN-Wallpaper-Calend_v028_Setup.exe**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe) | Win 10/11 x64 | Dynamic desktop wallpaper switcher with live embedded calendar |
+| ⚡ **[GIN-Win-Optimizer](Windows/GIN-Win-Optimizer/)** | `v058` | [⬇️ **Download GIN-Win-Optimizer_v058.cmd**](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd) | Win 10/11 / Server | Enterprise Windows debloater, telemetry disable, and RAM footprint optimizer |
 
 ### ⚡ Essential System & Administration Scripts
 | Script | Category | 1-Click Download / Execution | Description |
 | :--- | :--- | :--- | :--- |
-| 🧹 **`CLEAN.cmd`** | Maintenance | [⬇️ Download CLEAN.cmd](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/system/CLEAN.cmd) | Deep junk cleaner: Temp, Prefetch, SoftwareDistribution, browser caches |
-| 🚀 **`WIN_Optimize.bat`** | Optimization | [⬇️ Download WIN_Optimize.bat](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/system/WIN_Optimize.bat) | DPC latency tuner, background service debloater, timer resolution fix |
-| 🛡️ **`System_Security_Miner_Audit.cmd`** | Security | [⬇️ Download Audit Tool](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/system/System_Security_Miner_Audit.cmd) | Cryptominer detection, malicious scheduled task & autorun deep audit |
-| 🔧 **`Error_80070002_AI.cmd`** | Windows Update | [⬇️ Download Fix Script](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/system/Error_80070002_AI.cmd) | One-click Windows Update repair: resets BITS, wuauserv, and clears CBS store |
-| 📦 **`Install_7zip_Universal.bat`** | Software | [⬇️ Download 7-Zip Installer](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/apps/Install_7zip_Universal.bat) | Universal silent 7-Zip deployer with auto-architecture detection |
-| 💾 **`SMB_Connect.bat`** | Storage | [⬇️ Download SMB_Connect.bat](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/tools/network/SMB_Connect.bat) | Multi-threaded parallel Samba network drive mounter |
-| 🛠️ **`WinUtil`** | Maintenance | `iwr -useb https://raw.githubusercontent.com/GinCz/Windows_scripts/main/projects/WinUtil_VladiMIR/winutil.ps1 | iex` | Standalone modular Windows utility suite |
+| 🧹 **`CLEAN.cmd`** | Maintenance | [⬇️ Download CLEAN.cmd](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/system/CLEAN.cmd) | Deep junk cleaner: Temp, Prefetch, SoftwareDistribution, browser caches |
+| 🚀 **`WIN_Optimize.bat`** | Optimization | [⬇️ Download WIN_Optimize.bat](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/system/WIN_Optimize.bat) | DPC latency tuner, background service debloater, timer resolution fix |
+| 🛡️ **`System_Security_Miner_Audit.cmd`** | Security | [⬇️ Download Audit Tool](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/system/System_Security_Miner_Audit.cmd) | Cryptominer detection, malicious scheduled task & autorun deep audit |
+| 🔧 **`Error_80070002_AI.cmd`** | Windows Update | [⬇️ Download Fix Script](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/system/Error_80070002_AI.cmd) | One-click Windows Update repair: resets BITS, wuauserv, and clears CBS store |
+| 📦 **`Install_7zip_Universal.bat`** | Software | [⬇️ Download 7-Zip Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/apps/Install_7zip_Universal.bat) | Universal silent 7-Zip deployer with auto-architecture detection |
+| 💾 **`SMB_Connect.bat`** | Storage | [⬇️ Download SMB_Connect.bat](https://raw.githubusercontent.com/GinCz/Windows_Public/main/tools/network/SMB_Connect.bat) | Multi-threaded parallel Samba network drive mounter |
+| 🛠️ **`WinUtil`** | Maintenance | [⬇️ Download start.ps1](https://raw.githubusercontent.com/GinCz/Windows_Public/main/projects/WinUtil_VladiMIR/scripts/start.ps1) | Standalone modular Windows utility suite |
 
 ---
 
@@ -89,8 +89,8 @@ All native Windows applications are developed with zero external runtime depende
 
 | Application / Package | Binary (.exe) / Launcher | Description & Key Architecture | Release & Status |
 | :--- | :--- | :--- | :---: |
-| 🖥️ **[GIN-Desktop](projects/GIN-Desktop/)** | [**`GIN-Desktop_v051_Setup.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/projects/GIN-Desktop/GIN-Desktop_v051_Setup.exe) | Unified lightweight desktop companion: Hot-Corner Top Dock Bar, 4K Wallpaper Engine, Calendar HUD, Live Hardware Monitor (CPU/RAM/GPU), Real-Time Weather HUD (Open-Meteo/wttr.in) & 00:03 midnight refresh. | 🟢 **`v051`** |
-| 🎙️ **[GIN-Voice](Windows/GIN-Voice/README.md)** | [**`GIN-Voice.exe` (v041)**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Voice/GIN-Voice.exe) | Ultra-fast native Win32 voice typing with Groq Whisper Large v3 + Qwen 27B AI Code-Switching post-processor. 0.15s latency, multilingual transliteration auto-repair (Czech/English/Russian), live customizable HUD typography, 0% CPU. | 🟢 **`v041`** |
+| 🖥️ **[GIN-Desktop](projects/GIN-Desktop/)** | [**`GIN-Desktop_v062_Setup.exe`**](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Desktop/GIN-Desktop_v062_Setup.exe) | Unified lightweight desktop companion: Hot-Corner Top Dock Bar, 4K Wallpaper Engine, Calendar HUD, Live Hardware Monitor (CPU/RAM/GPU), Real-Time Weather HUD (Open-Meteo/wttr.in) & 00:03 midnight refresh. | 🟢 **`v062`** |
+| 🎙️ **[GIN-Voice](Windows/GIN-Voice/README.md)** | [**`GIN-Voice_Setup_v052.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Voice/GIN-Voice_Setup_v052.exe) | Ultra-fast native Win32 voice typing with Groq Whisper Large v3 + Qwen 27B AI Code-Switching post-processor. 0.15s latency, multilingual transliteration auto-repair (Czech/English/Russian), live customizable HUD typography, 0% CPU. | 🟢 **`v052`** |
 | 🌐 **[GIN-NetScan](Windows/GIN-NetScan/README.md)** | `GIN-NetScan.exe` | Standalone native Win32 GUI network discovery & port scanner. Hardware `SendARP`, mDNS Bonjour, deep Apple model decoding, colorful owner-drawn buttons (`BS_OWNERDRAW`), native PE icon resource. | 🟢 **`v036`** |
 | 🛡️ **[GIN-VPN](Windows/GIN-VPN/README.md)** | `GIN-VPN.exe` | High-speed native Xray VLESS-Reality client with 3D Glassmorphism UI, real-time telemetry, auto-update & official Windows uninstaller. | 🟢 **`v094`** |
 | ☁️ **[MEGA Drive](Windows/MEGA/README.md)** | `MEGA_Drive_Universal.cmd` | Standalone universal cloud drive mount engine (`M:`) with 2FA support and auto-reconnect. | 🟢 **Stable** |
@@ -305,7 +305,7 @@ See the full server-side setup in 👉 [GinCz/Linux_Server_Public](https://githu
 
 * 🌐 GitHub: [github.com/GinCz](https://github.com/GinCz)
 * 🐧 Linux Server Repositories: [GinCz/Linux_Server_Public](https://github.com/GinCz/Linux_Server_Public)
-* 💼 Windows Automation: [GinCz/Windows_scripts](https://github.com/GinCz/Windows_scripts)
+* 💼 Windows Automation: [GinCz/Windows_Public](https://github.com/GinCz/Windows_Public)
 
 ---
 

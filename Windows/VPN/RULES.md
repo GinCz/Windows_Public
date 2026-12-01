@@ -1,9 +1,9 @@
-# ⚡ ЖЕЛЕЗНЫЙ ЗАКОН ДОСТАВКИ: ТОЛЬКО НА РАБОЧИЙ СТОЛ ВЛАДИМИРА (D:\MEGA\DOCS\desktop)
+# ⚡ IRONCLAD DELIVERY RULE: ONLY TO VLADIMIR'S DESKTOP (D:\MEGA\DOCS\desktop)
 
-> **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ СТОРОННИХ ПАПОК И СЕРВЕРА DE-222:**
-> Все без исключения новые приложения, утилиты, скрипты (CMD, BAT, PS1), таблицы Excel, файлы и скомпилированные релизы для Windows **ОБЯЗАНЫ АВТОНОМНО И БЕЗ НАПОМИНАНИЙ ЗАПИСЫВАТЬСЯ ТОЛЬКО НА РАБОЧИЙ СТОЛ ВЛАДИМИРА**:
-> - **Локальный путь на компьютере Владимира:** `D:\MEGA\DOCS\desktop`
-> - **Облачный путь синхронизации в MEGA:** `/MEGA/DOCS/desktop/`
-> - **Команда загрузки с сервера DE-222:** `mega-put -c "<file_path>" "/MEGA/DOCS/desktop/"`
+> **STRICT BAN ON OTHER FOLDERS AND SERVER DE-222:**
+> All new applications, utilities, scripts (CMD, BAT, PS1), Excel spreadsheets, files, and compiled Windows releases **MUST BE AUTONOMOUSLY SAVED ONLY TO VLADIMIR'S DESKTOP WITHOUT REMINDERS**:
+> - **Local path on Vladimir's PC:** `D:\MEGA\DOCS\desktop`
+> - **MEGA cloud sync path:** `/MEGA/DOCS/desktop/`
+> - **Upload command from DE-222 server:** `mega-put -c "<file_path>" "/MEGA/DOCS/desktop/"`
 >
-> 🛑 **СТРОГИЙ ЗАПРЕТ:** Запрещено оставлять созданные или обновленные файлы только локально на сервере, только в git-репозитории или на сетевых дисках. Любой релизный файл Windows (.cmd, .bat, .exe, .xlsx, .zip) сразу после создания ДОЛЖЕН лежать в `/MEGA/DOCS/desktop/`!
+> 🛑 **STRICT PROHIBITION:** Leaving newly created or updated files only locally on the server, only in the git repository, or on network drives is forbidden. Every Windows release file (`.cmd`, `.bat`, `.exe`, `.xlsx`, `.zip`) MUST be placed in `/MEGA/DOCS/desktop/` immediately after creation!

@@ -2,12 +2,12 @@
 
 <div align="center">
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Language](https://img.shields.io/badge/Language-Go%20%2F%20GoLang%201.22%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
-[![UI Architecture](https://img.shields.io/badge/UI-Native%20Win32%20GDI-success?style=for-the-badge)](https://github.com/GinCz/Windows_scripts)
-[![Release](https://img.shields.io/badge/Release-v035%20(Latest)-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe)
-[![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-~2.5--3.5%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_scripts)
-[![License](https://img.shields.io/badge/License-MIT%20%7C%20Open%20Source-blue?style=for-the-badge)](LICENSE)
+[![UI Architecture](https://img.shields.io/badge/UI-Native%20Win32%20GDI-success?style=for-the-badge)](https://github.com/GinCz/Windows_Public)
+[![Release](https://img.shields.io/badge/Release-v035%20(Latest)-brightgreen?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe)
+[![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-~2.5--3.5%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
+[![License](https://img.shields.io/badge/License-MIT%20%7C%20Open%20Source-blue?style=for-the-badge)](https://github.com/GinCz/Windows_Public)
 
 <br/>
 
@@ -16,9 +16,9 @@
 
 <br/>
 
-[![Download GIN-NetScan](https://img.shields.io/badge/🚀%20Download-GIN--NetScan.exe%20(v035)-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe)
-[![Direct Mirror](https://img.shields.io/badge/📥%20Mirror-Direct%20Raw%20Download-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-NetScan/GIN-NetScan.exe)
-[![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows_scripts%2FGIN--NetScan-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-NetScan)
+[![Download GIN-NetScan](https://img.shields.io/badge/🚀%20Download-GIN--NetScan.exe%20(v035)-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe)
+[![Direct Mirror](https://img.shields.io/badge/📥%20Mirror-Direct%20Raw%20Download-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-NetScan/GIN-NetScan.exe)
+[![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows__Public%2FGIN--NetScan-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-NetScan)
 
 ---
 
@@ -33,7 +33,7 @@
 Copy and paste into Windows PowerShell to download and run immediately with zero installation:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-NetScan.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-NetScan.exe"
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-NetScan.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-NetScan.exe"
 ```
 
 ---
@@ -140,7 +140,7 @@ GIN-NetScan includes an integrated multi-threaded TCP port scanner verifying the
 * **Engineering Background:** Senior Infrastructure & DevOps Engineer, PCI DSS Certified Analyst, Windows & Linux Sysadmin.
 * **GitHub Profile:** [https://github.com/GinCz ↗](https://github.com/GinCz)
 * **LinkedIn:** [https://www.linkedin.com/in/gincz/ ↗](https://www.linkedin.com/in/gincz/)
-* **Repository:** [https://github.com/GinCz/Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)
+* **Repository:** [https://github.com/GinCz/Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 
 ---
 

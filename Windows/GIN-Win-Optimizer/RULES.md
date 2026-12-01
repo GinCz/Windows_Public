@@ -1,91 +1,91 @@
-# ⚡ ЖЕЛЕЗНЫЕ ПРАВИЛА И ЗАКОНЫ GIN-WIN-OPTIMIZER (`RULES.md`)
+# ⚡ IRONCLAD RULES AND LAWS OF GIN-WIN-OPTIMIZER (`RULES.md`)
 
-> **Автор:** Владимир Буланцев ([@GinCz](https://github.com/GinCz)) & AI [VladiMIR + AI]  
-> **Проект:** GIN-Win-Optimizer (Windows 7 / 8 / 10 / 11 Ultimate Optimizer)  
-> **Статус:** Обязательно к неукоснительному соблюдению всеми AI-агентами, моделями и разработчиками.
-
----
-
-## 1️⃣ ЗАКОН ДОСТАВКИ: ОБЯЗАТЕЛЬНАЯ ВЫГРУЗКА В MEGA (РАБОЧИЙ СТОЛ И ФЛЕШКА)
-
-> 🛑 **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ СТОРОННИХ ПАПОК И ОСТАВЛЕНИЯ ТОЛЬКО В GIT:**  
-> Запрещено оставлять созданные или обновленные файлы только на сервере или в git-репозитории.  
-> Любой релизный файл Windows (`.cmd`) сразу после создания **ОБЯЗАН АВТОНОМНО ЗАГРУЖАТЬСЯ В ОБЛАКО MEGA**:
-
-1. **Рабочий стол Владимира (основной канал):**
-   - **Локальный путь на компьютере:** `D:\MEGA\DOCS\desktop\GIN-Win-Optimizer_vXXX.cmd`
-   - **Облачный путь в MEGA:** `/MEGA/DOCS/desktop/`
-   - **Команда загрузки с сервера DE-222:** `mega-put -c "<file_path>" "/MEGA/DOCS/desktop/"`
-
-2. **Папка утилит для флешки (резервный рабочий каталог):**
-   - **Локальный путь на компьютере:** `D:\MEGA\WIN-FLASH\Util-WINDOWS\GIN-Win-Optimizer_vXXX.cmd`
-   - **Облачный путь в MEGA:** `/MEGA/WIN-FLASH/Util-WINDOWS/`
-   - **Команда загрузки с сервера DE-222:** `mega-put -c "<file_path>" "/MEGA/WIN-FLASH/Util-WINDOWS/"`
-
-3. **Очистка устаревших версий (Правило 2 последних релизов):**
-   - В обоих каталогах сохраняются **строго 2 последние версии** (`v<PREV>` и `v<NEW>`).
-   - 3-я и более старые версии немедленно удаляются через `mega-rm`.
+> **Author:** Vladimir Bulantsev ([@GinCz](https://github.com/GinCz)) & AI [VladiMIR + AI]  
+> **Project:** GIN-Win-Optimizer (Windows 7 / 8 / 10 / 11 Ultimate Optimizer)  
+> **Status:** Mandatory for strict compliance by all AI agents, models, and developers.
 
 ---
 
-## 2️⃣ ЗАКОН СИНТАКСИЧЕСКОЙ ЦЕЛОСТНОСТИ: БАН НА ЛИШНИЕ И НЕЗАКРЫТЫЕ СКОБКИ
+## 1️⃣ LAW OF DELIVERY: MANDATORY UPLOAD TO MEGA (DESKTOP AND FLASH DRIVE)
 
-> 🛑 **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ ВЫКАТКИ БЕЗ ПРОВЕРКИ ПАРСЕРОМ:**  
-> Ошибка `System.Management.Automation.ParseException: Непредвиденная лексема '}' в выражении или операторе` — это грубейший брак.  
-> Возникает при неаккуратной замене блоков кода, когда остаются висеть дублирующиеся фигурные скобки `}}` или `}`.
+> 🛑 **CATEGORICAL BAN ON THIRD-PARTY FOLDERS AND LEAVING FILES ONLY IN GIT:**  
+> It is forbidden to leave newly created or updated files only on the server or in a Git repository.  
+> Any Windows release file (`.cmd`) immediately after creation **MUST BE AUTONOMOUSLY UPLOADED TO MEGA CLOUD**:
 
-### Обязательные требования перед сохранением и коммитом:
-1. **Тотальная балансировка скобок:** Количество открывающих `{`, `(`, `[` обязано строго и абсолютно совпадать с количеством закрывающих `}`, `)`, `]`.
-2. **Обязательная автоматическая валидация парсером:** Перед каждым сохранением релиза агент ОБЯЗАН прогнать синтаксический анализатор (скрипт проверки баланса токенов с учетом кавычек и комментариев). Релиз с хотя бы 1 ошибкой парсинга блокируется до исправления.
-3. **Защита полиглот-заголовка:** Блок CMD `<# : ... #>` обязан быть корректно закрыт, а тело PowerShell не должно иметь висячих закрывающих скобок на верхнем уровне.
+1. **Vladimir's Desktop (primary channel):**
+   - **Local path on PC:** `D:\MEGA\DOCS\desktop\GIN-Win-Optimizer_vXXX.cmd`
+   - **Cloud path in MEGA:** `/MEGA/DOCS/desktop/`
+   - **Upload command from DE-222 server:** `mega-put -c "<file_path>" "/MEGA/DOCS/desktop/"`
+
+2. **Flash drive utilities folder (backup working directory):**
+   - **Local path on PC:** `D:\MEGA\WIN-FLASH\Util-WINDOWS\GIN-Win-Optimizer_vXXX.cmd`
+   - **Cloud path in MEGA:** `/MEGA/WIN-FLASH/Util-WINDOWS/`
+   - **Upload command from DE-222 server:** `mega-put -c "<file_path>" "/MEGA/WIN-FLASH/Util-WINDOWS/"`
+
+3. **Purging obsolete versions (2-Latest-Releases Rule):**
+   - Strictly **the 2 latest versions** (`v<PREV>` and `v<NEW>`) are retained in both directories.
+   - The 3rd and older versions are immediately deleted via `mega-rm`.
 
 ---
 
-## 3️⃣ ЗАКОН ТОТАЛЬНОГО БАНА НА BOM (BYTE ORDER MARK / UTF-8-SIG / `\xef\xbb\xbf` / `\ufeff`)
+## 2️⃣ LAW OF SYNTACTIC INTEGRITY: BAN ON EXTRA AND UNCLOSED BRACKETS
 
-> 🛑 **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ НА BOM В ЛЮБЫХ ФАЙЛАХ ПРОЕКТА:**  
-> Символ BOM `\xef\xbb\xbf` в начале `engine.ps1` при сборке полиглот-скрипта `.cmd` попадает внутрь файла сразу после закрывающего тега заголовка `#>` (на строку 72), что приводит к фатальному сбою Windows PowerShell при вызове `Invoke-Expression $raw`:  
+> 🛑 **CATEGORICAL BAN ON DEPLOYMENT WITHOUT PARSER VERIFICATION:**  
+> The error `System.Management.Automation.ParseException: Unexpected token '}' in expression or statement` is a severe defect.  
+> It occurs during careless code block replacements when duplicate curly braces `}}` or `}` are left dangling.
+
+### Mandatory requirements before saving and committing:
+1. **Total bracket balancing:** The count of opening `{`, `(`, `[` must strictly and identically match the count of closing `}`, `)`, `]`.
+2. **Mandatory automated parser validation:** Before every release save, the agent MUST run the syntax analyzer (a token balance verification script accounting for quotes and comments). A release with even 1 parsing error is blocked until fixed.
+3. **Polyglot header protection:** The CMD `<# : ... #>` block must be properly closed, and the PowerShell body must have no dangling closing braces at the top level.
+
+---
+
+## 3️⃣ LAW OF TOTAL BAN ON BOM (BYTE ORDER MARK / UTF-8-SIG / `\xef\xbb\xbf` / `\ufeff`)
+
+> 🛑 **CATEGORICAL BAN ON BOM IN ANY PROJECT FILES:**  
+> The BOM sequence `\xef\xbb\xbf` at the beginning of `engine.ps1` ends up inside the `.cmd` polyglot script right after the closing header tag `#>` (at line 72) during assembly, causing a fatal Windows PowerShell failure on `Invoke-Expression $raw`:  
 > `System.Management.Automation.CommandNotFoundException: The term '#' is not recognized as the name of a cmdlet, function, script file, or operable program.`  
-> Интерпретатор PowerShell считывает скрытый символ `\ufeff` вместе со следующим символом `#` как единый нераспознанный токен команды (`\ufeff#`), блокируя запуск графического интерфейса.
+> The PowerShell interpreter reads the hidden `\ufeff` character together with the following `#` as a single unrecognized command token (`\ufeff#`), blocking GUI startup.
 
-### Обязательные требования:
-1. **Тотальный запрет BOM:** Все файлы (`engine.ps1`, `GIN-Win-Optimizer_vXXX.cmd`, `WORKLOG.md`, `CHANGELOG.md`, `README.md`, `RULES.md`, `version.json`) сохраняются **СТРОГО В ЧИСТОМ UTF-8 БЕЗ BOM**.
-2. **Обязательный стриппинг BOM при сборке:** При генерации `.cmd` из `engine.ps1` обязателен вызов `.lstrip('\ufeff')` и замена `.replace(b'\xef\xbb\xbf', b'')`.
-3. **Автоматический Release Gatekeeper:** Перед коммитом и выгрузкой в MEGA анализатор обязан проверить наличие `\xef\xbb\xbf` во всех файлах каталога. Если найден хотя бы один байт BOM — сборка немедленно бракуется до полного устранения!
-
----
-
-## 4️⃣ ЗАКОН ФОРМАТА ФАЙЛОВ И ПЕРЕНОСОВ СТРОК (WINDOWS CRLF)
-
-> 🛑 **КАТЕГОРИЧЕСКИЙ ЗАПРЕТ НА UNIX LF В `.CMD` И `.BAT`:**
-1. Все командные файлы Windows (`.cmd`, `.bat`) **ОБЯЗАНЫ СОХРАНЯТЬСЯ СТРОГО С ПЕРЕНОСАМИ СТРОК WINDOWS CRLF (`\r\n`)**.
-2. Символы Unix LF (`\n`) ломают парсер смещения строк интерпретатора `cmd.exe`, вызывая усечение команд и краш выполнения на Windows 10/11.
-3. Кодировка: **UTF-8 (без BOM)**.
+### Mandatory requirements:
+1. **Total BOM ban:** All files (`engine.ps1`, `GIN-Win-Optimizer_vXXX.cmd`, `WORKLOG.md`, `CHANGELOG.md`, `README.md`, `RULES.md`, `version.json`) must be saved **STRICTLY IN PURE UTF-8 WITHOUT BOM**.
+2. **Mandatory BOM stripping during build:** When generating `.cmd` from `engine.ps1`, calling `.lstrip('\ufeff')` and `.replace(b'\xef\xbb\xbf', b'')` is mandatory.
+3. **Automated Release Gatekeeper:** Before committing and uploading to MEGA, the analyzer must check all files in the directory for `\xef\xbb\xbf`. If even a single BOM byte is found, the build is immediately rejected until completely eliminated!
 
 ---
 
-## 5️⃣ ЗАКОН ИНКРЕМЕНТА ВЕРСИЙ (ПРАВИЛО #15)
+## 4️⃣ LAW OF FILE FORMAT AND LINE ENDINGS (WINDOWS CRLF)
 
-1. Любое исправление, доработка, фикс опечатки или обновление логики **ОБЯЗАНЫ инкрементировать версию** (`v051` ➔ `v052`).
-2. Перезапись файлов «на месте» с тем же номером версии строго запрещена.
-3. Синхронизируются:
-   - Имя файла (`GIN-Win-Optimizer_vXXX.cmd`)
-   - Заголовок окна и XAML
+> 🛑 **CATEGORICAL BAN ON UNIX LF IN `.CMD` AND `.BAT`:**
+1. All Windows batch files (`.cmd`, `.bat`) **MUST BE SAVED STRICTLY WITH WINDOWS CRLF (`\r\n`) LINE ENDINGS**.
+2. Unix LF (`\n`) characters break the `cmd.exe` interpreter's line-offset parser, causing command truncation and execution crashes on Windows 10/11.
+3. Encoding: **UTF-8 (without BOM)**.
+
+---
+
+## 5️⃣ LAW OF VERSION INCREMENT (RULE #15)
+
+1. Any bug fix, enhancement, typo fix, or logic update **MUST increment the version** (`v051` ➔ `v052`).
+2. Overwriting files in place with the same version number is strictly forbidden.
+3. The following are synchronized:
+   - Filename (`GIN-Win-Optimizer_vXXX.cmd`)
+   - Window title and XAML
    - `version.json`
    - `CHANGELOG.md`
    - `README.md`
    - `WORKLOG.md`
-   - Сообщения коммитов Git на английском языке.
+   - Git commit messages in English.
 
 ---
 
-## 6️⃣ СТРОГИЙ ЧЕКЛИСТ РЕЛИЗА (RELEASE GATEKEEPER)
+## 6️⃣ STRICT RELEASE CHECKLIST (RELEASE GATEKEEPER)
 
-Перед тем как сообщить пользователю о готовности:
-- [x] Полное отсутствие BOM (`\xef\xbb\xbf`): ровно 0 байт BOM во всех файлах.
-- [x] Код проверен синтаксическим анализатором (0 ошибок баланса скобок).
-- [x] Переносы строк проверены: строго CRLF (`\r\n`).
-- [x] Обновлены `version.json`, `CHANGELOG.md`, `README.md`, `WORKLOG.md`, `RULES.md`.
-- [x] Удалена 3-я устаревшая версия (остались ровно 2 последние).
-- [x] Файлы загружены через `mega-put` на сервере `DE-222` в `/MEGA/DOCS/desktop/` и `/MEGA/WIN-FLASH/Util-WINDOWS/`.
-- [x] Изменения закомичены и запушены в оба Git-репозитория (`Secret_Privat` и `Windows_scripts`).
+Before reporting completion to the user:
+- [x] Complete absence of BOM (`\xef\xbb\xbf`): exactly 0 BOM bytes in all files.
+- [x] Code verified by syntax analyzer (0 bracket balance errors).
+- [x] Line endings verified: strictly CRLF (`\r\n`).
+- [x] Updated `version.json`, `CHANGELOG.md`, `README.md`, `WORKLOG.md`, `RULES.md`.
+- [x] Deleted the 3rd obsolete version (strictly the 2 latest remain).
+- [x] Files uploaded via `mega-put` on the `DE-222` server to `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/`.
+- [x] Changes committed and pushed to both Git repositories (`Secret_Privat` and `Windows_scripts`).

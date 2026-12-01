@@ -1,9 +1,9 @@
 # GIN-PDF-RW — High-Performance Zen PDF Reader & Editor
 
-[![Latest Release](https://img.shields.io/github/v/release/GinCz/GIN-PDF-RW?color=89B4FA&label=Latest%20Version&logo=github&style=for-the-badge)](https://github.com/GinCz/GIN-PDF-RW/releases/latest)
-[![Direct Download](https://img.shields.io/badge/Download-Latest%20Installer%20(1--Click)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://github.com/GinCz/GIN-PDF-RW/releases/download/v021/GIN-PDF-RW_v021_Setup.exe)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%2Farm64)-89b4fa?style=for-the-badge&logo=windows)](https://github.com/GinCz/GIN-PDF-RW)
-[![License](https://img.shields.io/badge/License-MIT-f9e2af?style=for-the-badge)](LICENSE)
+[![Latest Version](https://img.shields.io/badge/Latest%20Version-v021-89B4FA?style=for-the-badge&logo=github)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW)
+[![Direct Download](https://img.shields.io/badge/⬇️%20Download-Setup.cmd%20(v021)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://github.com/GinCz/Windows_Public/raw/main/GIN-PDF-RW/src/Setup.cmd)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%2Farm64)-89b4fa?style=for-the-badge&logo=windows)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW)
+[![License](https://img.shields.io/badge/License-MIT-f9e2af?style=for-the-badge)](docs/LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-cba6f7?style=for-the-badge&logo=github)](https://github.com/GinCz)
 
 > **Fast, distraction-free Open Source PDF Reader & Interactive Editor engineered in pure C# / WPF with hardware WinRT vector rendering, instant Escape exit, AcroForms fill-in, cryptographic PAdES X.509 digital signatures, and dynamic Hi-DPI sub-pixel typography.**
@@ -16,8 +16,9 @@ Get the official latest release directly without complicated package managers or
 
 | Release Package | Type | Target Architecture | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **`GIN-PDF-RW_v021_Setup.exe`** | Standalone Native GUI Installer with Icon | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download Now (1-Click)](https://github.com/GinCz/GIN-PDF-RW/releases/download/v021/GIN-PDF-RW_v021_Setup.exe) |
-| **All Releases & History** | GitHub Release Archive | All versions & changelogs | [📦 View All Releases](https://github.com/GinCz/GIN-PDF-RW/releases) |
+| **`Setup.cmd`** | Standalone Build & Install Script (`v021`) | Windows 10 / 11 (x64, x86, ARM64) | [⬇️ Download Setup.cmd](https://github.com/GinCz/Windows_Public/raw/main/GIN-PDF-RW/src/Setup.cmd) |
+| **`GIN-PDF-RW.cmd`** | Standalone Launcher / App Script (`v021`) | Windows 10 / 11 (x64, x86, ARM64) | [⬇️ Download GIN-PDF-RW.cmd](https://github.com/GinCz/Windows_Public/raw/main/GIN-PDF-RW/src/GIN-PDF-RW.cmd) |
+| **Source & Docs** | Full Project Directory | C# / WPF Source & Architecture | [📦 View Project Folder](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW) |
 
 ---
 

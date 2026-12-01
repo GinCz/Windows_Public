@@ -1,127 +1,127 @@
 ## Update: v062 (2026-11-30)
-- **Волшебное гипнотическое колесо (HypnoHUD) и синхронная анимация трей-иконки**:
-  - **Контекст задачи:** Владимир запросил: «Когда я справа снизу на иконку нажимаю левой мышкой два раза, и со звуком меняется картинка на рабочем столе и календарь, пока скачивается картинка и меняется рабочий стол, Нужно, чтобы внизу, где иконка, было что-то анимированное, типа крутящееся волшебное колесо какое-нибудь, которое, знаешь, зачаровывает, когда делают гипноз.»
-  - **Реализация плавающего оверлея HypnoHUD (`HypnoWheelForm`)**:
-    - Создано отдельное прозрачное, не перехватывающее фокус окно (`HypnoWheelForm`, 110x110 px), позиционируемое в правом нижнем углу рабочего стола непосредственно над областью уведомлений (треем) Windows (`Screen.PrimaryScreen.WorkingArea`).
-    - Использованы флаги `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_TOPMOST` — окно абсолютно сквозное для кликов мыши, не перехватывает системный фокус и не прерывает работу пользователя в других программах.
-    - Реализована плавная оптическая иллюзия гипнотического колеса (Hypnotic Vortex): 8 спиральных изогнутых лопастей с математической степенью закрутки `twist = 1.95 * (r/R)^1.25`, вращающихся на 50 FPS. При вращении спираль создает завораживающий оптический эффект погружения взгляда в бесконечный центр.
-    - Дизайн: полупрозрачная подложка из темного стекла (`Color.FromArgb(205, 15, 23, 42)`), переливающиеся неоновые лопасти с градиентом от электрического циана к мистическому фиолетовому (`#38BDF8` ➔ `#A855F7`), пульсирующий в такт центральный кристалл (`sin(phase)`) и внешнее светящееся магическое кольцо с 12 вращающимися звездными жемчужинами.
-    - Плавный фейд-ин при старте загрузки обоев и элегантный фейд-аут при завершении.
-  - **Синхронная гипно-спираль в трей-иконке**:
-    - Вместо прежней тусклой пульсирующей точки трей-иконка теперь на время загрузки обоев трансформируется в активную вращающуюся 32x32 гипно-воронку со светящимся ядром (~28 FPS).
-    - Внедрен строгий контроль освобождения дескрипторов `NativeMethods.DestroyIcon(_lastTrayHIcon)` на каждом тике таймера, что полностью исключает утечки дескрипторов GDI/User в Windows.
-  - **Мгновенный звуковой отклик на двойной клик**:
-    - При двойном клике левой кнопкой мыши по иконке в трее теперь сразу проигрывается приятный системный звук подтверждения (`SystemSounds.Asterisk.Play()`), после чего запускается скачивание обоев, вращение гипнотического колеса и обновление календаря.
-    - Вызов переведён на `TriggerNextWallpaperAsync(true)` с гарантированным сбросом `_suppressFirstChime = false`, благодаря чему при установке обоев стабильно звучит мягкий колокольный аккорд (`GentleSound.PlayWallpaperChime()`).
-- **Сборка и облачная доставка релиза v062**:
-  - Скомпилирован инсталлятор `GIN-Desktop_v062_Setup.exe` (893 440 байт, SHA-256: `bc019dfa35dafcbcf6410fef79c8dc916fc8479afcc9770973569289ed160418`).
-  - Доставлен через `mega-put` в `D:\MEGA\DOCS\desktop\` (строго 1 актуальная версия: v062, предыдущая v061 удалена).
-  - Доставлен во Flash: `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (строго 2 версии: v061 и v062, устаревшая v060 удалена).
-  - Синхронизированы зеркала репозитория в `GIN-Desktop` и `projects/GIN-Wallpaper`.
+- **Enchanting Hypnotic Wheel (HypnoHUD) & Synchronized Tray Icon Animation**:
+  - **Task Context:** Vladimir requested: "When I double-click the bottom-right tray icon with the left mouse button, and the desktop wallpaper and calendar change with sound, while the image is downloading and the desktop is updating, there needs to be something animated down where the icon is—like some spinning magic wheel that, you know, mesmerizes you like when they do hypnosis."
+  - **Floating Overlay HypnoHUD (`HypnoWheelForm`) Implementation**:
+    - Created a dedicated transparent, non-focus-stealing window (`HypnoWheelForm`, 110x110 px) positioned in the bottom-right corner of the desktop directly above the Windows notification area (system tray) (`Screen.PrimaryScreen.WorkingArea`).
+    - Applied `WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_TOPMOST` flags — the window is completely click-through for mouse events, never steals system focus, and never interrupts user work in other applications.
+    - Implemented a smooth optical illusion of a hypnotic wheel (Hypnotic Vortex): 8 curved spiral blades with a mathematical twist degree `twist = 1.95 * (r/R)^1.25`, rotating at 50 FPS. While spinning, the spiral creates a mesmerizing optical effect drawing the gaze into an infinite center.
+    - Design: translucent dark glass backdrop (`Color.FromArgb(205, 15, 23, 42)`), shimmering neon blades with a gradient from electric cyan to mystic violet (`#38BDF8` ➔ `#A855F7`), a rhythmically pulsating central crystal (`sin(phase)`), and an outer glowing magic ring with 12 orbiting starlight pearls.
+    - Smooth fade-in when wallpaper download starts and graceful fade-out upon completion.
+  - **Synchronized Hypnotic Spiral in Tray Icon**:
+    - Instead of the previous dim pulsing dot, the tray icon now transforms into an active spinning 32x32 hypnotic vortex with a glowing core (~28 FPS) during wallpaper downloads.
+    - Implemented strict handle disposal control via `NativeMethods.DestroyIcon(_lastTrayHIcon)` on every timer tick, completely eliminating GDI/User handle leaks in Windows.
+  - **Instant Sound Feedback on Double-Click**:
+    - Double-clicking the tray icon with the left mouse button now immediately plays a pleasant system confirmation sound (`SystemSounds.Asterisk.Play()`), followed by wallpaper download, hypnotic wheel rotation, and calendar update.
+    - Switched the call to `TriggerNextWallpaperAsync(true)` with guaranteed reset of `_suppressFirstChime = false`, ensuring the soft bell chime (`GentleSound.PlayWallpaperChime()`) reliably plays when the wallpaper is applied.
+- **v062 Release Build & Cloud Delivery**:
+  - Compiled installer `GIN-Desktop_v062_Setup.exe` (893,440 bytes, SHA-256: `bc019dfa35dafcbcf6410fef79c8dc916fc8479afcc9770973569289ed160418`).
+  - Delivered via `mega-put` to `D:\MEGA\DOCS\desktop\` (strictly 1 active version: v062; previous v061 removed).
+  - Delivered to Flash: `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (strictly 2 versions: v061 and v062; obsolete v060 removed).
+  - Synchronized repository mirrors in `GIN-Desktop` and `projects/GIN-Wallpaper`.
 
 ## Update: v061 (2026-11-29)
-- **Устранение белых квадратов вместо иконок для локальных ярлыков (.lnk)**:
-  - Выявлена первопричина: в `ResolveLnk` переменные окружения (например, `%SystemRoot%\System32\shell32.dll`) не раскрывались, из-за чего проверка `File.Exists` возвращала `false`. Также в `v060` из-за защитного флага `SHGFI_USEFILEATTRIBUTES` для `.lnk` без прямого опроса локального файла Windows Shell возвращал стандартную белую «пустышку» расширения `.lnk`.
-  - Внедрено раскрытие переменных (`Environment.ExpandEnvironmentVariables`) и автоматический поиск системных DLL в `Environment.SystemDirectory`.
-  - Добавлена поддержка отрицательных ID ресурсов в `ExtractIconEx` (`Math.Abs(customIconIndex)`).
-  - В шаг 4 метода `GetIconImage` добавлен прямой вызов `SHGetFileInfo(path)` для существующих локальных файлов ярлыков: Windows Shell мгновенно извлекает аутентичную системную иконку (красную кнопку выключения, рестарт, logoff и т.д.) прямо из файла ярлыка.
-- **Симметричные отступы и устранение переполнения докера по высоте (Dock Margin & Height Fitting)**:
-  - Выявлена первопричина: при вертикальном расположении докера (Справа/Слева) высота кнопки рассчитывалась с жёсткой добавкой `+ 20px` (`zoomedIconSz + 20`), а отступ между кнопками был захардкожен на `+ 4px`. В итоге изменение настройки `DockPadding` («Узкий 2px», «Компактный 4px») изменяло только горизонтальную ширину полки, а вертикальная высота оставалась раздутой (~52px на элемент), из-за чего 22 элемента растягивались на 1144px и не влезали в экран по высоте.
-  - Высота кнопок на вертикальном докере переведена на компактный расчёт: `btn.Height = iconSz + pad * 2` (для иконки 24px и Узкого отступа 2px высота составляет всего 28px вместо 52px).
-  - Зазор между элементами сделан динамическим: `gap = Math.Max(1, pad / 2)` (1px для Узкого, 2px для Компактного).
-  - Верхние и нижние поля `_itemsPanel` масштабируются пропорционально: `Math.Max(2, pad)`.
-  - Кнопки центрируются по горизонтали внутри `_itemsPanel` (`centerX = (_itemsPanel.Width - c.Width) / 2`).
-  - Результат: 22 элемента занимают всего ~640px в высоту (вместо 1144px) и с большим запасом комфортно помещаются на любом мониторе.
-- **Сборка и облачная доставка релиза v061**:
-  - Скомпилирован инсталлятор `GIN-Desktop_v061_Setup.exe` (882 176 байт).
-  - Доставлен через `mega-put` в `D:\MEGA\DOCS\desktop\` (1 актуальная версия: v061).
-  - Резервная копия во Flash: `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (2 версии: v060 и v061).
-  - Зеркалирован в репозитории `GIN-Desktop` и `projects/GIN-Wallpaper`.
+- **Eliminating White Squares Instead of Icons for Local Shortcuts (.lnk)**:
+  - Root cause identified: in `ResolveLnk`, environment variables (e.g., `%SystemRoot%\System32\shell32.dll`) were not expanded, causing `File.Exists` to return `false`. Additionally, in `v060`, due to the defensive `SHGFI_USEFILEATTRIBUTES` flag for `.lnk` without directly querying the local file, Windows Shell returned the standard white blank `.lnk` extension placeholder.
+  - Implemented environment variable expansion (`Environment.ExpandEnvironmentVariables`) and automatic lookup of system DLLs in `Environment.SystemDirectory`.
+  - Added support for negative resource IDs in `ExtractIconEx` (`Math.Abs(customIconIndex)`).
+  - In step 4 of `GetIconImage`, added a direct `SHGetFileInfo(path)` call for existing local shortcut files: Windows Shell immediately extracts the authentic system icon (red power-off button, restart, logoff, etc.) directly from the shortcut file.
+- **Symmetrical Margins & Eliminating Vertical Dock Overflow (Dock Margin & Height Fitting)**:
+  - Root cause identified: when the dock was positioned vertically (Right/Left), button height was calculated with a hardcoded `+ 20px` padding (`zoomedIconSz + 20`), and the gap between buttons was hardcoded to `+ 4px`. As a result, changing the `DockPadding` setting ("Tight 2px", "Compact 4px") only altered the horizontal shelf width while vertical height remained bloated (~52px per item), causing 22 items to stretch to 1144px and overflow the screen height.
+  - Switched vertical dock button height to compact calculation: `btn.Height = iconSz + pad * 2` (for a 24px icon and Tight 2px padding, height is only 28px instead of 52px).
+  - Made inter-item gap dynamic: `gap = Math.Max(1, pad / 2)` (1px for Tight, 2px for Compact).
+  - Top and bottom `_itemsPanel` margins scale proportionally: `Math.Max(2, pad)`.
+  - Buttons are horizontally centered inside `_itemsPanel` (`centerX = (_itemsPanel.Width - c.Width) / 2`).
+  - Result: 22 items occupy only ~640px in height (instead of 1144px) and fit comfortably on any monitor with ample headroom.
+- **v061 Release Build & Cloud Delivery**:
+  - Compiled installer `GIN-Desktop_v061_Setup.exe` (882,176 bytes).
+  - Delivered via `mega-put` to `D:\MEGA\DOCS\desktop\` (1 active version: v061).
+  - Backup to Flash: `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (2 versions: v060 and v061).
+  - Mirrored to `GIN-Desktop` and `projects/GIN-Wallpaper` repositories.
 
 ## Update: v060 (2026-11-29)
-- **Устранение жесткого зависания докера на 20-40 секунд при наведении мыши на папку (Instant Folder Hover)**:
-  - Выявлена первопричина: при наведении мыши на папку вызывался синхронный глубокий рекурсивный обход всех подпапок (`PopulateFolderMenu`), а для каждого `.lnk`-ярлыка в папке выполнялся `SHGetFileInfo(path)` без флага `SHGFI_USEFILEATTRIBUTES`. При наличии битого или сетевого ярлыка Windows Shell запускал поиск адреса по сети с системным таймаутом до 30 секунд на КАЖДЫЙ битый ярлык, полностью блокируя поток UI на 20–40 секунд.
-  - Внедрена ленивая подгрузка (Lazy Loading) подпапок: при открытии меню папки верхнего уровня сканируется только текущая директория, а подменю создаются с плейсхолдером и заполняются на лету при событии `DropDownOpening`.
-  - Добавлена проверка `IsSafeLocalPath`: сетевые пути (`\\...`) и отключенные диски не блокируют синхронный UI.
-  - Внедрен моментальный `SHGFI_USEFILEATTRIBUTES` для битых ярлыков и отсутствующих целей: Windows возвращает чистую стандартную иконку за 0.0001 мс без попыток сканирования дисков и сети.
-  - Устранено зависание в `ResolveLnkTarget`: удален вторичный медленный вызов `Shell.Application`.
-- **Ярлыки (.lnk) на папки открываются как обычные ярлыки в отдельном окне Проводника**:
-  - В `DockItem.FromPath` скорректирована логика определения папок: статус `IsFolder = true` получают исключительно РЕАЛЬНЫЕ физические папки на диске.
-  - Ярлыки (`.lnk`), ссылающиеся на папки, теперь остаются обычными ярлыками (`IsFolder = false`): они не открывают выпадающее меню докера при наведении, а при обычном клике запускают папку в отдельном окне Проводника Windows (`Process.Start`).
-- **Исправление наложения галочки «Отображать названия» на кнопки скинов оформления в Настройках**:
-  - Обнаружен и удален дублирующий чекбокс `_chkShowLabels` с координатами `Point(25, 350)` во вкладке «Панель Докер», который визуально наползал на 4-й ряд кнопок скинов оформления (`RocketDock 3D` и `Emerald Jade`).
-  - Чекбокс аккуратно размещен в секции эффектов RocketDock на координатах `Point(25, 494)`.
-- **Добавление ручной сортировки (Manual Sort) и перетаскивание значков вверх-вниз**:
-  - Добавлен режим сортировки `SortManual` («Ручной порядок (перемещение вверх-вниз)») в список выбора `_cmbSort`.
-  - Внедрено интерактивное перетаскивание (Drag & Drop) прямо на панели докера: зажав значок левой кнопкой мыши и сместив более чем на 6 пикселей, значки динамически меняются местами на лету. При отпускании мыши порядок автоматически сохраняется в `CustomItemOrder` в `config.json`, а режим переключается на Manual.
-  - Рядом с выпадающим списком сортировки добавлена кнопка «📋 Порядок значков...» (`BtnConfigureOrder`), открывающая модальное окно `ReorderDialog` со списком элементов, кнопками «▲ Вверх», «▼ Вниз» и «✔ Применить».
-- **Сборка и публикация релиза v060**:
-  - Скомпилирован инсталлятор `GIN-Desktop_v060_Setup.exe` (881 152 байт) с метаданными Win32 PE (`VladiMIR+AI`, `0.60.0.0`).
-  - Загружен через `mega-put` в `D:\MEGA\DOCS\desktop\` (строго 1 актуальная версия) и `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (строго 2 версии: v059 и v060).
-  - Зеркалирован в репозитории `projects/GIN-Wallpaper` и `GIN-Desktop/`.
+- **Eliminating Severe 20–40 Second Dock Hang on Folder Hover (Instant Folder Hover)**:
+  - Root cause identified: hovering over a folder triggered a synchronous deep recursive traversal of all subfolders (`PopulateFolderMenu`), and for every `.lnk` shortcut in the folder, `SHGetFileInfo(path)` was called without `SHGFI_USEFILEATTRIBUTES`. When a broken or network shortcut was present, Windows Shell initiated network path resolution with a system timeout of up to 30 seconds PER broken shortcut, completely freezing the UI thread for 20–40 seconds.
+  - Implemented lazy loading of subfolders: opening a top-level folder menu scans only the current directory, while submenus are created with a placeholder and populated on the fly during the `DropDownOpening` event.
+  - Added `IsSafeLocalPath` check: network paths (`\\...`) and disconnected drives do not block the synchronous UI thread.
+  - Implemented instant `SHGFI_USEFILEATTRIBUTES` for broken shortcuts and missing targets: Windows returns a clean standard icon in 0.0001 ms without attempting disk or network scans.
+  - Eliminated hang in `ResolveLnkTarget`: removed the slow secondary `Shell.Application` call.
+- **Folder Shortcuts (.lnk) Open as Regular Shortcuts in a Separate Explorer Window**:
+  - Updated folder detection logic in `DockItem.FromPath`: `IsFolder = true` is assigned exclusively to ACTUAL physical folders on disk.
+  - Shortcuts (`.lnk`) pointing to folders now remain regular shortcuts (`IsFolder = false`): they do not open a dock dropdown menu on hover, and clicking them opens the folder in a separate Windows Explorer window (`Process.Start`).
+- **Fixed "Show Item Labels" Checkbox Overlap with Skin Buttons in Settings**:
+  - Located and removed the duplicate `_chkShowLabels` checkbox at coordinates `Point(25, 350)` on the "Dock Bar" tab, which visually overlapped the 4th row of visual skin buttons (`RocketDock 3D` and `Emerald Jade`).
+  - Placed the checkbox neatly in the RocketDock effects section at coordinates `Point(25, 494)`.
+- **Added Manual Sort & Drag-and-Drop Reordering**:
+  - Added `SortManual` ("Manual order (move up/down)") sorting mode to the `_cmbSort` dropdown.
+  - Implemented interactive Drag & Drop directly on the dock bar: holding a left mouse click on an icon and dragging more than 6 pixels dynamically swaps icons on the fly. On mouse release, the order is automatically saved to `CustomItemOrder` in `config.json`, and the mode switches to Manual.
+  - Added an "📋 Icon Order..." (`BtnConfigureOrder`) button next to the sort dropdown, opening the `ReorderDialog` modal with an item list, "▲ Up", "▼ Down", and "✔ Apply" buttons.
+- **v060 Release Build & Publication**:
+  - Compiled installer `GIN-Desktop_v060_Setup.exe` (881,152 bytes) with Win32 PE metadata (`VladiMIR+AI`, `0.60.0.0`).
+  - Uploaded via `mega-put` to `D:\MEGA\DOCS\desktop\` (strictly 1 active version) and `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\` (strictly 2 versions: v059 and v060).
+  - Mirrored to `projects/GIN-Wallpaper` and `GIN-Desktop/` repositories.
 
 ## Update: v059 (2026-11-29)
-- **Режим «Всегда отображать панель / Автоматически скрывать» (Always Show Dock & Context Menu Toggle)**:
-  - В окно настроек `SettingsForm` (вкладка «Панель Докер») добавлен чекбокс «📌 Всегда отображать панель (отключить автоскрытие)» (`DockAlwaysVisible`).
-  - В контекстное меню докера по правому клику мыши на фоне добавлен интерактивный пункт «📌 Всегда отображать» с динамической галочкой. При клике режим переключается мгновенно без необходимости открывать настройки.
-  - В таймере `WatchdogTimer_Tick` добавлена фиксация видимости: при включенном режиме докер не исчезает с экрана при уходе мыши.
-- **Настройка отступов и плотная компактная геометрия для иконок 32px (Dock Margin & Padding)**:
-  - Устранена проблема огромных пустых полей по краям при выборе иконок размером 32px.
-  - Добавлена настройка `DockPadding` с 4 режимами: «Узкий 2px», «Компактный 4px», «Стандартный 8px», «Просторный 12px».
-  - Высота и ширина полки теперь динамически рассчитываются пропорционально размеру значков и отступов: высота уменьшена с 69px до компактных ~48px (при 32px иконках), создавая аккуратную плотную полочку как в RocketDock/macOS Dock.
-- **Расширение скинов оформления в 3 раза (18 стилей RocketDock вместо 6)**:
-  - Создана архитектура `DockStyleDefinition` с 18 авторскими стилями оформления:
-    1. `AeroGlass` (Глянцевое дымчатое стекло RocketDock Vista)
-    2. `MacFrosted` (Матовый акрил macOS Big Sur)
-    3. `DarkStealth` (Глубокий карбоновый матовый обсидиан)
-    4. `CrystalClear` (Парящий кристальный док)
-    5. `ClassicMetal` (3D Металлическая полочка со скосом)
-    6. `NeonCyber` (Киберпанк с неоновым свечением)
-    7. `DaylightSky` (Небесно-голубой мягкий пастельный)
-    8. `SoftMint` (Весенняя мятная пастель)
-    9. `LavenderMist` (Лавандовый туман)
-    10. `RocketBevel` (Оригинальная 3D рельефная полочка RocketDock)
-    11. `GlossyWhite` (Белый жемчуг)
-    12. `GoldenAmber` (Теплый медово-янтарный глянец)
-    13. `EmeraldJade` (Изумрудный нефрит с золотым кантом)
-    14. `RoyalSapphire` (Королевский бархатный сапфир)
-    15. `RubyCrimson` (Рубиновый бархат)
-    16. `TitaniumDark` (Оружейный графитовый титан)
-    17. `NordicAurora` (Северное сияние индиго-бирюза)
-    18. `CyberViolet` (Неоновый фиолетовый кибер)
-  - Движок отрисовки `DrawShelfBackground`: и полка `DockBarForm`, и кнопки `DockButton` закрашиваются единым согласованным градиентом с верхним бликом-линзой, 3D фаской и стилизованными капсулами подсветки, полностью устраняя эффект «плоских серых/черных коробок».
-- **Нежная пастельная дневная цветовая схема (Daylight Light Mode)**:
-  - Переработана тема `DaylightLight` в `ThemeManager`: вместо темных коричнево-оранжевых тонов внедрена мягкая пастельно-голубая гамма (Soft Sky Blue `#388ed4` / `#4096e0`), мягкие графитовые тексты и светлые аквамариновые границы, не раздражающие глаза при дневной работе.
-- **Устранение шума на иконках и фильтрация самозапуска GIN-Dock**:
-  - Первопричина шума на ярлыке: в `ShellHelper` метод `Icon.ToBitmap()` вызывал сбойный вызов GDI+ `GdipCreateBitmapFromHICON`, который при отсутствии премультиплицированного альфа-канала заполнял пиксели случайным мусором RAM (статический разноцветный шум). Реализован `CleanIconToBitmap` через `DrawIconEx` на чистом 32bpp ARGB полотне.
-  - В `LoadItems` добавлена автоматическая фильтрация самозапуска: ярлыки на `GIN-Desktop`, `GIN-Dock`, `GIN-Dock-Wallpaper` или текущий exe исключаются из докера.
-- **Компиляция и доставка в облако MEGA (Rule 15)**:
-  - Скомпилированы `Uninstall.exe` (49,152 байт), `GIN-Desktop.exe` (213,504 байт) и единый инсталлятор `GIN-Desktop_v059_Setup.exe` (860,672 байт, SHA-256: `202b8984f41af30ad2b41ea0a9eb205728a9c7772fc2f9e198aa85f525bea04c`).
-  - Доставка на Рабочий стол Владимира: `/MEGA/DOCS/desktop/GIN-Desktop_v059_Setup.exe` (удалена версия v058, строго 1 активная версия).
-  - Доставка на Флеш-диск: `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v059_Setup.exe` (удалена v057, сохранены v058 и v059).
-  - Синхронизированы зеркала в `projects/GIN-Wallpaper` и `Windows_scripts/GIN-Desktop`.
+- **Always-Show Dock / Auto-Hide Mode (`Always Show Dock` & Context Menu Toggle)**:
+  - Added the "📌 Always show panel (disable auto-hide)" (`DockAlwaysVisible`) checkbox to `SettingsForm` (Dock Bar tab).
+  - Added an interactive "📌 Always show" menu item with a dynamic checkmark to the dock right-click background context menu. Clicking it toggles the mode immediately without opening Settings.
+  - Added a visibility lock in `WatchdogTimer_Tick`: when enabled, the dock stays visible on screen even when the mouse leaves.
+- **Padding Settings & Compact Geometry for 32px Icons (Dock Margin & Padding)**:
+  - Fixed the issue of oversized empty margins along the edges when 32px icon size is selected.
+  - Added `DockPadding` setting with 4 modes: "Tight 2px", "Compact 4px", "Standard 8px", "Spacious 12px".
+  - Shelf height and width are now dynamically calculated proportionally to icon size and padding: height was reduced from 69px to a compact ~48px (with 32px icons), creating a neat, snug bar matching RocketDock/macOS Dock.
+- **3x Expansion of Visual Skins (18 RocketDock Styles Instead of 6)**:
+  - Built the `DockStyleDefinition` architecture with 18 signature visual styles:
+    1. `AeroGlass` (Glossy Smoky Glass RocketDock Vista)
+    2. `MacFrosted` (Frosted Acrylic macOS Big Sur)
+    3. `DarkStealth` (Deep Carbon Matte Obsidian)
+    4. `CrystalClear` (Floating Crystal Dock)
+    5. `ClassicMetal` (3D Brushed Metal Bevel Shelf)
+    6. `NeonCyber` (Cyberpunk with Neon Glow)
+    7. `DaylightSky` (Soft Pastel Sky Blue)
+    8. `SoftMint` (Spring Mint Pastel)
+    9. `LavenderMist` (Lavender Mist)
+    10. `RocketBevel` (Original RocketDock 3D Embossed Shelf)
+    11. `GlossyWhite` (Pearl White)
+    12. `GoldenAmber` (Warm Honey-Amber Gloss)
+    13. `EmeraldJade` (Emerald Jade with Gold Trim)
+    14. `RoyalSapphire` (Royal Velvet Sapphire)
+    15. `RubyCrimson` (Ruby Velvet)
+    16. `TitaniumDark` (Gunmetal Graphite Titanium)
+    17. `NordicAurora` (Northern Lights Indigo-Teal)
+    18. `CyberViolet` (Neon Violet Cyber)
+  - `DrawShelfBackground` rendering engine: both the `DockBarForm` shelf and `DockButton` controls are painted with a unified matching gradient featuring a top lens highlight, 3D bevel, and stylized hover capsule pills, completely eliminating the "flat gray/black boxes" effect.
+- **Soft Pastel Daytime Color Scheme (Daylight Light Mode)**:
+  - Redesigned the `DaylightLight` theme in `ThemeManager`: replaced dark brown-orange tones with a soft pastel sky-blue palette (Soft Sky Blue `#388ed4` / `#4096e0`), gentle graphite text, and light aquamarine borders that do not strain the eyes during daytime use.
+- **Eliminating Icon Static Noise & Filtering GIN-Dock Self-Launch**:
+  - Root cause of shortcut icon noise: in `ShellHelper`, `Icon.ToBitmap()` invoked a buggy GDI+ `GdipCreateBitmapFromHICON` call that filled pixels with random RAM garbage (multicolored static noise) when premultiplied alpha was absent. Implemented `CleanIconToBitmap` using `DrawIconEx` onto a clean 32bpp ARGB canvas.
+  - Added automatic self-launch filtering in `LoadItems`: shortcuts targeting `GIN-Desktop`, `GIN-Dock`, `GIN-Dock-Wallpaper`, or the current executable are excluded from the dock.
+- **Compilation & MEGA Cloud Delivery (Rule 15)**:
+  - Compiled `Uninstall.exe` (49,152 bytes), `GIN-Desktop.exe` (213,504 bytes), and unified installer `GIN-Desktop_v059_Setup.exe` (860,672 bytes, SHA-256: `202b8984f41af30ad2b41ea0a9eb205728a9c7772fc2f9e198aa85f525bea04c`).
+  - Delivered to Vladimir's Desktop: `/MEGA/DOCS/desktop/GIN-Desktop_v059_Setup.exe` (purged v058, strictly 1 active version).
+  - Delivered to Flash Drive: `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v059_Setup.exe` (purged v057, retained v058 and v059).
+  - Synchronized mirrors in `projects/GIN-Wallpaper` and `Windows_scripts/GIN-Desktop`.
 
 ## Update: v058 (2026-11-28)
-- **Устранение визуальных помех, шума и артефактов на иконках докера (Zero Noise / Ghosting Fix)**:
-  - **Первопричина (Root Cause Analysis)**: В контроле `DockButton` были выставлены стили двойной буферизации `ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint`, а `this.BackColor` был задан как `Color.Transparent`. Из-за пропуска базового вызова `base.OnPaint` и отсутствия закраски фона в `OnPaint` для несфокусированных ярлыков (`_isHovered == false && _isFolder == false`) буфер GDI оставался неинициализированным. Это приводило к отображению случайного шума VRAM/RAM (разноцветный статический шум, "конфетти") вокруг иконок и сквозному просвечиванию элементов лежащих под докером окон (например, кнопки «Применить» из окна настроек GIN-Desktop).
-  - **Реализация сплошного непрозрачного буфера (`DockButton.OnPaint`)**:
-    - Контролу `DockButton` присвоен стиль `ControlStyles.Opaque, true`.
-    - В начале метода `OnPaint` вся клиентская область кнопки гарантированно заливается 100% непрозрачным фоном выбранного стиля полки докера (`GetShelfBackgroundColor`).
-    - Капсулы подсветки (`Hover Pill`) при наведении курсора теперь мягко и бесшовно смешиваются со сплошным фоном полки без ореолов и зернистости.
-  - **Согласование фонов (`DockBarForm` & `_itemsPanel`)**:
-    - В конструкторе и при перестроении интерфейса (`BuildDockUI`) форма `DockBarForm` и контейнер `_itemsPanel` явно получают единый непрозрачный цвет фона выбранного скина оформления.
-    - В `DockBarForm.OnPaint` заливка полки выполняется чистым цветом стиля с сохранением фирменных верхних бликов-отражений и контуров.
-  - **Отказоустойчивая отрисовка заглушек иконок (`ShellHelper.GetIconImage`)**:
-    - Заменена грубая заливка коричневым квадратом (`Color.FromArgb(140, 95, 45)`) на антиалиасированную скругленную матовую заглушку приложения с контуром для случаев, когда иконку ярлыка невозможно извлечь.
-- **Компиляция и доставка в облако MEGA (Rule 15)**:
-  - Скомпилированы `Uninstall.exe` (49,152 байт), `GIN-Desktop.exe` (201,728 байт) и единый инсталлятор `GIN-Desktop_v058_Setup.exe` (828,928 байт, SHA-256: `7dbe19f038aca624160c5adef1b0b9922485f3897d8331c1605773439141ef81`).
-  - Доставка на Рабочий стол Владимира: `/MEGA/DOCS/desktop/GIN-Desktop_v058_Setup.exe` (удалена версия v057, строго 1 активная версия).
-  - Доставка на Флеш-диск: `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v058_Setup.exe` (удалена v056, сохранены v057 и v058).
-  - Синхронизированы зеркала в `GIN-Wallpaper` и `Windows_scripts/GIN-Desktop`.
+- **Eliminating Visual Interference, Noise & Artifacts on Dock Icons (Zero Noise / Ghosting Fix)**:
+  - **Root Cause Analysis**: In the `DockButton` control, double-buffering styles `ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint` were enabled while `this.BackColor` was set to `Color.Transparent`. Because `base.OnPaint` was skipped and the background was not painted in `OnPaint` for unfocused shortcuts (`_isHovered == false && _isFolder == false`), the GDI buffer remained uninitialized. This caused random VRAM/RAM noise (multicolored static noise, "confetti") around icons and transparent bleed-through of elements from windows lying beneath the dock (e.g., the "Apply" button from the GIN-Desktop Settings window).
+  - **Solid Opaque Buffer Implementation (`DockButton.OnPaint`)**:
+    - Assigned `ControlStyles.Opaque, true` to `DockButton`.
+    - At the start of `OnPaint`, the entire client area of the button is reliably filled with the 100% opaque background of the selected dock shelf style (`GetShelfBackgroundColor`).
+    - Hover capsule pills (`Hover Pill`) now blend smoothly and seamlessly with the solid shelf background without halos or graininess.
+  - **Background Alignment (`DockBarForm` & `_itemsPanel`)**:
+    - In the constructor and during UI rebuild (`BuildDockUI`), the `DockBarForm` form and `_itemsPanel` container explicitly receive the unified opaque background color of the selected visual skin.
+    - In `DockBarForm.OnPaint`, shelf filling uses the clean style color while preserving signature top reflection highlights and borders.
+  - **Resilient Fallback Icon Rendering (`ShellHelper.GetIconImage`)**:
+    - Replaced the crude brown square fill (`Color.FromArgb(140, 95, 45)`) with an antialiased rounded frosted application placeholder with an outline for cases where a shortcut icon cannot be extracted.
+- **Compilation & MEGA Cloud Delivery (Rule 15)**:
+  - Compiled `Uninstall.exe` (49,152 bytes), `GIN-Desktop.exe` (201,728 bytes), and unified installer `GIN-Desktop_v058_Setup.exe` (828,928 bytes, SHA-256: `7dbe19f038aca624160c5adef1b0b9922485f3897d8331c1605773439141ef81`).
+  - Delivered to Vladimir's Desktop: `/MEGA/DOCS/desktop/GIN-Desktop_v058_Setup.exe` (purged v057, strictly 1 active version).
+  - Delivered to Flash Drive: `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v058_Setup.exe` (purged v056, retained v057 and v058).
+  - Synchronized mirrors in `GIN-Wallpaper` and `Windows_scripts/GIN-Desktop`.
 
 ## Update: v057 (2026-11-28)
 - **Configurable Dock Screen Placement (Top, Left, Right)**:
-  - Restored and enhanced interactive Dock Placement buttons on Tab «Докер»: «Сверху» (`Top`), «Слева» (`Left`), «Справа» (`Right`).
+  - Restored and enhanced interactive Dock Placement buttons on the Dock tab: "Top" (`Top`), "Left" (`Left`), "Right" (`Right`).
   - Active position button is highlighted with the current theme accent color.
   - Seamless orientation switching: Horizontal bar when placed at the Top; sleek vertical bar when placed on the Left or Right edge of the screen.
 - **Directional Folder Popup Menus (`OpenFolderDropDown`)**:
@@ -143,7 +143,7 @@
 ## Update: v056 (2026-11-28)
 - **Native Windows Shell Context Menu on Right-Click**:
   - Implemented `ShellMenuHelper` with native Windows Shell COM interfaces (`IContextMenu`, `IContextMenu2`, `IContextMenu3`, `IShellFolder`) and `TrackPopupMenuEx`.
-  - Right-clicking any dock icon (folder or shortcut) immediately invokes the standard Windows Explorer shell menu («Свойства», «Переименовать», «Отправить», «Запуск от имени администратора», «Расположение файла», «Вырезать/Копировать», «Удалить»).
+  - Right-clicking any dock icon (folder or shortcut) immediately invokes the standard Windows Explorer shell menu (Properties, Rename, Send to, Run as administrator, Open file location, Cut/Copy, Delete).
   - Submenu message pump: Custom `NativeWindow` hooks handle `WM_INITMENUPOPUP`, `WM_DRAWITEM`, `WM_MEASUREITEM`, and `WM_MENUCHAR` to support cascading submenus (Send to, Open with, etc.).
   - Watchdog guard: `_isShellMenuOpen` lock prevents the dock bar from auto-hiding while the user is interacting with the Windows context menu.
   - Dock background right-click remains assigned to `ShowMainMenu` for instant access to GIN-Desktop Settings, Reload, and Exit.
@@ -156,12 +156,12 @@
 ## Update: v055 (2026-11-28)
 - **6 Signature Dock Visual Styles (RocketDock Parity Skins)**:
   - Added support for 6 visual dock shelf skins selectable directly in Settings -> Dock Bar (`TabDock`):
-    1. **Aero Glass (Глянцевое стекло)**: Translucent smoky glass shelf (`Color.FromArgb(220, 18, 20, 26)`) with crisp 1.5px top white reflection line and subtle 3D border.
-    2. **macOS Frosted (Матовое стекло)**: Translucent frosted light glass shelf (`Color.FromArgb(220, 238, 242, 248)`) with high-contrast text and glossy top reflection line.
-    3. **Dark Stealth (Тёмный карбон)**: Deep OLED matte black shelf (`Color.FromArgb(245, 12, 13, 16)`) with subtle graphite border and minimalist styling.
-    4. **Crystal Clear (Парящий док)**: Ultra-transparent floating dock shelf (`Color.FromArgb(50, 10, 12, 18)`) for pure floating icon aesthetics.
-    5. **Classic Metal (3D Металл)**: Classic RocketDock 3D brushed metallic shelf with vertical linear gradient, top bevel highlight, and bottom shadow.
-    6. **Neon Cyber (Неоновый кибер)**: Deep night violet shelf (`Color.FromArgb(235, 14, 10, 26)`) with neon cyan top line and magenta accent border.
+    1. **Aero Glass**: Translucent smoky glass shelf (`Color.FromArgb(220, 18, 20, 26)`) with crisp 1.5px top white reflection line and subtle 3D border.
+    2. **macOS Frosted**: Translucent frosted light glass shelf (`Color.FromArgb(220, 238, 242, 248)`) with high-contrast text and glossy top reflection line.
+    3. **Dark Stealth**: Deep OLED matte black shelf (`Color.FromArgb(245, 12, 13, 16)`) with subtle graphite border and minimalist styling.
+    4. **Crystal Clear**: Ultra-transparent floating dock shelf (`Color.FromArgb(50, 10, 12, 18)`) for pure floating icon aesthetics.
+    5. **Classic Metal**: Classic RocketDock 3D brushed metallic shelf with vertical linear gradient, top bevel highlight, and bottom shadow.
+    6. **Neon Cyber**: Deep night violet shelf (`Color.FromArgb(235, 14, 10, 26)`) with neon cyan top line and magenta accent border.
 - **RocketDock Hover Magnification & Smooth Icon Zoom (`DockButton`)**:
   - Implemented high-performance double-buffered `DockButton : Button` control replacing standard WinForms buttons.
   - Smooth dynamic icon magnification on hover: Icons expand seamlessly to 1.2x, 1.35x (default), or 1.5x with a 15ms animation timer interpolating scales across 4-5 frames.
@@ -169,8 +169,8 @@
   - Style-aware hover capsule pills: Each style features custom rounded hover indicators (frosted white capsule for macOS, glass glow for Aero, dark slate pill for Stealth, embossed 3D bevel for Classic Metal, neon cyan glow for Cyberpunk).
   - Clean state reset on dock hide: When the dock auto-hides or loses focus, all icon zoom scales reset cleanly to 1.0x.
 - **Settings Form Enhancements (`SettingsForm`)**:
-  - Added visual Dock Style selector card buttons on Tab «Докер».
-  - Added toggleable checkbox: «Увеличение иконок при наведении (эффект RocketDock)» (`EnableDockZoom`).
+  - Added visual Dock Style selector card buttons on the Dock tab.
+  - Added toggleable checkbox: "Magnify icons on hover (RocketDock effect)" (`EnableDockZoom`).
   - Added 3 zoom factor buttons: 1.2x, 1.35x, 1.5x (`DockZoomFactor`).
   - Full dynamic localization across English, Russian, and Czech.
 - **Dual-Target Delivery & Version Rotation**:
@@ -185,7 +185,7 @@
   - The dock bar now floats strictly with shortcuts and folders on the dark glass shelf, symmetrically centered with 12px margins.
   - Added right-click context menu handlers on `DockBarForm` and `_itemsPanel` (`ShowMainMenu`), providing instant menu access anywhere on the dock.
 - **Removed Brand Button Icon Selector in Settings**:
-  - Cleaned up `SettingsForm` (Tab «Докер»): removed `_lblBrandIconTitle` and the 20 emoji buttons, as well as `UpdateBrandIconStyles`.
+  - Cleaned up `SettingsForm` (Dock tab): removed `_lblBrandIconTitle` and the 20 emoji buttons, as well as `UpdateBrandIconStyles`.
 - **Eliminated Windows Shortcut Arrow Badge from Icons**:
   - Diagnosed that `SHGetFileInfo` on `.lnk` files caused the Windows Shell to overlay the shortcut arrow in the bottom-left corner.
   - Implemented multi-tier clean icon extraction in `ShellHelper`: resolved shortcut targets and custom icon locations via `WScript.Shell`/`Shell.Application`, extracting pristine PE icons directly via `Icon.ExtractAssociatedIcon(targetPath)` and `ExtractIconEx`.
@@ -254,7 +254,7 @@
   - Completely eliminated the subfolder `Programs\GIN Desktop\` and removed the redundant `Uninstall GIN Desktop.lnk` from Start Menu.
   - Automatically cleans up any legacy Start Menu folders (`GIN Desktop` and `GIN Dock Wallpaper`) during install and update.
 - **Direct Program Folder Quick Access**:
-  - Added `📁 Открыть папку программы` / `Open Program Folder` directly into both the Tray context menu and Dock brand menu for 1-click access to the application directory and `Uninstall.exe`.
+  - Added `📁 Open Program Folder` (with localized Russian/Czech equivalents) directly into both the Tray context menu and Dock brand menu for 1-click access to the application directory and `Uninstall.exe`.
 - **Uninstaller Start Menu Cleanup**:
   - Updated `Uninstall.cs` to cleanly purge the single `GIN Desktop.lnk` shortcut from `Programs` root and common programs.
 - **Compiled and Packaged v049**:
@@ -267,7 +267,7 @@
   - Added chime playback on every wallpaper transition in `WallpaperEngine.TriggerNextWallpaperAsync()` when sound is enabled.
   - Startup suppression ensures that the initial wallpaper load on launch remains silent, playing on all subsequent wallpaper cycles.
 - **Explicit Localized Sound Toggle Button in Settings Form**:
-  - Upgraded the top header sound button to display explicit localized status: `🔊 Со звуком` / `🔇 Без звука` (RU), `🔊 Se zvukem` / `🔇 Bez zvuku` (CS), `🔊 Sound ON` / `🔇 Sound OFF` (EN).
+  - Upgraded the top header sound button to display explicit localized status: `🔊 Se zvukem` / `🔇 Bez zvuku` (CS), `🔊 Sound ON` / `🔇 Sound OFF` (EN), and localized Russian equivalents.
   - Toggling sound to ON immediately triggers the celestial chime as audible feedback.
 - **Asynchronous Audio Stability**:
   - Resolved premature disposal bug in .NET `SoundPlayer` by utilizing `sp.PlaySync()` within background `ThreadPool` tasks.
@@ -295,11 +295,11 @@
 ## Update: v046 (2026-11-21)
 - **City Display in Weather HUD**:
   - Enhanced `WeatherService.GetCurrentWeather()` to format weather with the localized city name prefix: `{resolvedCity}: {icon} {sign}{temp}°C · {desc}`.
-  - Implemented multilingual city name lookup for Open-Meteo (`language=ru/cs/en`) converting English/search city names into native localized equivalents (`Прага` / `Praha` / `Prague`).
+  - Implemented multilingual city name lookup for Open-Meteo (`language=ru/cs/en`) converting English/search city names into native localized equivalents (`Praha` / `Prague` and localized Russian equivalent).
   - Added clean location parsing for `wttr.in` (`%l:` format) with automated stripping of extraneous region and country codes after commas.
   - Provided graceful localized offline fallback strings with city names.
 - **Settings Form UI Ergonomics**:
-  - Inserted explicit `📍 Город:` / `📍 Město:` / `📍 City:` label directly preceding `txtWeatherCity` in the Wallpaper settings tab.
+  - Inserted explicit `📍 Město:` / `📍 City:` (and localized Russian equivalent) label directly preceding `txtWeatherCity` in the Wallpaper settings tab.
 - **Compiled and Packaged v046**:
   - Compiled binaries `GIN-Desktop.exe`, `Uninstall.exe`, and standalone installer `GIN-Desktop_v046_Setup.exe`.
   - Deployed `GIN-Desktop_v046_Setup.exe` to Vladimir's Desktop in MEGA (`/MEGA/DOCS/desktop/`), retaining strictly one installer version.
@@ -328,7 +328,7 @@
 ## Update: v044 (2026-11-21)
 - **UI Height Calibration & Form Sizing**: Expanded SettingsForm ClientSize to `760x780` and TabControl to `736x680`.
 - **Font Preview Grid Redesign**: Resized font preview buttons to `165x29` with `4px` vertical padding, `8.0f–9.0f` font sizing, centered text alignment, and zero border clipping for all 24 curated typefaces (specifically Gabriola, Impact, Sitka Banner, Palatino Linotype).
-- **Single-Row Interval Controls**: Condensed Wallpaper Interval into a single horizontal row (`1 час`, `3 часа`, `6 часов`, `12 часов`, `24 часа`) aligned symmetrically with Calendar scale buttons.
+- **Single-Row Interval Controls**: Condensed Wallpaper Interval into a single horizontal row (`1 hr`, `3 hrs`, `6 hrs`, `12 hrs`, `24 hrs`) aligned symmetrically with Calendar scale buttons.
 - **Sleek Dividers**: Inserted 5 theme-aware horizontal separator lines between categories, interval, calendar, font grid, actions, and weather HUD.
 - **Weather HUD Margin Overhaul**: Positioned weather controls with 16px bottom breathing room.
 - **Unicode Glyph Sanitation**: Purged Variation Selectors `\uFE0F`/`\uFE0E`/`\u200D` causing square tofu box glyphs in GDI+ DrawString; switched to universal weather symbols.
@@ -383,7 +383,7 @@
 ## Update: v034 (2026-11-20)
 - Re-architected Auto-Update mechanism: eliminated browser redirect; implemented background download to `%TEMP%`, update confirmation prompt, installer execution, and silent app restart.
 - Implemented double-click on system tray icon to immediately fetch a fresh 4K wallpaper and update the calendar HUD.
-- Implemented master "Все" / "All" checkbox logic across wallpaper categories with bi-directional synchronization.
+- Implemented master "All" checkbox logic across wallpaper categories with bi-directional synchronization.
 - Wired "Apply" button to immediately trigger new wallpaper download, calendar HUD rendering, and dock update on click.
 - Added "Off" dock placement state alongside "Top" and "Left".
 - Formatted signature footer `VladiMIR+AI  |||  v034` with interactive link and auto-update trigger.
@@ -402,11 +402,11 @@
 ## Update: v041 (2026-11-20)
 - **Eliminated Tab Scrollbars**: Disabled `AutoScroll` across all tab pages to completely remove the vertical scrollbar.
 - **Compacted Tab 2 Vertical Rhythm**: Reduced spacing across categories, intervals, calendar scale, and font selection grid; all controls end at `Y=508px`, fitting comfortably within the 530px TabPage client height.
-- **Button Width Calibration**: Expanded `Сохранить текущие обои в Изображения` to 350px width at `Point(355, 480)`.
+- **Button Width Calibration**: Expanded `Save Current Wallpaper to Pictures` to 350px width at `Point(355, 480)`.
 - **Standalone Installer Build**: Compiled standalone `GIN-Dock-Wallpaper_v041_Setup.exe` (666KB), updated mirrors, and synced to MEGA Desktop (retaining v040 and v041).
 
 ## Update: v040 (2026-11-20)
-- **Settings Form Height Recalibration**: Resolved issue where bottom footer bar containing `Применить`, `Сохранить и закрыть`, `Отмена`, and `VladiMIR+AI ||| v040` was positioned below form boundaries (Y=715 vs height 670).
+- **Settings Form Height Recalibration**: Resolved issue where bottom footer bar containing `Apply`, `Save & Close`, `Cancel`, and `VladiMIR+AI ||| v040` was positioned below form boundaries (Y=715 vs height 670).
 - **Exact ClientSize Standard**: Set `this.ClientSize = new Size(760, 656)` (outer window ~694px) to ensure perfect fit across 1080p, 1080p@125% DPI, and 1366x768 laptop displays.
 - **Compact Spacing on Tab 2 & Tab 3**: Compacted vertical intervals for categories, interval buttons, calendar scale, font selector, and dock settings, ensuring all controls are visible without clipping.
 - **AutoScroll Resilience**: Added `AutoScroll = true` to all TabPages as defensive insurance against extreme Windows display scaling (150%+).
@@ -417,8 +417,8 @@
 - **Zero-CMD Distribution**: Eliminated all `.cmd` hybrid installers per user directive; distributed strictly as 660KB single-file binary installer `GIN-Dock-Wallpaper_v039_Setup.exe`.
 - **24 Curated Fonts**: Expanded fonts palette from 12 to 24 curated typefaces, integrating expressive calligraphic and display typography (`Gabriola`, `Ink Free`, `Impact`, `Comic Sans MS`, `Sitka Banner`, `Palatino Linotype`, `Garamond`, etc.).
 - **Calendar HUD 5-Button Scale & Deactivation**:
-  - Simplified label to `Календарь:`.
-  - Added `[ Нет ]` button to turn off calendar HUD without losing chosen font or scale settings.
+  - Simplified label to `Calendar:`.
+  - Added `[ Off ]` button to turn off calendar HUD without losing chosen font or scale settings.
   - Stretched buttons evenly across dialog width to eliminate text cutoff.
 - **Dock Brand Button Customization**:
   - Removed `GIN` text from the dock button.
@@ -428,7 +428,7 @@
   - Implemented 75ms pulsing cyan halo animation on the System Tray icon and Dock bar button while new 4K wallpapers are being downloaded and processed.
 - **2-Column Wallpaper Themes & Dark Horse Expansion**:
   - Restructured category checkboxes into 2 wide 330px columns, resolving column overlap.
-  - Added `🐴 Тёмная лошадка` (`Dark Horse`), `🔍 Макро`, `🏛️ Архитектура`, `✈️ Авиация`, `🌴 Ретровейв`, `🐉 Фэнтези`, `🐬 Подводный мир`.
+  - Added `🐴 Dark Horse`, `🔍 Macro`, `🏛️ Architecture`, `✈️ Aviation`, `🌴 Retrowave`, `🐉 Fantasy`, `🐬 Underwater World`.
 - **Top-Left Placement**: Window opens with ~75px (~2 cm) top and left margin.
 - **Auto-Update Engine Hardening**: Added integer version parsing and cache-busting ticks.
 - **Cloud & Repo Mirroring**: Mirrored release artifacts, purged obsolete `.cmd` files and `v037`, retaining strictly `v038` and `v039`.
@@ -436,12 +436,12 @@
 ## Update: v038 (2026-11-20)
 - **Relocated Font Palette to Wallpaper & Calendar Tab**:
   - Moved the 12 curated font buttons (`Segoe UI`, `Tahoma`, `Arial`, `Verdana`, `Georgia`, `Corbel`, `Consolas`, `Trebuchet MS`, `Cambria`, `Century Gothic`, `Candara`, `Calibri`) from Tab 1 to Tab 2 (`_tabWall`).
-  - Returned Tab 1 (Главные) to a clean, focused control center for main toggles and the 10 theme presets.
+  - Returned Tab 1 (Main) to a clean, focused control center for main toggles and the 10 theme presets.
 - **Direct Wallpaper & Calendar Generation on Font Click**:
   - Clicking a font button no longer alters GUI fonts of the settings dialog.
   - Updates `CalendarFontFamily`, saves configuration, updates button active highlight, and immediately calls `TriggerNextWallpaperAsync()` to generate a fresh 4K wallpaper with the calendar HUD rendered in the chosen typeface.
 - **4-Button Responsive Calendar Scale**:
-  - Replaced trackbar with 4 responsive toggle buttons: `Маленький` (0.75x), `Средний` (1.0x), `Большой` (1.3x), `Крупный` (1.6x).
+  - Replaced trackbar with 4 responsive toggle buttons: `Small` (0.75x), `Medium` (1.0x), `Large` (1.3x), `Extra Large` (1.6x).
   - Clicking any scale button immediately saves the scale and triggers `TriggerNextWallpaperAsync()` to generate a new wallpaper and redraw the calendar at the requested scale.
 - **Defensive Queueing in WallpaperEngine**:
   - Added `_queuedRequest` in `WallpaperEngine` so rapid clicks between fonts and scales are never dropped while a download is in progress.
@@ -460,10 +460,10 @@
 ## Update: v036 (2026-11-20)
 - **Resolved WinForms Variable Font Bug**: Replaced `Bahnschrift` with `Tahoma` across the 12 font presets and stabilized dialog fonts on `Segoe UI` (9pt / 9.5pt), eliminating wide character gaps and overlapping letters.
 - **Fixed Theme Engine**: Corrected `ThemeManager.GetTheme` logic to prioritize explicit theme IDs before falling back to time-of-day modes, enabling immediate theme color changes when clicking theme buttons.
-- **Relocated Font Engine**: Moved the 12 live preview font buttons from Tab 2 to Tab 1 (Главные), streamlining configuration.
+- **Relocated Font Engine**: Moved the 12 live preview font buttons from Tab 2 to Tab 1 (Main), streamlining configuration.
 - **Live Real-Time Dock Resizing**: Added dynamic callback on icon size button clicks (`16`, `24`, `32`, `48`, `64` px) that clears shell icon cache and updates the dock instantly.
 - **Hover-To-Open Dock Folders**: Implemented cursor tracking and `_folderMap` inspection in `DockBarForm` to display folder dropdowns automatically on hover without mouse clicks.
-- **Localization Polish**: Verified and fixed dock position translations (`⬆ Вверху`, `⬅ Слева`).
+- **Localization Polish**: Verified and fixed dock position translations (`⬆ Top`, `⬅ Left` in Russian).
 - **Compiled & Released v036**: Produced `GIN-Dock-Wallpaper.exe`, `Uninstall.exe`, `GIN-Dock-Wallpaper_v036_Setup.exe`, and `GIN-Dock-Wallpaper_Setup_v036.cmd`. Synchronized to `GIN-Wallpaper` and MEGA cloud, purging obsolete `v034`.
 
 ## Update: v035 (2026-11-20)
@@ -480,4 +480,4 @@
 - **RocketDock Parity & Folder Stacks Architecture**: Formulated comprehensive architectural plan to upgrade DockBarForm into a modern 64-bit RocketDock replacement.
 - **Visual Engine**: Defined specifications for parabolic magnification wave (Gaussian cosine curve), dynamic glass shelf reflections with linear alpha gradients, and 32-bit ARGB layered window rendering (UpdateLayeredWindow) to eliminate DWM repaint stalls.
 - **Interactive Folder Dropdowns**: Standardized cascading dropdown menus for folder items with high-res icon extraction, subfolder traversal, and Drag & Drop registration.
-- **Published Documentation**: Created [ROADMAP_ROCKETDOCK_PARITY_V060.md](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/ROADMAP_ROCKETDOCK_PARITY_V060.md) and updated README.md.
+- **Published Documentation**: Created `ROADMAP_ROCKETDOCK_PARITY_V060.md` and updated README.md.

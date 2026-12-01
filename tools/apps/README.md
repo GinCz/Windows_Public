@@ -1,6 +1,6 @@
 # Windows Application Automation & Silent Installers
 
-> Repository: [GinCz/Windows_scripts](https://github.com/GinCz/Windows_scripts)  
+> Repository: [GinCz/Windows_Public](https://github.com/GinCz/Windows_Public)  
 > Author: [Vladimir Bulantsev (@GinCz)](https://github.com/GinCz)  
 > Directory: `tools/apps/`
 

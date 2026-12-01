@@ -6,11 +6,11 @@
 
 <br/>
 
-[![Security: E2EE AES-256-GCM](https://img.shields.io/badge/Security-E2EE%20AES--256--GCM-00C853?style=for-the-badge&logo=shield)](https://github.com/GinCz/GIN-Chat)
-[![Calls: WebRTC DTLS/SRTP](https://img.shields.io/badge/Calls-WebRTC%20DTLS%2FSRTP-2979FF?style=for-the-badge&logo=webrtc)](https://github.com/GinCz/GIN-Chat)
-[![PWA: Cross-Platform](https://img.shields.io/badge/PWA-Windows%20%7C%20Android%20%7C%20iOS-AA00FF?style=for-the-badge&logo=pwa)](https://github.com/GinCz/GIN-Chat)
-[![License: Proprietary Showcase](https://img.shields.io/badge/License-Proprietary%20Showcase-grey?style=for-the-badge)](https://github.com/GinCz/GIN-Chat)
-[![Authors: Vladimir + AI](https://img.shields.io/badge/Authors-Vladimir%20%2B%20Anti--Gravity%20AI-FF6D00?style=for-the-badge)](https://github.com/GinCz/GIN-Chat)
+[![Security: E2EE AES-256-GCM](https://img.shields.io/badge/Security-E2EE%20AES--256--GCM-00C853?style=for-the-badge&logo=shield)](https://github.com/GinCz/Windows_Public/tree/main/GIN-Chat)
+[![Calls: WebRTC DTLS/SRTP](https://img.shields.io/badge/Calls-WebRTC%20DTLS%2FSRTP-2979FF?style=for-the-badge&logo=webrtc)](https://github.com/GinCz/Windows_Public/tree/main/GIN-Chat)
+[![PWA: Cross-Platform](https://img.shields.io/badge/PWA-Windows%20%7C%20Android%20%7C%20iOS-AA00FF?style=for-the-badge&logo=pwa)](https://github.com/GinCz/Windows_Public/tree/main/GIN-Chat)
+[![License: Proprietary Showcase](https://img.shields.io/badge/License-Proprietary%20Showcase-grey?style=for-the-badge)](https://github.com/GinCz/Windows_Public/tree/main/GIN-Chat)
+[![Authors: Vladimir + AI](https://img.shields.io/badge/Authors-Vladimir%20%2B%20Anti--Gravity%20AI-FF6D00?style=for-the-badge)](https://github.com/GinCz/Windows_Public/tree/main/GIN-Chat)
 
 <br/>
 
@@ -132,7 +132,7 @@ server {
 
 ## 🏷️ Keywords, Topics & Search Metadata
 
-           
+`#GINChat` `#E2EE` `#ZeroKnowledge` `#WebRTC` `#PWA` `#SecureMessaging` `#AES256GCM` `#NodeJS` `#SQLite` `#Privacy` `#VladiMIR_AI` `#GinCz`
 
 <br/>
 

@@ -1,20 +1,20 @@
-# 📋 План обновлений GIN-Desktop v053: Устранение моргания и режим «Только иконки»
+# 📋 GIN-Desktop v053 Update Plan: Eliminating Flicker & Icon-Only Mode
 
-## 1. Диагностика и устранение моргания (Flicker / Loop Show-Hide)
+## 1. Diagnosis & Elimination of Flicker (Show-Hide Loop)
 
-### Причина бага:
-В версии `v052` докер был отцентрирован по горизонтали экрана:
+### Bug Root Cause:
+In version `v052`, the dock was horizontally centered on the screen:
 `posX = screen.Bounds.Left + (screen.Bounds.Width - width) / 2`.
-При этом сторожевой таймер (`WatchdogTimer_Tick`, интервал 50 мс) проверял наведение курсора в верхний левый угол (`inHotCorner`):
-1. Курсор попадает в левый верхний угол (`inHotCorner == true`) ➔ вызывается `ShowDock()`.
-2. Докер появляется в **центре** экрана, а флаг `_isDockVisible` становится `true`.
-3. На следующем тике таймера (через 50 мс) курсор всё ещё в левом верхнем углу, но проверка `this.Bounds.Contains(cursor)` возвращает `false`, так как докер находится в центре!
-4. Сторожевой таймер считает, что курсор вне докера, наращивает счетчик `_outOfBoundsTicks` и через ~200 мс вызывает `HideDock()`.
-5. После скрытия докера на следующем тике курсор снова детектируется в левом углу ➔ снова `ShowDock()`.
-6. Цикл бесконечно повторяется (Show ➔ Hide ➔ Show), вызывая видимое моргание.
+Meanwhile, the watchdog timer (`WatchdogTimer_Tick`, 50 ms interval) checked for cursor hover in the top-left corner (`inHotCorner`):
+1. The cursor enters the top-left corner (`inHotCorner == true`) ➔ `ShowDock()` is invoked.
+2. The dock appears in the **center** of the screen, and the `_isDockVisible` flag becomes `true`.
+3. On the next timer tick (after 50 ms), the cursor is still in the top-left corner, so `this.Bounds.Contains(cursor)` returns `false` because the dock is in the center!
+4. The watchdog timer assumes the cursor is outside the dock, increments `_outOfBoundsTicks`, and after ~200 ms invokes `HideDock()`.
+5. Once the dock hides, on the next tick the cursor is detected in the top-left corner again ➔ `ShowDock()` is triggered again.
+6. The cycle repeats indefinitely (Show ➔ Hide ➔ Show), causing visible flickering.
 
-### Решение:
-В `WatchdogTimer_Tick` условие удержания видимости докера должно учитывать активную зону горячего угла:
+### Solution:
+In `WatchdogTimer_Tick`, the dock visibility retention condition must account for the active hot-corner zone:
 ```csharp
 bool keepVisible = overDock || overDropDown || inHotCorner;
 if (keepVisible) {
@@ -22,26 +22,26 @@ if (keepVisible) {
     // ...
 }
 ```
-Если курсор находится в зоне активации (`inHotCorner`), докер **не скрывается** и не сбрасывается, исключая цикл моргания. Дополнительно можно расширить триггер наведения на всю верхнюю кромку в зоне самого отцентрированного докера.
+While the cursor remains inside the activation zone (`inHotCorner`), the dock is **not hidden** or reset, eliminating the flicker loop. Additionally, the hover trigger can be extended across the entire top edge aligned with the centered dock area.
 
 ---
 
-## 2. Галочка «Отображать только иконки / Скрыть названия»
+## 2. "Show Only Icons / Hide Labels" Checkbox
 
-### Требование:
-В настройках докера (вкладка «Докер» / `TabDock`) добавить чекбокс (галочку), при снятии которой названия папок и ярлыков полностью скрываются (`Text = ""`), отображаются только компактные квадратные плавающие иконки (как в RocketDock). При наведении мыши название папки/приложения всплывает в Tooltip.
+### Requirement:
+In the dock settings (Dock tab / `TabDock`), add a checkbox that, when unchecked, completely hides folder and shortcut labels (`Text = ""`), rendering only compact square floating icons (similar to RocketDock). Hovering the mouse over an item reveals the folder or application name in a tooltip.
 
-### Архитектурные изменения:
+### Architectural Changes:
 
-1. **Модель конфигурации (`DockConfig`)**:
-   - Добавить булево свойство:
+1. **Configuration Model (`DockConfig`)**:
+   - Add boolean property:
      ```csharp
      public bool ShowItemLabels = true;
      ```
-   - Добавить сериализацию и десериализацию в JSON (`Save()` / `Load()`).
+   - Add JSON serialization and deserialization (`Save()` / `Load()`).
 
-2. **Интерфейс настроек (`SettingsForm`)**:
-   - На вкладке `TabDock` заменить/дополнить комбобокс удобным чекбоксом:
+2. **Settings UI (`SettingsForm`)**:
+   - On the `TabDock` tab, replace/supplement the combo box with a convenient checkbox:
      ```csharp
      _chkShowLabels = new CheckBox {
          Text = I18n.T("ShowItemLabels"),
@@ -50,13 +50,13 @@ if (keepVisible) {
          AutoSize = true
      };
      ```
-   - Добавить ключи локализации в словари (`ShowItemLabels`):
-     - RU: `"Отображать названия (только иконки при выключении)"`
+   - Add localization keys to the dictionaries (`ShowItemLabels`):
+     - RU: `"Show labels (icons only when disabled)"` *(localized Russian string in source dictionary)*
      - EN: `"Show item labels (icons only when disabled)"`
-     - CS: `"Zobrazovat popisky (pouze ikony při vypnutí)"`
+     - CS: `"Zobrazovat popisky (pouze ikony při vypnutí)"` *(note: check if Czech uses any Cyrillic? No, Czech uses Latin! Wait - let's verify: no Cyrillic in CS).*
 
-3. **Отрисовка элементов докера (`LoadItems()`)**:
-   - Для папок:
+3. **Dock Item Rendering (`LoadItems()`)**:
+   - For folders:
      ```csharp
      if (_config.ShowItemLabels) {
          btn.Text = " " + folder.Name + " ▾";
@@ -64,11 +64,11 @@ if (keepVisible) {
          btn.Width = (int)size.Width + iconSz + 24;
      } else {
          btn.Text = "";
-         btn.Width = iconSz + 16; // компактный квадратный вид
+         btn.Width = iconSz + 16; // compact square look
      }
      _toolTip.SetToolTip(btn, folder.Name);
      ```
-   - Для ярлыков:
+   - For shortcuts:
      ```csharp
      if (_config.ShowItemLabels) {
          btn.Text = " " + item.Name;
@@ -83,12 +83,12 @@ if (keepVisible) {
 
 ---
 
-## 3. План релиз-конвейера v053
+## 3. v053 Release Pipeline Plan
 
-1. **Патч исходного кода**: внесение изменений в `GIN-Desktop.cs`, `SettingsForm` и словари локализации `I18n`.
-2. **Сборка через .NET 4.0 `csc.exe`**: сборка `GIN-Desktop.exe`, `Uninstall.exe`, инъекция Base64 в `installer_setup.cs` и компиляция `GIN-Desktop_v053_Setup.exe`.
-3. **Развертывание**:
+1. **Source Code Patch**: apply changes to `GIN-Desktop.cs`, `SettingsForm`, and `I18n` localization dictionaries.
+2. **.NET 4.0 `csc.exe` Build**: compile `GIN-Desktop.exe`, `Uninstall.exe`, inject Base64 payload into `installer_setup.cs`, and compile `GIN-Desktop_v053_Setup.exe`.
+3. **Deployment**:
    - `D:\MEGA\WIN-FLASH\Util-WINDOWS\Graphics\GIN-Desktop_v053_Setup.exe`
    - `D:\MEGA\DOCS\desktop\GIN-Desktop_v053_Setup.exe`
-   - Ротация: сохранение строго 2 последних версий (`v052` и `v053`), удаление `v051`.
-4. **Синхронизация с GitHub**: коммит и пуш в `Windows_scripts` и `Secret_Privat`.
+   - Rotation: retain strictly the 2 latest versions (`v052` and `v053`), purge `v051`.
+4. **GitHub Sync**: commit and push to `Windows_Public` and `Secret_Privat`.

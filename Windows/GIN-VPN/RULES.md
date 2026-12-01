@@ -1,66 +1,66 @@
-# 📌 Обязательные Правила для Windows EXE Приложений (Strict Windows Application & Release Protocol)
+# 📌 Mandatory Rules for Windows EXE Applications (Strict Windows Application & Release Protocol)
 
-> **Статус:** Абсолютный регламент для всех Windows проектов (GIN-VPN, GIN-NetScan и любых других)  
-> **Владелец:** Владимир Буланцев (GinCz)  
-> **Дата утверждения:** 30.10.2026  
-
----
-
-## 🔒 1. Сохранение функционала (Zero Regression Rule)
-- **НИЧЕГО ИЗ СУЩЕСТВУЮЩЕЙ ФУНКЦИОНАЛЬНОСТИ УДАЛЯТЬ НЕЛЬЗЯ**, если пользователь (Владимир) конкретно и явно об этом не попросил.
-- Все существующие элементы интерфейса, кнопки, логика, профили, диагностика, сетевые протоколы, горячие клавиши и контекстные меню должны строго сохраняться и оставаться полностью работоспособными при любых доработках.
+> **Status:** Absolute protocol for all Windows projects (GIN-VPN, GIN-NetScan, and any others)  
+> **Owner:** Vladimir Bulantsev (GinCz)  
+> **Approval Date:** 30.10.2026  
 
 ---
 
-## ⚡ 2. Новая версия при любом изменении (Auto-Bump Version)
-- При **ЛЮБОМ** изменении, исправлении, добавлении или удалении функций **ВСЕГДА создается следующая рабочая версия** (например, `v023` -> `v024`, `v034` -> `v035`).
-- Номер версии синхронно обновляется во всех файлах проекта:
-  1. В константах кода (`AppVersion = "v024"`, `AppTitle = "...[v024]"`);
-  2. В имени скомпилированного бинарника (`<AppName>_v024.exe`);
-  3. В документации (`README.md`, `version.txt`);
-  4. В реестре Windows и установщиках (`DisplayVersion`).
+## 🔒 1. Feature Preservation (Zero Regression Rule)
+- **NOTHING FROM EXISTING FUNCTIONALITY MAY BE REMOVED**, unless the user (Vladimir) explicitly and specifically asks for it.
+- All existing UI elements, buttons, logic, profiles, diagnostics, network protocols, hotkeys, and context menus must be strictly preserved and remain fully functional across all modifications.
 
 ---
 
-## 📦 3. Стандарт Легковесных Онлайн-Установщиков (<AppName>_Installer.exe)
-- **Единое именование:** `<AppName>_Installer.exe` (например: `GIN-VPN_Installer.exe`).
-- **Компактность и нативность:** Нативный C#/.NET (.NET 4.0/4.8, csc.exe) размером до **50-70 КБ** с фирменной иконкой.
-- **Динамический опрос версии:** Перед началом скачивания установщик опрашивает `version.json` / `version.txt` (с антикэш-штампом) и определяет актуальный номер релиза.
-- **Приоритет версионированных ссылок:** Загрузка идет в первую очередь по версионированным ссылкам (`<AppName>_v<LATEST>.exe`).
-- **Защита от устаревших зеркал (Anti-Stale):** Скачанный временный файл проверяется на наличие сигнатуры целевой версии. Если зеркало вернуло старый бинарник, он отбрасывается, а установщик переходит к следующему зеркалу (GitHub / CloudCore-191).
-- **Размещение:** Хранится в каталоге утилит MEGA (`D:\MEGA\WIN-FLASH\Util-WINDOWS\N E T\VPN\GIN-VPN_Installer.exe`). Монолитный 20-мегабайтный файл в MEGA хранить не требуется.
+## ⚡ 2. New Version on Every Change (Auto-Bump Version)
+- On **ANY** change, fix, addition, or removal of features, **a new working version is ALWAYS created** (for example, `v023` -> `v024`, `v034` -> `v035`).
+- The version number is synchronously updated across all project files:
+  1. In code constants (`AppVersion = "v024"`, `AppTitle = "...[v024]"`);
+  2. In the compiled binary filename (`<AppName>_v024.exe`);
+  3. In documentation (`README.md`, `version.txt`);
+  4. In the Windows Registry and installers (`DisplayVersion`).
 
 ---
 
-## 🖥️ 4. Доставка на Рабочий стол и ярлыки
-- **ЗАПРЕЩЕНО копировать тяжелый бинарник на Рабочий стол (`D:\MEGA\DOCS\desktop - NO`):** Владимир обновляет программы через встроенную систему автообновления.
-- На Рабочем столе размещается только чистый ярлык `GIN-VPN.lnk`.
+## 📦 3. Lightweight Online Installer Standard (<AppName>_Installer.exe)
+- **Unified naming:** `<AppName>_Installer.exe` (for example: `GIN-VPN_Installer.exe`).
+- **Compact and native:** Native C#/.NET (.NET 4.0/4.8, csc.exe) up to **50–70 KB** in size with the branded icon.
+- **Dynamic version polling:** Before starting the download, the installer polls `version.json` / `version.txt` (with an anti-cache timestamp) and determines the latest release number.
+- **Versioned link priority:** Downloads use versioned URLs first (`<AppName>_v<LATEST>.exe`).
+- **Stale mirror protection (Anti-Stale):** The downloaded temporary file is checked for the target version signature. If a mirror returns an old binary, it is discarded and the installer falls back to the next mirror (GitHub / CloudCore-191).
+- **Storage location:** Stored in the MEGA utilities directory (`D:\MEGA\WIN-FLASH\Util-WINDOWS\N E T\VPN\GIN-VPN_Installer.exe`). Storing the monolithic 20 MB binary in MEGA is not required.
 
 ---
 
-## 🌐 5. Синхронизация с GitHub (GitHub Project Release)
-- Скомпилированный бинарник (`<AppName>_v<NEW>.exe` и `<AppName>.exe`), установщик `<AppName>_Installer.exe`, исходный код, манифесты (`version.json`, `version.txt`) и `README.md` немедленно фиксируются коммитом и пушатся в репозитории проекта:
-  - [Windows_scripts ↗](https://github.com/GinCz/Windows_scripts) — `Windows/<AppName>/`
+## 🖥️ 4. Desktop Delivery and Shortcuts
+- **FORBIDDEN to copy the heavy binary to the Desktop (`D:\MEGA\DOCS\desktop - NO`):** Vladimir updates programs via the built-in auto-update system.
+- Only the clean shortcut `GIN-VPN.lnk` is placed on the Desktop.
+
+---
+
+## 🌐 5. GitHub Synchronization (GitHub Project Release)
+- The compiled binary (`<AppName>_v<NEW>.exe` and `<AppName>.exe`), installer `<AppName>_Installer.exe`, source code, manifests (`version.json`, `version.txt`), and `README.md` are immediately committed and pushed to the project repositories:
+  - [Windows_Public ↗](https://github.com/GinCz/Windows_Public) — `Windows/<AppName>/`
   - [Secret_Privat ↗](https://github.com/GinCz/Secret_Privat) — `Windows/<AppName>/`
-- Старые бинарники удаляются из репозиториев (`git rm <old_binary>.exe`), чтобы не раздувать размер Git.
+- Old binaries are removed from repositories (`git rm <old_binary>.exe`) to avoid bloating Git history.
 
 ---
 
-## ⚡ 6. Регламент защиты от кэширования при автообновлении (Anti-Cache Protocol)
-- При автообновлении всегда синхронизируются файлы:
-  1. `version.json` (структурированный манифест релиза);
-  2. `version.txt` (простой текстовый номер версии `vXXX`);
-  3. `README.md` (публичные бейджи и ссылки).
-- Любые HTTP-запросы на проверку и скачивание обновлений обязаны содержать:
-  - Анти-кэш заголовки: `Cache-Control: no-cache, no-store, must-revalidate`, `Pragma: no-cache`.
-  - Уникальный временной штамп в URL (`?t=<nanoseconds>`) для обхода 5-минутного TTL кэша Fastly CDN на `raw.githubusercontent.com`.
-  - Математическое числовое сравнение версий `parseVersionNumber(remote) > parseVersionNumber(local)`.
+## ⚡ 6. Auto-Update Cache Protection Protocol (Anti-Cache Protocol)
+- During auto-update releases, the following files are always synchronized:
+  1. `version.json` (structured release manifest);
+  2. `version.txt` (plain-text version number `vXXX`);
+  3. `README.md` (public badges and links).
+- All HTTP requests for checking and downloading updates must include:
+  - Anti-cache headers: `Cache-Control: no-cache, no-store, must-revalidate`, `Pragma: no-cache`.
+  - A unique timestamp query parameter in the URL (`?t=<nanoseconds>`) to bypass the 5-minute Fastly CDN cache TTL on `raw.githubusercontent.com`.
+  - Numeric version comparison: `parseVersionNumber(remote) > parseVersionNumber(local)`.
 
 ---
 
-## 🛑 Абсолютные Запреты
-- ❌ **ЗАПРЕЩЕНО** урезать, выбрасывать или ломать существующие функции без прямого запроса.
-- ❌ **ЗАПРЕЩЕНО** вносить правки без инкремента версии и пересборки `.exe`.
-- ❌ **ЗАПРЕЩЕНО** копировать бинарники GIN-VPN на Рабочий стол (`D:\MEGA\DOCS\desktop - NO`).
-- ❌ **ЗАПРЕЩЕНО** завершать задачу без проверки актуальности легкого установщика в `/MEGA/WIN-FLASH/Util-WINDOWS/N E T\VPN/`.
-- ❌ **ЗАПРЕЩЕНО** выпускать установщик без механизма валидации актуальной версии.
+## 🛑 Absolute Prohibitions
+- ❌ **FORBIDDEN** to trim, drop, or break existing features without an explicit request.
+- ❌ **FORBIDDEN** to make edits without incrementing the version and rebuilding the `.exe`.
+- ❌ **FORBIDDEN** to copy GIN-VPN binaries to the Desktop (`D:\MEGA\DOCS\desktop - NO`).
+- ❌ **FORBIDDEN** to complete a task without verifying the lightweight installer is up to date in `/MEGA/WIN-FLASH/Util-WINDOWS/N E T\VPN/`.
+- ❌ **FORBIDDEN** to release an installer without an actual-version validation mechanism.

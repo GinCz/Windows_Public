@@ -1,104 +1,104 @@
 # 🪟 Windows Applications & Executable Suite (`Windows/`)
 
-> **Репозиторий:** [Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)  
-> **Автор / Архитектор:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz)) & Anti-Gravity AI  
-> **Платформа:** Windows 7 / 8 / 10 / 11 / Server 2008–2025 (x86_64 / x86)  
-> **Лицензия:** MIT — 100% Free & Open Source
+> **Repository:** [Windows_Public ↗](https://github.com/GinCz/Windows_Public)  
+> **Author / Architect:** Vladimir Bulantsev ([GinCz ↗](https://github.com/GinCz)) & Anti-Gravity AI  
+> **Platform:** Windows 7 / 8 / 10 / 11 / Server 2008–2025 (x86_64 / x86)  
+> **License:** MIT — 100% Free & Open Source
 
 ---
 
-## 🧭 Каталог Windows-приложений и исполняемых файлов (.exe)
+## 🧭 Catalog of Windows Applications and Executables (.exe)
 
-В этой папке и подкаталогах собраны все фирменные нативные Windows-утилиты, сетевые сканеры, VPN-клиенты и сценарии автоматизации, разрабатываемые в экосистеме **GinCz + Anti-Gravity AI**.
+This folder and its subdirectories contain all proprietary native Windows utilities, network scanners, VPN clients, and automation scripts developed within the **GinCz + Anti-Gravity AI** ecosystem.
 
-| Приложение / Пакет | Исполняемый файл (.exe) / Скрипт | Назначение и ключевые возможности | Статус & Версия |
+| Application / Package | Executable (.exe) / Script | Purpose and Key Capabilities | Status & Version |
 | :--- | :--- | :--- | :---: |
-| 🚀 **[GIN-Win-Optimizer ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)** | `GIN-Win-Optimizer_v031.cmd` *(Private)* | Windows 10/11 Ultimate Optimizer & Deep Cleaner Plus: 106+ Dism++ tweaks, visual effects 'Adjust for Best Appearance' default preset, quadruple native reg.exe Windows Update lockdown, LayoutModification.xml Taskbar Edge unpinning, safe single-threaded live terminal output, dual audio confirmation, trilingual WPF GUI. | 🟢 `v031` (Active) |
-| 🏢 **[Work Time Stat ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/Work_Time_Stat)** | *Custom Administrative Rollout* | Customizable employee computer activity monitoring and working time analytics solution designed for businesses. Non-intrusive Win32 telemetry, real-time presence indicators, chronological timelines, and application usage reporting. | 🟢 Enterprise / Custom |
-| 🖼️ **[GIN-Wallpaper-Calend ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Wallpaper)** | [**`GIN-Wallpaper-Calend_v027_Setup.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v027_Setup.exe) | Умный движок динамической смены 4K UHD обоев (Wallhaven API) с наложением календаря на рабочий стол: 14 категорий (включая Грузовики & Джипы, Модели и Мода), 16 шрифтов, кнопка быстрого сохранения в Изображения, кэш без повторов и потребление всего ~1.5–2 МБ ОЗУ. | 🟢 `v027` (Active) |
-| 🎙️ **[GIN-Voice ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice)** | [**`GIN-Voice.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Voice/GIN-Voice.exe) | Сверхскоростной нативный Win32 голосовой ввод (Groq Whisper Large v3 + AI Normalizer Qwen 27B LPU). Мгновенная диктовка (0.15s), умный мультиязычный ввод и устранение кириллической транслитерации чешского/английского (Code-Switching), плашка HUD с кастомизацией шрифтов, 0% CPU. | 🟢 `v032` (Active) |
-| 🌐 **[GIN-NetScan ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-NetScan)** | [**`GIN-NetScan.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe) | Сверхскоростной нативный Win32 LAN-сканер подсети (SendARP, ICMP, цветовое разделение устройств по классам, цветовая шкала Latency RTT, 36-портовый аудит безопасности). Standalone без зависимостей. | 🟢 `v035` (Active) |
-| 📊 **[GIN-NetSpeed ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-NetSpeed)** | [**`GIN-NetSpeed_v003.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe) | 100% Portable нативный Win32/GDI монитор скорости интернета по процессам (альтернатива NetBalancer), 15-минутный мульти-график (до 4 приложений одновременно) и встроенный бенчмарк облаков (MEGA, Google Drive, OneDrive, Yandex.Disk, Mail.Ru Cloud, Dropbox). | 🟢 `v003` (Open Source) |
-| 🛡️ **[GIN-VPN ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-VPN)** | [**`GIN-VPN.exe`**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-VPN/GIN-VPN.exe) | Высокоскоростной нативный Xray VLESS-Reality клиент со встроенным ядром Xray Core, защитой от повторного запуска (Single-Instance), сортировкой серверов, live-проверкой двойного IP и автообновлением. | 🟢 `v056` (Active) |
-| ☁️ **[MEGA Drive ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/MEGA)** | `MEGA_Drive_Universal.cmd` | Автономный монтировщик диска MEGA (`M:`) с поддержкой 2FA, автоматическим переподключением и управлением квотой. | 🟢 Stable |
-| 🤖 **[CODEX ChatGPT ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/CODEX_ChatGPT)** | `Install_ChatGPT_Codex_Universal.cmd` | Универсальный установщик и ярлык быстрого запуска десктопного окружения ChatGPT Codex. | 🟢 Stable |
-| 🛡️ **[Xray VPN Suite ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/VPN)** | `XRAY-VPN_VladiMIR__Win-ALL_109_&&&.bat` | Автономные установщики Xray Core под ключ с поддержкой Windows 7/10/11 и векторным динамическим GDI+ щитом в системном трее. | 🟢 Stable |
+| 🚀 **[GIN-Win-Optimizer ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Win-Optimizer)** | `GIN-Win-Optimizer_v031.cmd` *(Private)* | Windows 10/11 Ultimate Optimizer & Deep Cleaner Plus: 106+ Dism++ tweaks, visual effects 'Adjust for Best Appearance' default preset, quadruple native reg.exe Windows Update lockdown, LayoutModification.xml Taskbar Edge unpinning, safe single-threaded live terminal output, dual audio confirmation, trilingual WPF GUI. | 🟢 `v031` (Active) |
+| 🏢 **[Work Time Stat ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/Work_Time_Stat)** | *Custom Administrative Rollout* | Customizable employee computer activity monitoring and working time analytics solution designed for businesses. Non-intrusive Win32 telemetry, real-time presence indicators, chronological timelines, and application usage reporting. | 🟢 Enterprise / Custom |
+| 🖼️ **[GIN-Wallpaper-Calend ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Wallpaper)** | [**`GIN-Wallpaper-Calend_v028_Setup.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe) | Smart dynamic 4K UHD wallpaper switcher engine (Wallhaven API) with desktop calendar overlay: 14 categories (including Trucks & Jeeps, Models & Fashion), 16 fonts, quick save to Pictures button, duplicate-free cache, and only ~1.5–2 MB RAM footprint. | 🟢 `v027` (Active) |
+| 🎙️ **[GIN-Voice ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)** | [**`GIN-Voice.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Voice/GIN-Voice.exe) | Ultra-fast native Win32 voice input (Groq Whisper Large v3 + AI Normalizer Qwen 27B LPU). Instant dictation (0.15s), smart multilingual input eliminating Cyrillic transliteration of Czech/English (Code-Switching), customizable-font HUD bar, 0% CPU idle. | 🟢 `v032` (Active) |
+| 🌐 **[GIN-NetScan ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-NetScan)** | [**`GIN-NetScan.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe) | Ultra-fast native Win32 LAN subnet scanner (SendARP, ICMP, color-coded device classification, Latency RTT color scale, 36-port security audit). Standalone with zero dependencies. | 🟢 `v035` (Active) |
+| 📊 **[GIN-NetSpeed ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-NetSpeed)** | [**`GIN-NetSpeed_v003.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe) | 100% Portable native Win32/GDI per-process internet speed monitor (NetBalancer alternative), 15-minute multi-graph (up to 4 apps simultaneously), and built-in cloud storage benchmark (MEGA, Google Drive, OneDrive, Yandex.Disk, Mail.Ru Cloud, Dropbox). | 🟢 `v003` (Open Source) |
+| 🛡️ **[GIN-VPN ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-VPN)** | [**`GIN-VPN.exe`**](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-VPN/GIN-VPN.exe) | High-speed native Xray VLESS-Reality client with embedded Xray Core engine, duplicate launch protection (Single-Instance), server sorting, live dual-IP verification, and auto-update. | 🟢 `v056` (Active) |
+| ☁️ **[MEGA Drive ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/MEGA)** | `MEGA_Drive_Universal.cmd` | Autonomous MEGA drive (`M:`) mounter with 2FA support, automatic reconnection, and quota management. | 🟢 Stable |
+| 🤖 **[CODEX ChatGPT ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/CODEX_ChatGPT)** | `Install_ChatGPT_Codex_Universal.cmd` | Universal installer and quick-launch shortcut for the ChatGPT Codex desktop environment. | 🟢 Stable |
+| 🛡️ **[Xray VPN Suite ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/VPN)** | `XRAY-VPN_VladiMIR__Win-ALL_109_&&&.bat` | Turnkey standalone Xray Core installers supporting Windows 7/10/11 with a dynamic vector GDI+ shield in the system tray. | 🟢 Stable |
 
 ---
 
-## ⚡ Железный Регламент: Единственная Актуальная Копия на Рабочем Столе через MEGA
+## ⚡ Ironclad Regulation: Single Current Copy on Desktop via MEGA
 
 > [!IMPORTANT]
-> **Правило синхронизации исполняемых файлов (.exe):**  
-> При сборке, обновлении или выпуске новой версии любого Windows-приложения (`GIN-NetScan`, `GIN-VPN` и др.) соблюдается строгий стандарт:
+> **Executable Synchronization Rule (.exe):**  
+> When building, updating, or releasing a new version of any Windows application (`GIN-NetScan`, `GIN-VPN`, etc.), a strict standard is enforced:
 >
-> 1. **Единственная последняя копия (Single Latest Version Only):** На рабочем столе пользователя всегда присутствует **ровно одна актуальная версия** бинарника.
-> 2. **Автоматическая ротация версий:** Перед загрузкой новой сборки все предыдущие устаревшие `.exe` файлы гарантированно удаляются из облачной папки рабочего стола.
-> 3. **Целевой каталог синхронизации:**
->    - Облачный путь MEGA: `/MEGA/DOCS/desktop/`
->    - Локальный путь на компьютере: `D:\MEGA\DOCS\desktop\`
->    - Владелец / Аккаунт: `gin.vladimir@gmail.com`
-> 4. **Сопутствующие ресурсы:** Вместе с бинарником на рабочий стол выгружается нативная высококачественная `.ico` иконка приложения.
+> 1. **Single Latest Version Only:** Exactly **one current version** of the binary is always present on the user's desktop.
+> 2. **Automatic Version Rotation:** Before uploading a new build, all previous outdated `.exe` files are guaranteed to be deleted from the desktop cloud folder.
+> 3. **Target Synchronization Directory:**
+>    - MEGA Cloud Path: `/MEGA/DOCS/desktop/`
+>    - Local PC Path: `D:\MEGA\DOCS\desktop\`
+>    - Owner / Account: `gin.vladimir@gmail.com`
+> 4. **Companion Assets:** Along with the binary, the native high-resolution `.ico` application icon is uploaded to the desktop.
 
-### Команды конвейера деплоя на серверной ноде DE-222:
+### Deployment Pipeline Commands on DE-222 Server Node:
 ```bash
-# 1. Удаление устаревших версий бинарников
+# 1. Remove outdated binary versions
 mega-rm "/MEGA/DOCS/desktop/<old_binary_vXXX>.exe" 2>/dev/null || true
 
-# 2. Мгновенная выгрузка последней свежей копии и иконки
+# 2. Instant upload of the latest fresh copy and icon
 mega-put -c "<path_to_new_binary_vYYY.exe>" "/MEGA/DOCS/desktop/"
 mega-put -c "<path_to_icon.ico>" "/MEGA/DOCS/desktop/"
 ```
 
 ---
 
-## 🛠️ Сборка бинарников из исходного кода (Go / Windows PE)
+## 🛠️ Building Binaries from Source Code (Go / Windows PE)
 
-Все `.exe` приложения компилируются на центральном сервере **DE-222** кросс-компиляцией Go под целевую архитектуру `windows/amd64` с внедрением нативного ресурса иконки `rsrc`:
+All `.exe` applications are cross-compiled on the central **DE-222** server using Go for the `windows/amd64` target architecture with embedded native `rsrc` icon resources:
 
 ```bash
-# 1. Генерация COFF .syso ресурса с манифестом и иконкой
+# 1. Generate COFF .syso resource with manifest and icon
 rsrc -ico app_icon.ico -o rsrc_windows_amd64.syso
 
-# 2. Монолитная сборка чистого Win32 GUI бинарника (без черного окна консоли)
+# 2. Monolithic build of a pure Win32 GUI binary (without a black console window)
 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui" -o App_vXXX.exe main.go
 ```
 
 ---
 
-## 📂 Структура каталога `Windows/`
+## 📂 `Windows/` Directory Structure
 
 ```text
 Windows/
-├── README.md                      # Данный сводный реестр Windows-приложений
-├── RULES.md                       # Регламент деплоя и синхронизации через MEGA
-├── GIN-NetScan/                   # Сканер локальной сети GIN-NetScan (v025)
-│   ├── main.go                    # Исходный код Win32 GUI на Go
-│   ├── Gin-NetScan.ico            # Оригинальная иконка приложения
-│   ├── rsrc_windows_amd64.syso    # Встроенный PE-ресурс иконки
-│   ├── RULES.md                   # Локальный регламент приложения
-│   └── README.md                  # Подробная документация сканера
+├── README.md                      # This consolidated registry of Windows applications
+├── RULES.md                       # Deployment and MEGA synchronization regulation
+├── GIN-NetScan/                   # Local network scanner GIN-NetScan (v025)
+│   ├── main.go                    # Win32 GUI source code in Go
+│   ├── Gin-NetScan.ico            # Original application icon
+│   ├── rsrc_windows_amd64.syso    # Embedded PE icon resource
+│   ├── RULES.md                   # Local application regulation
+│   └── README.md                  # Detailed scanner documentation
 ├── VPN/
-│   ├── README.md                  # Общая документация Xray VPN установщиков
-│   ├── GIN-VPN/                   # Клиент GIN-VPN (v013) с Glassmorphism UI
-│   │   ├── main.go                # Исходный код нативного Win32 лаунчера
-│   │   ├── GIN-VPN.ps1            # Основной GUI клиент (PowerShell / WinForms)
-│   │   ├── GIN-VPN.bat            # UAC авто-запускатель
-│   │   ├── Uninstall.ps1          # Деинсталлятор
-│   │   ├── Uninstall.cmd          # Точка входа деинсталлятора
-│   │   ├── Gin-VPN.ico            # Иконка GIN-VPN
-│   │   └── README.md              # Документация GIN-VPN
-│   └── *.bat / *.ps1              # Универсальные установщики Xray VPN (7/10/11)
+│   ├── README.md                  # General Xray VPN installer documentation
+│   ├── GIN-VPN/                   # GIN-VPN client (v013) with Glassmorphism UI
+│   │   ├── main.go                # Native Win32 launcher source code
+│   │   ├── GIN-VPN.ps1            # Main GUI client (PowerShell / WinForms)
+│   │   ├── GIN-VPN.bat            # UAC auto-launcher
+│   │   ├── Uninstall.ps1          # Uninstaller
+│   │   ├── Uninstall.cmd          # Uninstaller entry point
+│   │   ├── Gin-VPN.ico            # GIN-VPN icon
+│   │   └── README.md              # GIN-VPN documentation
+│   └── *.bat / *.ps1              # Universal Xray VPN installers (7/10/11)
 ├── MEGA/
-│   ├── MEGA_Drive_Universal.cmd   # Универсальный CMD-монтировщик диска MEGA
-│   ├── Mount_MEGA_M.bat / .ps1    # Скрипты подключения диска M:
-│   ├── Unmount_MEGA_M.bat / .ps1  # Скрипты отключения диска M:
-│   └── README.md                  # Инструкция по работе с диском MEGA
+│   ├── MEGA_Drive_Universal.cmd   # Universal CMD mounter for MEGA drive
+│   ├── Mount_MEGA_M.bat / .ps1    # Scripts to mount drive M:
+│   ├── Unmount_MEGA_M.bat / .ps1  # Scripts to unmount drive M:
+│   └── README.md                  # Instructions for working with MEGA drive
 └── CODEX_ChatGPT/
-    ├── Install_ChatGPT_Codex_Universal.cmd # Установщик ChatGPT Codex
-    └── README.md                           # Описание интеграции
+    ├── Install_ChatGPT_Codex_Universal.cmd # ChatGPT Codex installer
+    └── README.md                           # Integration description
 ```
 
 ---
 
-*Разработано для [GinCz Windows Infrastructure ↗](https://github.com/GinCz).*
+*Developed for [GinCz Windows Infrastructure ↗](https://github.com/GinCz).*

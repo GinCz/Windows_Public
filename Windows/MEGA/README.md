@@ -1,6 +1,8 @@
 # ☁️ MEGA Cloud Integration for Windows (CLI, Sync & Virtual Network Drive)
 
-> **Repository:** [Windows_scripts ↗](https://github.com/GinCz/Windows_scripts) | **Author:** Vladimir Bulantsev (GinCz)
+> **Repository:** [Windows_Public ↗](https://github.com/GinCz/Windows_Public) | **Author:** Vladimir Bulantsev (GinCz)
+
+[![⬇️ Download MEGA_Drive_Universal.cmd](https://img.shields.io/badge/⬇️%20Download-MEGA__Drive__Universal.cmd-brightgreen?style=for-the-badge&logo=windows)](https://github.com/GinCz/Windows_Public/raw/main/Windows/MEGA/MEGA_Drive_Universal.cmd)
 
 A complete production-ready solution to mount MEGA cloud storage as a virtual network drive (`M:`) via WebDAV, run lightweight multi-account background folder synchronization, and automate file transfers using official **MEGAcmd** CLI tools.
 

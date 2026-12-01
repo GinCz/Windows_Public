@@ -2,11 +2,11 @@
 
 <div align="center">
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(64--bit)-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Language](https://img.shields.io/badge/Language-Go%201.22%2B%20Native%20WinAPI-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
 [![Speech Engine](https://img.shields.io/badge/Engine-Groq%20Whisper%20Large%20v3-F55036?style=for-the-badge&logo=openai&logoColor=white)](https://groq.com/)
 [![AI Normalizer](https://img.shields.io/badge/Normalizer-Qwen%2027B%20LPU-8E24AA?style=for-the-badge)](https://groq.com/)
-[![CPU Usage](https://img.shields.io/badge/Idle%20CPU-0.0%25-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![CPU Usage](https://img.shields.io/badge/Idle%20CPU-0.0%25-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![License](https://img.shields.io/badge/License-Freeware-blue?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -16,9 +16,9 @@
 
 <br/>
 
-[![Download GIN-Voice](https://img.shields.io/badge/🚀%20Download-GIN--Voice.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Voice/GIN-Voice.exe)
-[![Direct Mirror](https://img.shields.io/badge/📥%20Download-GIN--Voice_Setup.exe-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Voice/GIN-Voice_Setup.exe)
-[![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows_scripts%2FGIN--Voice-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice)
+[![Download GIN-Voice](https://img.shields.io/badge/🚀%20Download-GIN--Voice.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Voice/GIN-Voice.exe)
+[![Direct Mirror](https://img.shields.io/badge/📥%20Download-GIN--Voice_Setup.exe-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup.exe)
+[![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows_Public%2FGIN--Voice-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
 
 ---
 
@@ -33,7 +33,7 @@
 Copy and paste into Windows PowerShell to download and run immediately:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Voice/GIN-Voice.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Voice.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Voice.exe"
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Voice/GIN-Voice.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Voice.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Voice.exe"
 ```
 
 ---
@@ -83,7 +83,7 @@ The application intercepts the global **`[ F4 ]`** hardware hotkey at the Win32 
 * **Author & Lead Architect:** **Vladimir Bulantsev** ([@GinCz](https://github.com/GinCz)) & **VladiMIR+AI**
 * **GitHub Profile:** [https://github.com/GinCz ↗](https://github.com/GinCz)
 * **LinkedIn:** [https://www.linkedin.com/in/gincz/ ↗](https://www.linkedin.com/in/gincz/)
-* **Repository:** [https://github.com/GinCz/Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)
+* **Repository:** [https://github.com/GinCz/Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 * **License:** Freeware. Free for personal and commercial productivity.
 
 ---

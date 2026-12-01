@@ -71,7 +71,7 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ## [v053] - 2026-11-19
 ### Universal Folder View Default: List Mode & Sort by Type Enforcement (All Folders, "This PC", Local Drives & Network Shares)
-- **Implemented `chk_ui_folder_view_list_sort_type`**: Activated full execution logic for "Вид папок по умолчанию — «Список» (лист) и сортировка по типу", which was previously declared in UI localization but lacked an optimization action.
+- **Implemented `chk_ui_folder_view_list_sort_type`**: Activated full execution logic for "Default Folder View — List & Sort by Type", which was previously declared in UI localization but lacked an optimization action.
 - **Global `Apply-FolderViewListSortType` Routine**: Enforced List view layout (`LogicalViewMode=4`, `Mode=3`, `IconSize=16`, `GroupView=0`) and file type sorting (`SortByList="prop:System.ItemType;System.ItemNameDisplay;"`) across HKCU, all loaded user profiles in `HKEY_USERS` (`S-1-5-21-*`), and `C:\Users\Default\NTUSER.DAT` template.
 - **Universal FolderTypes & TopViews Configuration**: Cloned and configured all Windows Explorer `FolderTypes` templates and nested `TopViews` subkeys so any newly opened folder category defaults to List mode sorted by Type.
 - **`AllFolders\Shell` Deep Enforcement**: Populated `AllFolders\Shell` with `FolderType="Generic"` and 20 primary folder GUIDs (Generic, Documents, Downloads, Pictures, Music, Videos, Network shares, Search Results, etc.).
@@ -85,7 +85,7 @@ The project strictly follows semantic engineering discipline: every new feature,
 ## [v052] - 2026-11-19
 ### Taskbar Buttons Never Combine & No Grouping Universal Enforcement (Windows 10 32/64-bit & Windows 11)
 - **Universal Never Combine Taskbar Buttons (`chk_ui_never_combine_taskbar`)**:
-  - Eliminated taskbar buttons collapsing into small grouped icons ("ярлычки") on Windows 10 (32-bit & 64-bit) and Windows 11 (23H2+ / modern shell).
+  - Eliminated taskbar buttons collapsing into small grouped icons ("badges") on Windows 10 (32-bit & 64-bit) and Windows 11 (23H2+ / modern shell).
   - Enforced `TaskbarGlomLevel = 2` (Never combine, show full window titles) and `MMTaskbarGlomLevel = 2` across all user profiles in `HKEY_USERS` (`S-1-5-21-*`), `HKCU`, and `C:\Users\Default\NTUSER.DAT`.
   - Added enterprise policy enforcement: configured `NoTaskGrouping = 1` in `HKCU\Software\Policies\Microsoft\Windows\Explorer`, `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`, `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer`, and `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer` (with both 64-bit and 32-bit registry views).
   - Replaced fragile `cmd.exe /c` quote-escaped registry calls in PowerShell with robust native .NET `Set-ItemProperty` and `New-Item` cmdlets, eliminating silent failures on multi-user enumeration.

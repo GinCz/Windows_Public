@@ -36,7 +36,7 @@
   3. Instant Escape Exit: Pressing `Escape` at any time while viewing a PDF (even after scrolling down or zooming) immediately closes the entire application.
   4. 16pt Right-Click Context Menu with Emojis: Bound to all viewport levels (rotations 90°/180°, flips, printing, exit).
   5. Dynamic Hi-DPI Vector Zoom: Real hardware re-rasterization on zoom eliminating blur and matching Adobe Acrobat Pro quality.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Compiled native `GIN-PDF-RW_v017_Setup.exe` using `mcs` with embedded icon `app.ico`.
   - Delivered installer to Vladimir's Desktop in MEGA (`/MEGA/DOCS/desktop/`) and Flash folder (`/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
@@ -52,7 +52,7 @@
   3. 16pt Right-Click Context Menu with Emojis: Bound context menu to all viewport elements (`docScroll`, `pageBorder`, `pageGrid`, `pdfView`, `overlayCanvas`, `rootGrid`) ensuring reliable right-click menu popups with 90°/180° rotations, horizontal/vertical flips, printing, and instant close.
   4. Dynamic Hi-DPI Vector Re-Rasterization on Zoom: Integrated 2x base multiplier and dynamic `NativePdfRenderer.RenderPage` on zoom change (`zoomRerenderTimer` debounce) ensuring crisp, razor-sharp vector typography identical to Adobe Acrobat and Foxit Reader.
   5. Native GUI Installer (`GIN-PDF-RW_v016_Setup.exe`): Delivered as standalone PE32 executable with custom `app.ico` and standard Windows installer dialogs.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Compiled native `GIN-PDF-RW_v016_Setup.exe` using `mcs` with embedded icon `app.ico`.
   - Delivered installer to Vladimir's Desktop in MEGA (`/MEGA/DOCS/desktop/`) and Flash folder (`/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
@@ -67,7 +67,7 @@
   2. Instant Escape Close: Pressing `Escape` in reading mode immediately closes the application entirely.
   3. 16pt Right-Click Context Menu: Instant document rotation (90°/180°), horizontal/vertical flipping, printing, and exit.
   4. Dynamic Hi-DPI Vector Zoom: Real hardware re-rasterization via WinRT `PdfPageRenderOptions` eliminating any blurriness.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Compiled native `GIN-PDF-RW_v015_Setup.exe` using Windows Forms payload wrapper and `mcs`.
   - Delivered installer to Vladimir's Desktop in MEGA (`/MEGA/DOCS/desktop/`) and Flash folder (`/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
@@ -77,17 +77,17 @@
 - **Target:** Deliver features requested by Vladimir:
   1. Instant Escape Close: When opening a PDF document in full view, pressing `Escape` (even after scrolling down or zooming) immediately exits and closes the entire application, unless the user explicitly switched to windowed mode.
   2. Right-Click Context Menu (Font Size 16 with Emojis):
-     - ↷ Повернуть направо на 90°
-     - ↶ Повернуть налево на 90°
-     - ↻ Повернуть направо на 180°
-     - ↺ Повернуть налево на 180°
-     - ⇆ Перевернуть по горизонтали
-     - ⇅ Перевернуть по вертикали
-     - 🖨️ Печать
-     - ❌ Закрыть
+     - ↷ Rotate Right 90°
+     - ↶ Rotate Left 90°
+     - ↻ Rotate Right 180°
+     - ↺ Rotate Left 180°
+     - ⇆ Flip Horizontal
+     - ⇅ Flip Vertical
+     - 🖨️ Print
+     - ❌ Close
      Applies instantaneously across the entire document layout via dynamic `LayoutTransform`.
   3. Ultra-Crisp Vector Re-Rasterization on Zoom: Enforced true hardware destination dimension rendering (`renderScale = Math.Max(1.0, zoom)`) with `HighQuality` scaling mode so text stays sharp and vector glyphs never blur.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs` with `hasSwitchedToWindowMode`, right-click `ContextMenu` (16pt fonts and emojis), and vector zoom pipeline.
   - Updated version metadata to `v014` (`0.014.0.0`) across `src/App.cs`, `src/Setup.cs`, `src/Uninstall.cs`, and `version.json`.
@@ -96,10 +96,10 @@
 ## 2026-11-23 - v013 Manual GitHub Update Button & Toolbar Version Badge
 
 - **Target:** Deliver manual GitHub update button requested by Vladimir:
-  1. Manual Update Button: Added top-right header button showing current version and action: `v013 (обновить)` / `v013 (Update)` / `v013 (aktualizovat)`.
+  1. Manual Update Button: Added top-right header button showing current version and action: `v013 (Update)`.
   2. Non-blocking Async Check: Clicking the button queries GitHub repository `version.json` asynchronously via `ThreadPool`. If up to date, confirms latest version; if a new version is published, displays prompt with direct 1-click release download.
   3. Multilingual & Theme Adaptive: Seamlessly integrates into Day, Neutral Cloud, and Night theme color schemes, with full support for EN, RU, UK, and CS.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs` with `btnUpdate`, `CheckForManualUpdate()`, and localized labels.
   - Updated version metadata to `v013` (`0.013.0.0`) across `src/App.cs`, `src/Setup.cs`, `src/Uninstall.cs`, and `version.json`.
@@ -111,7 +111,7 @@
   1. Dynamic Vector Re-Rendering: Replaced static 96 DPI raster scaling with dynamic hardware vector re-rendering via WinRT `PdfPageRenderOptions` (`DestinationWidth`, `DestinationHeight`).
   2. Sub-pixel Sharpness: Fonts, text glyphs, and line art are dynamically re-rasterized at native display/zoom resolution without pixelation, identical to Adobe Acrobat and Foxit Reader.
   3. Debounced Render Pipeline: 120ms `zoomRerenderTimer` prevents UI stuttering during fast wheel scrolling while keeping viewports responsive.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs` with dynamic WinRT `PdfPageRenderOptions` resolution scaling and zoom debounce timer.
   - Updated version metadata to `v012` (`0.012.0.0`) in `src/App.cs`, `src/Setup.cs`, `src/Uninstall.cs`, and `version.json`.
@@ -122,7 +122,7 @@
 - **Target:** Implement fixes requested by Vladimir:
   1. Fix theme resetting: When switching to Evening/Cloud or Night mode, closing and opening the program was previously resetting back to Day mode. The chosen theme must now be saved and restored across sessions.
   2. Fix language switcher visibility: In Evening/Cloud and Night modes, the language switcher on the right side of the toolbar had white text on a white background, making it unreadable. The language dropdown must now dynamically adapt its background, foreground, border, and popup items to match the active theme with razor-sharp contrast.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs`:
     - Added `DetectDefaultTheme()` and `SaveTheme()` persisting theme preferences across Windows Registry (`HKCU\Software\GIN-PDF-RW\Theme`), `%APPDATA%\GIN-PDF-RW\theme.cfg`, and application root `theme.cfg`.
@@ -146,7 +146,7 @@
   5. Ctrl + Mouse Wheel provides instant 5% incremental zoom.
   6. PageUp and PageDown flip through PDF files in the current folder.
   7. Escape smoothly restores window from fullscreen to maximized view.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs`:
     - Implemented mouse drag panning via `PreviewMouseLeftButtonDown`, `PreviewMouseMove`, `PreviewMouseLeftButtonUp`, and `LostMouseCapture` on `docScroll`.
@@ -169,7 +169,7 @@
   4. Fullscreen exit keys: Escape and Enter smoothly restore window to maximized view (`WindowState.Maximized`) with full toolbars visible.
   5. High-resolution crisp welcome sheet: rendered at 200 DPI (1588x2246) with ClearTypeGridFit and AntiAlias for razor-sharp typography without blur or fuzzy scaling.
   6. Multilingual welcome sheets for each language.
-- **Repository:** `https://github.com/GinCz/GIN-PDF-RW`
+- **Repository:** `https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW`
 - **Actions:**
   - Updated `src/App.cs`:
     - Replaced width-only fit with `DoFitPage()`: `zoom = Math.Min(scaleX, scaleY)`.

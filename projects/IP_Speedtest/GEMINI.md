@@ -1,17 +1,17 @@
-# 🪐 Правила Проекта: IP_Speedtest
+# 🪐 Project Rules: IP_Speedtest
 
-> **Проект:**   
-> **Владелец:** Владимир Буланцев
+> **Project:** IP_Speedtest  
+> **Owner:** Vladimir Bulantsev
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках этого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `IP_Speedtest - <Краткое описание задачи>`
-   - *Примеры:*
-     - `IP_Speedtest - Описание задачи`
-     - `IP_Speedtest - Исправление ошибки плеера`
-     - `IP_Speedtest - Добавление новой функции`
-2. **Исключение ручного переименования:**
-   - ИИ-агент обязан автоматически формировать тему чата строго с префиксом `IP_Speedtest - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ Chat Title Naming Convention
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within this project, the chat title (Chat / Topic / Session Title) **MUST** be named strictly in the format:
+     `IP_Speedtest - <Short Task Description>`
+   - *Examples:*
+     - `IP_Speedtest - Task Description`
+     - `IP_Speedtest - Player Bug Fix`
+     - `IP_Speedtest - Add New Feature`
+2. **Eliminate Manual Renaming:**
+   - The AI agent must automatically format the chat title strictly with the `IP_Speedtest - ` prefix so Vladimir never has to rename topics manually.

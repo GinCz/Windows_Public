@@ -1,17 +1,17 @@
-# 🪐 Правила Проекта: Windows_scripts
+# 🪐 Project Rules: Windows_Public
 
-> **Проект:**   
-> **Владелец:** Владимир Буланцев
+> **Project:** Windows_Public  
+> **Owner:** Vladimir Bulantsev
 
 ---
 
-## 🏷️ ПРАВИЛО НАИМЕНОВАНИЯ ЧАТОВ И ТЕМ (Chat Title Naming Convention)
-1. **Строгий стандарт названия темы/сессии:**
-   - При создании нового диалога или получении любого вопроса/задачи в рамках этого проекта, тема чата (Chat / Topic / Session Title) **ОБЯЗАТЕЛЬНО** должна именоваться строго в формате:
-     `Windows_scripts - <Краткое описание задачи>`
-   - *Примеры:*
-     - `Windows_scripts - Описание задачи`
-     - `Windows_scripts - Исправление ошибки плеера`
-     - `Windows_scripts - Добавление новой функции`
-2. **Исключение ручного переименования:**
-   - ИИ-агент обязан автоматически формировать тему чата строго с префиксом `Windows_scripts - `, чтобы Владимиру никогда не требовалось переименовывать темы вручную.
+## 🏷️ Chat Title Naming Convention
+1. **Strict Topic/Session Naming Standard:**
+   - When creating a new conversation or receiving any question/task within this project, the chat title (Chat / Topic / Session Title) **MUST** be named strictly in the format:
+     `Windows_Public - <Short Task Description>`
+   - *Examples:*
+     - `Windows_Public - Task Description`
+     - `Windows_Public - Player Bug Fix`
+     - `Windows_Public - Add New Feature`
+2. **Eliminate Manual Renaming:**
+   - The AI agent must automatically format the chat title strictly with the `Windows_Public - ` prefix so Vladimir never has to rename topics manually.

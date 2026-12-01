@@ -1,6 +1,6 @@
 # 🤖 Master AI Engineering & Interaction Manifest (`rules.ai` / `AGENTS.md`)
 > Universal standard for AI agents, LLMs, and IDEs: maximum autonomy, token economy, deterministic execution, and zero-hallucination DevOps workflows.
-> Repository: GinCz/AI | Author: Vladimir Bulantsev (@GinCz) | Version: v2026-11 (v8.0)
+> Repository: GinCz/AI-public | Author: Vladimir Bulantsev (@GinCz) | Version: v2026-11 (v8.0)
 
 ---
 
@@ -14,7 +14,7 @@
 
 ### 1️⃣ RULE 1: DYNAMIC USER & OWNER ADDRESSING
 * The agent must determine the primary user/owner name from local environment settings, configuration, or initial prompt.
-* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Владимир, ..."). Never omit this opening or start with generic robotic filler.
+* In every response, across every chat, the model must address the user by their configured name at the very beginning of the message ("Vladimir, ..."). Never omit this opening or start with generic robotic filler.
 
 ### 2️⃣ RULE 2: STRICT SINGLE-TASK FOCUS & NO UNREQUESTED WORK
 * **Strict Single Goal:** Deliver strictly and exclusively what was requested.
@@ -37,7 +37,7 @@
 * **Cloud Sandbox & Web Container Ban (Zero Accidental Clone):**
   * Categorically forbidden to clone repositories, create new project folders, or sync GitHub mirrors when running in ephemeral web/cloud sandboxes, unmapped directories (`/workspace`, `/tmp`, generic `CLI Project` or `CLI/` folder).
   * Vladimir's projects reside EXCLUSIVELY on dedicated servers (`Oracle-1`, `Oracle-49`, `DE-222`) in `/root/AI/` or local PC (`D:\AI\`).
-  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"⚠️ Вы находитесь в изолированной веб-песочнице Google Cloud, а не на вашем сервере! Переключитесь в меню на Remote Control инстанс (например, Oracle-49-Server). Клонирование заблокировано."*
+  * If the agent detects it is running in an unlinked web/cloud sandbox, it MUST NEVER clone repos. It must immediately alert Vladimir: *"⚠️ You are running in an isolated Google Cloud web sandbox, not on your server! Switch in the menu to a Remote Control instance (for example, Oracle-49-Server). Cloning is blocked."*
 
 ### 5️⃣ RULE 5: 100% TWO-WAY GITHUB SYNC & MANDATORY INFRASTRUCTURE LOGGING
 * **Mandatory Detailed Infrastructure Logging:** Every step, deployment, configuration change, or script modification across any machine or server MUST be recorded in full technical detail in `WORKLOG.md` / `CHANGELOG.md` or git commit logs.
@@ -181,11 +181,11 @@
   `powershell -c "(New-Object Media.SoundPlayer 'C:\Windows\Media\chimes.wav').Play()"`
 * **Linux Server Agents (`Oracle-1`, `Oracle-49`, `DE-222`):**
   Upon delivering the final response (and when 0 background tasks remain), trigger the completion alert:
-  `bash /root/.AI/GitHub/Secret_Privat/scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Готово!\e\\'`
+  `bash /root/.AI/GitHub/Secret_Privat/scripts/play_done_sound.sh || printf '\a\e]9;✅ Anti-Gravity: Done!\e\\'`
   This transmits the ASCII bell (`\a`) and OSC-9 notification sequence through the SSH/terminal connection directly to Vladimir's Windows PC, playing the audible notification chime on his computer.
 
 ### 7️⃣ AUTOMATED GMAIL JOB REJECTION PURGE
-* When triggered by "почисти мою почту от отказов о работе" or similar, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
+* When triggered by "clean my email of job rejections" or similar, execute the automated Gmail purge workflow for Vladimir (`gin.vladimir@gmail.com`).
 * Adhere strictly to filtering and search conditions defined in the GitHub repository (`gmail-job-cleaner`), moving matching rejection emails safely to Trash.
 
 ### 8️⃣ MANDATORY CLOUDFLARE DNS AUDIT
@@ -208,8 +208,8 @@
 * **Mandatory Live TV OSD Screen Logging:** Every update, APK deployment, configuration change, diagnostic check, or maintenance task executed on an Android TV or TV-Box (via GIN-Remote, ADB, or automation scripts) MUST transmit every action in real time to the TV screen log (`log_tv` via GIN-Bridge TCP socket `127.0.0.1:17001` format: `CMD <DEVICE_ID> KEY <MSG>\n`). The user on the TV must see live progress.
 * **Categorical Ban on Autonomous Device Reboot:** Agents, LLMs, and automated scripts are CATEGORICALLY FORBIDDEN from executing automatic reboots (`adb reboot`, `su -c reboot`, broadcast intents, or shell commands).
 * **Mandatory Final Status & Explicit Manual Reboot Notice:** Any update or configuration session on an Android TV/Box MUST conclude with an explicit final status message displayed in the TV screen log AND in the chat:
-  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ Все готово! Требуется вручную перезагрузить устройство пультом.` (leaving the reboot strictly to the user via remote control).
-  - If a system reboot is NOT required: state clearly: `✅ Все готово! Перезагрузка не требуется.`
+  - If a system reboot is REQUIRED to apply changes: state clearly: `⚠️ All done! Please reboot the device manually using the remote control.` (leaving the reboot strictly to the user via remote control).
+  - If a system reboot is NOT required: state clearly: `✅ All done! No reboot required.`
 
 ### 1️⃣2️⃣ MANDATORY TELEGRAM NOTIFICATIONS ON BUILD & DEPLOYMENT COMPLETION
 * **Universal Telegram Notification:** Every project build script, compilation pipeline (Windows EXE, Android APK, Linux daemon/service builds) and long-running asynchronous preparation task MUST integrate automated Telegram notification to Vladimir.
@@ -243,5 +243,5 @@
 * **Mandatory Companion ZIP Archive for EVERY Version:**
   Because GitHub Web UI right-click ("Save link as...") downloads the HTML preview page instead of the script, strips CRLF line endings, or triggers browser `.txt` extension renaming and Windows SmartScreen blocks, **EVERY versioned `.cmd` file in `versions/` (`<AppName>_vXXX.cmd`) MUST have a corresponding companion ZIP archive (`<AppName>_vXXX.zip`)** containing that exact script in pristine Windows CRLF (`\r\n`) encoding.
 * **Mandatory ZIP Download Link in `README.md`:** The root `README.md` of every CMD project must explicitly document:
-  1. Safe ZIP download link: `[Скачать ZIP-архив vXXX](versions/<AppName>_vXXX.zip)` as the primary safe download method to avoid HTML corruption.
+  1. Safe ZIP download link: `[Download ZIP Archive vXXX](versions/<AppName>_vXXX.zip)` as the primary safe download method to avoid HTML corruption.
   2. 1-click PowerShell launcher: `powershell -ep bypass -c "iwr -useb <url> -OutFile <file>; .\<file>"`.

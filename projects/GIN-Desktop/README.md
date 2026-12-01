@@ -2,9 +2,9 @@
 
 <div align="center">
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(32%2F64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts)
-[![Architecture](https://img.shields.io/badge/Architecture-Native%20WinAPI%20%7C%20GDI%2B-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://github.com/GinCz/Windows_scripts)
-[![RAM Usage](https://img.shields.io/badge/Idle%20Memory-~2--4%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(32%2F64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
+[![Architecture](https://img.shields.io/badge/Architecture-Native%20WinAPI%20%7C%20GDI%2B-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://github.com/GinCz/Windows_Public)
+[![RAM Usage](https://img.shields.io/badge/Idle%20Memory-~2--4%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![License](https://img.shields.io/badge/License-MIT%20Open%20Source-9C27B0?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -14,7 +14,7 @@
 
 <br/>
 
-[Download GIN-Desktop v062 Setup.exe](https://github.com/GinCz/Windows_scripts/blob/main/projects/GIN-Desktop/GIN-Desktop_v062_Setup.exe)
+[Download GIN-Desktop v062 Setup.exe](https://github.com/GinCz/Windows_Public/blob/main/projects/GIN-Desktop/GIN-Desktop_v062_Setup.exe)
 
 </div>
 
@@ -37,16 +37,16 @@
 
 ## 🚀 What's New in v059
 
-- **Clean Opaque Dock Buffer Rendering (Zero Static Noise & Ghosting)**: Resolved double-buffer static noise ("помехи") and window ghosting artifacts during hover magnification by setting `ControlStyles.Opaque, true` and completely filling dock button rectangles with solid shelf background before drawing pills, icons, and text.
+- **Clean Opaque Dock Buffer Rendering (Zero Static Noise & Ghosting)**: Resolved double-buffer static noise ("visual interference") and window ghosting artifacts during hover magnification by setting `ControlStyles.Opaque, true` and completely filling dock button rectangles with solid shelf background before drawing pills, icons, and text.
 - **Graceful Modern Icon Fallback**: Replaced legacy brown block fallback with sleek rounded frosted placeholder glyph when icons fail to resolve.
-- **Configurable Dock Placement (Top, Left, Right)**: Easily choose your preferred dock position directly in Settings (Tab «Докер») with instant orientation adaptation (horizontal at the top, vertical on the left or right edge).
+- **Configurable Dock Placement (Top, Left, Right)**: Easily choose your preferred dock position directly in Settings (Dock tab) with instant orientation adaptation (horizontal at the top, vertical on the left or right edge).
 - **Directional Folder Menus**: Folder popup menus intelligently orient themselves based on dock placement (downwards for top dock, rightwards for left dock, leftwards for right dock).
-- **Native Windows Shell Context Menu on Right-Click**: Right-clicking any shortcut or folder on the dock bar immediately opens the standard native Windows Explorer context menu with full functionality («Свойства», «Переименовать», «Отправить», «Запуск от имени администратора», «Расположение файла», «Вырезать/Копировать», «Удалить»).
+- **Native Windows Shell Context Menu on Right-Click**: Right-clicking any shortcut or folder on the dock bar immediately opens the standard native Windows Explorer context menu with full functionality ("Properties", "Rename", "Send to", "Run as administrator", "Open file location", "Cut/Copy", "Delete").
 - **6 Signature Dock Visual Styles (RocketDock Parity Skins)**: Choose between Aero Glass, macOS Frosted, Dark Stealth, Crystal Clear, Classic Metal, and Neon Cyber directly in Settings.
 - **Interactive RocketDock Hover Magnification Zoom**: Moving the cursor over dock icons activates smooth, animated magnification (1.2x, 1.35x, 1.5x) with high-quality bicubic resampling and style-specific glow capsule pills.
 - **Single Versioned Setup on Desktop**: Retains strictly 1 versioned installer (`GIN-Desktop_v059_Setup.exe`) on MEGA Desktop.
 
-- **Native Windows Shell Context Menu on Right-Click**: Right-clicking any shortcut or folder on the dock bar immediately opens the standard native Windows Explorer context menu with full functionality («Свойства», «Переименовать», «Отправить», «Запуск от имени администратора», «Расположение файла», «Вырезать/Копировать», «Удалить»).
+- **Native Windows Shell Context Menu on Right-Click**: Right-clicking any shortcut or folder on the dock bar immediately opens the standard native Windows Explorer context menu with full functionality ("Properties", "Rename", "Send to", "Run as administrator", "Open file location", "Cut/Copy", "Delete").
 - **6 Signature Dock Visual Styles (RocketDock Parity Skins)**: Choose between Aero Glass (glossy dark glass), macOS Frosted (light frosted glass), Dark Stealth (OLED matte carbon), Crystal Clear (floating dock), Classic Metal (3D brushed aluminum bevel), and Neon Cyber (cyberpunk neon glow) directly in Settings.
 - **Interactive RocketDock Hover Magnification Zoom**: Moving the cursor over dock icons activates smooth, animated magnification (1.2x, 1.35x, 1.5x) with high-quality bicubic resampling and style-specific glow capsule pills.
 - **Custom DockButton Double-Buffered WinAPI Engine**: 100% flicker-free rendering with smooth transitions and automatic scale reset on dock auto-hide.
@@ -59,7 +59,7 @@
 
 - **Critical Windows .NET Framework Installer Launch Fix**: Resolved root cause where `GIN-Desktop_vXXX_Setup.exe` failed to launch or install silently on clean Windows workstations (`MissingMethodException` on Mono's single-char `Trim(char)` overload). Enforced explicit `char[]` overloads across all modules.
 - **Single Clean Start Menu Shortcut**: Installer writes strictly ONE direct shortcut (`GIN Desktop.lnk`) into the Windows Start Menu Programs root, purging legacy folders and eliminating clutter.
-- **Direct Program Folder Quick Access**: Added `📁 Открыть папку программы` / `Open Program Folder` directly to the system tray context menu and Dock brand menu for instant access to the application directory and uninstaller.
+- **Direct Program Folder Quick Access**: Added `📁 Open Program Folder` directly to the system tray context menu and Dock brand menu for instant access to the application directory and uninstaller.
 - **Single Versioned Setup on Desktop**: Retains strictly 1 versioned installer (`GIN-Desktop_v050_Setup.exe`) on MEGA Desktop.
 
 ---

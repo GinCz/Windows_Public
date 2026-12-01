@@ -1,6 +1,10 @@
 # GIN-Agent for Windows (Autonomous Remote Management Agent)
 
-> Repository: [GinCz/Windows_scripts](https://github.com/GinCz/Windows_scripts)  
+[![Latest Version](https://img.shields.io/badge/Version-v043-blue?style=for-the-badge)](https://github.com/GinCz/Windows_Public/tree/main/projects/GIN-Agent)
+[![⬇️ Download CMD](https://img.shields.io/badge/⬇️%20Download-GIN--Agent__Windows__v043.cmd-brightgreen?style=for-the-badge&logo=windows)](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.cmd)
+[![⬇️ Download ZIP](https://img.shields.io/badge/⬇️%20Download-GIN--Agent__Windows__v043.zip-0284C7?style=for-the-badge&logo=github)](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.zip)
+
+> Repository: [GinCz/Windows_Public](https://github.com/GinCz/Windows_Public)  
 > Project: `projects/GIN-Agent/`  
 > Author: [Vladimir Bulantsev (@GinCz)](https://github.com/GinCz)  
 > Latest Version: `v043`
@@ -23,8 +27,8 @@ Autonomous, single-file polyglot (`.cmd` + embedded PowerShell) remote systems m
 
 | Package | Version | Download | Verification |
 | :--- | :-: | :--- | :--- |
-| **GIN-Agent Standalone CMD** | `v043` | [📥 GIN-Agent_Windows.cmd](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Agent_Windows.cmd) | UTF-8 CRLF |
-| **GIN-Agent Companion ZIP** | `v043` | [📥 GIN-Agent_Windows_v043.zip](https://github.com/GinCz/Windows_scripts/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.zip) | ZIP Archive |
+| **GIN-Agent Standalone CMD** | `v043` | [⬇️ GIN-Agent_Windows_v043.cmd](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.cmd) | UTF-8 CRLF |
+| **GIN-Agent Companion ZIP** | `v043` | [⬇️ GIN-Agent_Windows_v043.zip](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-Agent/GIN-Agent_Windows_v043.zip) | ZIP Archive |
 
 ---
 
@@ -43,3 +47,9 @@ Autonomous, single-file polyglot (`.cmd` + embedded PowerShell) remote systems m
 * Fixed socket hang when querying offline endpoints.
 
 </details>
+
+---
+
+## 🏷️ Tags & Topics
+
+`#GINAgent` `#Windows10` `#Windows11` `#WindowsServer` `#RemoteManagement` `#SysAdmin` `#PowerShell` `#BatchScript` `#Diagnostics` `#OpenSource` `#VladiMIR_AI` `#GinCz`

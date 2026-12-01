@@ -2,8 +2,10 @@
 
 > **Complete automated deployment suite and dynamic system tray sentinel for Xray Core (VLESS + Reality + Vision) on Windows 7, Windows 10, and Windows 11.**  
 > *Author / Maintainer:* **Vladimir Bulantsev ([GinCz ↗](https://github.com/GinCz))**  
-> *Repository:* [Windows_scripts ↗](https://github.com/GinCz/Windows_scripts) | *Path:* `Windows/VPN/`  
+> *Repository:* [Windows_Public ↗](https://github.com/GinCz/Windows_Public) | *Path:* `Windows/VPN/`  
 > *Tags:* `#XrayVPN #VLESS #Reality #Vision #WindowsVPN #SystemTray #PowerShell #Windows7 #Windows10 #Windows11 #NetworkSecurity #GinCz`
+
+[![⬇️ Download XRAY_VPN_INSTALLER.bat](https://img.shields.io/badge/⬇️%20Download-XRAY__VPN__INSTALLER.bat-brightgreen?style=for-the-badge&logo=windows)](https://github.com/GinCz/Windows_Public/raw/main/Windows/VPN/XRAY_VPN_INSTALLER.bat)
 
 ---
 

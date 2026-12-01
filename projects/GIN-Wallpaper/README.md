@@ -2,11 +2,11 @@
 
 <div align="center">
 
-[![Windows 10 / 11](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(32%2F64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![Windows 10 / 11](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(32%2F64--bit)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Go 1.22+](https://img.shields.io/badge/Language-Go%201.22%2B%20Native%20WinAPI-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://go.dev/)
-[![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-~1.5--2.0%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_scripts)
+[![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-~1.5--2.0%20MB-00E676?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Wallhaven 4K](https://img.shields.io/badge/Wallpapers-Wallhaven%204K%20UHD%20API-FF5722?style=for-the-badge&logo=google-chrome&logoColor=white)](https://wallhaven.cc/)
-[![License MIT](https://img.shields.io/badge/License-MIT-9C27B0?style=for-the-badge)](LICENSE)
+[![License MIT](https://img.shields.io/badge/License-MIT-9C27B0?style=for-the-badge)](https://github.com/GinCz/Windows_Public)
 
 <br/>
 
@@ -15,9 +15,9 @@
 
 <br/>
 
-[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--Wallpaper--Calend%20v028%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe)
+[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--Wallpaper--Calend%20v028%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe)
 [![Official Wallhaven Website](https://img.shields.io/badge/🌐%20Wallpaper%20Source-Wallhaven.cc%20Official-1abc9c?style=for-the-badge&logo=google-chrome&logoColor=white)](https://wallhaven.cc/)
-[![GitHub Project](https://img.shields.io/badge/💻%20GitHub-Windows_scripts%2FGIN--Wallpaper-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Wallpaper)
+[![GitHub Project](https://img.shields.io/badge/💻%20GitHub-Windows__Public%2FGIN--Wallpaper-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Wallpaper)
 
 ---
 
@@ -32,7 +32,7 @@
 Copy and paste into Windows PowerShell to download and run immediately:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"
 ```
 
 ---
@@ -147,7 +147,7 @@ Left Column (Fonts 1–8):              Right Column (Fonts 9–16):
 
 ### Option 1: Standalone Installer (Recommended)
 
-1. Download [`GIN-Wallpaper-Calend_v028_Setup.exe`](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe).
+1. Download [`GIN-Wallpaper-Calend_v028_Setup.exe`](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe).
 2. Run the executable.
 3. Confirm the clean prompt: `GIN-Wallpaper-Calend - Install?` -> click **OK**.
 4. The application starts immediately, adds an icon to the system tray, registers Windows autostart, and places a desktop shortcut.
@@ -158,8 +158,8 @@ Requirements: Go 1.22+ and MinGW-w64 (`x86_64-w64-mingw32-windres`).
 
 ```bash
 # Clone the repository
-git clone https://github.com/GinCz/Windows_scripts.git
-cd Windows_scripts/Windows/GIN-Wallpaper/src
+git clone https://github.com/GinCz/Windows_Public.git
+cd Windows_Public/Windows/GIN-Wallpaper/src
 
 # Build the native Windows executable
 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui" -o GIN-Wallpaper-Calend.exe .
@@ -185,7 +185,7 @@ GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui" -o GIN-Wallpap
 * **Wallpaper API Source:** [Wallhaven.cc ↗](https://wallhaven.cc/)
 * **GitHub Profile:** [https://github.com/GinCz ↗](https://github.com/GinCz)
 * **LinkedIn:** [https://www.linkedin.com/in/gincz/ ↗](https://www.linkedin.com/in/gincz/)
-* **Repository:** [https://github.com/GinCz/Windows_scripts ↗](https://github.com/GinCz/Windows_scripts)
+* **Repository:** [https://github.com/GinCz/Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 * **License:** MIT License. Free for personal and commercial use.
 
 ---

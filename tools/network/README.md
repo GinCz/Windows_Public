@@ -1,6 +1,6 @@
 # Windows Networking, SMB & VPN Tools
 
-> Repository: [GinCz/Windows_scripts](https://github.com/GinCz/Windows_scripts)  
+> Repository: [GinCz/Windows_Public](https://github.com/GinCz/Windows_Public)  
 > Author: [Vladimir Bulantsev (@GinCz)](https://github.com/GinCz)  
 > Directory: `tools/network/`
 
