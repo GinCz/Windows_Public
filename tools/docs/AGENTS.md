@@ -214,7 +214,7 @@
 ### 1️⃣2️⃣ MANDATORY TELEGRAM NOTIFICATIONS ON BUILD & DEPLOYMENT COMPLETION
 * **Universal Telegram Notification:** Every project build script, compilation pipeline (Windows EXE, Android APK, Linux daemon/service builds) and long-running asynchronous preparation task MUST integrate automated Telegram notification to Vladimir.
 * **Credentials & Endpoint:**
-  - Bot Token: `1226649515:AAFzU7Rkq-kGGRDbPCEf-Zkzb9smT7mWTUU` (My_WWW_bot)
+  - Bot Token: `<STORED_IN_SECRET_PRIVAT>` (My_WWW_bot)
   - Target Chat: `261784949` (Vladimir / @GinCz)
   - Standard Scripts: `bash /root/.AI/GitHub/Secret_Privat/scripts/notify_telegram.sh "<Project>" "<SUCCESS|ERROR>" "<vXXX>" "<Details>" "<Download_URL>"` (Linux) or `notify_telegram.ps1` (Windows).
 * **Mandatory Trigger:**
