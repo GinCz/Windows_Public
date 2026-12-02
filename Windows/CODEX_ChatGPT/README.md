@@ -87,3 +87,11 @@ Windows/CODEX_ChatGPT/
 > - **Upload command from DE-222 server:** `mega-put -c "<file_path>" "/MEGA/DOCS/desktop/"`
 >
 > 🛑 **STRICT PROHIBITION:** Leaving newly created or updated files only locally on the server, only in the git repository, or on network drives is forbidden. Every Windows release file (`.cmd`, `.bat`, `.exe`, `.xlsx`, `.zip`) MUST be placed in `/MEGA/DOCS/desktop/` immediately after creation!
+
+
+---
+
+## 🛠️ Build Server & Packaging (`DE-222`)
+- **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
+- **Toolchain:** Pure script project (`.cmd` / `.bat` / `.ps1`), zero compilation required. Packaged on `DE-222` (UTF-8 without BOM + Windows CRLF `\r\n` for `.cmd`/`.bat`) and delivered via `mega-put` to `/MEGA/DOCS/desktop/`.
+- **Policy:** Do **NOT** install build tools locally on Vladimir's Windows PC.

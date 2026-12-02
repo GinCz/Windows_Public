@@ -147,3 +147,11 @@ server {
 <a href="https://www.linkedin.com/in/gincz/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 
 </div>
+
+
+---
+
+## 🛠️ Build Server & Packaging (`DE-222`)
+- **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
+- **Toolchain:** Pure script project (`.cmd` / `.bat` / `.ps1`), zero compilation required. Packaged on `DE-222` (UTF-8 without BOM + Windows CRLF `\r\n` for `.cmd`/`.bat`) and delivered via `mega-put` to `/MEGA/DOCS/desktop/`.
+- **Policy:** Do **NOT** install build tools locally on Vladimir's Windows PC.

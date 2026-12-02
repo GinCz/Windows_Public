@@ -161,3 +161,10 @@ cd Windows_Public/Windows/GIN-DNS-Switch/src
 - **Repository:** [GitHub: Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 - **Direct Project Link:** [GIN-DNS-Switch ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
 - **License:** Freeware (Free for personal and commercial use)
+
+
+---
+
+## 🛠️ Build Server & Toolchain (Built-in Windows OS Compiler Only)
+- **Build Environment:** Local Windows PC (`D:\AI\`) using **only** the built-in Windows compiler `C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe` (or existing pre-installed `.NET SDK` / `Inno Setup` if applicable).
+- **Policy:** Do **NOT** install Visual Studio or extra third-party compilers/SDKs locally on Vladimir's Windows PC.

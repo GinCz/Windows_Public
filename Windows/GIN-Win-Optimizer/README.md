@@ -156,3 +156,11 @@ Built upon a robust **single-standard polyglot CMD architecture**, the optimizer
 1. **Autonomous Elevation**: Double-clicking `GIN-Win-Optimizer_v056.cmd` automatically checks for administrative privileges and elevates itself via native UAC `RunAs` without modal prompts.
 2. **Network Share Execution**: When launched from UNC network shares (`\\server\share\GIN-Win-Optimizer_v056.cmd`), the script automatically stages itself to `%TEMP%` to prevent CMD working directory execution warnings.
 3. **Turnkey Execution**: Select preset (**Select All**, **Office**, or **Gaming**) and click **Optimize** (or **Optimalizovat**). The terminal emulator outputs live progress, followed by acoustic confirmation chimes upon completion.
+
+
+---
+
+## 🛠️ Build Server & Packaging (`DE-222`)
+- **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
+- **Toolchain:** Pure script project (`.cmd` / `.bat` / `.ps1`), zero compilation required. Packaged on `DE-222` (UTF-8 without BOM + Windows CRLF `\r\n` for `.cmd`/`.bat`) and delivered via `mega-put` to `/MEGA/DOCS/desktop/`.
+- **Policy:** Do **NOT** install build tools locally on Vladimir's Windows PC.

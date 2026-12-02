@@ -195,3 +195,10 @@ GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -H=windowsgui" -o GIN-Wallpap
 `#GINWallpaper` `#WallpaperEngine` `#DesktopCustomization` `#WallhavenAPI` `#GoLang` `#Win32API` `#Windows11` `#Windows10` `#LiveCalendar` `#UltraLowRAM` `#OpenSource` `#SysAdmin` `#VladiMIR_AI` `#GinCz`
 
 </div>
+
+
+---
+
+## 🛠️ Build Server & Toolchain (Built-in Windows OS Compiler Only)
+- **Build Environment:** Local Windows PC (`D:\AI\`) using **only** the built-in Windows compiler `C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe` (or existing pre-installed `.NET SDK` / `Inno Setup` if applicable).
+- **Policy:** Do **NOT** install Visual Studio or extra third-party compilers/SDKs locally on Vladimir's Windows PC.
