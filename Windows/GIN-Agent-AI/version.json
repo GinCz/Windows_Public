@@ -1,9 +1,9 @@
 {
-  "version": "v029",
-  "version_number": 29,
+  "version": "v030",
+  "version_number": 30,
   "release_date": "2026-12-03",
-  "sha256": "a6caf3b65afe4859b42fed4666181249a34bc9709ce2a6a2331524e964cb4e6e",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v029.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v029_Setup.exe",
-  "notes": "Deep Benchmark v3 (24 models): sorted strongest-first with stars/badges, green free icon, and error stats in dropdown"
+  "sha256": "565c48e81263b4ced50990bba9331228540a5723962356604d6a24525b304802",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v030.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v030_Setup.exe",
+  "notes": "Fix Wails desktop,production build tags + Deep Benchmark v3 (24 models) sorted strongest-first with stars/badges"
 }
