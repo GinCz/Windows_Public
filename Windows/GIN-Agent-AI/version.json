@@ -1,8 +1,9 @@
 {
-  "version": "v026",
-  "version_number": 26,
+  "version": "v027",
+  "version_number": 27,
   "app_name": "GIN-Agent-AI",
   "title": "GIN-Agent-AI by VladiMIR+AI",
   "release_date": "2026-12-03",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v026.exe"
+  "sha256": "f98e7fb998019af5ab7407e5b1f19250c121f334b96cb75963cefe9a9d40a5df",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v027.exe"
 }
