@@ -1,9 +1,9 @@
 {
-  "version": "v027",
-  "version_number": 27,
-  "app_name": "GIN-Agent-AI",
-  "title": "GIN-Agent-AI by VladiMIR+AI",
+  "version": "v028",
+  "version_number": 28,
   "release_date": "2026-12-03",
-  "sha256": "f98e7fb998019af5ab7407e5b1f19250c121f334b96cb75963cefe9a9d40a5df",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v027.exe"
+  "sha256": "4fd4687399fb6feffefeee5f066b304f2324579207067e7b9d4c1c84968f1ee7",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v028.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v028_Setup.exe",
+  "notes": "Clean model dropdown (filter unconfigured providers, remove 404/deprecated models, curate working Vertex trial & free models from deep multi-turn benchmark)"
 }
