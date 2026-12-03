@@ -1,9 +1,9 @@
 {
-  "version": "v028",
-  "version_number": 28,
+  "version": "v029",
+  "version_number": 29,
   "release_date": "2026-12-03",
-  "sha256": "4fd4687399fb6feffefeee5f066b304f2324579207067e7b9d4c1c84968f1ee7",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v028.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v028_Setup.exe",
-  "notes": "Clean model dropdown (filter unconfigured providers, remove 404/deprecated models, curate working Vertex trial & free models from deep multi-turn benchmark)"
+  "sha256": "a6caf3b65afe4859b42fed4666181249a34bc9709ce2a6a2331524e964cb4e6e",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v029.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v029_Setup.exe",
+  "notes": "Deep Benchmark v3 (24 models): sorted strongest-first with stars/badges, green free icon, and error stats in dropdown"
 }
