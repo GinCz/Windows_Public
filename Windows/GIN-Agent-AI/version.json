@@ -1,9 +1,9 @@
 {
-  "version": "v030",
-  "version_number": 30,
-  "release_date": "2026-12-03",
-  "sha256": "565c48e81263b4ced50990bba9331228540a5723962356604d6a24525b304802",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v030.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v030_Setup.exe",
-  "notes": "Fix Wails desktop,production build tags + Deep Benchmark v3 (24 models) sorted strongest-first with stars/badges"
+  "version": "v031",
+  "version_number": 31,
+  "release_date": "2026-12-04",
+  "sha256": "9fe00c01a7329039daa3d923f635da6a7c4225624213e847e61c741114c4a617",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v031.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v031_Setup.exe",
+  "notes": "v031: Hide Windows console windows (PowerShell/Git/SSH/AWS/MCP), multi-key SSH resolution (master_222 + oracle_key + AWS PEM), and deterministic PowerShell SSH bypass protection."
 }
