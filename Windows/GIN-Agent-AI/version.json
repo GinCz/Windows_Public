@@ -1,9 +1,9 @@
 {
-  "version": "v037",
-  "version_number": 37,
+  "version": "v038",
+  "version_number": 38,
   "release_date": "2026-12-04",
-  "sha256": "7bb9816216ff8e972fee3aeb12ba627753f2bfd43aeb6c34f3a3ad1fa4767827",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v037.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v037_Setup.exe",
-  "notes": "v037: Instant CreateChat and optimistic user message rendering on send so messages, live chat:title sidebar renaming, and agent:progress appear immediately even from an empty initial chat."
+  "sha256": "aaaf2e0c030daa3870089957f186c2167e01365f81ff64987c3f6fe54a3b6ef5",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v038.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v038_Setup.exe",
+  "notes": "v038: Moved Copy button to bottom-right next to icon-only ThumbsUp/ThumbsDown, moved v8.0 audit timestamp/tokens to bottom footer, added Cloudflare/AWS secret redaction, and hardened prompt tool/search rules."
 }
