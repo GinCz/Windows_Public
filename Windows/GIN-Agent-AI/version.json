@@ -1,9 +1,9 @@
 {
-  "version": "v035",
-  "version_number": 35,
+  "version": "v036",
+  "version_number": 36,
   "release_date": "2026-12-04",
-  "sha256": "aeb0254ad42e0fd7d49f8c4d8fdc6fc52c28e5ef9b77fcf2939fbf1baecc8329",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v035.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v035_Setup.exe",
-  "notes": "v035: Instant composer clear on Send (enables queuing & mid-task context), clean New Chat reset, uniform 5-star model dropdown without green dot, one-time model stats reset, and AWS-67 -> AWS-29 SSH migration."
+  "sha256": "83d921de9024fffd4668072bce9021c2e22437c58470ac4a6d34d92b8f55feec",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v036.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v036_Setup.exe",
+  "notes": "v036: Added web_fetch HTTP/HTTPS tool + Secret_Privat/site-lookup system prompt guidance; instant [Project] - Core chat auto-renaming via chat:title event; per-chat parallel execution (New Chat runs immediately instead of queuing behind another running chat)."
 }
