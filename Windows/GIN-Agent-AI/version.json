@@ -1,9 +1,9 @@
 {
-  "version": "v034",
-  "version_number": 34,
+  "version": "v035",
+  "version_number": 35,
   "release_date": "2026-12-04",
-  "sha256": "c0539cbb40d67fec4d59d59c412e9dea974e828628d00b62d26dce9e57e651eb",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v034.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v034_Setup.exe",
-  "notes": "v034: Completely remove Google Vertex AI provider, vertex-sa.json auto-import, and $300 GCP Trial references (excluded by Google Cloud since Nov 16, 2026); promote OpenRouter free Nemotron models."
+  "sha256": "aeb0254ad42e0fd7d49f8c4d8fdc6fc52c28e5ef9b77fcf2939fbf1baecc8329",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v035.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v035_Setup.exe",
+  "notes": "v035: Instant composer clear on Send (enables queuing & mid-task context), clean New Chat reset, uniform 5-star model dropdown without green dot, one-time model stats reset, and AWS-67 -> AWS-29 SSH migration."
 }
