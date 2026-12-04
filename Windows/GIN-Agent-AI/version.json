@@ -1,9 +1,9 @@
 {
-  "version": "v032",
-  "version_number": 32,
+  "version": "v033",
+  "version_number": 33,
   "release_date": "2026-12-04",
-  "sha256": "634f26957d5f962880c0a94c67609f45765ea7fe444a452d02943c125b585641",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v032.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v032_Setup.exe",
-  "notes": "v032: Configurable budgets (100/500) & loop guard, persistent bottom composer with FIFO queue & mid-task context updates, 10-line message collapse, and sidebar chat status indicators."
+  "sha256": "d52859024284088224eebaa2502fe0127677dc46d6f355a064d2c83a5ac320f9",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v033.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v033_Setup.exe",
+  "notes": "v033: Remove Vertex FREE_ONLY policy bypass, clarify post-2026-11-16 GCP Free Trial exclusions for Vertex AI & Gemini API, and add billing warning to TestConnection."
 }
