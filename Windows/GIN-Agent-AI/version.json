@@ -1,9 +1,9 @@
 {
-  "version": "v036",
-  "version_number": 36,
+  "version": "v037",
+  "version_number": 37,
   "release_date": "2026-12-04",
-  "sha256": "83d921de9024fffd4668072bce9021c2e22437c58470ac4a6d34d92b8f55feec",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v036.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v036_Setup.exe",
-  "notes": "v036: Added web_fetch HTTP/HTTPS tool + Secret_Privat/site-lookup system prompt guidance; instant [Project] - Core chat auto-renaming via chat:title event; per-chat parallel execution (New Chat runs immediately instead of queuing behind another running chat)."
+  "sha256": "7bb9816216ff8e972fee3aeb12ba627753f2bfd43aeb6c34f3a3ad1fa4767827",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v037.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v037_Setup.exe",
+  "notes": "v037: Instant CreateChat and optimistic user message rendering on send so messages, live chat:title sidebar renaming, and agent:progress appear immediately even from an empty initial chat."
 }
