@@ -1,9 +1,9 @@
 {
-  "version": "v033",
-  "version_number": 33,
+  "version": "v034",
+  "version_number": 34,
   "release_date": "2026-12-04",
-  "sha256": "d52859024284088224eebaa2502fe0127677dc46d6f355a064d2c83a5ac320f9",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v033.exe",
-  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v033_Setup.exe",
-  "notes": "v033: Remove Vertex FREE_ONLY policy bypass, clarify post-2026-11-16 GCP Free Trial exclusions for Vertex AI & Gemini API, and add billing warning to TestConnection."
+  "sha256": "c0539cbb40d67fec4d59d59c412e9dea974e828628d00b62d26dce9e57e651eb",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v034.exe",
+  "setup_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Agent-AI/GIN-Agent-AI_v034_Setup.exe",
+  "notes": "v034: Completely remove Google Vertex AI provider, vertex-sa.json auto-import, and $300 GCP Trial references (excluded by Google Cloud since Nov 16, 2026); promote OpenRouter free Nemotron models."
 }
