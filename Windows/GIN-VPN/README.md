@@ -1,21 +1,21 @@
-# 🛡️ GIN-VPN by VladiMIR+AI (v097)
+# 🛡️ GIN-VPN by VladiMIR+AI (v098)
 ### Native High-Speed Xray Client (VLESS + Reality + Vision) for Windows
 
 ---
 
 <div align="center">
 
-# 🚀 [DOWNLOAD LATEST GIN-VPN (v097)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v097.exe)
+# 🚀 [DOWNLOAD LATEST GIN-VPN (v098)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v098.exe)
 ### ⚡ Click the green button for an instant download of the ready-to-run program:
 
 <br/>
 
-[![Download GIN-VPN](https://img.shields.io/badge/📥_DOWNLOAD_GIN--VPN.exe_(v097)-DIRECT_DOWNLOAD_(19_MB)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v097.exe)
+[![Download GIN-VPN](https://img.shields.io/badge/📥_DOWNLOAD_GIN--VPN.exe_(v098)-DIRECT_DOWNLOAD_(19_MB)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v098.exe)
 
 <br/>
 
-[![Alternative Mirror](https://img.shields.io/badge/Download_Mirror_(GitHub_Raw)-1E88E5?style=flat-square&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-VPN/GIN-VPN_v097.exe)
-[![Version](https://img.shields.io/badge/Version-v097_(Latest_Release)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
+[![Alternative Mirror](https://img.shields.io/badge/Download_Mirror_(GitHub_Raw)-1E88E5?style=flat-square&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-VPN/GIN-VPN_v098.exe)
+[![Version](https://img.shields.io/badge/Version-v098_(Latest_Release)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
 [![Platform](https://img.shields.io/badge/Platform-Windows_7_/_8.1_/_10_/_11_/_Server-0288D1.svg?style=flat-square)](https://microsoft.com/windows)
 [![Engine](https://img.shields.io/badge/Engine-Xray_Core_VLESS--Reality-FF6D00.svg?style=flat-square)](https://github.com/XTLS/Xray-core)
 [![License](https://img.shields.io/badge/License-MIT_%7C_100%25_Free-76FF03.svg?style=flat-square)](https://opensource.org/licenses/MIT)
@@ -26,7 +26,7 @@
 
 ## ⚡ Quick Start (Zero Installation)
 
-1. **Download** [`GIN-VPN_v097.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v097.exe) (19 MB) or the micro-installer [`GIN-VPN_Installer.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_Installer.exe) (50 KB).
+1. **Download** [`GIN-VPN_v098.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_v098.exe) (19 MB) or the micro-installer [`GIN-VPN_Installer.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-VPN/GIN-VPN_Installer.exe) (50 KB).
 2. **Run it** on any Windows PC (Windows 7 SP1, 8.1, 10, 11, Windows Server 2008–2025). No third-party software, libraries, or Python installation is required — the high-speed Xray Core engine is already embedded inside the executable.
 3. **Paste your VLESS key** (`[ 📋 Paste ]` button) and click **`[ ▶ CONNECT VPN ]`**.
 
@@ -119,11 +119,3 @@
 - **Project Repositories:**
   - [Windows_Public / Windows / GIN-VPN ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-VPN)
   - [Linux_Server_Public / Windows / GIN-VPN ↗](https://github.com/GinCz/Linux_Server_Public/tree/main/Windows/GIN-VPN)
-
-
----
-
-## 🛠️ Build Server & Toolchain (`DE-222`)
-- **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
-- **Pre-installed Tools on `DE-222`:** `go 1.22.2` (`CGO_ENABLED=0 GOOS=windows GOARCH=amd64`), `x86_64-w64-mingw32-windres`, `makensis v3.09-4`, `mega-put`.
-- **Policy:** Do **NOT** install Go, MinGW, or NSIS locally on Vladimir's Windows PC. Always cross-compile on `DE-222` and deliver via `mega-put` to `/MEGA/DOCS/desktop/`.
