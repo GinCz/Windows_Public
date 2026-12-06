@@ -6,76 +6,76 @@
 
 ---
 
-## ⚡ 1. Quick Start
+## ⚡ 1. Быстрый старт (Quick Start)
 
-1. **Default Hotkey:** `[ F4 ]` (supports 2 operating modes):
-   * **Push-To-Talk Mode (Hold):** Hold down `F4` and speak your message. As soon as you **release `F4`**, recording stops immediately, the speech is transcribed, and the text is pasted at your cursor!
-   * **Toggle Mode (Click):** Press `F4` once — recording starts (a sound cue plays). Speak freely. Press `F4` a second time — recording stops and the text is pasted.
-2. **System Tray Icon (bottom-right near the clock):**
-   * **Right-click** the `GIN-Voice` microphone icon to access the Control Center, select languages, and check for updates.
-
----
-
-## 🎨 2. Customizing HUD Bar Fonts (HUD Font)
-
-In the Settings window, an interactive **🎨 HUD Font** dropdown list with live rendering is available:
-* **WYSIWYG preview directly in the list:** Each font is rendered in its exact typeface and style.
-* **Automatic font scanning:** The list dynamically reads all fonts installed on your Windows system (via the Win32 API) and also highlights top typefaces:
-  * **Comfortaa (default)** — An elegant, rounded, light futuristic font.
-  * **Segoe UI / Segoe UI Variable** — The signature smooth interface style of Windows 11.
-  * **Bahnschrift / Cascadia Code / Consolas** — Crisp geometric and monospace options.
-  * **Impact / Georgia / Arial / Comic Sans MS** — Expressive accent styles for every taste.
-* **Instant feedback:** Selecting a font from the list immediately updates the HUD bar display!
+1. **Горячая клавиша по умолчанию:** `[ F4 ]` (поддерживает 2 режима работы):
+   * **Режим Push-To-Talk (Удержание):** Зажмите `F4` и говорите сообщение. Как только вы **отпустите `F4`**, запись мгновенно завершится, текст расшифруется и сам вставится у курсора!
+   * **Режим Toggle (Клик):** Нажмите `F4` один раз — начнется запись (прозвучит сигнал). Говорите фразу свободно. Нажмите `F4` второй раз — запись остановится и текст вставится.
+2. **Иконка в трее (справа снизу у часов):**
+   * Кликните **правой кнопкой мыши** по иконке микрофона `GIN-Voice` для доступа к Центру Управления, выбору языков и проверке обновлений.
 
 ---
 
-## 🌐 3. Language Selection
+## 🎨 2. Настройка красивых шрифтов для верхней плашки (HUD Font)
 
-A selection of 18 languages is available in the tray menu and Settings window:
-1. **English** — enabled by default.
-2. **Czech** — second in the list (check the box for Czech speech).
-3. **Russian** — third in the list (check the box for Russian speech).
-4. Other languages (German, French, Spanish, Ukrainian, Italian, Polish, Chinese, Japanese, etc.).
+В окне настроек доступен интерактивный выпадающий список **🎨 Шрифт HUD (HUD Font)** с живой визуализацией:
+* **WYSIWYG-предпросмотр прямо в списке:** Каждый шрифт отрисовывается в точности своим начертанием и гарнитурой.
+* **Автоматическое сканирование шрифтов:** Список динамически считывает все установленные шрифты вашей Windows (через Win32 API), а также предлагает лучшие гарнитуры:
+  * **Comfortaa (по умолчанию)** — Элегантный, округлый, нежирный футуристический шрифт.
+  * **Segoe UI / Segoe UI Variable** — Фирменный плавный интерфейсный стиль Windows 11.
+  * **Bahnschrift / Cascadia Code / Consolas** — Четкие геометрические и моноширинные варианты.
+  * **Impact / Georgia / Arial / Comic Sans MS** — Выразительные акцентные стили на любой вкус.
+* **Мгновенный отклик:** При смене шрифта في списке плашка HUD сразу обновляет свое отображение!
+
+---
+
+## 🌐 3. Выбор языков (Language Selection)
+
+В меню трея и в окне настроек доступен выбор из 18 языков:
+1. **English** — включен по умолчанию.
+2. **Czech** — второй в списке (отметьте галочкой для чешской речи).
+3. **Russian** — третий в списке (отметьте галочкой для русской речи).
+4. Прочие языки (German, French, Spanish, Ukrainian, Italian, Polish, Chinese, Japanese, etc.).
 
 > [!TIP]
-> **Multilingual Mode:** If you speak one language and insert English or Czech words, check the boxes for all languages you use! The Whisper Large v3 neural network automatically detects code-switching on the fly without errors.
+> **Мультиязычный режим:** Если вы говорите по-русски и вставляете английские или чешские слова, включите галочки на всех используемых языках! Нейросеть Whisper Large v3 автоматически распознает переключение между языками на лету без ошибок.
 
 ---
 
-## 📖 4. Personal Dictionary (`dictionary.json`)
+## 📖 4. Персональный словарь (`dictionary.json`)
 
-GIN-Voice automatically replaces spoken terms with the exact names of your repositories and projects!
+GIN-Voice автоматически заменяет произнесенные термины на точные имена ваших репозиториев и проектов!
 
-To add new words:
-1. In the tray menu, click **Open Dictionary** (the `dictionary.json` file will open).
-2. Add mappings in the following format:
+Чтобы добавить новые слова:
+1. В трее нажмите **Open Dictionary** (откроется файл `dictionary.json`).
+2. Добавьте соответствие в формате:
    ```json
    {
-     "jean cinema": "GinCinema",
-     "jean tv": "GinTV",
-     "jean netscan": "GinNetScan",
-     "secret private": "Secret_Privat",
-     "new word": "CorrectSpelling"
+     "джин синема": "GinCinema",
+     "джин тв": "GinTV",
+     "джин нетскан": "GinNetScan",
+     "секрет приват": "Secret_Privat",
+     "новое слово": "ПравильноеНаписание"
    }
    ```
-3. Save the file. Changes take effect immediately!
+3. Сохраните файл. Изменения подхватываются моментально!
 
 ---
 
-## 📂 5. Linking a Knowledge Base Folder (Link AI Folder)
+## 📂 5. Привязка папки с базами знаний (Link AI Folder)
 
-You can automatically populate the dictionary with the names of all your repositories and projects:
-* Select **Link Shared Knowledge Base Folder...** in the tray menu or specify the path in the Settings window. The utility will scan the directories and add all project names to the neural network prompts and auto-replacement dictionary.
-
----
-
-## 🔑 6. API Key Setup (Groq Whisper)
-
-The free Groq API is used for instant speech recognition in **~0.3 seconds**:
-1. Get a free API key in 1 minute: [https://console.groq.com/keys ↗](https://console.groq.com/keys)
-2. Paste your key in the GIN-Voice Settings window and click **"💾 Save & Apply"**.
-3. The application will confirm saving with a popup notification and a tray tooltip.
+Вы можете автоматически наполнить словарь именами всех ваших репозиториев и проектов:
+* Выберите **Привязать общую папку с базами знаний...** в меню трея или укажите путь в окне настроек. Утилита просканирует каталоги и добавит все названия проектов в подсказки нейросети и словарь автозамены.
 
 ---
 
-*GIN-Voice by VladiMIR+AI | GitHub: [Windows_Public / GIN-Voice ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)*
+## 🔑 6. Настройка API ключа (Groq Whisper)
+
+Для мгновенного распознавания за **~0.3 секунды** используется бесплатный API Groq:
+1. Получите бесплатный ключ за 1 минуту: [https://console.groq.com/keys ↗](https://console.groq.com/keys)
+2. Вставьте ваш ключ в окне настроек GIN-Voice и нажмите **«💾 Сохранить и Применить»**.
+3. Программа подтвердит сохранение всплывающим окном и подсказкой в трее.
+
+---
+
+*GIN-Voice by VladiMIR+AI | GitHub: [Windows_scripts / GIN-Voice ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice)*
