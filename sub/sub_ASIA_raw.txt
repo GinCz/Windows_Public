@@ -1,0 +1,1 @@
+vless://7858b795-6585-4b85-974b-2130209d16a8@se1.jp.fastline0927.com:443?security=reality&encryption=none&pbk=owQR7S8Ey1NwRJhwYD8qXnbtPPL305CaQTsPsvuaHiE&sni=www.hhgaa.cc&sid=c5967a84c78d02d3&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
