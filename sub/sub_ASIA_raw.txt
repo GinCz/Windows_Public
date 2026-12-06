@@ -1,1 +1,2 @@
 vless://df0afe5d-4300-43fa-ae10-fece8bc90ee4@82.29.36.252:443?security=reality&encryption=none&pbk=N-fcZsehZk3eIoo3bfjCdtYXsy1luM9Iz6LscVEr33U&sni=www.mtr.com.hk&sid=&fp=chrome&type=tcp&flow=xtls-rprx-vision&spx=%2F#%F0%9F%87%AD%F0%9F%87%B0%20GIN-HK-01
+vless://aec36b98-3c2c-4959-974a-baa5915cb938@aws-hk.nekocloud.pw:54321?security=reality&encryption=none&pbk=lUAIL2pckjRfQk11ttEJM4GWPp_h5VZK_c95eGxcBgs&sni=download-porter.hoyoverse.com&sid=28b45d31&fp=ios&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-02
