@@ -1,0 +1,8 @@
+{
+  "version": "v056",
+  "filename": "GIN-Agent_Windows.cmd",
+  "size": 116614,
+  "sha256": "b9fb773e527f0fbb4058b70556e65a117e4d86c14a65b160c36d3a0e30c16b2f",
+  "release_date": "2026-12-06",
+  "notes": "Reliability Release: Watchdog v2, Transactional Updater v2 with SHA-256 & Rollback, Heartbeat v2"
+}
