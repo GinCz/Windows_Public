@@ -1,2 +1,1 @@
 vless://5680e22a-6641-4300-9903-5b979cde41f2@198.12.109.33:2096?security=reality&encryption=none&pbk=EPqFJfNo7QF_JqdzCVFDF-WxDmaWrIVAvIzAxRlKv38&sni=addons.mozilla.org&sid=bc8b03b529a2422c&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
-vless://6bb9621d-3888-43df-b56f-63aa286e148f@172.234.156.119:58737?security=reality&encryption=none&pbk=U7t4RFE9MSMtC-o1DoJ8pYzKMfgVpTg6ZhTTknBrVkU&sni=www.cloudflare.com&sid=1f2519bb96e5589c&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
