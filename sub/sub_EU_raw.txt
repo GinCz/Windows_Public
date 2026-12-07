@@ -1,1 +1,1 @@
-vless://4e9c44d1-2bb1-4086-97fd-d9fe83d0ad86@185.81.129.98:443?security=reality&encryption=none&pbk=XjsMuGCU_DqHu55ZG4OnAhbCo1nJi9iZOiJ3SsusORk&sni=lv10.conversiyalive.org&sid=1401362d6ee87a84&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B1%F0%9F%87%BB%20GIN-LV-01
+vless://55bd4521-3f45-4749-9855-6f37d0140984@33999at.de22.hopnode.icu:443?security=reality&encryption=none&pbk=HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q&sni=33999at.de22.hopnode.icu&sid=217d9020b82aa769&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%A9%F0%9F%87%AA%20GIN-DE-01
