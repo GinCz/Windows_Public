@@ -1,7 +1,7 @@
 {
   "project": "GIN-DNS-Switch",
-  "current_version": "v012",
-  "updated_at": "2026-11-08",
+  "current_version": "v013",
+  "updated_at": "2026-12-07",
   "active_versions": [
     "GIN-DNS-Switch.cmd"
   ],
@@ -120,6 +120,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "v013",
+      "date": "2026-12-07",
+      "changes": "Multi-adapter checkbox selector: Added Target Adapters panel listing all discovered physical network adapters (Wi-Fi and wired Ethernet) with checkboxes checked by default; Apply-DnsSettings now targets strictly checked adapters across NetTCPIP, netsh (IPv4+IPv6), and WMI."
+    },
     {
       "version": "v012",
       "date": "2026-11-08",

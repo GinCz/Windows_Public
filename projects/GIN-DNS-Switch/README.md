@@ -1,10 +1,10 @@
-# 🌐 GIN-DNS-Switch `v012`
+# 🌐 GIN-DNS-Switch `v013`
 
 <div align="center">
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011%20(x64%20%7C%20x86)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Engine](https://img.shields.io/badge/Triple--Engine-WMI%20%7C%20NetTCPIP%20%7C%20Netsh-00C853?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/GinCz/Windows_Public)
-[![Latest Release](https://img.shields.io/badge/Release-v012%20(Latest)-00E676?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v012_Setup.exe)
+[![Latest Release](https://img.shields.io/badge/Release-v013%20(Latest)-00E676?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v013_Setup.exe)
 [![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-0%20MB%20(Zero%20Background)-0284C7?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Dual-Stack](https://img.shields.io/badge/Stack-IPv4%20%2B%20IPv6%20Ready-7C3AED?style=for-the-badge&logo=internet-explorer&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![License](https://img.shields.io/badge/License-Freeware-FF6D00?style=for-the-badge)](https://github.com/GinCz/Windows_Public)
@@ -16,8 +16,8 @@
 
 <br/>
 
-[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--DNS--Switch%20v012%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v012_Setup.exe)
-[![Mirror Download](https://img.shields.io/badge/📥%20Mirror-Direct%20Download%20(Raw)-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-DNS-Switch/GIN-DNS-Switch_v012_Setup.exe)
+[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--DNS--Switch%20v013%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v013_Setup.exe)
+[![Mirror Download](https://img.shields.io/badge/📥%20Mirror-Direct%20Download%20(Raw)-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-DNS-Switch/GIN-DNS-Switch_v013_Setup.exe)
 [![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows__Public%2FGIN--DNS--Switch-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
 
 </div>
@@ -106,7 +106,7 @@ Unlike competing tools that run permanent background tray services, **GIN-DNS-Sw
 
 ### Option 1: Standalone 1-Click Installer (Recommended)
 
-1. Download [`GIN-DNS-Switch_v012_Setup.exe`](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v012_Setup.exe).
+1. Download [`GIN-DNS-Switch_v013_Setup.exe`](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v013_Setup.exe).
 2. Run the installer. It silently unpacks the application files to `C:\Program Files\GIN-DNS-Switch\`, creates Desktop and Start Menu shortcuts, registers the uninstaller in *Windows Programs & Features*, and launches the utility immediately.
 3. Select your preferred DNS profile and click **«APPLY SETTINGS»**.
 
@@ -146,6 +146,7 @@ cd Windows_Public/Windows/GIN-DNS-Switch/src
 
 | Version | Date | Highlights |
 |---|---|---|
+| **`v013`** | **2026-12-07** | Multi-adapter checkbox selector (Wi-Fi + wired Ethernet, all physical adapters checked by default); targeted DNS application strictly to checked adapters across NetTCPIP, netsh, and WMI. |
 | **`v012`** | **2026-11-08** | Physical adapter auto-detection (`Get-PrimaryActiveAdapter`); strict VirtualBox Host-Only exclusion; Shell Namespace 49 physical adapter properties launcher. |
 | **`v011`** | **2026-11-08** | Fixed BtnApply re-enabling bug allowing unlimited consecutive profile switching; strictly single versioned installer layout. |
 | **`v010`** | **2026-11-08** | English default installer with silent zero-popup install; neon card illumination; language persistence; 10s countdown with Adapter Settings button. |
@@ -161,3 +162,10 @@ cd Windows_Public/Windows/GIN-DNS-Switch/src
 - **Repository:** [GitHub: Windows_Public ↗](https://github.com/GinCz/Windows_Public)
 - **Direct Project Link:** [GIN-DNS-Switch ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
 - **License:** Freeware (Free for personal and commercial use)
+
+
+---
+
+## 🛠️ Build Server & Toolchain (Built-in Windows OS Compiler Only)
+- **Build Environment:** Local Windows PC (`D:\AI\`) using **only** the built-in Windows compiler `C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe` (or existing pre-installed `.NET SDK` / `Inno Setup` if applicable).
+- **Policy:** Do **NOT** install Visual Studio or extra third-party compilers/SDKs locally on Vladimir's Windows PC.

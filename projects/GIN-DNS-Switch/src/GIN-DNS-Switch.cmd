@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-DNS-Switch v012 [ VladiMIR ^& Antigravity ]
+title GIN-DNS-Switch v013 [ VladiMIR ^& Antigravity ]
 
 :: Detect PowerShell executable (supports x86, x64, Sysnative)
 set "PS_EXE=powershell.exe"
@@ -10,7 +10,7 @@ if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_
 :: Auto-Elevation: Ensure Full Administrator Privileges on Windows 7 / 8 / 10 / 11
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [*] Elevating to Administrator privileges for GIN-DNS-Switch v012...
+    echo [*] Elevating to Administrator privileges for GIN-DNS-Switch v013...
     "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c \"\"%~f0\"\"' -Verb RunAs"
     exit /b
 )
@@ -24,7 +24,7 @@ exit /b
 #>
 
 # ==============================================================================
-#  GIN-DNS-SWITCH                                                  v012
+#  GIN-DNS-SWITCH                                                  v013
 #  Smart 1-Click DNS Profile Manager for Windows 7 / 8 / 10 / 11
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  Repository: https://github.com/GinCz/Windows_scripts
@@ -48,11 +48,11 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 # ------------------------------------------------------------------------------
 # 1. LOCALIZATION STRINGS (EN default, RU, CS)
 # ------------------------------------------------------------------------------
-$script:CurrentVersion = "v012"
+$script:CurrentVersion = "v013"
 
 $script:Loc = @{
     "EN" = @{
-        "WinTitle"       = "GIN-DNS-Switch v012 — Windows DNS Manager"
+        "WinTitle"       = "GIN-DNS-Switch v013 — Windows DNS Manager"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Windows DNS Switcher"
         "StatusCurrent"  = "Current status:"
@@ -81,7 +81,10 @@ $script:Loc = @{
         "Step2Pending"   = "○ Clearing DNS resolver cache..."
         "Step2Done"      = "✔ DNS resolver cache flushed (Flush DNS)"
         "StepClose"      = "Closing in {0} sec..."
-        "BtnUpdate"      = "v012 (Update)"
+        "BtnUpdate"      = "v013 (Update)"
+        "AdaptersLabel"  = "Target adapters:"
+        "AdaptersNone"   = "⚠ No physical adapters found"
+        "ErrNoAdapter"   = "⚠ Select at least one network adapter!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "GitHub page (https://github.com/GinCz/)"
         "BtnAdapter"     = "⚙ Adapter Settings ({0})"
@@ -99,7 +102,7 @@ $script:Loc = @{
         "UpdFail"        = "✖ Connection error"
     }
     "RU" = @{
-        "WinTitle"       = "GIN-DNS-Switch v012 — Менеджер DNS для Windows"
+        "WinTitle"       = "GIN-DNS-Switch v013 — Менеджер DNS для Windows"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Переключатель DNS для Windows"
         "StatusCurrent"  = "Текущий статус:"
@@ -128,7 +131,10 @@ $script:Loc = @{
         "Step2Pending"   = "○ Очистка кэша сопоставителя DNS..."
         "Step2Done"      = "✔ Кэш сопоставителя DNS очищен (Flush DNS)"
         "StepClose"      = "Закрытие через {0} сек..."
-        "BtnUpdate"      = "v012 (Обновить)"
+        "BtnUpdate"      = "v013 (Обновить)"
+        "AdaptersLabel"  = "Целевые адаптеры:"
+        "AdaptersNone"   = "⚠ Физические адаптеры не найдены"
+        "ErrNoAdapter"   = "⚠ Выберите хотя бы один сетевой адаптер!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "Страница GitHub (https://github.com/GinCz/)"
         "BtnAdapter"     = "⚙ Настройки адаптера ({0})"
@@ -146,7 +152,7 @@ $script:Loc = @{
         "UpdFail"        = "✖ Ошибка связи"
     }
     "CS" = @{
-        "WinTitle"       = "GIN-DNS-Switch v012 — Správce DNS pro Windows"
+        "WinTitle"       = "GIN-DNS-Switch v013 — Správce DNS pro Windows"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Přepínač DNS pro Windows"
         "StatusCurrent"  = "Aktuální stav:"
@@ -175,7 +181,10 @@ $script:Loc = @{
         "Step2Pending"   = "○ Vyprázdnění mezipaměti DNS..."
         "Step2Done"      = "✔ Mezipaměť DNS byla vyprázdněna (Flush DNS)"
         "StepClose"      = "Zavření za {0} s..."
-        "BtnUpdate"      = "v012 (Aktualizovat)"
+        "BtnUpdate"      = "v013 (Aktualizovat)"
+        "AdaptersLabel"  = "Cílové adaptéry:"
+        "AdaptersNone"   = "⚠ Žádné fyzické adaptéry nenalezeny"
+        "ErrNoAdapter"   = "⚠ Vyberte alespoň jeden síťový adaptér!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "Stránka GitHub (https://github.com/GinCz/)"
         "BtnAdapter"     = "⚙ Nastavení adaptéru ({0})"
@@ -200,7 +209,7 @@ $script:Loc = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="GIN-DNS-Switch v012" SizeToContent="Height" Width="510"
+        Title="GIN-DNS-Switch v013" SizeToContent="Height" Width="510"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="#13141A" Foreground="#FFFFFF" FontFamily="Segoe UI">
     <Window.Resources>
@@ -241,12 +250,47 @@ $script:Loc = @{
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <Style x:Key="AdapterCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Margin" Value="0,2,14,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" Background="Transparent">
+                            <Border x:Name="ChkBoxBorder" Width="16" Height="16" CornerRadius="4"
+                                    Background="#1E202B" BorderBrush="#3B4254" BorderThickness="1.5"
+                                    VerticalAlignment="Center" Margin="0,0,6,0">
+                                <Path x:Name="ChkMark" Data="M2.5,7.5 L6,11 L12.5,3.5" Stroke="#FFFFFF"
+                                      StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" Visibility="Collapsed" Stretch="Uniform" Margin="2"/>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ChkBoxBorder" Property="Background" Value="#2563EB"/>
+                                <Setter TargetName="ChkBoxBorder" Property="BorderBrush" Value="#60A5FA"/>
+                                <Setter TargetName="ChkMark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ChkBoxBorder" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
 
     <Grid Margin="16,10,16,12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> <!-- Header -->
             <RowDefinition Height="Auto"/> <!-- Status Pill -->
+            <RowDefinition Height="Auto"/> <!-- Target Adapters -->
             <RowDefinition Height="Auto"/> <!-- 6 Cards (No Scroll) -->
             <RowDefinition Height="Auto"/> <!-- Apply Button & Progress -->
             <RowDefinition Height="Auto"/> <!-- Footer -->
@@ -282,8 +326,20 @@ $script:Loc = @{
             </Grid>
         </Border>
 
+        <!-- TARGET ADAPTERS PANEL (All found physical adapters checked by default) -->
+        <Border Grid.Row="2" Background="#1A1C26" BorderBrush="#2D3142" BorderThickness="1" CornerRadius="6" Padding="10,5" Margin="0,0,0,5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="TxtAdaptersLabel" Grid.Row="0" Text="Target adapters:" FontSize="10.5" FontWeight="SemiBold" Foreground="#9CA3AF" Margin="0,0,0,3"/>
+                <WrapPanel x:Name="PanelAdapters" Grid.Row="1" Orientation="Horizontal"/>
+            </Grid>
+        </Border>
+
         <!-- 6 COMPACT CARDS (ORDER: 1.AdGuard, 2.Family, 3.Google, 4.Quad9, 5.Yandex, 6.ISP) -->
-        <StackPanel Grid.Row="2">
+        <StackPanel Grid.Row="3">
 
             <!-- 1. AdGuard DNS (Green) -->
             <RadioButton x:Name="RadAdGuard" Style="{StaticResource RadioCard}" Background="#0F241C" BorderBrush="#10B981" GroupName="DnsGroup">
@@ -432,7 +488,7 @@ $script:Loc = @{
         </StackPanel>
 
         <!-- APPLY BUTTON & PROGRESS -->
-        <StackPanel Grid.Row="3" Margin="0,6,0,0">
+        <StackPanel Grid.Row="4" Margin="0,6,0,0">
             <Button x:Name="BtnApply" Content="APPLY SETTINGS" Background="#2563EB" Foreground="#FFFFFF" FontWeight="Bold" FontSize="12.5" Height="36" Cursor="Hand">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
@@ -463,13 +519,13 @@ $script:Loc = @{
         </StackPanel>
 
         <!-- FOOTER (Author left, Update button right) -->
-        <Grid Grid.Row="4" Margin="0,7,0,0">
+        <Grid Grid.Row="5" Margin="0,7,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="LnkAuthor" Text="VladiMIR + AI" FontSize="11" FontWeight="SemiBold" Foreground="#60A5FA" Cursor="Hand" VerticalAlignment="Center" ToolTip="GitHub page (https://github.com/GinCz/)"/>
-            <Button x:Name="BtnUpdate" Grid.Column="1" Content="v012 (Update)" Style="{StaticResource LangBtn}" Padding="9,3" Foreground="#38BDF8" BorderBrush="#0284C7"/>
+            <Button x:Name="BtnUpdate" Grid.Column="1" Content="v013 (Update)" Style="{StaticResource LangBtn}" Padding="9,3" Foreground="#38BDF8" BorderBrush="#0284C7"/>
         </Grid>
     </Grid>
 </Window>
@@ -594,6 +650,7 @@ function Update-Language($lang) {
     $controls["TxtHeaderTitle"].Text = $l["HeaderTitle"]
     $controls["TxtHeaderSub"].Text = $l["HeaderSub"]
     $controls["TxtStatusLabel"].Text = $l["StatusCurrent"]
+    $controls["TxtAdaptersLabel"].Text = $l["AdaptersLabel"]
     
     $controls["TxtCardAdGuard"].Text = $l["CardAdGuard"]
     $controls["TxtCardAdGuardSub"].Text = $l["CardAdGuardSub"]
@@ -703,6 +760,158 @@ function Get-PrimaryActiveAdapter {
         Description = "Realtek USB GbE Family Controller"
         Index       = 0
     }
+}
+
+# ------------------------------------------------------------------------------
+# 5.2 ALL PHYSICAL ADAPTERS DISCOVERY & CHECKBOX UI (LAN + Wi-Fi, All Checked)
+# ------------------------------------------------------------------------------
+function Get-PhysicalAdapters {
+    $list = @()
+    $seenAliases = @{}
+    $primary = Get-PrimaryActiveAdapter
+
+    try {
+        if (Get-Command Get-NetAdapter -ErrorAction SilentlyContinue) {
+            $adapters = Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object {
+                (-not $_.Virtual) -and
+                $_.InterfaceDescription -notmatch 'VirtualBox|VMware|Hyper-V|Virtual|Loopback|Wintun|WireGuard|TAP|Npcap|Bluetooth' -and
+                $_.InterfaceAlias -notmatch 'VirtualBox|vEthernet|Loopback|Bluetooth' -and
+                $_.Status -ne 'Disabled'
+            }
+            foreach ($a in $adapters) {
+                if ($a.InterfaceAlias -and (-not $seenAliases.ContainsKey($a.InterfaceAlias))) {
+                    $seenAliases[$a.InterfaceAlias] = $true
+                    $isUp = ($a.Status -eq 'Up')
+                    $isPrimary = ($a.InterfaceAlias -eq $primary.Alias)
+                    $list += @{
+                        Alias       = $a.InterfaceAlias
+                        Description = $a.InterfaceDescription
+                        Index       = $a.InterfaceIndex
+                        Status      = [string]$a.Status
+                        IsUp        = $isUp
+                        IsPrimary   = $isPrimary
+                    }
+                }
+            }
+        }
+    } catch {}
+
+    # Fallback to WMI for Windows 7 or if Get-NetAdapter returned nothing
+    if ($list.Count -eq 0) {
+        try {
+            $wmiNics = Get-WmiObject -Class Win32_NetworkAdapter -Filter "PhysicalAdapter = True" -ErrorAction SilentlyContinue | Where-Object {
+                $_.NetConnectionID -and
+                $_.Description -notmatch 'VirtualBox|VMware|Hyper-V|Virtual|Loopback|Wintun|WireGuard|TAP|Npcap|Bluetooth' -and
+                $_.NetConnectionID -notmatch 'VirtualBox|vEthernet|Loopback|Bluetooth'
+            }
+            foreach ($w in $wmiNics) {
+                $alias = $w.NetConnectionID
+                if ($alias -and (-not $seenAliases.ContainsKey($alias))) {
+                    $seenAliases[$alias] = $true
+                    $isUp = ($w.NetConnectionStatus -eq 2)
+                    $isPrimary = ($alias -eq $primary.Alias)
+                    $list += @{
+                        Alias       = $alias
+                        Description = $w.Description
+                        Index       = $w.InterfaceIndex
+                        Status      = if ($isUp) { "Up" } else { "Disconnected" }
+                        IsUp        = $isUp
+                        IsPrimary   = $isPrimary
+                    }
+                }
+            }
+        } catch {}
+    }
+
+    if ($list.Count -eq 0 -and $primary.Alias) {
+        $list += @{
+            Alias       = $primary.Alias
+            Description = $primary.Description
+            Index       = $primary.Index
+            Status      = "Up"
+            IsUp        = $true
+            IsPrimary   = $true
+        }
+    }
+
+    # Sort: Primary first, then Up adapters, then alphabetical by Alias
+    $sorted = $list | Sort-Object -Property @{ Expression = { if ($_.IsPrimary) { 0 } elseif ($_.IsUp) { 1 } else { 2 } } }, @{ Expression = { $_.Alias } }
+    return @($sorted)
+}
+
+function On-AdapterCheckChanged {
+    $script:CountdownCancelled = $true
+    if ($controls["BtnApply"]) {
+        $controls["BtnApply"].IsEnabled = $true
+    }
+    if ($controls["TxtCountdown"]) {
+        $controls["TxtCountdown"].Text = ""
+    }
+    if ($controls["BtnOpenAdapter"]) {
+        $controls["BtnOpenAdapter"].Visibility = [System.Windows.Visibility]::Collapsed
+    }
+}
+
+function Initialize-AdapterCheckboxes {
+    $panel = $controls["PanelAdapters"]
+    if (-not $panel) { return }
+    $panel.Children.Clear()
+
+    $adapters = Get-PhysicalAdapters
+    if ($adapters.Count -eq 0) {
+        $l = $script:Loc[$script:Lang]
+        $lbl = New-Object System.Windows.Controls.TextBlock
+        $lbl.Text = $l["AdaptersNone"]
+        $lbl.Foreground = New-Brush "#F59E0B"
+        $lbl.FontSize = 11
+        $panel.Children.Add($lbl) | Out-Null
+        return
+    }
+
+    $chkStyle = $window.FindResource("AdapterCheckBox")
+    foreach ($ad in $adapters) {
+        $cb = New-Object System.Windows.Controls.CheckBox
+        if ($chkStyle) { $cb.Style = $chkStyle }
+        $cb.IsChecked = $true
+        $cb.Tag = $ad
+        $cb.ToolTip = "$($ad.Description) [$($ad.Status)]"
+
+        $sp = New-Object System.Windows.Controls.StackPanel
+        $sp.Orientation = [System.Windows.Controls.Orientation]::Horizontal
+
+        $dot = New-Object System.Windows.Controls.TextBlock
+        $dot.Text = if ($ad.IsUp) { "● " } else { "○ " }
+        $dot.Foreground = if ($ad.IsUp) { New-Brush "#34D399" } else { New-Brush "#6B7280" }
+        $dot.FontSize = 10
+        $dot.VerticalAlignment = [System.Windows.VerticalAlignment]::Center
+
+        $txt = New-Object System.Windows.Controls.TextBlock
+        $txt.Text = $ad.Alias
+        $txt.Foreground = if ($ad.IsUp) { New-Brush "#F3F4F6" } else { New-Brush "#9CA3AF" }
+        $txt.FontWeight = [System.Windows.FontWeights]::SemiBold
+        $txt.FontSize = 11.5
+        $txt.VerticalAlignment = [System.Windows.VerticalAlignment]::Center
+
+        $sp.Children.Add($dot) | Out-Null
+        $sp.Children.Add($txt) | Out-Null
+        $cb.Content = $sp
+
+        $cb.Add_Checked({ On-AdapterCheckChanged })
+        $cb.Add_Unchecked({ On-AdapterCheckChanged })
+        $panel.Children.Add($cb) | Out-Null
+    }
+}
+
+function Get-SelectedAdapters {
+    $selected = @()
+    $panel = $controls["PanelAdapters"]
+    if (-not $panel) { return $selected }
+    foreach ($child in $panel.Children) {
+        if ($child -is [System.Windows.Controls.CheckBox] -and $child.IsChecked -eq $true -and $child.Tag) {
+            $selected += $child.Tag
+        }
+    }
+    return @($selected)
 }
 
 # Detect active DNS configuration
@@ -898,7 +1107,7 @@ $controls["BtnUpdate"].Add_Click({
 # ------------------------------------------------------------------------------
 # 7. BULLETPROOF MULTI-LAYER DNS SETTER (WMI + NetTCPIP + Netsh)
 # ------------------------------------------------------------------------------
-function Apply-DnsSettings($profile) {
+function Apply-DnsSettings($profile, $targetAdapters) {
     $v4 = $null
     $v6 = $null
 
@@ -930,27 +1139,15 @@ function Apply-DnsSettings($profile) {
     }
 
     $affectedAdapters = @()
-    $primary = Get-PrimaryActiveAdapter
+    if (-not $targetAdapters -or $targetAdapters.Count -eq 0) {
+        return $affectedAdapters
+    }
 
-    # Target adapters: always include primary (Realtek with default gateway), plus any other connected physical adapters
-    $targetAliases = @($primary.Alias)
-    try {
-        if (Get-Command Get-NetAdapter -ErrorAction SilentlyContinue) {
-            $otherPhys = Get-NetAdapter -ErrorAction SilentlyContinue | Where-Object {
-                $_.Status -eq 'Up' -and
-                (-not $_.Virtual) -and
-                $_.InterfaceDescription -notmatch 'VirtualBox|VMware|Hyper-V|Virtual|Loopback|Wintun|WireGuard|TAP|Npcap' -and
-                $_.InterfaceAlias -notmatch 'VirtualBox|vEthernet|Loopback'
-            }
-            foreach ($op in $otherPhys) {
-                if ($targetAliases -notcontains $op.InterfaceAlias) {
-                    $targetAliases += $op.InterfaceAlias
-                }
-            }
-        }
-    } catch {}
+    $targetAliases = @($targetAdapters | ForEach-Object { $_.Alias } | Select-Object -Unique)
+    $targetIndices = @($targetAdapters | ForEach-Object { $_.Index } | Where-Object { $_ -gt 0 })
+    $targetDescriptions = @($targetAdapters | ForEach-Object { $_.Description } | Where-Object { $_ })
 
-    # 1. NetTCPIP Set-DnsClientServerAddress (Targeted to primary & physical only, NEVER VirtualBox)
+    # 1. NetTCPIP Set-DnsClientServerAddress (Targeted strictly to checked adapters)
     try {
         if (Get-Command Set-DnsClientServerAddress -ErrorAction SilentlyContinue) {
             foreach ($alias in $targetAliases) {
@@ -967,7 +1164,7 @@ function Apply-DnsSettings($profile) {
         }
     } catch {}
 
-    # 2. netsh Direct Console Execution (Targeted STRICTLY to physical aliases)
+    # 2. netsh Direct Console Execution (Targeted STRICTLY to checked aliases)
     try {
         foreach ($alias in $targetAliases) {
             if ($v4 -and $v4.Count -gt 0) {
@@ -978,17 +1175,26 @@ function Apply-DnsSettings($profile) {
             } else {
                 cmd.exe /c "netsh interface ipv4 set dnsservers name=`"$alias`" source=dhcp" 2>$null
             }
+            if ($v6 -and $v6.Count -gt 0) {
+                cmd.exe /c "netsh interface ipv6 set dnsservers name=`"$alias`" source=static address=$($v6[0]) validate=no" 2>$null
+                if ($v6.Count -gt 1) {
+                    cmd.exe /c "netsh interface ipv6 add dnsservers name=`"$alias`" address=$($v6[1]) index=2 validate=no" 2>$null
+                }
+            } else {
+                cmd.exe /c "netsh interface ipv6 set dnsservers name=`"$alias`" source=dhcp" 2>$null
+            }
             if ($affectedAdapters -notcontains $alias) {
                 $affectedAdapters += $alias
             }
         }
     } catch {}
 
-    # 3. WMI Win32_NetworkAdapterConfiguration (Filter out all virtual adapters)
+    # 3. WMI Win32_NetworkAdapterConfiguration (Strictly only checked adapters)
     try {
         $wmiNics = Get-WmiObject -Class Win32_NetworkAdapterConfiguration -Filter "IPEnabled = True" -ErrorAction SilentlyContinue
         foreach ($nic in $wmiNics) {
-            if ($nic.Description -notmatch 'VirtualBox|VMware|Hyper-V|Virtual|Loopback|Wintun|WireGuard|TAP-Windows|Npcap') {
+            $isTargeted = ($targetIndices -contains $nic.InterfaceIndex) -or ($targetIndices -contains $nic.Index) -or ($targetDescriptions -contains $nic.Description)
+            if ($isTargeted) {
                 if ($v4 -and $v4.Count -gt 0) {
                     $res = $nic.SetDNSServerSearchOrder($v4)
                     if ($res.ReturnValue -eq 0 -or $res.ReturnValue -eq 1) {
@@ -1104,13 +1310,24 @@ $controls["BtnApply"].Add_Click({
     elseif ($controls["RadYandex"].IsChecked) { $chosen = "Yandex" }
     elseif ($controls["RadISP"].IsChecked) { $chosen = "ISP" }
 
+    # Validate at least one adapter is checked
+    $selectedAdapters = Get-SelectedAdapters
+    if (-not $selectedAdapters -or $selectedAdapters.Count -eq 0) {
+        $controls["TxtStep1"].Text = $l["ErrNoAdapter"]
+        $controls["TxtStep1"].Foreground = New-Brush "#F59E0B"
+        $controls["TxtStep2"].Text = ""
+        $controls["BtnApply"].IsEnabled = $true
+        return
+    }
+
     Wait-UI 200
 
-    # 1. Apply DNS settings
+    # 1. Apply DNS settings strictly to checked adapters
     $primary = Get-PrimaryActiveAdapter
-    $appliedNics = Apply-DnsSettings $chosen
-    $script:ActiveAdapterName = $primary.Alias
-    $nicSummary = "$($primary.Alias) ($($primary.Description))"
+    $appliedNics = Apply-DnsSettings $chosen $selectedAdapters
+    $selectedAliases = @($selectedAdapters | ForEach-Object { $_.Alias })
+    $script:ActiveAdapterName = if ($selectedAliases -contains $primary.Alias) { $primary.Alias } else { $selectedAliases[0] }
+    $nicSummary = $selectedAliases -join ", "
 
     $controls["TxtStep1"].Text = [string]::Format($l["Step1Done"], $nicSummary)
     $controls["TxtStep1"].Foreground = New-Brush "#34D399"
@@ -1146,8 +1363,9 @@ $controls["BtnApply"].Add_Click({
     }
 })
 
-# Initialize Language from Registry (Default: EN)
+# Initialize Language from Registry (Default: EN) and populate physical adapter checkboxes
 $savedLang = Get-SavedLanguage
+Initialize-AdapterCheckboxes
 Update-Language $savedLang
 
 # Show Window

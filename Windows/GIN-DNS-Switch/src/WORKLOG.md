@@ -1,5 +1,13 @@
 # 📋 WORKLOG: GIN-DNS-Switch
 
+## [v013] — 2026-12-07
+- **Multi-Adapter Checkbox Selector (Wi-Fi + Wired Ethernet):**
+  - Added `Get-PhysicalAdapters` to discover all physical network adapters (both connected `Up` and `Disconnected` LAN/Wi-Fi adapters, excluding virtual interfaces like VirtualBox, VMware, Hyper-V, Loopback, Wintun, WireGuard, TAP, Npcap, Bluetooth).
+  - Added a `Target adapters:` (`Целевые адаптеры:` / `Cílové adaptéry:`) `WrapPanel` in the WPF UI with custom dark-mode checkboxes; **all discovered physical adapters are checked by default**.
+  - Updated `Apply-DnsSettings` so NetTCPIP, `netsh` (IPv4 + IPv6), and WMI `SetDNSServerSearchOrder` target **strictly the checked adapters** instead of all `IPEnabled` NICs.
+  - Added validation if all adapters are unchecked (`ErrNoAdapter` warning) and countdown cancellation when toggling checkboxes.
+- **Version & Delivery:** Incremented version to `v013` (`version.json`, `app.rc`, `uninstaller/app.rc`, `installer.go`, `README.md`), built `GIN-DNS-Switch_v013_Setup.exe`, and delivered to MEGA (`/MEGA/WIN-FLASH/Util-WINDOWS/N E T/` and `/MEGA/DOCS/desktop/`).
+
 ## [Config & Directives] — 2026-11-16
 - **Default Release Delivery Paths Fixed (Vladimir):**
   - Strictly 2 target directories established and fixed for all subsequent versions of `GIN-DNS-Switch_vXXX_Setup.exe`:
