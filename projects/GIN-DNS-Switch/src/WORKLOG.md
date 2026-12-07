@@ -1,5 +1,11 @@
 # 📋 WORKLOG: GIN-DNS-Switch
 
+## [v014] — 2026-12-07
+- **Open Full Network Connections Control Panel (`ncpa.cpl`):**
+  - Replaced single-adapter properties opener (`Open-AdapterProperties`) with `Open-NetworkConnections`, launching `ncpa.cpl` (Control Panel -> Network and Internet -> Network Connections, with `explorer.exe shell:::{7007ACC7-3202-11D1-AAD2-00805FC1270E}` fallback) so all network adapters are visible and accessible directly.
+  - Updated button labels (`BtnAdapter` / `BtnAdapterDone`) across `EN`, `RU` (`⚙ Сетевые подключения`), and `CS`.
+- **Version & Delivery:** Incremented version to `v014`, rebuilt `GIN-DNS-Switch_v014_Setup.exe`, and delivered to MEGA Desktop and WIN-FLASH (rotating out old releases).
+
 ## [v013] — 2026-12-07
 - **Multi-Adapter Checkbox Selector (Wi-Fi + Wired Ethernet):**
   - Added `Get-PhysicalAdapters` to discover all physical network adapters (both connected `Up` and `Disconnected` LAN/Wi-Fi adapters, excluding virtual interfaces like VirtualBox, VMware, Hyper-V, Loopback, Wintun, WireGuard, TAP, Npcap, Bluetooth).

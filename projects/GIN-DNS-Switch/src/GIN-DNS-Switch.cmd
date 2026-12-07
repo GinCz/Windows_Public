@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-DNS-Switch v013 [ VladiMIR ^& Antigravity ]
+title GIN-DNS-Switch v014 [ VladiMIR ^& Antigravity ]
 
 :: Detect PowerShell executable (supports x86, x64, Sysnative)
 set "PS_EXE=powershell.exe"
@@ -10,7 +10,7 @@ if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_
 :: Auto-Elevation: Ensure Full Administrator Privileges on Windows 7 / 8 / 10 / 11
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [*] Elevating to Administrator privileges for GIN-DNS-Switch v013...
+    echo [*] Elevating to Administrator privileges for GIN-DNS-Switch v014...
     "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c \"\"%~f0\"\"' -Verb RunAs"
     exit /b
 )
@@ -24,7 +24,7 @@ exit /b
 #>
 
 # ==============================================================================
-#  GIN-DNS-SWITCH                                                  v013
+#  GIN-DNS-SWITCH                                                  v014
 #  Smart 1-Click DNS Profile Manager for Windows 7 / 8 / 10 / 11
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  Repository: https://github.com/GinCz/Windows_scripts
@@ -48,11 +48,11 @@ Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, Sys
 # ------------------------------------------------------------------------------
 # 1. LOCALIZATION STRINGS (EN default, RU, CS)
 # ------------------------------------------------------------------------------
-$script:CurrentVersion = "v013"
+$script:CurrentVersion = "v014"
 
 $script:Loc = @{
     "EN" = @{
-        "WinTitle"       = "GIN-DNS-Switch v013 — Windows DNS Manager"
+        "WinTitle"       = "GIN-DNS-Switch v014 — Windows DNS Manager"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Windows DNS Switcher"
         "StatusCurrent"  = "Current status:"
@@ -81,14 +81,14 @@ $script:Loc = @{
         "Step2Pending"   = "○ Clearing DNS resolver cache..."
         "Step2Done"      = "✔ DNS resolver cache flushed (Flush DNS)"
         "StepClose"      = "Closing in {0} sec..."
-        "BtnUpdate"      = "v013 (Update)"
+        "BtnUpdate"      = "v014 (Update)"
         "AdaptersLabel"  = "Target adapters:"
         "AdaptersNone"   = "⚠ No physical adapters found"
         "ErrNoAdapter"   = "⚠ Select at least one network adapter!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "GitHub page (https://github.com/GinCz/)"
-        "BtnAdapter"     = "⚙ Adapter Settings ({0})"
-        "BtnAdapterDone" = "✔ Settings opened"
+        "BtnAdapter"     = "⚙ Network Connections"
+        "BtnAdapterDone" = "✔ Connections opened"
         "StatusActiveAdGuard" = "Active: AdGuard DNS (AdBlock)"
         "StatusActiveFamily"  = "Active: Family AdGuard DNS (Safe 18+)"
         "StatusActiveGoogle"  = "Active: Google + Cloudflare (Speed & TV)"
@@ -102,7 +102,7 @@ $script:Loc = @{
         "UpdFail"        = "✖ Connection error"
     }
     "RU" = @{
-        "WinTitle"       = "GIN-DNS-Switch v013 — Менеджер DNS для Windows"
+        "WinTitle"       = "GIN-DNS-Switch v014 — Менеджер DNS для Windows"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Переключатель DNS для Windows"
         "StatusCurrent"  = "Текущий статус:"
@@ -131,14 +131,14 @@ $script:Loc = @{
         "Step2Pending"   = "○ Очистка кэша сопоставителя DNS..."
         "Step2Done"      = "✔ Кэш сопоставителя DNS очищен (Flush DNS)"
         "StepClose"      = "Закрытие через {0} сек..."
-        "BtnUpdate"      = "v013 (Обновить)"
+        "BtnUpdate"      = "v014 (Обновить)"
         "AdaptersLabel"  = "Целевые адаптеры:"
         "AdaptersNone"   = "⚠ Физические адаптеры не найдены"
         "ErrNoAdapter"   = "⚠ Выберите хотя бы один сетевой адаптер!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "Страница GitHub (https://github.com/GinCz/)"
-        "BtnAdapter"     = "⚙ Настройки адаптера ({0})"
-        "BtnAdapterDone" = "✔ Настройки открыты"
+        "BtnAdapter"     = "⚙ Сетевые подключения"
+        "BtnAdapterDone" = "✔ Подключения открыты"
         "StatusActiveAdGuard" = "Активен: AdGuard DNS (Блокировка рекламы)"
         "StatusActiveFamily"  = "Активен: Семейный AdGuard DNS (Детский 18+)"
         "StatusActiveGoogle"  = "Активен: Google + Cloudflare (Скорость и ТВ)"
@@ -152,7 +152,7 @@ $script:Loc = @{
         "UpdFail"        = "✖ Ошибка связи"
     }
     "CS" = @{
-        "WinTitle"       = "GIN-DNS-Switch v013 — Správce DNS pro Windows"
+        "WinTitle"       = "GIN-DNS-Switch v014 — Správce DNS pro Windows"
         "HeaderTitle"    = "GIN-DNS-Switch"
         "HeaderSub"      = "Přepínač DNS pro Windows"
         "StatusCurrent"  = "Aktuální stav:"
@@ -181,14 +181,14 @@ $script:Loc = @{
         "Step2Pending"   = "○ Vyprázdnění mezipaměti DNS..."
         "Step2Done"      = "✔ Mezipaměť DNS byla vyprázdněna (Flush DNS)"
         "StepClose"      = "Zavření za {0} s..."
-        "BtnUpdate"      = "v013 (Aktualizovat)"
+        "BtnUpdate"      = "v014 (Aktualizovat)"
         "AdaptersLabel"  = "Cílové adaptéry:"
         "AdaptersNone"   = "⚠ Žádné fyzické adaptéry nenalezeny"
         "ErrNoAdapter"   = "⚠ Vyberte alespoň jeden síťový adaptér!"
         "AuthorLink"     = "VladiMIR + AI"
         "AuthorTooltip"  = "Stránka GitHub (https://github.com/GinCz/)"
-        "BtnAdapter"     = "⚙ Nastavení adaptéru ({0})"
-        "BtnAdapterDone" = "✔ Nastavení otevřeno"
+        "BtnAdapter"     = "⚙ Síťová připojení"
+        "BtnAdapterDone" = "✔ Připojení otevřeno"
         "StatusActiveAdGuard" = "Aktivní: AdGuard DNS (Blokování reklam)"
         "StatusActiveFamily"  = "Aktivní: Rodinný AdGuard DNS (Bezpečný 18+)"
         "StatusActiveGoogle"  = "Aktivní: Google + Cloudflare (Rychlost a TV)"
@@ -209,7 +209,7 @@ $script:Loc = @{
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="GIN-DNS-Switch v013" SizeToContent="Height" Width="510"
+        Title="GIN-DNS-Switch v014" SizeToContent="Height" Width="510"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="#13141A" Foreground="#FFFFFF" FontFamily="Segoe UI">
     <Window.Resources>
@@ -525,7 +525,7 @@ $script:Loc = @{
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="LnkAuthor" Text="VladiMIR + AI" FontSize="11" FontWeight="SemiBold" Foreground="#60A5FA" Cursor="Hand" VerticalAlignment="Center" ToolTip="GitHub page (https://github.com/GinCz/)"/>
-            <Button x:Name="BtnUpdate" Grid.Column="1" Content="v013 (Update)" Style="{StaticResource LangBtn}" Padding="9,3" Foreground="#38BDF8" BorderBrush="#0284C7"/>
+            <Button x:Name="BtnUpdate" Grid.Column="1" Content="v014 (Update)" Style="{StaticResource LangBtn}" Padding="9,3" Foreground="#38BDF8" BorderBrush="#0284C7"/>
         </Grid>
     </Grid>
 </Window>
@@ -1225,47 +1225,15 @@ function Apply-DnsSettings($profile, $targetAdapters) {
 }
 
 # ------------------------------------------------------------------------------
-# 8. OPEN ADAPTER PROPERTIES (Shell.Application Namespace 49 or ncpa.cpl fallback)
+# 8. OPEN NETWORK CONNECTIONS (Control Panel\Network and Internet\Network Connections)
 # ------------------------------------------------------------------------------
-function Open-AdapterProperties($adapterName) {
-    try {
-        $primary = Get-PrimaryActiveAdapter
-        $lookupName = if ($adapterName) { $adapterName } else { $primary.Alias }
-
-        $shell = New-Object -ComObject Shell.Application
-        $ncFolder = $shell.Namespace(49) # CSIDL_CONNECTIONS (Network Connections)
-        if ($ncFolder) {
-            $items = $ncFolder.Items()
-            $target = $null
-            
-            # Exact match by Alias (e.g. "Ethernet")
-            $target = $items | Where-Object { $_.Name -eq $lookupName } | Select-Object -First 1
-            if (-not $target) {
-                $target = $items | Where-Object { $_.Name -eq $primary.Alias } | Select-Object -First 1
-            }
-            if (-not $target) {
-                $target = $items | Where-Object { $_.Name -like "*$lookupName*" -or $lookupName -like "*$($_.Name)*" } | Select-Object -First 1
-            }
-            if (-not $target -and $items.Count -gt 0) {
-                # Strictly filter out VirtualBox, VMware, and virtual connections
-                $target = $items | Where-Object { $_.Name -notmatch 'VirtualBox|VMware|Loopback|Wintun|Ethernet 2' } | Select-Object -First 1
-            }
-            if ($target) {
-                $propVerb = $target.Verbs() | Where-Object { $_.Name -match 'Properties|Свойства|Vlastnosti|&Properties|&Свойства' } | Select-Object -First 1
-                if ($propVerb) {
-                    $propVerb.DoIt()
-                    return $true
-                } else {
-                    $target.InvokeVerb("properties")
-                    return $true
-                }
-            }
-        }
-    } catch {}
-    
-    # Fallback to standard Network Connections window
+function Open-NetworkConnections {
     try {
         Start-Process "ncpa.cpl"
+        return $true
+    } catch {}
+    try {
+        Start-Process "explorer.exe" -ArgumentList "shell:::{7007ACC7-3202-11D1-AAD2-00805FC1270E}"
         return $true
     } catch {}
     return $false
@@ -1285,7 +1253,7 @@ $controls["BtnOpenAdapter"].Add_Click({
     if ($controls["BtnApply"]) {
         $controls["BtnApply"].IsEnabled = $true
     }
-    Open-AdapterProperties $script:ActiveAdapterName
+    Open-NetworkConnections | Out-Null
 })
 
 $controls["BtnApply"].Add_Click({
@@ -1339,9 +1307,8 @@ $controls["BtnApply"].Add_Click({
     Refresh-StatusDisplay
     Wait-UI 300
 
-    # 3. 10-Second Interactive Countdown with Open Adapter Button
-    $adapterShortName = if ($script:ActiveAdapterName) { $script:ActiveAdapterName } else { "Ethernet" }
-    $controls["BtnOpenAdapter"].Content = [string]::Format($l["BtnAdapter"], $adapterShortName)
+    # 3. 10-Second Interactive Countdown with Network Connections Button
+    $controls["BtnOpenAdapter"].Content = $l["BtnAdapter"]
     $controls["BtnOpenAdapter"].Foreground = New-Brush "#60A5FA"
     $controls["BtnOpenAdapter"].BorderBrush = New-Brush "#3B82F6"
     $controls["BtnOpenAdapter"].Visibility = [System.Windows.Visibility]::Visible

@@ -1,6 +1,6 @@
 {
   "project": "GIN-DNS-Switch",
-  "current_version": "v013",
+  "current_version": "v014",
   "updated_at": "2026-12-07",
   "active_versions": [
     "GIN-DNS-Switch.cmd"
@@ -120,6 +120,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "v014",
+      "date": "2026-12-07",
+      "changes": "Changed post-apply button to open Windows Network Connections Control Panel (ncpa.cpl / Control Panel\\Network and Internet\\Network Connections) showing all network adapters instead of opening a single adapter properties dialog."
+    },
     {
       "version": "v013",
       "date": "2026-12-07",
