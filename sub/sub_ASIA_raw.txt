@@ -1,1 +1,1 @@
-vless://999ccd5a-7f5d-4cd2-8686-176bb0dc507b@163.128.98.245:443?security=reality&encryption=none&pbk=ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM&sni=www.apple.com&sid=f85930b7b7fd1b57&fp=safari&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
+vless://7e68e32f-8015-4f37-9082-70e8b0b58043@13.229.54.175:443?security=reality&encryption=none&pbk=x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g&sni=gitlab.broctagon.com&sid=819a87bf1651bf44&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
