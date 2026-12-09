@@ -1,1 +1,1 @@
-vless://7e68e32f-8015-4f37-9082-70e8b0b58043@13.229.54.175:443?security=reality&encryption=none&pbk=x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g&sni=gitlab.broctagon.com&sid=819a87bf1651bf44&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
+vless://7e68e32f-8015-4f37-9082-70e8b0b58043@3.38.162.28:443?security=reality&encryption=none&pbk=DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE&sni=api.ftpx.dev&sid=e04a526b0b09c765&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B0%F0%9F%87%B7%20GIN-KR-01
