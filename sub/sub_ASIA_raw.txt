@@ -1,2 +1,1 @@
-vless://a7c5d30b-ce9b-4e34-b5cb-66f8308790ef@xdq4zjzme.szf-node.552213.xyz:2105?security=reality&encryption=none&pbk=o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg&sni=makona.is&sid=c6c33208&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
-vless://00c97b16-a2a2-4ed8-be63-67ca6a6163d4@156.245.144.61:46977?security=reality&encryption=none&pbk=RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0&sni=www.amazon.com&sid=&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-02
+vless://00c97b16-a2a2-4ed8-be63-67ca6a6163d4@156.245.144.61:46977?security=reality&encryption=none&pbk=RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0&sni=www.amazon.com&sid=&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
