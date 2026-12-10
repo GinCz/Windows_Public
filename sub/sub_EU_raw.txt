@@ -1,2 +1,1 @@
 vless://bb64b41e-e4f8-4ebd-a83d-310fb5543068@6ae0866f.fi23.hopnode.icu:443?security=reality&encryption=none&pbk=DdqsZ4b8RxJZDLRrHM6tk5uWTGgUzJ7FvutGA-aUFgc&sni=6ae0866f.fi23.hopnode.icu&sid=235fd2228a7b1a19&fp=firefox&type=tcp#%F0%9F%87%AB%F0%9F%87%AE%20GIN-FI-01
-vless://09dd0c6e-2b84-3210-0efb-95942beee6bd@130.49.10.2:8443?security=reality&encryption=none&pbk=4g8R0-Acc1LjppgvUopldH0Wg3JA2tPXvYB96aJnigo&sni=res.cdn.office.net&sid=&fp=chrome&type=grpc&serviceName=TunService&mode=gun#%F0%9F%87%A9%F0%9F%87%AA%20GIN-DE-02
