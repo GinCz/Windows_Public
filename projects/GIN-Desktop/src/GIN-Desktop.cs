@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v064")]
-[assembly: AssemblyDescription("GIN-Desktop_v064")]
+[assembly: AssemblyTitle("GIN-Desktop_v065")]
+[assembly: AssemblyDescription("GIN-Desktop_v065")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v064")]
+[assembly: AssemblyProduct("GIN-Desktop_v065")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.64.0.0")]
-[assembly: AssemblyFileVersion("0.64.0.0")]
+[assembly: AssemblyVersion("0.65.0.0")]
+[assembly: AssemblyFileVersion("0.65.0.0")]
 
 namespace GINDesktop {
 
@@ -1150,7 +1150,7 @@ namespace GINDesktop {
     // ==========================================
     public class Config {
         public string RootFolder = @"D:\UTIL\GIN-Desktop\";
-        public bool EnableDock = true;
+        public bool EnableDock = false;
         public bool EnableWallpaper = true;
         public string DayEveningNightMode = "Evening";
         public string Language = "en";
@@ -1180,10 +1180,10 @@ namespace GINDesktop {
         public int BarHeight = 48;
         public string DockBrandIcon = "⊞";
 
-        public string WallpaperCategories = "all,3d,flowers,ocean,space,nature,animals,cars,trucks,girls,city,cyberpunk,minimalism,anime";
-        public int WallpaperIntervalMinutes = 60;
+        public string WallpaperCategories = "animals,nature,ocean";
+        public int WallpaperIntervalMinutes = 360;
         public bool ShowCalendar = true;
-        public string CalendarFontFamily = "Segoe UI";
+        public string CalendarFontFamily = "Palatino Linotype";
         public string SettingsFontFamily = "Segoe UI";
         public float CalendarScale = 1.0f;
 
@@ -1195,7 +1195,7 @@ namespace GINDesktop {
         public bool ShowGpuTemp = true;
 
         // Weather under Calendar
-        public bool ShowWeather = false;
+        public bool ShowWeather = true;
         public string WeatherSource = "Open-Meteo";
         public string WeatherCity = "Auto";
 
@@ -1306,9 +1306,10 @@ namespace GINDesktop {
 
             try {
                 if (File.Exists(ConfigPath)) {
+                    // Keep the historical defaults for missing fields in existing profiles.
                     string json = File.ReadAllText(ConfigPath, Encoding.UTF8);
                     cfg.RootFolder = GetString(json, "RootFolder", cfg.RootFolder);
-                    cfg.EnableDock = GetBool(json, "EnableDock", cfg.EnableDock);
+                    cfg.EnableDock = GetBool(json, "EnableDock", true);
                     cfg.EnableWallpaper = GetBool(json, "EnableWallpaper", cfg.EnableWallpaper);
                     cfg.DayEveningNightMode = GetString(json, "DayEveningNightMode", cfg.DayEveningNightMode);
                     cfg.Language = GetString(json, "Language", cfg.Language);
@@ -1340,11 +1341,11 @@ namespace GINDesktop {
                     cfg.HotCornerHeight = GetInt(json, "HotCornerHeight", cfg.HotCornerHeight);
                     cfg.BarHeight = GetInt(json, "BarHeight", cfg.BarHeight);
 
-                    cfg.WallpaperCategories = GetString(json, "WallpaperCategories", cfg.WallpaperCategories);
-                    cfg.WallpaperIntervalMinutes = GetInt(json, "WallpaperIntervalMinutes", cfg.WallpaperIntervalMinutes);
+                    cfg.WallpaperCategories = GetString(json, "WallpaperCategories", "all,3d,flowers,ocean,space,nature,animals,cars,trucks,girls,city,cyberpunk,minimalism,anime");
+                    cfg.WallpaperIntervalMinutes = GetInt(json, "WallpaperIntervalMinutes", 60);
                     cfg.ShowCalendar = GetBool(json, "ShowCalendar", cfg.ShowCalendar);
                     cfg.DockBrandIcon = GetString(json, "DockBrandIcon", cfg.DockBrandIcon);
-                    cfg.CalendarFontFamily = GetString(json, "CalendarFontFamily", cfg.CalendarFontFamily);
+                    cfg.CalendarFontFamily = GetString(json, "CalendarFontFamily", "Segoe UI");
                     cfg.SettingsFontFamily = GetString(json, "SettingsFontFamily", cfg.SettingsFontFamily);
                     cfg.CalendarScale = GetFloat(json, "CalendarScale", cfg.CalendarScale);
 
@@ -1354,7 +1355,7 @@ namespace GINDesktop {
                     cfg.ShowGpuUsage = GetBool(json, "ShowGpuUsage", cfg.ShowGpuUsage);
                     cfg.ShowGpuTemp = GetBool(json, "ShowGpuTemp", cfg.ShowGpuTemp);
 
-                    cfg.ShowWeather = GetBool(json, "ShowWeather", cfg.ShowWeather);
+                    cfg.ShowWeather = GetBool(json, "ShowWeather", false);
                     cfg.WeatherSource = GetString(json, "WeatherSource", cfg.WeatherSource);
                     cfg.WeatherCity = GetString(json, "WeatherCity", cfg.WeatherCity);
                 }
@@ -6053,7 +6054,8 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v064";
+        public const string CURRENT_VERSION = "v065";
+        private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -6074,7 +6076,7 @@ namespace GINDesktop {
 
             ThreadPool.QueueUserWorkItem(_ => {
                 try {
-                    string url = "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/version.json?_t=" + DateTime.UtcNow.Ticks;
+                    string url = UpdateDirectory + "version.json?_t=" + DateTime.UtcNow.Ticks;
                     using (WebClient wc = new WebClient()) {
                         wc.Headers.Add("User-Agent", "GIN-Desktop/" + CURRENT_VERSION);
                         string json = wc.DownloadString(url);
@@ -6099,7 +6101,7 @@ namespace GINDesktop {
                                 }
 
                                 if (string.IsNullOrEmpty(downloadUrl)) {
-                                    downloadUrl = "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_" + remoteVer + "_Setup.exe";
+                                    downloadUrl = UpdateDirectory + "GIN-Desktop_" + remoteVer + "_Setup.exe";
                                 }
 
                                 string arrowMsg = string.Format("{0} ➔ {1}", cNum, rNum);

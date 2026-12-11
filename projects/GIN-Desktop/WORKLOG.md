@@ -503,3 +503,10 @@
 - Tested the v064 installer in `/update` mode on E14--HOME. The installed process restarted from `C:\Program Files\GIN-Desktop`, reported `0.64.0.0`, and migrated `ShowWeather: true` and `WallpaperIntervalMinutes: 360` to the current user's roaming profile. Also checked that a similarly named portable path does not match Program Files.
 - Installer: 894,976 bytes, SHA-256 `c13a91abc4e8fa52a3ccafc5b71006453958d7bbe3dd306f624e73059b16b744`. For rollback, v063 remains in the release directory and the E14--HOME pre-update installation and config were saved locally.
 - Verified the settings after restarting v064 with a standard user token. Verified the installer hash from GitHub and the synced MEGA desktop, and confirmed the MEGA flash copy. GitHub now names the repository `Windows_Public`; its raw manifest exposed v064 while the legacy `Windows_scripts` raw URL embedded in v062 still served cached v063 during the check.
+
+## [2026-12-11] Release `v065` — Clean-install settings
+
+- New profiles default to English, with the dock and Windows autostart off. Wallpaper rotation uses only Animals, Nature, and Ocean every six hours. The medium calendar uses Palatino Linotype, with weather enabled.
+- Existing profiles retain saved choices and historical fallbacks for missing keys. The updater now uses the canonical `Windows_Public` repository URL.
+- Built on DE-222 and checked the release binary's config loader and Settings form on E14--HOME with isolated empty, saved, and partial profiles. The clean form selected exactly the three requested categories. The existing installation was not used for the test.
+- Installer: 896,000 bytes, SHA-256 `100002cfda70a2b0e6ad65a44a1c7f88edb460245037ad3dc7f0c60d7465815b`. v064 is retained as a rollback installer.

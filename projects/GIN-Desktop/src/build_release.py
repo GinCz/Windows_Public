@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v064"
-PREVIOUS_VERSION = "v063"
+VERSION = "v065"
+PREVIOUS_VERSION = "v064"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -149,11 +149,12 @@ v_data = {
     "installer": f"GIN-Desktop_{VERSION}_Setup.exe",
     "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
     "author": "GinCz / Vladimir Bulantsev & Antigravity",
-    "github": "https://github.com/GinCz/Windows_scripts/tree/main/GIN-Desktop",
+    "github": "https://github.com/GinCz/Windows_Public/tree/main/GIN-Desktop",
     "date": "2026-12-11",
     "sha256": setup_sha256,
-    "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
+    "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Clean-install defaults: dock and Windows startup off, Animals/Nature/Ocean wallpapers every six hours, medium Palatino Linotype calendar, weather enabled, English interface",
         "Windows .NET Framework compatibility for settings migration and preservation of the update target when setup requests elevation",
         "Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex: Implemented mesmerizing optical-illusion hypnotic wheel animation when downloading wallpapers and generating desktop calendar HUD upon tray double-click. Features a smooth 50 FPS Archimedean spiral vortex with alternating glowing cyan/violet blades, pulsating mystic core, rotating starlight outer ring, and synchronized 32x32 tray icon spin with zero GDI handle leaks (NativeMethods.DestroyIcon cleanup)",
         "Double-Click Instant Sound Acknowledgment & Sync: Added immediate acoustic confirmation on tray double-click and guaranteed gentle completion chime playback when desktop wallpaper and calendar are fully applied",
