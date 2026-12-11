@@ -33,7 +33,7 @@
 Copy and paste into Windows PowerShell to download and run immediately with zero installation:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-NetScan.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-NetScan.exe"
+$f = "$env:USERPROFILE\Downloads\GIN-NetScan.exe"; if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetScan/GIN-NetScan.exe" -OutFile $f }; Start-Process $f
 ```
 
 ---

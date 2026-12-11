@@ -46,7 +46,7 @@
 ### ⚡ 1-Click PowerShell Launch
 Copy and paste into Windows PowerShell to download and launch immediately:
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe" -OutFile "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"; Start-Process "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"
+$f = "$env:USERPROFILE\Desktop\GIN-NetSpeed_v003.exe"; if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-NetSpeed/GIN-NetSpeed_v003.exe" -OutFile $f }; Start-Process $f
 ```
 
 ---

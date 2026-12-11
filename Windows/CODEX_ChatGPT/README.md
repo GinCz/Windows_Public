@@ -39,7 +39,7 @@ Normally, installing the app requires opening the Microsoft Store, which often f
 
 ### Option 2: One-Line PowerShell Execution (as Administrator)
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $url = 'https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/CODEX_ChatGPT/Install_ChatGPT_Codex_Universal.cmd'; $dest = \"$env:TEMP\Install_ChatGPT_Codex_Universal.cmd\"; (New-Object System.Net.WebClient).DownloadFile($url, $dest); Start-Process cmd.exe -ArgumentList \"/c `\"$dest`\"\" -Verb RunAs }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $url = 'https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/CODEX_ChatGPT/Install_ChatGPT_Codex_Universal.cmd'; $dest = \"$env:TEMP\Install_ChatGPT_Codex_Universal.cmd\"; if (-not (Test-Path $dest) -or (Get-Item $dest).Length -eq 0) { (New-Object System.Net.WebClient).DownloadFile($url, $dest) }; Start-Process cmd.exe -ArgumentList \"/c `\"$dest`\"\" -Verb RunAs }"
 ```
 
 ---

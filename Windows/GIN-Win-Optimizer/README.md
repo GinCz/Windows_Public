@@ -44,7 +44,7 @@
 Download directly to your Desktop and run immediately:
 ```powershell
 $path = "$([Environment]::GetFolderPath('Desktop'))\GIN-Win-Optimizer_v056.cmd"
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd" -OutFile $path
+if (-not (Test-Path $path) -or (Get-Item $path).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd" -OutFile $path }
 Start-Process $path
 ```
 

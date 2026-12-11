@@ -32,7 +32,7 @@
 Copy and paste into Windows PowerShell to download and run immediately:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe" -OutFile "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"; Start-Process "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"
+$f = "$env:USERPROFILE\Downloads\GIN-Wallpaper-Calend_Setup.exe"; if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Wallpaper/GIN-Wallpaper-Calend_v028_Setup.exe" -OutFile $f }; Start-Process $f
 ```
 
 ---
