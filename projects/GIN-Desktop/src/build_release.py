@@ -10,7 +10,7 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v062"
+VERSION = "v063"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -35,14 +35,14 @@ print("==> Bumping version strings in installer_setup.cs and Uninstall.cs...")
 with open(INSTALLER_SRC, "r", encoding="utf-8") as f:
     inst_txt = f.read()
 
-inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v061")', 'AssemblyTitle("GIN-Desktop_v062")')
-inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v061 Setup")', 'AssemblyDescription("GIN-Desktop_v062 Setup")')
-inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v061")', 'AssemblyProduct("GIN-Desktop_v062")')
-inst_txt = inst_txt.replace('AssemblyVersion("0.61.0.0")', 'AssemblyVersion("0.62.0.0")')
-inst_txt = inst_txt.replace('AssemblyFileVersion("0.61.0.0")', 'AssemblyFileVersion("0.62.0.0")')
-inst_txt = inst_txt.replace('"GIN Desktop v061"', '"GIN Desktop v062"')
-inst_txt = inst_txt.replace('"DisplayVersion", "v061"', '"DisplayVersion", "v062"')
-inst_txt = inst_txt.replace('GIN Desktop v061 has been successfully installed!', 'GIN Desktop v062 has been successfully installed!')
+inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v062")', 'AssemblyTitle("GIN-Desktop_v063")')
+inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v062 Setup")', 'AssemblyDescription("GIN-Desktop_v063 Setup")')
+inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v062")', 'AssemblyProduct("GIN-Desktop_v063")')
+inst_txt = inst_txt.replace('AssemblyVersion("0.62.0.0")', 'AssemblyVersion("0.63.0.0")')
+inst_txt = inst_txt.replace('AssemblyFileVersion("0.62.0.0")', 'AssemblyFileVersion("0.63.0.0")')
+inst_txt = inst_txt.replace('"GIN Desktop v062"', '"GIN Desktop v063"')
+inst_txt = inst_txt.replace('"DisplayVersion", "v062"', '"DisplayVersion", "v063"')
+inst_txt = inst_txt.replace('GIN Desktop v062 has been successfully installed!', 'GIN Desktop v063 has been successfully installed!')
 
 with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
     f.write(inst_txt)
@@ -50,11 +50,11 @@ with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
 with open(UNINST_SRC, "r", encoding="utf-8") as f:
     uninst_txt = f.read()
 
-uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v061")', 'AssemblyTitle("GIN-Desktop_v062")')
-uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v061")', 'AssemblyDescription("GIN-Desktop_v062")')
-uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v061")', 'AssemblyProduct("GIN-Desktop_v062")')
-uninst_txt = uninst_txt.replace('AssemblyVersion("0.61.0.0")', 'AssemblyVersion("0.62.0.0")')
-uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.61.0.0")', 'AssemblyFileVersion("0.62.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v062")', 'AssemblyTitle("GIN-Desktop_v063")')
+uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v062")', 'AssemblyDescription("GIN-Desktop_v063")')
+uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v062")', 'AssemblyProduct("GIN-Desktop_v063")')
+uninst_txt = uninst_txt.replace('AssemblyVersion("0.62.0.0")', 'AssemblyVersion("0.63.0.0")')
+uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.62.0.0")', 'AssemblyFileVersion("0.63.0.0")')
 
 with open(UNINST_SRC, "w", encoding="utf-8") as f:
     f.write(uninst_txt)
@@ -158,7 +158,7 @@ v_data = {
     "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
     "author": "GinCz / Vladimir Bulantsev & Antigravity",
     "github": "https://github.com/GinCz/Windows_scripts/tree/main/GIN-Desktop",
-    "date": "2026-11-30",
+    "date": "2026-12-11",
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
@@ -184,7 +184,7 @@ with open(VERSION_JSON, "w", encoding="utf-8") as f:
     json.dump(v_data, f, indent=2, ensure_ascii=False)
 print(f"==> Updated {VERSION_JSON}")
 
-allowed_versions = ["v061", "v062"]
+allowed_versions = ["v062", "v063"]
 
 # Step 6: Deploy to Target 1 (Flash) and Target 2 (Desktop)
 if IS_WINDOWS:
@@ -229,17 +229,17 @@ else:
     print("==> [Target 2: Desktop] Uploading via mega-put to /MEGA/DOCS/desktop/...")
     subprocess.run(["mega-put", "-c", SETUP_EXE, "/MEGA/DOCS/desktop/"], check=True)
 
-    # Purge older version from Desktop (strictly 1 active latest: v062)
+    # Purge older version from Desktop (strictly 1 active latest: v063)
     try:
-        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v061_Setup.exe"], capture_output=True)
-        print("    [Desktop] Purged older release v061 via mega-rm (strictly 1 active version)")
+        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v062_Setup.exe"], capture_output=True)
+        print("    [Desktop] Purged older release v062 via mega-rm (strictly 1 active version)")
     except Exception as e:
         print("    [Desktop] mega-rm:", e)
 
-    # Purge obsolete v060 from Flash (strictly 2 active versions: v061, v062)
+    # Purge obsolete v061 from Flash (strictly 2 active versions: v062, v063)
     try:
-        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v060_Setup.exe"], capture_output=True)
-        print("    [Flash] Purged obsolete release v060 via mega-rm (strictly 2 active versions)")
+        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v061_Setup.exe"], capture_output=True)
+        print("    [Flash] Purged obsolete release v061 via mega-rm (strictly 2 active versions)")
     except Exception as e:
         print("    [Flash] mega-rm:", e)
 

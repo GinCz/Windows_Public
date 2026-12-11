@@ -1,13 +1,13 @@
 {
-  "version": "v062",
+  "version": "v063",
   "name": "GIN-Desktop",
-  "installer": "GIN-Desktop_v062_Setup.exe",
+  "installer": "GIN-Desktop_v063_Setup.exe",
   "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
   "author": "GinCz / Vladimir Bulantsev & Antigravity",
   "github": "https://github.com/GinCz/Windows_scripts/tree/main/GIN-Desktop",
-  "date": "2026-11-30",
-  "sha256": "bc019dfa35dafcbcf6410fef79c8dc916fc8479afcc9770973569289ed160418",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_v062_Setup.exe",
+  "date": "2026-12-11",
+  "sha256": "a34ebc5ee1d7f0ffa6eaa0cc67dcc806d9e65b8d8919e6d61e1dd6a0e6121722",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_v063_Setup.exe",
   "features": [
     "Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex: Implemented mesmerizing optical-illusion hypnotic wheel animation when downloading wallpapers and generating desktop calendar HUD upon tray double-click. Features a smooth 50 FPS Archimedean spiral vortex with alternating glowing cyan/violet blades, pulsating mystic core, rotating starlight outer ring, and synchronized 32x32 tray icon spin with zero GDI handle leaks (NativeMethods.DestroyIcon cleanup)",
     "Double-Click Instant Sound Acknowledgment & Sync: Added immediate acoustic confirmation on tray double-click and guaranteed gentle completion chime playback when desktop wallpaper and calendar are fully applied",

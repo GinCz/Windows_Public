@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v062")]
-[assembly: AssemblyDescription("GIN-Desktop_v062")]
+[assembly: AssemblyTitle("GIN-Desktop_v063")]
+[assembly: AssemblyDescription("GIN-Desktop_v063")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v062")]
+[assembly: AssemblyProduct("GIN-Desktop_v063")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.62.0.0")]
-[assembly: AssemblyFileVersion("0.62.0.0")]
+[assembly: AssemblyVersion("0.63.0.0")]
+[assembly: AssemblyFileVersion("0.63.0.0")]
 
 namespace GINDesktop {
 
@@ -1199,20 +1199,48 @@ namespace GINDesktop {
         public string WeatherSource = "Open-Meteo";
         public string WeatherCity = "Auto";
 
+        private static string _cachedAppDataDir = null;
+
+        private static bool IsUnderProgramFiles(string path) {
+            if (string.IsNullOrEmpty(path)) return false;
+            string norm = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+            string pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+            if (!string.IsNullOrEmpty(pf) && norm.StartsWith(pf.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase)) return true;
+            if (!string.IsNullOrEmpty(pf86) && norm.StartsWith(pf86.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
         public static string AppDataDir {
             get {
-                // Portable mode: check if application folder is writable
+                if (_cachedAppDataDir != null) return _cachedAppDataDir;
+
                 string appDir = AppDomain.CurrentDomain.BaseDirectory;
+                string roamingDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GIN-Desktop");
+
+                // If installed under Program Files, always use per-user %AppData%\GIN-Desktop so elevated and standard runs share the exact same config.json
+                if (!IsUnderProgramFiles(appDir)) {
+                    try {
+                        string testFile = Path.Combine(appDir, ".write_test");
+                        File.WriteAllText(testFile, "ok");
+                        File.Delete(testFile);
+                        _cachedAppDataDir = appDir;
+                        return _cachedAppDataDir;
+                    } catch { }
+                }
+
+                try { if (!Directory.Exists(roamingDir)) Directory.CreateDirectory(roamingDir); } catch { }
+                // One-time migration from Program Files\GIN-Desktop\config.json if present
                 try {
-                    string testFile = Path.Combine(appDir, ".write_test");
-                    File.WriteAllText(testFile, "ok");
-                    File.Delete(testFile);
-                    return appDir;
+                    string roamingCfg = Path.Combine(roamingDir, "config.json");
+                    string legacyCfg = Path.Combine(appDir, "config.json");
+                    if (!File.Exists(roamingCfg) && File.Exists(legacyCfg)) {
+                        File.Copy(legacyCfg, roamingCfg, false);
+                    }
                 } catch { }
 
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "GIN-Desktop");
-                try { if (!Directory.Exists(dir)) Directory.CreateDirectory(dir); } catch { }
-                return dir;
+                _cachedAppDataDir = roamingDir;
+                return _cachedAppDataDir;
             }
         }
 
@@ -4095,7 +4123,7 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v062");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v063");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -4788,9 +4816,9 @@ namespace GINDesktop {
             _btnModeEvening = new Button { Text = "☁", Size = new Size(36, 26), Location = new Point(402, 4), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
             _btnModeNight = new Button { Text = "☾", Size = new Size(36, 26), Location = new Point(442, 4), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
 
-            _btnModeDay.Click += (s, e) => { _config.DayEveningNightMode = "Day"; _config.ThemeName = "DaylightLight"; ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
-            _btnModeEvening.Click += (s, e) => { _config.DayEveningNightMode = "Evening"; _config.ThemeName = "WarmSand"; ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
-            _btnModeNight.Click += (s, e) => { _config.DayEveningNightMode = "Night"; _config.ThemeName = "MidnightOLED"; ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
+            _btnModeDay.Click += (s, e) => { _config.DayEveningNightMode = "Day"; _config.ThemeName = "DaylightLight"; _config.Save(); ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
+            _btnModeEvening.Click += (s, e) => { _config.DayEveningNightMode = "Evening"; _config.ThemeName = "WarmSand"; _config.Save(); ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
+            _btnModeNight.Click += (s, e) => { _config.DayEveningNightMode = "Night"; _config.ThemeName = "MidnightOLED"; _config.Save(); ApplyThemeColors(); if (_onConfigChanged != null) _onConfigChanged(); PlayClickSound(); };
 
             _btnLangEN = new Button { Text = "EN", Size = new Size(38, 26), Location = new Point(488, 4), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
             _btnLangRU = new Button { Text = "RU", Size = new Size(38, 26), Location = new Point(530, 4), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
@@ -4946,6 +4974,8 @@ namespace GINDesktop {
 
             EventHandler intClick = (s, e) => {
                 _config.WallpaperIntervalMinutes = (int)((Button)s).Tag;
+                _config.Save();
+                if (_wallpaperEngine != null) _wallpaperEngine.UpdateInterval();
                 UpdateIntervalButtonStyles();
                 PlayClickSound();
             };
@@ -5591,11 +5621,24 @@ namespace GINDesktop {
                 cb.Checked = isChecked;
             }
             _isUpdatingAll = false;
+            SaveCategoriesFromUI();
         }
 
         private void ChildCategory_CheckedChanged(object sender, EventArgs e) {
             if (_isUpdatingAll) return;
             SyncMasterCheckboxState();
+            SaveCategoriesFromUI();
+        }
+
+        private void SaveCategoriesFromUI() {
+            if (_catCheckBoxes == null || _catCheckBoxes.Count == 0) return;
+            List<string> selectedCats = new List<string>();
+            foreach (var kvp in _catCheckBoxes) {
+                if (kvp.Value.Checked) selectedCats.Add(kvp.Key);
+            }
+            if (selectedCats.Count == 0) selectedCats.Add("all");
+            _config.WallpaperCategories = string.Join(",", selectedCats.ToArray());
+            _config.Save();
         }
 
         private void SyncMasterCheckboxState() {
@@ -6010,7 +6053,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v062";
+        public const string CURRENT_VERSION = "v063";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -6381,7 +6424,7 @@ namespace GINDesktop {
             _dockForm = new DockBarForm(_config, ShowSettings);
 
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "⚡ GIN Desktop v062";
+            _trayIcon.Text = "⚡ GIN Desktop v063";
 
             try {
                 string icoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app.ico");
@@ -6461,7 +6504,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v062");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v063");
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;

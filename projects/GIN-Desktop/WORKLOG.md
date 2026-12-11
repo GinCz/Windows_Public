@@ -481,3 +481,17 @@
 - **Visual Engine**: Defined specifications for parabolic magnification wave (Gaussian cosine curve), dynamic glass shelf reflections with linear alpha gradients, and 32-bit ARGB layered window rendering (UpdateLayeredWindow) to eliminate DWM repaint stalls.
 - **Interactive Folder Dropdowns**: Standardized cascading dropdown menus for folder items with high-res icon extraction, subfolder traversal, and Drag & Drop registration.
 - **Published Documentation**: Created `ROADMAP_ROCKETDOCK_PARITY_V060.md` and updated README.md.
+
+---
+
+## [2026-12-11] Release `v063` — Unified Config Persistence & Instant Settings Save
+
+- **Root Cause Fixed:**
+  - `AppDataDir` previously checked if `AppDomain.CurrentDomain.BaseDirectory` was writable at runtime; when installed under `Program Files\GIN-Desktop\`, elevated runs (post-setup / Run as Admin) wrote `config.json` into `Program Files`, while normal user runs fell back to `%AppData%\GIN-Desktop\config.json` (resetting all settings to defaults).
+  - In `SettingsForm`, interval buttons (`intClick`) and wallpaper category checkboxes (`MasterCategory_CheckedChanged`, `ChildCategory_CheckedChanged`) updated in-memory state without calling `_config.Save()`, losing changes if the user did not explicitly click `Save`/`Apply`.
+- **Changes in `GIN-Desktop.cs` (`v063`):**
+  - Added `IsUnderProgramFiles()` and cached `_cachedAppDataDir` in `AppDataDir`: installations under `Program Files` / `Program Files (x86)` always use `%AppData%\GIN-Desktop\config.json` regardless of elevation, with automatic one-time migration of legacy `Program Files\GIN-Desktop\config.json` if present.
+  - Added `SaveCategoriesFromUI()` and immediate `_config.Save()` on category checkboxes, wallpaper interval buttons, and Day/Evening/Night mode buttons.
+- **Build & Delivery:**
+  - Compiled `GIN-Desktop_v063_Setup.exe` (`894464` bytes, SHA-256 `a34ebc5ee1d7f0ffa6eaa0cc67dcc806d9e65b8d8919e6d61e1dd6a0e6121722`).
+  - Deployed to `/MEGA/DOCS/desktop/` (purged `v062`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/` (purged `v061`), mirrored to `GIN-Desktop/` and `GIN-Wallpaper/`.
