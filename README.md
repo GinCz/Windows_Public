@@ -263,7 +263,7 @@ CLEAN.cmd -Startup
 `SMB_Connect.bat` connects Samba servers simultaneously as Windows network drives.
 
 ```text
-[  OK  ]  A:  AWS_12       198.51.100.12
+[  OK  ]  A:  retired-AWS-node       198.51.100.12
 [  OK  ]  E:  IONOS_38     198.51.100.38
 [  OK  ]  I:  ILYA_221     198.51.100.221
 [  OK  ]  N:  PILIK_33     198.51.100.33

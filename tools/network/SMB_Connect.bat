@@ -14,7 +14,6 @@ setlocal enabledelayedexpansion
 ::   User: vlad
 ::
 ::   CHANGES v2026.07.11:
-::     - AWS_42 (198.51.100.42) replaced with AWS_12 (198.51.100.12)
 ::
 ::   CHANGES v2026.06.14b:
 ::     - Before each mount, net use X: /delete is executed — fixes the error
@@ -24,7 +23,6 @@ setlocal enabledelayedexpansion
 ::     - connection timeout increased to 8 sec, ping to 1500ms
 ::
 ::   Drives:
-::     A: — AWS_12        198.51.100.12
 ::     I: — ILYA_221      198.51.100.221
 ::     N: — PILIK_33      198.51.100.33
 ::     Q: — SO_38         198.51.100.38
@@ -52,12 +50,11 @@ if not exist "%TMPDIR%" mkdir "%TMPDIR%"
 
 echo.
 echo %YELLOW%=================================================================================%RESET%
-echo %YELLOW%                  CONNECTING NETWORK SHARES (v.2026.07.11)                          %RESET%
+echo %YELLOW%                  CONNECTING NETWORK SHARES (v.2026.12.11)                          %RESET%
 echo %YELLOW%=================================================================================%RESET%
 echo.
 
 echo %YELLOW%[ STATUS ]%RESET% Saving credentials to the system...
-cmdkey /add:198.51.100.12     /user:%USER% /pass:%PASS% >nul 2>&1
 cmdkey /add:198.51.100.221     /user:%USER% /pass:%PASS% >nul 2>&1
 cmdkey /add:198.51.100.33     /user:%USER% /pass:%PASS% >nul 2>&1
 cmdkey /add:198.51.100.38    /user:%USER% /pass:%PASS% >nul 2>&1
@@ -74,7 +71,6 @@ echo.
 ::   4. If ping failed -> [SKIP]
 ::   5. Save result to %TMPDIR%\DRIVE.txt for the final table
 
-start /b cmd /c "net use A: /delete /yes >nul 2>&1 & ping -n 1 -w 1500 198.51.100.12 >nul 2>&1 && (net use A: \\198.51.100.12\share /user:%USER% %PASS% >nul 2>&1 && echo OK > \"%TMPDIR%\A.txt\" || echo ERROR > \"%TMPDIR%\A.txt\") || echo SKIP > \"%TMPDIR%\A.txt\""
 
 start /b cmd /c "net use I: /delete /yes >nul 2>&1 & ping -n 1 -w 1500 198.51.100.221 >nul 2>&1 && (net use I: \\198.51.100.221\share /user:%USER% %PASS% >nul 2>&1 && echo OK > \"%TMPDIR%\I.txt\" || echo ERROR > \"%TMPDIR%\I.txt\") || echo SKIP > \"%TMPDIR%\I.txt\""
 
@@ -97,7 +93,6 @@ echo.
 echo %WHITE%  Drive  Server             IP                  Status%RESET%
 echo %WHITE%  ─────────────────────────────────────────────────────────────────%RESET%
 
-call :show_result A AWS_12      198.51.100.12
 call :show_result I ILYA_221    198.51.100.221
 call :show_result N PILIK_33    198.51.100.33
 call :show_result Q SO_38       198.51.100.38
