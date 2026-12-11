@@ -1,8 +1,8 @@
-{
-  "version": "v056",
-  "filename": "GIN-Agent_Windows.cmd",
-  "size": 116614,
-  "sha256": "b9fb773e527f0fbb4058b70556e65a117e4d86c14a65b160c36d3a0e30c16b2f",
-  "release_date": "2026-12-06",
-  "notes": "Reliability Release: Watchdog v2, Transactional Updater v2 with SHA-256 & Rollback, Heartbeat v2"
+﻿{
+    "version":  "v059",
+    "notes":  "RU Region Gateways \u0026 RustDesk RU-109 Support: respects region.txt=RU in Probe-BestGateway, prioritizes RU-109 updates, and preserves/enforces 212.109.223.109 in RustDesk2.toml for RU hosts.",
+    "sha256":  "EA2CA32EC1FC6E679F6543936035BAD1831540D5006E6B6F2CF91D941E06AF31",
+    "release_date":  "2026-12-11",
+    "filename":  "GIN-Agent_Windows.cmd",
+    "size":  124922
 }
