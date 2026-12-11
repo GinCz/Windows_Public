@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-Win-Optimizer v057 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
+title GIN-Win-Optimizer v059 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
 
 :: Detect PowerShell location (supports x86, x64, Sysnative on 32-bit processes in 64-bit OS)
 set "PS_EXE=powershell.exe"
@@ -10,10 +10,10 @@ if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_
 :: Auto-Elevation: Ensure Full Administrator Privileges on Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v057...
-    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v057.cmd" >nul 2>&1
-    if exist "%TEMP%\GIN-Win-Optimizer_v057.cmd" (
-        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v057.cmd""' -Verb RunAs"
+    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v059...
+    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v059.cmd" >nul 2>&1
+    if exist "%TEMP%\GIN-Win-Optimizer_v059.cmd" (
+        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v059.cmd""' -Verb RunAs"
     ) else (
         "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%~f0""' -Verb RunAs"
     )
@@ -123,7 +123,7 @@ start "" "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden 
 exit /b
 #>
 # ==============================================================================
-#  GIN-WIN-OPTIMIZER PLUS                                          v057
+#  GIN-WIN-OPTIMIZER PLUS                                          v059
 #  Windows 7/8/10/11 Ultimate Optimizer & Deep Cleaner
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  License: Freeware (Lifetime Free for Personal & Business Use)
@@ -241,18 +241,22 @@ try {
         }
     } catch {}
 
-    # 5. Autonomous Windows Update Lock: Direct native reg.exe execution matching Dism++ "Never check for updates" strictly
+    # 5. Autonomous Windows Update Policy: Disable auto-updates & notifications (Level 2), preserve manual Check for updates
     $wuCommands = @(
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AutoInstallMinorUpdates" /t REG_DWORD /d 0 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "DetectionFrequencyEnabled" /t REG_DWORD /d 0 /f /reg:64',
-        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:32',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:32',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /t REG_DWORD /d 1 /f /reg:64',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /t REG_DWORD /d 1 /f /reg:64',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /t REG_DWORD /d 1 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:32',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:32',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /f /reg:64',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /f /reg:64',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:32',
         'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
@@ -466,8 +470,71 @@ try {
             Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-NeverCombineTaskbar" -Value $runNeverCombine -Force -ErrorAction SilentlyContinue
         } catch {}
     }
-    # Universal Helper: Authentic Windows 7 Blue Theme (Aero Blue Accent, Light Apps, Dark System, Crisp Aero Borders)
+    # Universal Helper: Detect Windows Server (to skip desktop-only personalization on Server without Desktop Experience)
+    function global:Test-IsWindowsServer {
+        try {
+            $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+            if ($os -and $os.ProductType -ne 1) { return $true }
+        } catch {}
+        return $false
+    }
+
+    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v059 changes
+    function global:Backup-GinOptimizerState {
+        try {
+            $ts = Get-Date -Format "yyyyMMdd_HHmmss"
+            $bDir = "C:\GIN-Win-Optimizer-Backup\v059_$ts"
+            if (-not (Test-Path $bDir)) { New-Item -Path $bDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
+            cmd.exe /c "reg.exe export ""HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"" ""$bDir\wu_policies.reg"" /y" 2>$null | Out-Null
+
+            $svcBackup = @{}
+            foreach ($s in @("wuauserv", "UsoSvc", "WaaSMedicSvc", "dosvc", "brave", "bravem", "BraveElevationService", "CentBrowserUpdate", "CentBrowserElevationService", "MozillaMaintenance")) {
+                $regP = "HKLM:\SYSTEM\CurrentControlSet\Services\$s"
+                if (Test-Path $regP) {
+                    $svcBackup[$s] = (Get-ItemProperty -Path $regP -Name "Start" -ErrorAction SilentlyContinue).Start
+                }
+            }
+
+            $taskBackup = @()
+            foreach ($pat in @("BraveUpdate*", "CentBrowserUpdate*", "Firefox Default Browser Agent*", "*Mozilla*Maintenance*")) {
+                Get-ScheduledTask -TaskName $pat -ErrorAction SilentlyContinue | ForEach-Object {
+                    $taskBackup += @{ TaskName = $_.TaskName; TaskPath = $_.TaskPath; State = "$($_.State)" }
+                }
+            }
+
+            $uiBackup = @{
+                TextScaleFactor = (Get-ItemProperty -Path "HKCU:\Software\Microsoft\Accessibility" -Name "TextScaleFactor" -ErrorAction SilentlyContinue).TextScaleFactor
+                SystemUsesLightTheme = (Get-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "SystemUsesLightTheme" -ErrorAction SilentlyContinue).SystemUsesLightTheme
+                AppsUseLightTheme = (Get-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "AppsUseLightTheme" -ErrorAction SilentlyContinue).AppsUseLightTheme
+                SoundScheme = (Get-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(default)" -ErrorAction SilentlyContinue)."(default)"
+            }
+
+            $stateObj = @{ Timestamp = $ts; Version = "v059"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
+            $stateJson = $stateObj | ConvertTo-Json -Depth 5
+            [System.IO.File]::WriteAllText("$bDir\state_backup.json", $stateJson, (New-Object System.Text.UTF8Encoding($false)))
+
+            # Backup Windows Terminal settings.json if present
+            Get-ChildItem "C:\Users" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+                $uName = $_.Name
+                $wtFiles = @(
+                    "$($_.FullName)\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json",
+                    "$($_.FullName)\AppData\Local\Microsoft\Windows Terminal\settings.json"
+                )
+                foreach ($wtf in $wtFiles) {
+                    if (Test-Path $wtf) {
+                        Copy-Item -Path $wtf -Destination "$bDir\wt_${uName}_settings.json" -Force -ErrorAction SilentlyContinue
+                    }
+                }
+            }
+            return $bDir
+        } catch {
+            return $null
+        }
+    }
+
+    # Universal Helper: XP/Classic Blue Accent Theme (Aero/Luna Blue Accent, Light Apps, Dark System) - Skipped on Windows Server
     function global:Apply-Win7BlueTheme {
+        if (Test-IsWindowsServer) { return }
         try {
             $accentBgr = 4290405401    # 0xFFBA6419 in ABGR (RGB #1964BA - Classic Windows 7 Aero Sky Blue)
             $colorArgb = 3289998522    # 0xC41964BA in ARGB (Rich translucent/solid Windows 7 Blue)
@@ -792,9 +859,9 @@ try {
 
 # ==============================================================================
 
-#  GIN-WIN-OPTIMIZER PLUS                                          v057
+#  GIN-WIN-OPTIMIZER PLUS                                          v059
 
-#  Rule: Strict Version Increment Mandate (v032 -> v057)
+#  Rule: Strict Version Increment Mandate (v032 -> v059)
 
 #  Trilingual: [1] English | [2] Čeština | [3] Русский
 
@@ -847,11 +914,11 @@ $t = @{
 
     "en" = @{
 
-        "Title" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
 
         "HeaderTitle" = "Computer Information"
 
-        "HeaderSub" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Device: {0} | Windows: {1} | IP: {2}"
 
@@ -961,7 +1028,7 @@ $t = @{
         "chk_edge_first_run" = "Prevent Edge First Run Experience and welcome page"
 
         "chk_edge_unpin" = "Unpin Edge & Internet Explorer from Taskbar, block auto-reinstall"
-        "chk_browser_updaters" = "Stop background updaters & purge Update folders (Chrome, Brave, Cent Browser)"
+        "chk_browser_updaters" = "Disable background updaters (CentBrowser, Brave, Firefox — keep folders, reversible)"
 
         "chk_reloc_documents" = "Relocate Documents folder to D:\DOCS (migrates files & shell paths)"
         "chk_reloc_desktop" = "Relocate Desktop folder to D:\DOCS\desktop (migrates files & shell paths)"
@@ -980,7 +1047,10 @@ $t = @{
 
         "chk_ui_welcome_screen" = "Disable 'Let\'s finish setting up your device' welcome screen"
         "chk_ui_lockscreen_clean" = "Lock screen: Disable fun facts/ads, show lock screen background on sign-in"
-        "chk_ui_color_accent_theme" = "Color scheme: Classic Windows 7 Blue theme (Aero Blue Accent, Light Apps, Dark System surfaces)"
+        "chk_ui_color_accent_theme" = "Color scheme: Classic XP/Win7 Blue theme (Blue Accent, Light Apps, Dark System)"
+        "chk_ui_text_scale_110" = "Accessibility text size: 110% (user profile, skipped on Server)"
+        "chk_ui_terminal_no_paste_warn" = "Windows Terminal: Disable multi-line paste warning (multiLinePasteWarning = false)"
+        "chk_ui_sound_vista" = "Sound scheme: Classic Windows Vista / Aero style (optional)"
         "chk_ui_mouse_inverted_large" = "Mouse pointer: Inverted (large) system scheme with pointer shadow"
 
         "chk_ui_classic_context" = "Restore Windows 10 Classic Context Menu (skip 'Show More Options')"
@@ -1032,7 +1102,7 @@ $t = @{
 
         "chk_ctx_winrar_email" = "WinRAR: Hide 'Compress and email...' clutter in context menu"
 
-        "chk_wu_disable_auto_updates" = "Configure Windows Update check: Never check for updates [Dism++ standard / Manual Mode]"
+        "chk_wu_disable_auto_updates" = "Disable automatic Windows Updates & notifications (policy only, manual check preserved)"
 
         "chk_wu_exclude_drivers" = "Windows Update does not include drivers [ExcludeWUDriversInQualityUpdate]"
 
@@ -1133,9 +1203,9 @@ $t = @{
 
     "cs" = @{
 
-        "Title" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
         "HeaderTitle" = "Údaje o počítači"
-        "HeaderSub" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Zařízení: {0} | Windows: {1} | IP: {2}"
 
@@ -1245,7 +1315,7 @@ $t = @{
         "chk_edge_first_run" = "Zabránit zobrazování uvítací stránky prvního spuštění v Edge"
 
         "chk_edge_unpin" = "Odepnout Edge a Internet Explorer z hlavního panelu, zablokovat reinstalaci"
-        "chk_browser_updaters" = "Zastavit aktualizace na pozadí a smazat složky Update (Chrome, Brave, Cent Browser)"
+        "chk_browser_updaters" = "Zakázat aktualizace na pozadí (CentBrowser, Brave, Firefox — zachovat složky, vratné)"
 
         "chk_reloc_documents" = "Přesunout složku Dokumenty do D:\DOCS (migrace souborů a cest)"
         "chk_reloc_desktop" = "Přesunout složku Plocha do D:\DOCS\desktop (migrace souborů a cest)"
@@ -1264,7 +1334,10 @@ $t = @{
 
         "chk_ui_welcome_screen" = "Zakázat obrazovku 'Dokončete nastavení zařízení' po aktualizaci"
         "chk_ui_lockscreen_clean" = "Zamykací obrazovka: zakázat tipy/reklamy, zobrazit pozadí na přihlašovací obrazovce"
-        "chk_ui_color_accent_theme" = "Barevné schéma: klasický motiv Windows 7 Blue (modrý akcent na hlavním panelu a záhlaví, světlé aplikace)"
+        "chk_ui_color_accent_theme" = "Barevné schéma: klasický modrý motiv XP/Win7 (modrý akcent, světlé aplikace)"
+        "chk_ui_text_scale_110" = "Velikost textu v systému: 110 % (uživatelský profil, na Serveru přeskočeno)"
+        "chk_ui_terminal_no_paste_warn" = "Windows Terminal: Zakázat varování při vkládání více řádků (multiLinePasteWarning = false)"
+        "chk_ui_sound_vista" = "Zvukové schéma: Klasický styl Windows Vista (volitelné)"
         "chk_ui_mouse_inverted_large" = "Ukazatel myši: Inverzní (velké) systémové schéma se stínem ukazatele"
 
         "chk_ui_classic_context" = "Obnovit klasické kontextové menu Windows 10 (bez 'Zobrazit více')"
@@ -1316,7 +1389,7 @@ $t = @{
 
         "chk_ctx_winrar_email" = "WinRAR: Skrýt položky 'Komprimovat a odeslat emailem...' v kontextovém menu"
 
-        "chk_wu_disable_auto_updates" = "Zcela zakázat automatické aktualizace Windows (pouze ručně / vypnout wuauserv, UsoSvc, dosvc, úlohy)"
+        "chk_wu_disable_auto_updates" = "Zakázat automatické aktualizace a oznámení Windows (pouze zásady, ruční kontrola zachována)"
 
         "chk_wu_exclude_drivers" = "Vyloučit aktualizace ovladačů hardwaru ze služby Windows Update"
 
@@ -1417,11 +1490,11 @@ $t = @{
 
     "ru" = @{
 
-        "Title" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
 
         "HeaderTitle" = "Данные о компьютере"
 
-        "HeaderSub" = "GIN-Win-Optimizer v057 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Устройство: {0} | Windows: {1} | IP: {2}"
 
@@ -1531,7 +1604,7 @@ $t = @{
         "chk_edge_first_run" = "Предотвратить показ страницы первого запуска Microsoft Edge"
 
         "chk_edge_unpin" = "Открепить значки Internet Explorer и Edge от панели задач и Рабочего стола"
-        "chk_browser_updaters" = "Остановить фоновые службы и удалить папки Update (Chrome, Brave, Cent Browser)"
+        "chk_browser_updaters" = "Отключить фоновые обновления (CentBrowser, Brave, Firefox — папки сохраняются, обратимо)"
 
         "chk_reloc_documents" = "Переместить папку «Документы» в D:\DOCS (перенос файлов и путей)"
         "chk_reloc_desktop" = "Переместить «Рабочий стол» в D:\DOCS\desktop (перенос файлов и путей)"
@@ -1550,7 +1623,10 @@ $t = @{
 
         "chk_ui_welcome_screen" = "Отключить экран «Завершить настройку устройства» после обновлений"
         "chk_ui_lockscreen_clean" = "Экран блокировки: отключить факты/подсказки, показывать фон на экране входа"
-        "chk_ui_color_accent_theme" = "Цветовая схема: классическая синяя тема Windows 7 (синий акцент на панели задач, меню Пуск и заголовках, светлые окна)"
+        "chk_ui_color_accent_theme" = "Цветовая схема: классическая синяя тема XP/Win7 (синий акцент, светлые окна)"
+        "chk_ui_text_scale_110" = "Размер текста в системе: 110% (профиль пользователя, на Server пропускается)"
+        "chk_ui_terminal_no_paste_warn" = "Windows Terminal: отключить предупреждение при вставке (multiLinePasteWarning = false)"
+        "chk_ui_sound_vista" = "Звуковая схема: классический стиль Windows Vista (необязательно)"
         "chk_ui_mouse_inverted_large" = "Курсор мыши: Инверсная (крупная) системная схема с тенью указателя"
 
         "chk_ui_classic_context" = "Вернуть классическое компактное контекстное меню Windows 10 (без «Показать больше»)"
@@ -1602,7 +1678,7 @@ $t = @{
 
         "chk_ctx_winrar_email" = "WinRAR: Скрыть пункты «Сжать и отправить по email...» в контекстном меню"
 
-        "chk_wu_disable_auto_updates" = "*Настройка проверки обновлений: Не проверять (не рекомендуется) [режим Dism++]"
+        "chk_wu_disable_auto_updates" = "Отключить автообновление и уведомления Windows (политика, ручной поиск сохранён)"
 
         "chk_wu_exclude_drivers" = "Windows Update не включает в себя драйверы"
 
@@ -1800,7 +1876,7 @@ $xamlBase64 = (@(
         'ZXh0QmxvY2sgTmFtZT0idHh0SG9zdEluZm8iIFRleHQ9Ikhvc3Q6IGxvY2FsIHwg0KPRgdGC0YDQvtC50YHRgtCy0L46IFBDIHwg'
         'V2luZG93czogMTAgUHJvIHwgSVA6IDEyNy4wLjAuMSIgRm9udFNpemU9IjExIiBGb3JlZ3JvdW5kPSIjY2JkNWUxIiBNYXJnaW49'
         'IjAsMywwLDAiLz4KICAgICAgICAgICAgICAgICAgICA8VGV4dEJsb2NrIE5hbWU9InR4dEhlYWRlclN1YiIgVGV4dD0iR0lOLVdp'
-        'bi1PcHRpbWl6ZXIgdjA1MiBbVmxhZGlNSVIgKyBBSV0iIEZvbnRTaXplPSIxMCIgRm9yZWdyb3VuZD0iIzY0NzQ4YiIgTWFyZ2lu'
+        'bi1PcHRpbWl6ZXIgdjA1OSBbVmxhZGlNSVIgKyBBSV0iIEZvbnRTaXplPSIxMCIgRm9yZWdyb3VuZD0iIzY0NzQ4YiIgTWFyZ2lu'
         'PSIwLDEsMCwwIi8+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgIDwvRG9ja1BhbmVsPgogICAgICAg'
         'IDwvQm9yZGVyPgoKICAgICAgICA8IS0tIFByZXNldHMgQmFyIC0tPgogICAgICAgIDxCb3JkZXIgR3JpZC5Sb3c9IjEiIEJhY2tn'
         'cm91bmQ9IiMxZTIwMjYiIENvcm5lclJhZGl1cz0iNCIgUGFkZGluZz0iMTAsNiIgTWFyZ2luPSIwLDAsMCw4IiBCb3JkZXJCcnVz'
@@ -1892,173 +1968,177 @@ $xamlBase64 = (@(
         'Lz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfd2VsY29tZV9zY3JlZW4iIElzQ2hl'
         'Y2tlZD0iVHJ1ZSIvPg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfbG9ja3NjcmVl'
         'bl9jbGVhbiIgSXNDaGVja2VkPSJUcnVlIi8+DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNo'
-        'a191aV9jb2xvcl9hY2NlbnRfdGhlbWUiIElzQ2hlY2tlZD0iVHJ1ZSIvPg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
-        'aGVja0JveCBOYW1lPSJjaGtfdWlfbW91c2VfaW52ZXJ0ZWRfbGFyZ2UiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9jbGFzc2ljX2NvbnRleHQiIElzQ2hlY2tlZD0iVHJ1ZSIvPgog'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9oaWRlX3NlYXJjaCIgSXNDaGVja2VkPSJU'
-        'cnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3VpX2hpZGVfdGFza3ZpZXciIElz'
-        'Q2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9zaG93X2Fs'
-        'bF90cmF5X2ljb25zIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1l'
-        'PSJjaGtfdWlfbmV2ZXJfY29tYmluZV90YXNrYmFyIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfc2hvd190aGlzX3BjIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAg'
-        'ICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfY2xvY2tfMjRoX3NlY29uZHMiIElzQ2hlY2tlZD0iVHJ1ZSIvPgog'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9yZWdpb25fdGltZV9jemVjaCIgSXNDaGVj'
-        'a2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3VpX2xhbmdfa2V5Ym9h'
-        'cmRzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlf'
-        'cmVnaW9uYWxfZGF0ZV9mb3JtYXQiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNr'
-        'Qm94IE5hbWU9ImNoa190Yl9zbWFsbF9pY29ucyIgSXNDaGVja2VkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgPENoZWNrQm94IE5hbWU9ImNoa190Yl9sb2NrIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdGJfaGlkZV9hY3Rpb25fY2VudGVyIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdGJfaGlkZV9wZW9wbGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgog'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19leHBfb3Blbl90aGlzX3BjIiBJc0NoZWNrZWQ9'
-        'IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfZm9sZGVyX3ZpZXdfbGlz'
-        'dF9zb3J0X3R5cGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9'
-        'ImNoa19leHBfaGlkZV91c2VyX2ZvbGRlcnMiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAg'
-        'PENoZWNrQm94IE5hbWU9ImNoa19leHBfbm9fc2hvcnRjdXRfc3VmZml4IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfZXhwX2hpZGVfcXVpY2tfYWNjZXNzX3JlY2VudCIgSXNDaGVja2Vk'
-        'PSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2V4cF9zaG93X2Z1bGxfcGF0'
-        'aCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2V4cF9z'
-        'ZXBhcmF0ZV9wcm9jZXNzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBO'
-        'YW1lPSJjaGtfZXhwX2hpZGVfbmF2X2xpYnJhcmllcyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2Rlc2t0b3Bfc2hvd191c2VyX2ZvbGRlciIgSXNDaGVja2VkPSJGYWxzZSIvPgogICAg'
-        'ICAgICAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICAgICAgPC9Hcm91cEJveD4KCiAgICAgICAg'
-        'ICAgICAgICAgICAgPCEtLSBHcm91cDogQ29udGV4dCBNZW51IENsZWFudXAgLS0+CiAgICAgICAgICAgICAgICAgICAgPEdyb3Vw'
-        'Qm94IE5hbWU9ImdycENvbnRleHRNZW51IiBIZWFkZXI9IkNvbnRleHQgTWVudSBDbGVhbnVwIChSaWdodC1DbGljaykiPgogICAg'
-        'ICAgICAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1l'
-        'PSJjaGtfY3R4X2NsZWFudXBfYmxvYXQiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENo'
-        'ZWNrQm94IE5hbWU9ImNoa19jdHhfaW50ZWxfZ3JhcGhpY3MiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19jdHhfd2lucmFyX2VtYWlsIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAgICAgICAgICAgICAgIDwvR3JvdXBCb3g+CiAgICAgICAgICAgICAg'
-        'ICA8L1N0YWNrUGFuZWw+CgogICAgICAgICAgICAgICAgPCEtLSBDT0xVTU4gMyAtLT4KICAgICAgICAgICAgICAgIDxTdGFja1Bh'
-        'bmVsIEdyaWQuQ29sdW1uPSIyIiBNYXJnaW49IjYsMCwwLDAiPgogICAgICAgICAgICAgICAgICAgIDwhLS0gR3JvdXA6IFdpbmRv'
-        'd3MgVXBkYXRlICYgU3lzdGVtIERpYWdub3N0aWNzIC0tPgogICAgICAgICAgICAgICAgICAgIDxHcm91cEJveCBOYW1lPSJncnBX'
-        'aW5VcGRhdGUiIEhlYWRlcj0iV2luZG93cyBVcGRhdGUsIEJTT0QgJmFtcDsgU3lzdGVtIj4KICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgPFN0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3d1X2Rpc2FibGVf'
-        'YXV0b191cGRhdGVzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1l'
-        'PSJjaGtfd3VfZXhjbHVkZV9kcml2ZXJzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
-        'aGVja0JveCBOYW1lPSJjaGtfd3VfZXhjbHVkZV9tc3J0IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfd3VfbGljZW5zZV9jaGVja3MiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zeXNfYnNvZF9ub19hdXRvcmVib290IiBJc0NoZWNrZWQ9IlRy'
-        'dWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3lzX3NtYWxsX21pbmlkdW1wIiBJ'
-        'c0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3lzX2Zhc3Rf'
-        'c3RhcnR1cF9vZmYiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9'
-        'ImNoa19zeXNfZGlzYWJsZV9yZW1vdGVfYXNzaXN0IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3lzX2VuYWJsZV9waG90b192aWV3ZXIiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zeXNfbm90ZXBhZF90d2Vha3MiIElzQ2hlY2tlZD0iVHJ1'
-        'ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICAgICAgPC9Hcm91cEJveD4K'
-        'CiAgICAgICAgICAgICAgICAgICAgPCEtLSBHcm91cDogQXBwcyAmIEJsb2F0d2FyZSAtLT4KICAgICAgICAgICAgICAgICAgICA8'
-        'R3JvdXBCb3ggTmFtZT0iZ3JwQXBwcyIgSGVhZGVyPSJBcHAgRGVibG9hdGVyICZhbXA7IFByb3Zpc2lvbmVkIFBhY2thZ2VzIj4K'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgPFN0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3gg'
-        'TmFtZT0iY2hrX2FwcF94Ym94IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0Jv'
-        'eCBOYW1lPSJjaGtfYXBwX2dhbWViYXJfZGlzYWJsZSIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF9nYW1lcyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF9uZXdzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX29mZmljZV9zdHViIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X29mZmljZV90YXNrcyIgSXNDaGVja2VkPSJUcnVlIi8+'
-        'CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF9jbGlwY2hhbXAiIElzQ2hlY2tlZD0i'
-        'VHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19hcHBfcGVvcGxlIiBJc0NoZWNr'
-        'ZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX2ZlZWRiYWNrIiBJ'
-        'c0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX2dldF9o'
-        'ZWxwIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBw'
-        'X3Bob25lIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAgICAg'
-        'ICAgICAgICAgIDwvR3JvdXBCb3g+CgogICAgICAgICAgICAgICAgICAgIDwhLS0gR3JvdXA6IFNlcnZpY2VzICYgUGVyZm9ybWFu'
-        'Y2UgLS0+CiAgICAgICAgICAgICAgICAgICAgPEdyb3VwQm94IE5hbWU9ImdycFNlcnZpY2VzIiBIZWFkZXI9IlN5c3RlbSBQZXJm'
-        'b3JtYW5jZSAmYW1wOyBTZXJ2aWNlcyI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxTdGFja1BhbmVsPgogICAgICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zcnZfc3lzbWFpbiIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9pbmRleGluZyIgSXNDaGVja2VkPSJUcnVlIi8+CiAg'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9yZW1vdGVfcmVnIiBJc0NoZWNrZWQ9IlRy'
-        'dWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X2RlbGl2ZXJ5X29wdCIgSXND'
-        'aGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9yZXNlcnZl'
-        'ZF9zdG9yYWdlIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJj'
-        'aGtfc3J2X2hpYmVybmF0aW9uIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0Jv'
-        'eCBOYW1lPSJjaGtfc3J2X3Bvd2VyX3BsYW4iIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAg'
-        'PENoZWNrQm94IE5hbWU9ImNoa19zcnZfcG93ZXJfc2xlZXBfc2NyZWVuIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X3NzZF90cmltIiBJc0NoZWNrZWQ9IlRydWUiLz4NCiAgICAg'
-        'ICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9wYWdlZmlsZV9hdXRvIiBJc0NoZWNrZWQ9IlRy'
-        'dWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X25ldHdvcmtfb2ZmbG9hZCIg'
-        'SXNDaGVja2VkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zcnZfdmlz'
-        'dWFsX2FwcGVhcmFuY2UiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5h'
-        'bWU9ImNoa19zcnZfcGNhIiBJc0NoZWNrZWQ9IkZhbHNlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3gg'
-        'TmFtZT0iY2hrX3Nydl90cmt3a3MiIElzQ2hlY2tlZD0iRmFsc2UiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVj'
-        'a0JveCBOYW1lPSJjaGtfc3J2X2lwaGxwc3ZjIiBJc0NoZWNrZWQ9IkZhbHNlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9vZW1fbGVub3ZvIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X3N0YXJ0dXBfYXBwc19jbGVhbiIgSXNDaGVja2VkPSJUcnVlIi8+CiAg'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9pbnRlbF9ncmFwaGljcyIgSXNDaGVja2Vk'
-        'PSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9jb25leGFudF9hdWRp'
-        'byIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgIDwvU3RhY2tQYW5lbD4KICAgICAgICAgICAgICAg'
-        'ICAgICA8L0dyb3VwQm94PgoKICAgICAgICAgICAgICAgICAgICA8IS0tIEdyb3VwOiBDYWNoZSAmIENsZWFuaW5nIC0tPgogICAg'
-        'ICAgICAgICAgICAgICAgIDxHcm91cEJveCBOYW1lPSJncnBDbGVhbiIgSGVhZGVyPSJDYWNoZSAmYW1wOyBDb21wb25lbnQgQ2xl'
-        'YW5pbmciPgogICAgICAgICAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwh'
-        'LS0gVGhlIDMgbG9uZ2VzdC9zbG93ZXN0IG1haW50ZW5hbmNlIG9wZXJhdGlvbnMgKGhpZ2hsaWdodGVkIGluIGJyaWdodCByZWQs'
-        'IE9GRiBieSBkZWZhdWx0KSAtLT4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfZGVlcF9k'
-        'aXNtX3JlcGFpciIgSXNDaGVja2VkPSJGYWxzZSIgRm9yZWdyb3VuZD0iI2ZmNGQ0ZiIgRm9udFdlaWdodD0iQm9sZCIvPgogICAg'
-        'ICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19kZWVwX2Rpc21fcmVzZXRiYXNlIiBJc0NoZWNrZWQ9'
-        'IkZhbHNlIiBGb3JlZ3JvdW5kPSIjZmY0ZDRmIiBGb250V2VpZ2h0PSJCb2xkIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAg'
-        'ICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2RlZXBfc2ZjX2NvbXBhY3QiIElzQ2hlY2tlZD0iRmFsc2UiIEZvcmVncm91bmQ9IiNmZjRk'
-        'NGYiIEZvbnRXZWlnaHQ9IkJvbGQiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxTZXBhcmF0b3IgQmFja2dyb3VuZD0i'
-        'IzJlMzIzYiIgTWFyZ2luPSIwLDMsMCw0Ii8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hr'
-        'X2NsZWFuX3VzZXJfdGVtcCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3gg'
-        'TmFtZT0iY2hrX2NsZWFuX3dpbl90ZW1wIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
-        'aGVja0JveCBOYW1lPSJjaGtfY2xlYW5fc29mdF9kaXN0IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAg'
-        'ICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfY2xlYW5fdGh1bWJfY2FjaGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAg'
-        'ICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19jbGVhbl9zaGFkZXJzX2RucyIgSXNDaGVja2VkPSJUcnVlIi8+'
-        'CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2NsZWFuX2V2ZW50X2xvZ3MiIElzQ2hlY2tl'
-        'ZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19jbGVhbl9yZWN5Y2xlX2Jp'
-        'biIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2NsZWFu'
-        'X2NsZWFubWdyIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAg'
-        'ICAgICAgICAgICAgIDwvR3JvdXBCb3g+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgIDwvR3JpZD4K'
-        'ICAgICAgICA8L1Njcm9sbFZpZXdlcj4KCiAgICAgICAgPCEtLSBMaXZlIEV4ZWN1dGlvbiBDb25zb2xlIC8gTG9nIEJveCAoSGVp'
-        'Z2h0IDE4NSkgLS0+CiAgICAgICAgPEJvcmRlciBHcmlkLlJvdz0iMyIgQmFja2dyb3VuZD0iIzBiMGMwZSIgQ29ybmVyUmFkaXVz'
-        'PSI0IiBQYWRkaW5nPSI4LDYiIEJvcmRlckJydXNoPSIjMjUyODJlIiBCb3JkZXJUaGlja25lc3M9IjEiPgogICAgICAgICAgICA8'
-        'R3JpZD4KICAgICAgICAgICAgICAgIDxHcmlkLlJvd0RlZmluaXRpb25zPgogICAgICAgICAgICAgICAgICAgIDxSb3dEZWZpbml0'
-        'aW9uIEhlaWdodD0iQXV0byIvPgogICAgICAgICAgICAgICAgICAgIDxSb3dEZWZpbml0aW9uIEhlaWdodD0iQXV0byIvPgogICAg'
-        'ICAgICAgICAgICAgICAgIDxSb3dEZWZpbml0aW9uIEhlaWdodD0iKiIvPgogICAgICAgICAgICAgICAgPC9HcmlkLlJvd0RlZmlu'
-        'aXRpb25zPgoKICAgICAgICAgICAgICAgIDwhLS0gQ29uc29sZSBIZWFkZXIgVG9vbGJhciAtLT4KICAgICAgICAgICAgICAgIDxE'
-        'b2NrUGFuZWwgR3JpZC5Sb3c9IjAiIE1hcmdpbj0iMCwwLDAsNCI+CiAgICAgICAgICAgICAgICAgICAgPFN0YWNrUGFuZWwgRG9j'
-        'a1BhbmVsLkRvY2s9IlJpZ2h0IiBPcmllbnRhdGlvbj0iSG9yaXpvbnRhbCI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxCdXR0'
-        'b24gTmFtZT0iYnRuQ2xlYXJMb2ciIENvbnRlbnQ9IvCfp7kgQ2xlYXIiIE1hcmdpbj0iMCwwLDQsMCIgUGFkZGluZz0iNiwyIiBG'
-        'b250U2l6ZT0iMTAiLz4KICAgICAgICAgICAgICAgICAgICAgICAgPEJ1dHRvbiBOYW1lPSJidG5Db3B5TG9nIiBDb250ZW50PSLw'
-        'n5OLIENvcHkiIFBhZGRpbmc9IjYsMiIgRm9udFNpemU9IjEwIi8+CiAgICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgog'
-        'ICAgICAgICAgICAgICAgICAgIDxTdGFja1BhbmVsIE9yaWVudGF0aW9uPSJIb3Jpem9udGFsIiBWZXJ0aWNhbEFsaWdubWVudD0i'
-        'Q2VudGVyIj4KICAgICAgICAgICAgICAgICAgICAgICAgPFRleHRCbG9jayBUZXh0PSJURVJNSU5BTCBMT0ciIEZvbnRXZWlnaHQ9'
-        'IkJvbGQiIEZvbnRTaXplPSIxMSIgRm9yZWdyb3VuZD0iIzAwYjRkOCIgTWFyZ2luPSIwLDAsMTAsMCIvPgogICAgICAgICAgICAg'
-        'ICAgICAgICAgICA8VGV4dEJsb2NrIE5hbWU9InR4dFN1YlN0YXR1cyIgVGV4dD0iUmVhZHkuIiBGb250U2l6ZT0iMTAuNSIgRm9y'
-        'ZWdyb3VuZD0iIzk0YTNiOCIgVmVydGljYWxBbGlnbm1lbnQ9IkNlbnRlciIvPgogICAgICAgICAgICAgICAgICAgIDwvU3RhY2tQ'
-        'YW5lbD4KICAgICAgICAgICAgICAgIDwvRG9ja1BhbmVsPgoKICAgICAgICAgICAgICAgIDwhLS0gU3ViLVRhc2sgUHJvZ3Jlc3Mg'
-        'QmFyIChlLmcuIERJU00vU0ZDICUpIC0tPgogICAgICAgICAgICAgICAgPFByb2dyZXNzQmFyIEdyaWQuUm93PSIxIiBOYW1lPSJw'
-        'YlN1YlRhc2siIEhlaWdodD0iMyIgTWluaW11bT0iMCIgTWF4aW11bT0iMTAwIiBWYWx1ZT0iMCIgRm9yZWdyb3VuZD0iIzEwYjk4'
-        'MSIgQmFja2dyb3VuZD0iIzFlMjAyNiIgQm9yZGVyVGhpY2tuZXNzPSIwIiBNYXJnaW49IjAsMCwwLDQiLz4KCiAgICAgICAgICAg'
-        'ICAgICA8IS0tIExvZyBUZXh0IEFyZWEgLS0+CiAgICAgICAgICAgICAgICA8UmljaFRleHRCb3ggR3JpZC5Sb3c9IjIiIE5hbWU9'
-        'InR4dENvbnNvbGVMb2ciIEJhY2tncm91bmQ9IlRyYW5zcGFyZW50IiBGb3JlZ3JvdW5kPSIjNmVlN2I3IiBGb250RmFtaWx5PSJD'
-        'b25zb2xhcyIgRm9udFNpemU9IjExIgogICAgICAgICAgICAgICAgICAgICAgICAgICAgIEJvcmRlclRoaWNrbmVzcz0iMCIgSXNS'
-        'ZWFkT25seT0iVHJ1ZSIgVmVydGljYWxTY3JvbGxCYXJWaXNpYmlsaXR5PSJBdXRvIiBIb3Jpem9udGFsU2Nyb2xsQmFyVmlzaWJp'
-        'bGl0eT0iQXV0byI+CiAgICAgICAgICAgICAgICAgICAgPEZsb3dEb2N1bWVudCBQYWdlUGFkZGluZz0iMCI+CiAgICAgICAgICAg'
-        'ICAgICAgICAgICAgIDxQYXJhZ3JhcGggTWFyZ2luPSIwIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxSdW4gVGV4dD0i'
-        'UmVhZHkuIFNlbGVjdCBkZXNpcmVkIG9wdGltaXphdGlvbiBvcHRpb25zIGFuZCBjbGljayBTVEFSVCBPUFRJTUlaQVRJT04uIi8+'
-        'CiAgICAgICAgICAgICAgICAgICAgICAgIDwvUGFyYWdyYXBoPgogICAgICAgICAgICAgICAgICAgIDwvRmxvd0RvY3VtZW50Pgog'
-        'ICAgICAgICAgICAgICAgPC9SaWNoVGV4dEJveD4KICAgICAgICAgICAgPC9HcmlkPgogICAgICAgIDwvQm9yZGVyPgoKICAgICAg'
-        'ICA8IS0tIEJvdHRvbSBBY3Rpb24gQmFyIC0tPgogICAgICAgIDxCb3JkZXIgR3JpZC5Sb3c9IjQiIE1hcmdpbj0iMCw4LDAsMCI+'
-        'CiAgICAgICAgICAgIDxEb2NrUGFuZWwgTGFzdENoaWxkRmlsbD0iVHJ1ZSI+CiAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbCBE'
-        'b2NrUGFuZWwuRG9jaz0iUmlnaHQiIE9yaWVudGF0aW9uPSJIb3Jpem9udGFsIiBWZXJ0aWNhbEFsaWdubWVudD0iQ2VudGVyIj4K'
-        'ICAgICAgICAgICAgICAgICAgICA8QnV0dG9uIE5hbWU9ImJ0bkV4cG9ydExvZyIgQ29udGVudD0i8J+SviBFeHBvcnQgTG9nIiBN'
-        'YXJnaW49IjAsMCw2LDAiIFBhZGRpbmc9IjEyLDYiLz4KICAgICAgICAgICAgICAgICAgICA8QnV0dG9uIE5hbWU9ImJ0blNraXBC'
-        'b3R0b20iIENvbnRlbnQ9IuKPrSBTS0lQIFNURVAiIEJhY2tncm91bmQ9IiNkOTc3MDYiIEJvcmRlckJydXNoPSIjZjU5ZTBiIiBG'
-        'b3JlZ3JvdW5kPSIjZmZmZmZmIiBGb250V2VpZ2h0PSJCb2xkIiBQYWRkaW5nPSIxNCw2IiBNYXJnaW49IjAsMCw2LDAiIEZvbnRT'
-        'aXplPSIxMiIgSXNFbmFibGVkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAgICAgIDxCdXR0b24gTmFtZT0iYnRuU3RhcnRCb3R0'
-        'b20iIENvbnRlbnQ9IvCfmoAg0J7Qn9Ci0JjQnNCY0JfQmNCg0J7QktCQ0KLQrCIgQmFja2dyb3VuZD0iIzAwNzdiNiIgQm9yZGVy'
-        'QnJ1c2g9IiMwMDk2YzciIEZvcmVncm91bmQ9IiNmZmZmZmYiIEZvbnRXZWlnaHQ9IkJvbGQiIFBhZGRpbmc9IjE2LDYiIE1hcmdp'
-        'bj0iMCwwLDYsMCIgRm9udFNpemU9IjEyIi8+CiAgICAgICAgICAgICAgICAgICAgPEJ1dHRvbiBOYW1lPSJidG5SZWJvb3RCb3R0'
-        'b20iIENvbnRlbnQ9IuKaoSBSRUJPT1QiIEJhY2tncm91bmQ9IiNkYzI2MjYiIEJvcmRlckJydXNoPSIjZmY0ZDRmIiBGb3JlZ3Jv'
-        'dW5kPSIjZmZmZmZmIiBGb250V2VpZ2h0PSJCb2xkIiBQYWRkaW5nPSIxNiw2IiBNYXJnaW49IjAsMCw2LDAiIEZvbnRTaXplPSIx'
-        'MiIgVmlzaWJpbGl0eT0iVmlzaWJsZSIvPgogICAgICAgICAgICAgICAgICAgIDxCdXR0b24gTmFtZT0iYnRuRXhpdEJvdHRvbSIg'
-        'Q29udGVudD0iRXhpdCIgTWFyZ2luPSIwLDAsMCwwIiBQYWRkaW5nPSIxMiw2Ii8+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFu'
-        'ZWw+CiAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbCBPcmllbnRhdGlvbj0iVmVydGljYWwiIFZlcnRpY2FsQWxpZ25tZW50PSJD'
-        'ZW50ZXIiIE1hcmdpbj0iMCwwLDEyLDAiPgogICAgICAgICAgICAgICAgICAgIDxQcm9ncmVzc0JhciBOYW1lPSJwYlByb2dyZXNz'
-        'IiBIZWlnaHQ9IjgiIE1pbmltdW09IjAiIE1heGltdW09IjEwMCIgVmFsdWU9IjAiIEZvcmVncm91bmQ9IiMwMGI0ZDgiIEJhY2tn'
-        'cm91bmQ9IiMyNTI4MmUiIEJvcmRlclRoaWNrbmVzcz0iMCIgTWFyZ2luPSIwLDAsMCw0Ii8+CiAgICAgICAgICAgICAgICAgICAg'
-        'PFRleHRCbG9jayBOYW1lPSJ0eHRTdGF0dXMiIFRleHQ9IlJlYWR5LiAxMTkgT3B0aW1pemF0aW9uIE1vZHVsZXMgQWN0aXZlLiIg'
-        'Rm9yZWdyb3VuZD0iIzk0OWJhNCIgRm9udFNpemU9IjExIi8+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAg'
-        'ICAgIDwvRG9ja1BhbmVsPgogICAgICAgIDwvQm9yZGVyPgogICAgPC9HcmlkPgo8L1dpbmRvdz4='
+        'a191aV9jb2xvcl9hY2NlbnRfdGhlbWUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENo'
+        'ZWNrQm94IE5hbWU9ImNoa191aV90ZXh0X3NjYWxlXzExMCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3VpX3Rlcm1pbmFsX25vX3Bhc3RlX3dhcm4iIElzQ2hlY2tlZD0iVHJ1ZSIvPgog'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9zb3VuZF92aXN0YSIgSXNDaGVja2VkPSJG'
+        'YWxzZSIvPg0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfbW91c2VfaW52ZXJ0ZWRf'
+        'bGFyZ2UiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191'
+        'aV9jbGFzc2ljX2NvbnRleHQiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94'
+        'IE5hbWU9ImNoa191aV9oaWRlX3NlYXJjaCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8'
+        'Q2hlY2tCb3ggTmFtZT0iY2hrX3VpX2hpZGVfdGFza3ZpZXciIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa191aV9zaG93X2FsbF90cmF5X2ljb25zIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfbmV2ZXJfY29tYmluZV90YXNrYmFyIiBJc0No'
+        'ZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfc2hvd190aGlz'
+        'X3BjIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlf'
+        'Y2xvY2tfMjRoX3NlY29uZHMiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94'
+        'IE5hbWU9ImNoa191aV9yZWdpb25fdGltZV9jemVjaCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAg'
+        'ICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3VpX2xhbmdfa2V5Ym9hcmRzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdWlfcmVnaW9uYWxfZGF0ZV9mb3JtYXQiIElzQ2hlY2tlZD0iVHJ1'
+        'ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa190Yl9zbWFsbF9pY29ucyIgSXNDaGVj'
+        'a2VkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa190Yl9sb2NrIiBJc0No'
+        'ZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfdGJfaGlkZV9hY3Rp'
+        'b25fY2VudGVyIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJj'
+        'aGtfdGJfaGlkZV9wZW9wbGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94'
+        'IE5hbWU9ImNoa19leHBfb3Blbl90aGlzX3BjIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAg'
+        'IDxDaGVja0JveCBOYW1lPSJjaGtfdWlfZm9sZGVyX3ZpZXdfbGlzdF9zb3J0X3R5cGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19leHBfaGlkZV91c2VyX2ZvbGRlcnMiIElzQ2hlY2tl'
+        'ZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19leHBfbm9fc2hvcnRjdXRf'
+        'c3VmZml4IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtf'
+        'ZXhwX2hpZGVfcXVpY2tfYWNjZXNzX3JlY2VudCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAg'
+        'ICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2V4cF9zaG93X2Z1bGxfcGF0aCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2V4cF9zZXBhcmF0ZV9wcm9jZXNzIiBJc0NoZWNrZWQ9IlRydWUiLz4K'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfZXhwX2hpZGVfbmF2X2xpYnJhcmllcyIgSXND'
+        'aGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2Rlc2t0b3Bfc2hv'
+        'd191c2VyX2ZvbGRlciIgSXNDaGVja2VkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAg'
+        'ICAgICAgICAgICAgICAgICAgPC9Hcm91cEJveD4KCiAgICAgICAgICAgICAgICAgICAgPCEtLSBHcm91cDogQ29udGV4dCBNZW51'
+        'IENsZWFudXAgLS0+CiAgICAgICAgICAgICAgICAgICAgPEdyb3VwQm94IE5hbWU9ImdycENvbnRleHRNZW51IiBIZWFkZXI9IkNv'
+        'bnRleHQgTWVudSBDbGVhbnVwIChSaWdodC1DbGljaykiPgogICAgICAgICAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbD4KICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfY3R4X2NsZWFudXBfYmxvYXQiIElzQ2hlY2tlZD0i'
+        'VHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19jdHhfaW50ZWxfZ3JhcGhpY3Mi'
+        'IElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19jdHhfd2lu'
+        'cmFyX2VtYWlsIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAg'
+        'ICAgICAgICAgICAgIDwvR3JvdXBCb3g+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CgogICAgICAgICAgICAgICAgPCEt'
+        'LSBDT0xVTU4gMyAtLT4KICAgICAgICAgICAgICAgIDxTdGFja1BhbmVsIEdyaWQuQ29sdW1uPSIyIiBNYXJnaW49IjYsMCwwLDAi'
+        'PgogICAgICAgICAgICAgICAgICAgIDwhLS0gR3JvdXA6IFdpbmRvd3MgVXBkYXRlICYgU3lzdGVtIERpYWdub3N0aWNzIC0tPgog'
+        'ICAgICAgICAgICAgICAgICAgIDxHcm91cEJveCBOYW1lPSJncnBXaW5VcGRhdGUiIEhlYWRlcj0iV2luZG93cyBVcGRhdGUsIEJT'
+        'T0QgJmFtcDsgU3lzdGVtIj4KICAgICAgICAgICAgICAgICAgICAgICAgPFN0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3d1X2Rpc2FibGVfYXV0b191cGRhdGVzIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfd3VfZXhjbHVkZV9kcml2ZXJzIiBJc0NoZWNrZWQ9'
+        'IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfd3VfZXhjbHVkZV9tc3J0IiBJ'
+        'c0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfd3VfbGljZW5z'
+        'ZV9jaGVja3MiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNo'
+        'a19zeXNfYnNvZF9ub19hdXRvcmVib290IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
+        'aGVja0JveCBOYW1lPSJjaGtfc3lzX3NtYWxsX21pbmlkdW1wIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3lzX2Zhc3Rfc3RhcnR1cF9vZmYiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zeXNfZGlzYWJsZV9yZW1vdGVfYXNzaXN0IiBJc0No'
+        'ZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3lzX2VuYWJsZV9w'
+        'aG90b192aWV3ZXIiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9'
+        'ImNoa19zeXNfbm90ZXBhZF90d2Vha3MiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICA8L1N0YWNr'
+        'UGFuZWw+CiAgICAgICAgICAgICAgICAgICAgPC9Hcm91cEJveD4KCiAgICAgICAgICAgICAgICAgICAgPCEtLSBHcm91cDogQXBw'
+        'cyAmIEJsb2F0d2FyZSAtLT4KICAgICAgICAgICAgICAgICAgICA8R3JvdXBCb3ggTmFtZT0iZ3JwQXBwcyIgSGVhZGVyPSJBcHAg'
+        'RGVibG9hdGVyICZhbXA7IFByb3Zpc2lvbmVkIFBhY2thZ2VzIj4KICAgICAgICAgICAgICAgICAgICAgICAgPFN0YWNrUGFuZWw+'
+        'CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF94Ym94IiBJc0NoZWNrZWQ9IlRydWUi'
+        'Lz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX2dhbWViYXJfZGlzYWJsZSIgSXND'
+        'aGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF9nYW1lcyIg'
+        'SXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2FwcF9uZXdz'
+        'IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX29m'
+        'ZmljZV9zdHViIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJj'
+        'aGtfc3J2X29mZmljZV90YXNrcyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tC'
+        'b3ggTmFtZT0iY2hrX2FwcF9jbGlwY2hhbXAiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAg'
+        'PENoZWNrQm94IE5hbWU9ImNoa19hcHBfcGVvcGxlIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAg'
+        'ICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX2ZlZWRiYWNrIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX2dldF9oZWxwIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfYXBwX3Bob25lIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAg'
+        'ICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAgICAgICAgICAgICAgIDwvR3JvdXBCb3g+CgogICAgICAgICAgICAg'
+        'ICAgICAgIDwhLS0gR3JvdXA6IFNlcnZpY2VzICYgUGVyZm9ybWFuY2UgLS0+CiAgICAgICAgICAgICAgICAgICAgPEdyb3VwQm94'
+        'IE5hbWU9ImdycFNlcnZpY2VzIiBIZWFkZXI9IlN5c3RlbSBQZXJmb3JtYW5jZSAmYW1wOyBTZXJ2aWNlcyI+CiAgICAgICAgICAg'
+        'ICAgICAgICAgICAgIDxTdGFja1BhbmVsPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19z'
+        'cnZfc3lzbWFpbiIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0i'
+        'Y2hrX3Nydl9pbmRleGluZyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3gg'
+        'TmFtZT0iY2hrX3Nydl9yZW1vdGVfcmVnIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
+        'aGVja0JveCBOYW1lPSJjaGtfc3J2X2RlbGl2ZXJ5X29wdCIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAg'
+        'ICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9yZXNlcnZlZF9zdG9yYWdlIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAg'
+        'ICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X2hpYmVybmF0aW9uIiBJc0NoZWNrZWQ9IlRydWUi'
+        'Lz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X3Bvd2VyX3BsYW4iIElzQ2hlY2tl'
+        'ZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zcnZfcG93ZXJfc2xlZXBf'
+        'c2NyZWVuIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtf'
+        'c3J2X3NzZF90cmltIiBJc0NoZWNrZWQ9IlRydWUiLz4NCiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFt'
+        'ZT0iY2hrX3Nydl9wYWdlZmlsZV9hdXRvIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxD'
+        'aGVja0JveCBOYW1lPSJjaGtfc3J2X25ldHdvcmtfb2ZmbG9hZCIgSXNDaGVja2VkPSJGYWxzZSIvPgogICAgICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zcnZfdmlzdWFsX2FwcGVhcmFuY2UiIElzQ2hlY2tlZD0iVHJ1ZSIvPgog'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNoa19zcnZfcGNhIiBJc0NoZWNrZWQ9IkZhbHNlIi8+'
+        'CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl90cmt3a3MiIElzQ2hlY2tlZD0iRmFs'
+        'c2UiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X2lwaGxwc3ZjIiBJc0NoZWNr'
+        'ZWQ9IkZhbHNlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9vZW1fbGVub3Zv'
+        'IiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfc3J2X3N0'
+        'YXJ0dXBfYXBwc19jbGVhbiIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3gg'
+        'TmFtZT0iY2hrX3Nydl9pbnRlbF9ncmFwaGljcyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAg'
+        'ICA8Q2hlY2tCb3ggTmFtZT0iY2hrX3Nydl9jb25leGFudF9hdWRpbyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAg'
+        'ICAgICAgICAgIDwvU3RhY2tQYW5lbD4KICAgICAgICAgICAgICAgICAgICA8L0dyb3VwQm94PgoKICAgICAgICAgICAgICAgICAg'
+        'ICA8IS0tIEdyb3VwOiBDYWNoZSAmIENsZWFuaW5nIC0tPgogICAgICAgICAgICAgICAgICAgIDxHcm91cEJveCBOYW1lPSJncnBD'
+        'bGVhbiIgSGVhZGVyPSJDYWNoZSAmYW1wOyBDb21wb25lbnQgQ2xlYW5pbmciPgogICAgICAgICAgICAgICAgICAgICAgICA8U3Rh'
+        'Y2tQYW5lbD4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwhLS0gVGhlIDMgbG9uZ2VzdC9zbG93ZXN0IG1haW50ZW5hbmNl'
+        'IG9wZXJhdGlvbnMgKGhpZ2hsaWdodGVkIGluIGJyaWdodCByZWQsIE9GRiBieSBkZWZhdWx0KSAtLT4KICAgICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfZGVlcF9kaXNtX3JlcGFpciIgSXNDaGVja2VkPSJGYWxzZSIgRm9yZWdy'
+        'b3VuZD0iI2ZmNGQ0ZiIgRm9udFdlaWdodD0iQm9sZCIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5h'
+        'bWU9ImNoa19kZWVwX2Rpc21fcmVzZXRiYXNlIiBJc0NoZWNrZWQ9IkZhbHNlIiBGb3JlZ3JvdW5kPSIjZmY0ZDRmIiBGb250V2Vp'
+        'Z2h0PSJCb2xkIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2RlZXBfc2ZjX2NvbXBh'
+        'Y3QiIElzQ2hlY2tlZD0iRmFsc2UiIEZvcmVncm91bmQ9IiNmZjRkNGYiIEZvbnRXZWlnaHQ9IkJvbGQiLz4KICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICAgIDxTZXBhcmF0b3IgQmFja2dyb3VuZD0iIzJlMzIzYiIgTWFyZ2luPSIwLDMsMCw0Ii8+CiAgICAgICAg'
+        'ICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2NsZWFuX3VzZXJfdGVtcCIgSXNDaGVja2VkPSJUcnVlIi8+'
+        'CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2NsZWFuX3dpbl90ZW1wIiBJc0NoZWNrZWQ9'
+        'IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfY2xlYW5fc29mdF9kaXN0IiBJ'
+        'c0NoZWNrZWQ9IlRydWUiLz4KICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxDaGVja0JveCBOYW1lPSJjaGtfY2xlYW5fdGh1'
+        'bWJfY2FjaGUiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgPENoZWNrQm94IE5hbWU9ImNo'
+        'a19jbGVhbl9zaGFkZXJzX2RucyIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICA8Q2hlY2tC'
+        'b3ggTmFtZT0iY2hrX2NsZWFuX2V2ZW50X2xvZ3MiIElzQ2hlY2tlZD0iVHJ1ZSIvPgogICAgICAgICAgICAgICAgICAgICAgICAg'
+        'ICAgPENoZWNrQm94IE5hbWU9ImNoa19jbGVhbl9yZWN5Y2xlX2JpbiIgSXNDaGVja2VkPSJUcnVlIi8+CiAgICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICA8Q2hlY2tCb3ggTmFtZT0iY2hrX2NsZWFuX2NsZWFubWdyIiBJc0NoZWNrZWQ9IlRydWUiLz4KICAgICAg'
+        'ICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAgICAgICAgICAgICAgIDwvR3JvdXBCb3g+CiAgICAgICAgICAg'
+        'ICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgIDwvR3JpZD4KICAgICAgICA8L1Njcm9sbFZpZXdlcj4KCiAgICAgICAgPCEt'
+        'LSBMaXZlIEV4ZWN1dGlvbiBDb25zb2xlIC8gTG9nIEJveCAoSGVpZ2h0IDE4NSkgLS0+CiAgICAgICAgPEJvcmRlciBHcmlkLlJv'
+        'dz0iMyIgQmFja2dyb3VuZD0iIzBiMGMwZSIgQ29ybmVyUmFkaXVzPSI0IiBQYWRkaW5nPSI4LDYiIEJvcmRlckJydXNoPSIjMjUy'
+        'ODJlIiBCb3JkZXJUaGlja25lc3M9IjEiPgogICAgICAgICAgICA8R3JpZD4KICAgICAgICAgICAgICAgIDxHcmlkLlJvd0RlZmlu'
+        'aXRpb25zPgogICAgICAgICAgICAgICAgICAgIDxSb3dEZWZpbml0aW9uIEhlaWdodD0iQXV0byIvPgogICAgICAgICAgICAgICAg'
+        'ICAgIDxSb3dEZWZpbml0aW9uIEhlaWdodD0iQXV0byIvPgogICAgICAgICAgICAgICAgICAgIDxSb3dEZWZpbml0aW9uIEhlaWdo'
+        'dD0iKiIvPgogICAgICAgICAgICAgICAgPC9HcmlkLlJvd0RlZmluaXRpb25zPgoKICAgICAgICAgICAgICAgIDwhLS0gQ29uc29s'
+        'ZSBIZWFkZXIgVG9vbGJhciAtLT4KICAgICAgICAgICAgICAgIDxEb2NrUGFuZWwgR3JpZC5Sb3c9IjAiIE1hcmdpbj0iMCwwLDAs'
+        'NCI+CiAgICAgICAgICAgICAgICAgICAgPFN0YWNrUGFuZWwgRG9ja1BhbmVsLkRvY2s9IlJpZ2h0IiBPcmllbnRhdGlvbj0iSG9y'
+        'aXpvbnRhbCI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxCdXR0b24gTmFtZT0iYnRuQ2xlYXJMb2ciIENvbnRlbnQ9IvCfp7kg'
+        'Q2xlYXIiIE1hcmdpbj0iMCwwLDQsMCIgUGFkZGluZz0iNiwyIiBGb250U2l6ZT0iMTAiLz4KICAgICAgICAgICAgICAgICAgICAg'
+        'ICAgPEJ1dHRvbiBOYW1lPSJidG5Db3B5TG9nIiBDb250ZW50PSLwn5OLIENvcHkiIFBhZGRpbmc9IjYsMiIgRm9udFNpemU9IjEw'
+        'Ii8+CiAgICAgICAgICAgICAgICAgICAgPC9TdGFja1BhbmVsPgogICAgICAgICAgICAgICAgICAgIDxTdGFja1BhbmVsIE9yaWVu'
+        'dGF0aW9uPSJIb3Jpem9udGFsIiBWZXJ0aWNhbEFsaWdubWVudD0iQ2VudGVyIj4KICAgICAgICAgICAgICAgICAgICAgICAgPFRl'
+        'eHRCbG9jayBUZXh0PSJURVJNSU5BTCBMT0ciIEZvbnRXZWlnaHQ9IkJvbGQiIEZvbnRTaXplPSIxMSIgRm9yZWdyb3VuZD0iIzAw'
+        'YjRkOCIgTWFyZ2luPSIwLDAsMTAsMCIvPgogICAgICAgICAgICAgICAgICAgICAgICA8VGV4dEJsb2NrIE5hbWU9InR4dFN1YlN0'
+        'YXR1cyIgVGV4dD0iUmVhZHkuIiBGb250U2l6ZT0iMTAuNSIgRm9yZWdyb3VuZD0iIzk0YTNiOCIgVmVydGljYWxBbGlnbm1lbnQ9'
+        'IkNlbnRlciIvPgogICAgICAgICAgICAgICAgICAgIDwvU3RhY2tQYW5lbD4KICAgICAgICAgICAgICAgIDwvRG9ja1BhbmVsPgoK'
+        'ICAgICAgICAgICAgICAgIDwhLS0gU3ViLVRhc2sgUHJvZ3Jlc3MgQmFyIChlLmcuIERJU00vU0ZDICUpIC0tPgogICAgICAgICAg'
+        'ICAgICAgPFByb2dyZXNzQmFyIEdyaWQuUm93PSIxIiBOYW1lPSJwYlN1YlRhc2siIEhlaWdodD0iMyIgTWluaW11bT0iMCIgTWF4'
+        'aW11bT0iMTAwIiBWYWx1ZT0iMCIgRm9yZWdyb3VuZD0iIzEwYjk4MSIgQmFja2dyb3VuZD0iIzFlMjAyNiIgQm9yZGVyVGhpY2tu'
+        'ZXNzPSIwIiBNYXJnaW49IjAsMCwwLDQiLz4KCiAgICAgICAgICAgICAgICA8IS0tIExvZyBUZXh0IEFyZWEgLS0+CiAgICAgICAg'
+        'ICAgICAgICA8UmljaFRleHRCb3ggR3JpZC5Sb3c9IjIiIE5hbWU9InR4dENvbnNvbGVMb2ciIEJhY2tncm91bmQ9IlRyYW5zcGFy'
+        'ZW50IiBGb3JlZ3JvdW5kPSIjNmVlN2I3IiBGb250RmFtaWx5PSJDb25zb2xhcyIgRm9udFNpemU9IjExIgogICAgICAgICAgICAg'
+        'ICAgICAgICAgICAgICAgIEJvcmRlclRoaWNrbmVzcz0iMCIgSXNSZWFkT25seT0iVHJ1ZSIgVmVydGljYWxTY3JvbGxCYXJWaXNp'
+        'YmlsaXR5PSJBdXRvIiBIb3Jpem9udGFsU2Nyb2xsQmFyVmlzaWJpbGl0eT0iQXV0byI+CiAgICAgICAgICAgICAgICAgICAgPEZs'
+        'b3dEb2N1bWVudCBQYWdlUGFkZGluZz0iMCI+CiAgICAgICAgICAgICAgICAgICAgICAgIDxQYXJhZ3JhcGggTWFyZ2luPSIwIj4K'
+        'ICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxSdW4gVGV4dD0iUmVhZHkuIFNlbGVjdCBkZXNpcmVkIG9wdGltaXphdGlvbiBv'
+        'cHRpb25zIGFuZCBjbGljayBTVEFSVCBPUFRJTUlaQVRJT04uIi8+CiAgICAgICAgICAgICAgICAgICAgICAgIDwvUGFyYWdyYXBo'
+        'PgogICAgICAgICAgICAgICAgICAgIDwvRmxvd0RvY3VtZW50PgogICAgICAgICAgICAgICAgPC9SaWNoVGV4dEJveD4KICAgICAg'
+        'ICAgICAgPC9HcmlkPgogICAgICAgIDwvQm9yZGVyPgoKICAgICAgICA8IS0tIEJvdHRvbSBBY3Rpb24gQmFyIC0tPgogICAgICAg'
+        'IDxCb3JkZXIgR3JpZC5Sb3c9IjQiIE1hcmdpbj0iMCw4LDAsMCI+CiAgICAgICAgICAgIDxEb2NrUGFuZWwgTGFzdENoaWxkRmls'
+        'bD0iVHJ1ZSI+CiAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbCBEb2NrUGFuZWwuRG9jaz0iUmlnaHQiIE9yaWVudGF0aW9uPSJI'
+        'b3Jpem9udGFsIiBWZXJ0aWNhbEFsaWdubWVudD0iQ2VudGVyIj4KICAgICAgICAgICAgICAgICAgICA8QnV0dG9uIE5hbWU9ImJ0'
+        'bkV4cG9ydExvZyIgQ29udGVudD0i8J+SviBFeHBvcnQgTG9nIiBNYXJnaW49IjAsMCw2LDAiIFBhZGRpbmc9IjEyLDYiLz4KICAg'
+        'ICAgICAgICAgICAgICAgICA8QnV0dG9uIE5hbWU9ImJ0blNraXBCb3R0b20iIENvbnRlbnQ9IuKPrSBTS0lQIFNURVAiIEJhY2tn'
+        'cm91bmQ9IiNkOTc3MDYiIEJvcmRlckJydXNoPSIjZjU5ZTBiIiBGb3JlZ3JvdW5kPSIjZmZmZmZmIiBGb250V2VpZ2h0PSJCb2xk'
+        'IiBQYWRkaW5nPSIxNCw2IiBNYXJnaW49IjAsMCw2LDAiIEZvbnRTaXplPSIxMiIgSXNFbmFibGVkPSJGYWxzZSIvPgogICAgICAg'
+        'ICAgICAgICAgICAgIDxCdXR0b24gTmFtZT0iYnRuU3RhcnRCb3R0b20iIENvbnRlbnQ9IvCfmoAg0J7Qn9Ci0JjQnNCY0JfQmNCg'
+        '0J7QktCQ0KLQrCIgQmFja2dyb3VuZD0iIzAwNzdiNiIgQm9yZGVyQnJ1c2g9IiMwMDk2YzciIEZvcmVncm91bmQ9IiNmZmZmZmYi'
+        'IEZvbnRXZWlnaHQ9IkJvbGQiIFBhZGRpbmc9IjE2LDYiIE1hcmdpbj0iMCwwLDYsMCIgRm9udFNpemU9IjEyIi8+CiAgICAgICAg'
+        'ICAgICAgICAgICAgPEJ1dHRvbiBOYW1lPSJidG5SZWJvb3RCb3R0b20iIENvbnRlbnQ9IuKaoSBSRUJPT1QiIEJhY2tncm91bmQ9'
+        'IiNkYzI2MjYiIEJvcmRlckJydXNoPSIjZmY0ZDRmIiBGb3JlZ3JvdW5kPSIjZmZmZmZmIiBGb250V2VpZ2h0PSJCb2xkIiBQYWRk'
+        'aW5nPSIxNiw2IiBNYXJnaW49IjAsMCw2LDAiIEZvbnRTaXplPSIxMiIgVmlzaWJpbGl0eT0iVmlzaWJsZSIvPgogICAgICAgICAg'
+        'ICAgICAgICAgIDxCdXR0b24gTmFtZT0iYnRuRXhpdEJvdHRvbSIgQ29udGVudD0iRXhpdCIgTWFyZ2luPSIwLDAsMCwwIiBQYWRk'
+        'aW5nPSIxMiw2Ii8+CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgICAgICA8U3RhY2tQYW5lbCBPcmll'
+        'bnRhdGlvbj0iVmVydGljYWwiIFZlcnRpY2FsQWxpZ25tZW50PSJDZW50ZXIiIE1hcmdpbj0iMCwwLDEyLDAiPgogICAgICAgICAg'
+        'ICAgICAgICAgIDxQcm9ncmVzc0JhciBOYW1lPSJwYlByb2dyZXNzIiBIZWlnaHQ9IjgiIE1pbmltdW09IjAiIE1heGltdW09IjEw'
+        'MCIgVmFsdWU9IjAiIEZvcmVncm91bmQ9IiMwMGI0ZDgiIEJhY2tncm91bmQ9IiMyNTI4MmUiIEJvcmRlclRoaWNrbmVzcz0iMCIg'
+        'TWFyZ2luPSIwLDAsMCw0Ii8+CiAgICAgICAgICAgICAgICAgICAgPFRleHRCbG9jayBOYW1lPSJ0eHRTdGF0dXMiIFRleHQ9IlJl'
+        'YWR5LiAxMTkgT3B0aW1pemF0aW9uIE1vZHVsZXMgQWN0aXZlLiIgRm9yZWdyb3VuZD0iIzk0OWJhNCIgRm9udFNpemU9IjExIi8+'
+        'CiAgICAgICAgICAgICAgICA8L1N0YWNrUGFuZWw+CiAgICAgICAgICAgIDwvRG9ja1BhbmVsPgogICAgICAgIDwvQm9yZGVyPgog'
+        'ICAgPC9HcmlkPgo8L1dpbmRvdz4='
     ) -join '')
 $xamlBytes = [System.Convert]::FromBase64String($xamlBase64)
 
@@ -2106,7 +2186,7 @@ $chkNames = @(
 
     "chk_reloc_documents", "chk_reloc_desktop", "chk_ui_widgets", "chk_ui_teams_chat", "chk_ui_copilot", "chk_ui_recall",
 
-    "chk_ui_start_ads", "chk_ui_explorer_ads", "chk_ui_welcome_screen", "chk_ui_lockscreen_clean", "chk_ui_color_accent_theme", "chk_ui_mouse_inverted_large", "chk_ui_classic_context",
+    "chk_ui_start_ads", "chk_ui_explorer_ads", "chk_ui_welcome_screen", "chk_ui_lockscreen_clean", "chk_ui_color_accent_theme", "chk_ui_text_scale_110", "chk_ui_terminal_no_paste_warn", "chk_ui_sound_vista", "chk_ui_mouse_inverted_large", "chk_ui_classic_context",
 
     "chk_ui_hide_search", "chk_ui_hide_taskview", "chk_ui_show_all_tray_icons",
 
@@ -2162,6 +2242,7 @@ foreach ($name in $chkNames) {
 
 # Hardened initial state: Defaults configured per Vladimir requirements
 if ($controls["chk_sec_admin_approval"]) { $controls["chk_sec_admin_approval"].IsChecked = $false }
+if ($controls["chk_ui_sound_vista"]) { $controls["chk_ui_sound_vista"].IsChecked = $false }
 if ($controls["chk_srv_network_offload"]) { $controls["chk_srv_network_offload"].IsChecked = $false }
 if ($controls["chk_browser_updaters"]) { $controls["chk_browser_updaters"].IsChecked = $true }
 if ($controls["chk_srv_pca"]) { $controls["chk_srv_pca"].IsChecked = $true }
@@ -2545,6 +2626,7 @@ if ($controls["chk_srv_pca"]) { $controls["chk_srv_pca"].IsChecked = $true }
 
     $controls["chk_deep_sfc_compact"].IsChecked = $false
 
+    if ($controls["chk_ui_sound_vista"]) { $controls["chk_ui_sound_vista"].IsChecked = $false }
     Log-Message "Preset applied: Select All (Max Clean - LAN & Compatibility Protected)" "INFO"
 
 })
@@ -2585,6 +2667,7 @@ if ($controls["chk_srv_pca"]) { $controls["chk_srv_pca"].IsChecked = $true }
 
     $controls["chk_deep_sfc_compact"].IsChecked = $false
 
+    if ($controls["chk_ui_sound_vista"]) { $controls["chk_ui_sound_vista"].IsChecked = $false }
     Log-Message "Preset applied: Office (OneDrive, Search Indexing, LAN & Accounting Compatibility preserved)" "INFO"
 
 })
@@ -2614,6 +2697,7 @@ if ($controls["chk_srv_pca"]) { $controls["chk_srv_pca"].IsChecked = $true }
 
     $controls["chk_deep_sfc_compact"].IsChecked = $false
 
+    if ($controls["chk_ui_sound_vista"]) { $controls["chk_ui_sound_vista"].IsChecked = $false }
     Log-Message "Preset applied: Gaming (Xbox app, GameBar & LAN Compatibility preserved)" "INFO"
 
 })
@@ -2812,7 +2896,7 @@ $rebootAction = {
         "cs" { "Opravdu chcete nyní restartovat počítač?" }
         "ru" { "Вы действительно хотите перезагрузить компьютер прямо сейчас?" }
     }
-    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v057 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
+    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v059 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($res -eq [System.Windows.MessageBoxResult]::Yes) {
         Log-Message "System restart initiated by user. Restarting in 2 seconds..." "WARN"
         Start-Process shutdown.exe -ArgumentList "/r /t 2 /c `"GIN-Win-Optimizer: Reboot requested by user`""
@@ -3500,107 +3584,69 @@ $executeOptimization = {
     }
 
     if ($controls["chk_browser_updaters"].IsChecked) {
-        $actions += @{ Name = "Purge Chrome, Brave & Cent Browser Background Updaters"; Script = {
-            Log-Message "Stopping browser background updaters and purging Update directories..." "INFO"
+        $actions += @{ Name = "Disable Browser Background Updaters (CentBrowser, Brave, Firefox — Reversible)"; Script = {
+            Log-Message "Disabling background updaters for CentBrowser, Brave, and Firefox (preserving updater folders)..." "INFO"
 
-            # 1. Terminate running updater processes
-            $updProcs = @("GoogleUpdate", "BraveUpdate", "CentBrowserUpdate", "MicrosoftEdgeUpdate")
-            foreach ($p in $updProcs) {
+            # 1. Stop running updater processes for Brave & CentBrowser (and Firefox updater.exe if running)
+            foreach ($p in @("BraveUpdate", "CentBrowserUpdate")) {
                 Get-Process -Name $p -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             }
-
-            # 2. Stop and disable updater services
-            $updServices = @(
-                "gupdate", "gupdatem", "GoogleChromeElevationService",
-                "brave", "bravem", "BraveElevationService",
-                "CentBrowserUpdate", "CentBrowserElevationService",
-                "edgeupdate", "edgeupdatem"
-            )
-            foreach ($s in $updServices) {
-                Stop-Service -Name $s -Force -ErrorAction SilentlyContinue
-                Set-Service -Name $s -StartupType Disabled -ErrorAction SilentlyContinue
-                sc.exe config $s start= disabled 2>$null | Out-Null
+            Get-CimInstance Win32_Process -Filter "Name='updater.exe'" -ErrorAction SilentlyContinue | ForEach-Object {
+                if ($_.ExecutablePath -match "Firefox|Mozilla") {
+                    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+                }
             }
 
-            # 3. Delete scheduled updater & third-party driver updater tasks (Driver Booster, Intel PTT EK, Edge, Chrome, Brave, Adobe)
+            # 2. Disable ONLY CentBrowser, Brave, and Firefox updater services (reversible, state saved in backup)
+            $updServices = @(
+                "brave", "bravem", "BraveElevationService",
+                "CentBrowserUpdate", "CentBrowserElevationService",
+                "MozillaMaintenance"
+            )
+            foreach ($s in $updServices) {
+                if (Get-Service -Name $s -ErrorAction SilentlyContinue) {
+                    Stop-Service -Name $s -Force -ErrorAction SilentlyContinue
+                    Set-Service -Name $s -StartupType Disabled -ErrorAction SilentlyContinue
+                    sc.exe config $s start= disabled 2>$null | Out-Null
+                    Log-Message "Disabled browser updater service: $s" "SUCCESS"
+                }
+            }
+
+            # 3. Disable (do NOT delete) ONLY CentBrowser, Brave, and Firefox scheduled updater tasks
             $updTaskPatterns = @(
-                "Driver Booster*", "*DriverBooster*", "*IObit*",
-                "Intel PTT EK*", "*Intel PTT*", "*Intel(R) SUR*", "*DSATray*",
-                "MicrosoftEdgeUpdate*", "*EdgeUpdate*",
-                "GoogleUpdate*", "*Chrome*",
-                "BraveUpdate*", "*Brave*",
-                "CentBrowserUpdate*", "*CentBrowser*",
-                "Adobe Acrobat Update Task*", "*Adobe GC Invoker*", "*Adobe Genuine*",
-                "CCleaner Update*", "*CCleanerCrashReporting*"
+                "BraveUpdate*",
+                "CentBrowserUpdate*",
+                "Firefox Default Browser Agent*",
+                "*Mozilla*Maintenance*"
             )
             foreach ($pat in $updTaskPatterns) {
                 Get-ScheduledTask -TaskName $pat -ErrorAction SilentlyContinue | ForEach-Object {
-                    if ($_.TaskName -notmatch '^(GIN|RustDesk)') {
-                        Disable-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -ErrorAction SilentlyContinue | Out-Null
-                        Unregister-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
-                        Log-Message "Unregistered third-party updater task: $($_.TaskName)" "SUCCESS"
-                    }
-                }
-            }
-            try {
-                $rawTasks = schtasks.exe /query /fo csv 2>$null | ConvertFrom-Csv
-                foreach ($t in $rawTasks) {
-                    $tn = $t.TaskName
-                    if ($tn -and ($tn -notmatch 'GIN|RustDesk') -and ($tn -match "Driver Booster|IObit|Intel PTT|MicrosoftEdgeUpdate|GoogleUpdate|BraveUpdate|CentBrowser|Adobe|CCleaner")) {
-                        schtasks.exe /change /tn "$tn" /disable 2>$null | Out-Null
-                        schtasks.exe /delete /tn "$tn" /f 2>$null | Out-Null
-                        Log-Message "schtasks deleted updater task: $tn" "SUCCESS"
-                    }
-                }
-            } catch {}
-
-            # 4. Recursively purge all Update folders across system and user profiles
-            $targetDirs = @(
-                "$env:ProgramFiles\Google\Update",
-                "${env:ProgramFiles(x86)}\Google\Update",
-                "$env:LOCALAPPDATA\Google\Update",
-                "$env:ProgramFiles\BraveSoftware\Update",
-                "${env:ProgramFiles(x86)}\BraveSoftware\Update",
-                "$env:LOCALAPPDATA\BraveSoftware\Update",
-                "$env:ProgramFiles\CentBrowser\Update",
-                "${env:ProgramFiles(x86)}\CentBrowser\Update",
-                "$env:LOCALAPPDATA\CentBrowser\Update"
-            )
-            Get-ChildItem -Path "C:\Users" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-                $uDir = $_.FullName
-                $targetDirs += "$uDir\AppData\Local\Google\Update"
-                $targetDirs += "$uDir\AppData\Local\BraveSoftware\Update"
-                $targetDirs += "$uDir\AppData\Local\CentBrowser\Update"
-            }
-            foreach ($dir in $targetDirs) {
-                if (Test-Path $dir) {
                     try {
-                        cmd.exe /c "takeown /f `"$dir`" /r /d y" 2>$null | Out-Null
-                        cmd.exe /c "icacls `"$dir`" /grant administrators:F /t /c /q" 2>$null | Out-Null
-                        Remove-Item -Path $dir -Recurse -Force -ErrorAction SilentlyContinue
-                        Log-Message "Deleted browser update folder: $dir" "INFO"
-                    } catch {}
+                        Disable-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -ErrorAction Stop | Out-Null
+                        Log-Message "Disabled browser updater task (reversible): $($_.TaskName)" "SUCCESS"
+                    } catch {
+                        Log-Message "Failed to disable task $($_.TaskName): $($_.Exception.Message)" "WARN"
+                    }
                 }
             }
 
-            # 5. Lock update check via Registry policies (UpdateDefault=0, AutoUpdateCheckPeriodMinutes=0)
+            # 4. Apply reversible Registry policies (Update folders are strictly preserved)
             $regPolicies = @(
-                "HKLM:\SOFTWARE\Policies\Google\Update",
                 "HKLM:\SOFTWARE\Policies\BraveSoftware\Update",
                 "HKLM:\SOFTWARE\Policies\CentBrowser\Update"
             )
             foreach ($rp in $regPolicies) {
-                New-Item -Path $rp -Force -ErrorAction SilentlyContinue | Out-Null
-                Set-ItemProperty -Path $rp -Name "AutoUpdateCheckPeriodMinutes" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+                if (-not (Test-Path $rp)) { New-Item -Path $rp -Force -ErrorAction SilentlyContinue | Out-Null }
                 Set-ItemProperty -Path $rp -Name "UpdateDefault" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
-                Set-ItemProperty -Path $rp -Name "DisableAutoUpdateChecksCheckboxValue" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+                Set-ItemProperty -Path $rp -Name "AutoUpdateCheckPeriodMinutes" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
             }
 
-            Log-Message "Browser background updaters stopped and Update folders purged." "SUCCESS"
+            $ffPol = "HKLM:\SOFTWARE\Policies\Mozilla\Firefox"
+            if (-not (Test-Path $ffPol)) { New-Item -Path $ffPol -Force -ErrorAction SilentlyContinue | Out-Null }
+            Set-ItemProperty -Path $ffPol -Name "DisableAppUpdate" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+            Log-Message "Browser updater policies applied for CentBrowser, Brave, and Firefox (folders preserved)." "SUCCESS"
         }}
     }
-
-
 
     # 5. Explorer, Desktop, Taskbar & Start Menu (Dism++ Tweaks)
 
@@ -3901,14 +3947,91 @@ $executeOptimization = {
 
     if ($controls["chk_ui_color_accent_theme"].IsChecked) {
 
-        $actions += @{ Name = "Configure Theme: Classic Windows 7 Blue (Aero Accent, Light Apps, Dark System)"; Script = {
-
-            Log-Message "Applying Color Scheme: Classic Windows 7 Blue Theme (Aero Blue Accent, Light Apps)..." "INFO"
+        $actions += @{ Name = "Configure Theme: Classic XP/Win7 Blue (Blue Accent, Light Apps, Dark System)"; Script = {
+            if (Test-IsWindowsServer) {
+                Log-Message "Windows Server detected: skipping desktop color theme." "INFO"
+                return
+            }
+            Log-Message "Applying Color Scheme: Classic XP/Win7 Blue Theme..." "INFO"
             Apply-Win7BlueTheme
-            Log-Message "Color Scheme applied (Classic Windows 7 Blue theme applied across all user profiles)." "SUCCESS"
-
+            Log-Message "Color Scheme applied across user profiles." "SUCCESS"
         }}
 
+    }
+
+    if ($controls["chk_ui_text_scale_110"] -and $controls["chk_ui_text_scale_110"].IsChecked) {
+        $actions += @{ Name = "Set Accessibility Text Size to 110% (User Profile)"; Script = {
+            if (Test-IsWindowsServer) {
+                Log-Message "Windows Server detected: skipping text scale 110%." "INFO"
+                return
+            }
+            Log-Message "Setting Accessibility TextScaleFactor to 110%..." "INFO"
+            New-Item -Path "HKCU:\Software\Microsoft\Accessibility" -Force -ErrorAction SilentlyContinue | Out-Null
+            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Accessibility" -Name "TextScaleFactor" -Value 110 -Type DWord -Force -ErrorAction SilentlyContinue
+            Get-ChildItem Registry::HKEY_USERS -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match '^S-1-5-21-' -and $_.PSChildName -notmatch '_Classes$' } | ForEach-Object {
+                $uAcc = "Registry::HKEY_USERS\$($_.PSChildName)\Software\Microsoft\Accessibility"
+                if (-not (Test-Path $uAcc)) { New-Item -Path $uAcc -Force -ErrorAction SilentlyContinue | Out-Null }
+                Set-ItemProperty -Path $uAcc -Name "TextScaleFactor" -Value 110 -Type DWord -Force -ErrorAction SilentlyContinue
+            }
+            Log-Message "TextScaleFactor set to 110%." "SUCCESS"
+        }}
+    }
+
+    if ($controls["chk_ui_terminal_no_paste_warn"] -and $controls["chk_ui_terminal_no_paste_warn"].IsChecked) {
+        $actions += @{ Name = "Windows Terminal: Set multiLinePasteWarning = false"; Script = {
+            if (Test-IsWindowsServer) {
+                Log-Message "Windows Server detected: skipping Windows Terminal user profile tweak." "INFO"
+                return
+            }
+            Log-Message "Updating Windows Terminal settings.json (multiLinePasteWarning = false)..." "INFO"
+            $wtCandidates = @()
+            Get-ChildItem "C:\Users" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+                $wtCandidates += "$($_.FullName)\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+                $wtCandidates += "$($_.FullName)\AppData\Local\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json"
+                $wtCandidates += "$($_.FullName)\AppData\Local\Microsoft\Windows Terminal\settings.json"
+            }
+            $updatedCount = 0
+            foreach ($wtPath in $wtCandidates) {
+                if (Test-Path $wtPath) {
+                    try {
+                        $rawJson = [System.IO.File]::ReadAllText($wtPath, [System.Text.Encoding]::UTF8)
+                        # Strip single-line // comments if present before parsing
+                        $cleanJson = [regex]::Replace($rawJson, '(?m)^\s*//.*$', '')
+                        $jsonObj = $cleanJson | ConvertFrom-Json -ErrorAction Stop
+                        if ($null -eq $jsonObj.PSObject.Properties['multiLinePasteWarning']) {
+                            $jsonObj | Add-Member -MemberType NoteProperty -Name 'multiLinePasteWarning' -Value $false
+                        } else {
+                            $jsonObj.multiLinePasteWarning = $false
+                        }
+                        $outJson = $jsonObj | ConvertTo-Json -Depth 12
+                        [System.IO.File]::WriteAllText($wtPath, $outJson, (New-Object System.Text.UTF8Encoding($false)))
+                        $updatedCount++
+                        Log-Message "Updated Windows Terminal profile: $wtPath" "SUCCESS"
+                    } catch {
+                        Log-Message "Could not update $wtPath : $($_.Exception.Message)" "WARN"
+                    }
+                }
+            }
+            if ($updatedCount -eq 0) {
+                Log-Message "No existing Windows Terminal settings.json found; skipping." "INFO"
+            }
+        }}
+    }
+
+    if ($controls["chk_ui_sound_vista"] -and $controls["chk_ui_sound_vista"].IsChecked) {
+        $actions += @{ Name = "Apply Classic Vista-Style Sound Scheme (Optional)"; Script = {
+            if (Test-IsWindowsServer) {
+                Log-Message "Windows Server detected: skipping sound scheme." "INFO"
+                return
+            }
+            Log-Message "Applying Classic Windows Vista-style sound scheme..." "INFO"
+            New-Item -Path "HKCU:\AppEvents\Schemes" -Force -ErrorAction SilentlyContinue | Out-Null
+            Set-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(default)" -Value ".Default" -Type String -Force -ErrorAction SilentlyContinue
+            # Enable startup sound flag (note: Win11 startup/shutdown sounds also depend on Fast Startup state)
+            New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation" -Force -ErrorAction SilentlyContinue | Out-Null
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\BootAnimation" -Name "DisableStartupSound" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+            Log-Message "Vista-style sound scheme applied (note: Win11 startup/shutdown sounds depend on shutdown/Fast Startup mode)." "SUCCESS"
+        }}
     }
 
     if ($controls["chk_ui_mouse_inverted_large"].IsChecked) {
@@ -4454,24 +4577,58 @@ $executeOptimization = {
     # 7. Windows Update & System Diagnostics
 
     if ($controls["chk_wu_disable_auto_updates"].IsChecked) {
-        $actions += @{ Name = "Configure Windows Update: Never Check (Dism++ Standard)"; Script = {
-            # 1. Terminate running update worker processes immediately
-            Stop-Process -Name "MoUsoCoreWorker", "UsoClient", "wuauclt", "WaaSMedic", "SIHClient", "TiWorker" -Force -ErrorAction SilentlyContinue
+        $actions += @{ Name = "Configure Windows Update: Disable Auto-Update & Notifications (Manual Check Preserved)"; Script = {
+            Log-Message "Applying reversible Windows Update policies (NoAutoUpdate=1, UpdateNotificationLevel=2) while preserving manual check..." "INFO"
 
-            # 2. Native direct reg.exe execution: Exactly matches Dism++ "Never check for updates (not recommended)"
+            # 1. Recovery for machines previously modified by v058: restore disabled WU services to Manual (demand)
+            foreach ($s in @("wuauserv", "UsoSvc", "WaaSMedicSvc", "dosvc")) {
+                $svcReg = "HKLM:\SYSTEM\CurrentControlSet\Services\$s"
+                if (Test-Path $svcReg) {
+                    $curStart = (Get-ItemProperty -Path $svcReg -Name "Start" -ErrorAction SilentlyContinue).Start
+                    if ($curStart -eq 4) {
+                        cmd.exe /c "sc.exe config $s start= demand" 2>$null | Out-Null
+                        Set-ItemProperty -Path $svcReg -Name "Start" -Value 3 -Type DWord -Force -ErrorAction SilentlyContinue
+                        Log-Message "Recovered service '$s' from Disabled (v058) to Manual (demand) for manual Check for updates." "WARN"
+                    }
+                }
+            }
+
+            # 2. Check if system Windows Update scheduled tasks were deleted by v058 / Dism++
+            $missingTasks = @()
+            foreach ($chkTask in @("\Microsoft\Windows\WindowsUpdate\Scheduled Start", "\Microsoft\Windows\UpdateOrchestrator\Schedule Scan")) {
+                $tFolder = [System.IO.Path]::GetDirectoryName($chkTask).Replace("\", "/")
+                $tName = [System.IO.Path]::GetFileName($chkTask)
+                $found = Get-ScheduledTask -TaskName $tName -ErrorAction SilentlyContinue
+                if (-not $found) {
+                    $missingTasks += $chkTask
+                }
+            }
+            if ($missingTasks.Count -gt 0) {
+                Log-Message ("WARNING: System Windows Update tasks are missing (likely deleted by v058/Dism++): " + ($missingTasks -join ", ") + ". Policy alone may not restore manual update checks; run 'sfc /scannow' or repair WU components if manual check fails.") "WARN"
+            }
+
+            # 3. Apply Microsoft official reversible policies:
+            #    - Configure Automatic Updates: NoAutoUpdate = 1 (never auto-check/download/install)
+            #    - Display options for update notifications: UpdateNotificationLevel = 2 (disable all notifications incl. restart warnings)
+            #    - Remove UX-blocking keys (DisableWindowsUpdateAccess, SetDisableUXWUAccess, DoNotConnectToWindowsUpdateInternetLocations)
             $wuCmds = @(
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:64',
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AutoInstallMinorUpdates" /t REG_DWORD /d 0 /f /reg:64',
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "DetectionFrequencyEnabled" /t REG_DWORD /d 0 /f /reg:64',
-                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /f /reg:64',
+                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /t REG_DWORD /d 1 /f /reg:64',
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:32',
                 'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:32',
-                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /t REG_DWORD /d 1 /f /reg:64',
-                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /t REG_DWORD /d 1 /f /reg:64',
-                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /t REG_DWORD /d 1 /f /reg:64',
-                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:64',
-                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:32',
+                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:64',
+                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:64',
+                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:32',
+                'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:32',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /f /reg:64',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /f /reg:64',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /f /reg:64',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /f /reg:32',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /f /reg:32',
+                'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /f /reg:32',
                 'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
                 'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "CachedAUOptions" /t REG_DWORD /d 1 /f /reg:64',
                 'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "EnableFeaturedSoftware" /t REG_DWORD /d 0 /f /reg:64'
@@ -4483,49 +4640,7 @@ $executeOptimization = {
                     cmd.exe /c "reg.exe $cmd" 2>$null | Out-Null
                 }
             }
-
-            # 3. Permanently DISABLE update services (Start = 4 - Disabled)
-            $updateSvcs = @("wuauserv", "UsoSvc", "WaaSMedicSvc", "dosvc")
-            foreach ($s in $updateSvcs) {
-                cmd.exe /c "sc.exe config $s start= disabled & sc.exe stop $s" 2>$null | Out-Null
-                cmd.exe /c "reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\$s"" /v ""Start"" /t REG_DWORD /d 4 /f" 2>$null | Out-Null
-                if ([Environment]::Is64BitOperatingSystem) {
-                    cmd.exe /c "reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\$s"" /v ""Start"" /t REG_DWORD /d 4 /f /reg:64" 2>$null | Out-Null
-                }
-            }
-
-            # 4. Deep unregister & delete scheduled background update scanner tasks that bypass Group Policy
-            $wuTaskPaths = @(
-                '\Microsoft\Windows\WindowsUpdate\*',
-                '\Microsoft\Windows\UpdateOrchestrator\*',
-                '\Microsoft\Windows\WaaSMedic\*'
-            )
-            foreach ($wp in $wuTaskPaths) {
-                Get-ScheduledTask -TaskPath $wp -ErrorAction SilentlyContinue | ForEach-Object {
-                    Disable-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -ErrorAction SilentlyContinue | Out-Null
-                    Unregister-ScheduledTask -TaskName $_.TaskName -TaskPath $_.TaskPath -Confirm:$false -ErrorAction SilentlyContinue | Out-Null
-                    Log-Message "Unregistered Windows Update scanner task: $($_.TaskName)" "SUCCESS"
-                }
-            }
-            $knownWuTasks = @(
-                "\Microsoft\Windows\WindowsUpdate\Refresh Group Policy Cache",
-                "\Microsoft\Windows\WindowsUpdate\Scheduled Start",
-                "\Microsoft\Windows\WindowsUpdate\Automatic App Update",
-                "\Microsoft\Windows\WindowsUpdate\sih",
-                "\Microsoft\Windows\WindowsUpdate\sihboot",
-                "\Microsoft\Windows\UpdateOrchestrator\Schedule Scan",
-                "\Microsoft\Windows\UpdateOrchestrator\Schedule Scan Static Task",
-                "\Microsoft\Windows\UpdateOrchestrator\UpdateModelTask",
-                "\Microsoft\Windows\UpdateOrchestrator\USO_UxBroker",
-                "\Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work",
-                "\Microsoft\Windows\UpdateOrchestrator\Report policies",
-                "\Microsoft\Windows\UpdateOrchestrator\Schedule Work",
-                "\Microsoft\Windows\WaaSMedic\PerformRemediation"
-            )
-            foreach ($kw in $knownWuTasks) {
-                schtasks.exe /change /tn "$kw" /disable 2>$null | Out-Null
-                schtasks.exe /delete /tn "$kw" /f 2>$null | Out-Null
-            }
+            Log-Message "Windows Update policies applied: automatic updates & notifications disabled (Level 2); manual Check for updates preserved." "SUCCESS"
         }}
     }
 
@@ -5734,12 +5849,11 @@ $executeOptimization = {
 
             Invoke-ProcessWithLiveOutput -FilePath "dism.exe" -Arguments "/Online /Cleanup-Image /RestoreHealth" -TaskName "DISM RestoreHealth" -TimeoutSeconds 600
 
-            # Immediately re-assert Dism++ Never Check policy and keep services disabled
+            # Re-assert reversible Windows Update policies (NoAutoUpdate=1, UpdateNotificationLevel=2) without disabling services
             Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" -Name "AUOptions" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
             Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" -Name "NoAutoUpdate" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
-            Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\wuauserv" -Name "Start" -Value 4 -Type DWord -Force -ErrorAction SilentlyContinue
-            Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\WaaSMedicSvc" -Name "Start" -Value 4 -Type DWord -Force -ErrorAction SilentlyContinue
-            Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\UsoSvc" -Name "Start" -Value 4 -Type DWord -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -Name "SetUpdateNotificationLevel" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" -Name "UpdateNotificationLevel" -Value 2 -Type DWord -Force -ErrorAction SilentlyContinue
 
             Purge-StartMenuLegacyJunk "Post-DISM"
         }}
@@ -5799,7 +5913,11 @@ $executeOptimization = {
 
     Log-Message "====================================================================" "INFO"
 
-    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v057. Total tasks selected: $total" "INFO"
+    $backupDir = Backup-GinOptimizerState
+    if ($backupDir) {
+        Log-Message "Backup saved before changes: $backupDir" "INFO"
+    }
+    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v059. Total tasks selected: $total" "INFO" 
 
     Log-Message "====================================================================" "INFO"
 
@@ -5849,18 +5967,22 @@ $executeOptimization = {
 
     Purge-StartMenuLegacyJunk "Final Pre-Restart Sweep"
 
-    # CRITICAL POST-OPTIMIZATION FINAL LOCK: Enforce Dism++ Never Check & Edge lock right before Explorer restart
+    # CRITICAL POST-OPTIMIZATION FINAL LOCK: Enforce reversible WU policy & Notification Level 2 (manual check preserved)
     $finalLockCmds = @(
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AutoInstallMinorUpdates" /t REG_DWORD /d 0 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "DetectionFrequencyEnabled" /t REG_DWORD /d 0 /f /reg:64',
-        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoRebootWithLoggedOnUsers" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:32',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v "NoAutoUpdate" /t REG_DWORD /d 1 /f /reg:32',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /t REG_DWORD /d 1 /f /reg:64',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /t REG_DWORD /d 1 /f /reg:64',
-        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /t REG_DWORD /d 1 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:64',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetUpdateNotificationLevel" /t REG_DWORD /d 1 /f /reg:32',
+        'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "UpdateNotificationLevel" /t REG_DWORD /d 2 /f /reg:32',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DoNotConnectToWindowsUpdateInternetLocations" /f /reg:64',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "DisableWindowsUpdateAccess" /f /reg:64',
+        'delete "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "SetDisableUXWUAccess" /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v "ExcludeWUDriversInQualityUpdate" /t REG_DWORD /d 1 /f /reg:32',
         'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d 1 /f /reg:64',
@@ -5874,13 +5996,6 @@ $executeOptimization = {
             cmd.exe /c "reg.exe $cmdNative" 2>$null | Out-Null
             if ([Environment]::Is64BitOperatingSystem) {
                 cmd.exe /c "reg.exe $cmd" 2>$null | Out-Null
-            }
-        }
-        foreach ($s in @("wuauserv", "UsoSvc", "WaaSMedicSvc", "dosvc")) {
-            cmd.exe /c "sc.exe config $s start= disabled & sc.exe stop $s" 2>$null | Out-Null
-            cmd.exe /c "reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\$s"" /v ""Start"" /t REG_DWORD /d 4 /f" 2>$null | Out-Null
-            if ([Environment]::Is64BitOperatingSystem) {
-                cmd.exe /c "reg.exe add ""HKLM\SYSTEM\CurrentControlSet\Services\$s"" /v ""Start"" /t REG_DWORD /d 4 /f /reg:64" 2>$null | Out-Null
             }
         }
     }

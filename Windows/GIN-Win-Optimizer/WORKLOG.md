@@ -1,6 +1,16 @@
-# 📜 GIN-Win-Optimizer — Development Journal & Architectural WORKLOG
+# 📜 GIN-Win-Optimizer — Журнал разработки и архитектурный WORKLOG
 
 ---
+
+## 2026-12-11 — GIN-Win-Optimizer v059 Release: Reversible Windows Update Policy, Scoped Browser Updaters & Pre-Change Backup
+- **Task**: Fix v058 issues where disabling WU services (`wuauserv`, `UsoSvc`, `WaaSMedicSvc`, `dosvc`), setting `DisableWindowsUpdateAccess`/`SetDisableUXWUAccess`, and deleting system WU tasks broke manual Windows Update checks, and where `chk_browser_updaters` lacked Firefox, matched unrelated tasks, and deleted updater folders.
+- **Implementation**:
+  1. **Windows Update**: Enforced `NoAutoUpdate = 1` + `SetUpdateNotificationLevel = 1` + `UpdateNotificationLevel = 2` (disables all auto-checks, downloads, installs, and notifications including restart warnings), removed UX-blocking keys, preserved services and system tasks, and added v058 recovery (restores `Start = 3` and warns if system tasks are missing).
+  2. **Browsers**: Scoped `chk_browser_updaters` strictly to CentBrowser, Brave, and Firefox; disabled tasks reversibly without deletion; preserved updater folders.
+  3. **UI & Terminal**: Added `chk_ui_terminal_no_paste_warn` (`multiLinePasteWarning = false`), `chk_ui_text_scale_110` (`TextScaleFactor = 110`), optional `chk_ui_sound_vista`, and `Test-IsWindowsServer` guard.
+  4. **Backup & Validation**: Added `Backup-GinOptimizerState` (`C:\GIN-Win-Optimizer-Backup\v059_<timestamp>\`). Verified with `validate_release.py` (0 BOM, 100% CRLF, 0 syntax errors).
+  5. **Delivery**: Retained `v059` and `v058`, purged `v057`, uploaded to `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/`, and synced `Secret_Privat` and `Windows_scripts`.
+
 
 ## 2026-11-28 — GIN-Win-Optimizer v058 Release: Canonical Flash Deployment & Standard Version Harmonization
 - **Task**: Enforce strict standard naming `GIN-Win-Optimizer_v058`, eliminate alien unversioned script pollution from flash drive, and synchronize canonical release across repositories.
@@ -48,7 +58,7 @@
 - **Verification**: Verified via `validate_release.py`: 0 BOM, 100% CRLF line endings, 0 PowerShell syntax errors.
 
 ## 2026-11-19 — GIN-Win-Optimizer v055 Release: Fix Sort by Type via Canonical System.ItemTypeText
-- **Task**: Fix sorting inside folders to sort by Type instead of Name while keeping default view as List.
+- **Task**: Fix sorting inside folders to sort by Type ("по типу") instead of Name ("по имени") while keeping default view as List ("список").
 - **Root Cause Analysis**:
   1. In v053/v054, `SortByList` was set to `"prop:System.ItemType;System.ItemNameDisplay;"`.
   2. In the Windows Property System, `System.ItemType` represents the raw programmatic file extension (e.g. `.txt`, `.exe`), but for folder directories it is empty/null, and it is not an exposed column property in Windows Explorer views.
@@ -70,7 +80,7 @@
 - **Artifact**: Delivered `GIN-Win-Optimizer_v054.cmd`.
 
 ## 2026-11-19 — GIN-Win-Optimizer v053 Release: Default Folder View to List & Sort by Type
-- **Task**: Implement universal folder view default as List and sorted by Type across all folders, "This PC", local drives, and network shares (e.g. `\\ULPS1\util`) as requested by Vladimir.
+- **Task**: Implement universal folder view default as List ("Список") and sorted by Type ("Typ") across all folders, "This PC", local drives, and network shares (e.g. `\\ULPS1\util`) as requested by Vladimir.
 - **Root Cause & Architecture**: `chk_ui_folder_view_list_sort_type` was already present in UI localization and checkboxes, but was missing an optimization execution action in `engine.ps1`. Furthermore, Windows Explorer caches per-folder view modes in `Bags` and `BagMRU`, requiring a synchronized purge during Explorer shutdown and deep registration across `FolderTypes\TopViews`, `AllFolders\Shell`, and root Bags (Slot 1).
 - **Execution & Changes**:
   1. Implemented global `Apply-FolderViewListSortType` enforcing `LogicalViewMode=4`, `Mode=3`, `IconSize=16`, `GroupView=0`, and `SortByList="prop:System.ItemType;System.ItemNameDisplay;"`.
@@ -85,7 +95,7 @@
 
 ## 2026-11-19 — Release v052 (Taskbar Buttons Never Combine & No Grouping Universal Enforcement)
 - **Strict Version Bump (Directive #14 / Rule #15 Compliance)**: Bumped version from v051 to v052 across `version.json`, `engine.ps1`, `GIN-Win-Optimizer_v052.cmd`, `CHANGELOG.md`, `README.md`, and `WORKLOG.md`.
-- **Root Cause Remediation for Taskbar Buttons Turning into Icons ("badges")**:
+- **Root Cause Remediation for Taskbar Buttons Turning into Icons ("ярлычки")**:
   - Diagnosed that in v051, open taskbar buttons collapsed into grouped icons without labels due to:
     1) PowerShell `Apply-TaskbarPreferences` escaping bug where `cmd.exe /c "reg.exe add \"HKU\$uSid...\""` sent literal backslashes to `cmd.exe`, causing silent syntax errors and failure to apply settings to interactive user profiles;
     2) Lack of enterprise policy enforcement (`NoTaskGrouping = 1`), allowing Windows Explorer shell defaults to override user preferences;
@@ -197,7 +207,7 @@
 - **Completion Banner Yellow Highlighting Request**:
   - User requested: Highlight the final completion banner (tasks finished count, reboot advice) in yellow color.
   - Upgraded terminal log control `txtConsoleLog` in XAML from basic `TextBox` to WPF `RichTextBox` with embedded `FlowDocument` and zero-margin `Paragraph` styles (`PagePadding="0"`, `Margin="0"`).
-  - Formatted the final banner text (`>>> [DONE] ALL OPTIMIZATION OPERATIONS SUCCESSFULLY COMPLETED! <<<`) in bold vibrant yellow (`#facc15`).
+  - Formatted the final banner text (`>>> [ГОТОВО] ВСЕ ОПЕРАЦИИ ОПТИМИЗАЦИИ УСПЕШНО ЗАВЕРШЕНЫ! <<<`) in bold vibrant yellow (`#facc15`).
   - Dynamically styled the bottom status bar (`txtStatus`) in bold yellow (`#facc15`) on completion.
   - Preserved standard log line green color (`#6ee7b7`) for all step-by-step optimization logs.
   - Added backward-compatible dynamic `.Text` ScriptProperty adapter on `$txtConsoleLog`.
@@ -288,25 +298,25 @@
 - Audited all 14 Ultarix workstation failure modes (Windows 10 32-bit x86, 4 GB RAM, FORM studio NexusDB, STEREO, DUEL, Ekonom, SMB shares, network printers, UNC execution) and hardened both `GIN-Win-Optimizer.exe` (v039) and `GIN-Win-Optimizer_v039.cmd`.
 - Synced to GitHub (`Secret_Privat`, `Windows_scripts`) and MEGA (`MEGA/DOCS/desktop/` and `MEGA/WIN-FLASH/Util-WINDOWS/`).
 
-## ⚡ Release v034 (November 3, 2026): Compiling Standalone Win32 GUI Binary GIN-Win-Optimizer.exe, Native Icon, UAC Shield, Mutex, Telegram Button, and Freeware License
+## ⚡ Релиз v034 (03 ноября 2026): Компиляция standalone Win32 GUI бинарника GIN-Win-Optimizer.exe, нативная иконка, UAC Shield, Mutex, Telegram кнопка и Freeware лицензия
 
-### 📌 Architectural Conversion from `.cmd` Script to Native Executable `.exe` File
-- **Vladimir's Task Summary:** The `GIN-Win-Optimizer_v033.cmd` script launched via Command Prompt with a brief black console window. Vladimir assigned the task to:
-  1. Compile the program into a full-fledged Windows `.exe` file (`GIN-Win-Optimizer.exe`) that opens immediately in a clean dark window without black consoles (per the GIN-VPN standard).
-  2. Omit the version from the filename (`GIN-Win-Optimizer.exe`), but hardcode the current version (`v034`) into the PE file properties (`VERSIONINFO`) so that hovering the mouse in Explorer or opening the "Properties" dialog displays the version, description, and brand.
-  3. Embed the official signature `VladiMIR+AI (Vladimir Bulantsev)`.
-  4. Populate file properties: Freeware status (free lifetime license for personal and business use).
-  5. Design a stylish native application icon (`.ico` with 6 layers from 16x16 to 256x256).
-  6. Add a direct contact button to Vladimir on Telegram (`https://t.me/GinCz`) to the program interface, as well as a `FREEWARE` badge.
+### 📌 Архитектурная конвертация из .cmd скрипта в нативный исполняемый .exe файл
+- **Суть задачи Владимира:** Скрипт `GIN-Win-Optimizer_v033.cmd` запускался через командную строку с кратковременным черным окном консоли. Владимир поставил задачу:
+  1. Скомпилировать программу в полноценный Windows `.exe` файл (`GIN-Win-Optimizer.exe`), открывающийся сразу в красивом темном окне без черных консолей (по стандарту GIN-VPN).
+  2. В названии файла не указывать версию (`GIN-Win-Optimizer.exe`), но жестко зашить актуальную версию (`v034`) в свойства PE-файла (`VERSIONINFO`), чтобы при наведении мыши в Проводнике или в окне «Свойства» отображалась версия, описание и бренд.
+  3. Внедрить официальную подпись `VladiMIR+AI (Vladimir Bulantsev)`.
+  4. Заполнить свойства файла: статус Freeware (бесплатная пожизненная лицензия для личного и бизнес-использования).
+  5. Разработать стильную нативную иконку приложения (`.ico` с 6 слоями от 16x16 до 256x256).
+  6. Добавить в интерфейс программы прямую кнопку связи с Владимиром в Telegram (`https://t.me/GinCz`), а также индикатор `FREEWARE`.
 
-### 🛠️ Engineering Implementation in v034:
-- **Binary Architecture (Go 1.26 + Windows Subsystem GUI):**
-  - Compiled a pure 64-bit PE GUI executable without a console (`-ldflags="-H windowsgui -s -w"`).
-  - Monolithically embedded the gzip-compressed optimizer engine `engine.ps1.gz` (~51 KB) and the `app.ico` icon inside.
-  - On launch, creates a named Windows kernel mutex `Global\GIN_WIN_OPTIMIZER_MUTEX`. Duplicate launches are prevented, and the active window is brought to the foreground.
-  - Embedded a Windows Application Manifest with `requireAdministrator` — Windows itself immediately displays the standard UAC shield with the program name and icon before spawning processes.
-  - The program launches the PowerShell engine with `-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden` flags and the `CREATE_NO_WINDOW` attribute, guaranteeing 100% absence of black console windows.
-- **PE Resource Styling (`VERSIONINFO`):**
+### 🛠️ Инженерная реализация в v034:
+- **Архитектура бинарника (Go 1.26 + Windows Subsystem GUI):**
+  - Скомпилирован чистый 64-битный PE GUI исполняемый файл без консоли (`-ldflags="-H windowsgui -s -w"`).
+  - Внутрь монолитно вшит движок оптимизатора `engine.ps1.gz` в gzip-сжатии (~51 КБ), а также иконка `app.ico`.
+  - При запуске создается именованный мьютекс ядра Windows `Global\GIN_WIN_OPTIMIZER_MUTEX`. Повторный запуск предотвращается, а активное окно выводится на передний план.
+  - Вшит Windows Application Manifest с `requireAdministrator` — Windows сама сразу показывает стандартный щит UAC с именем программы и иконкой до запуска процессов.
+  - Программа запускает движок PowerShell с флагами `-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden` и атрибутом `CREATE_NO_WINDOW`, гарантируя 100% отсутствие черных окон консоли.
+- **Оформление PE-ресурсов (VERSIONINFO):**
   - `CompanyName`: `VladiMIR+AI (Vladimir Bulantsev)`
   - `FileDescription`: `GIN-Win-Optimizer - Windows 10/11 Ultimate Optimizer & Deep Cleaner`
   - `FileVersion`: `v034` (0.34.0.0)
@@ -315,196 +325,197 @@
   - `LegalCopyright`: `Copyright (C) 2026 Vladimir Bulantsev & AI. Freeware - Free for personal & business use.`
   - `Comments`: `Freeware. Lifetime free for personal and business use. Support & Contact: https://t.me/GinCz`
   - `LegalTrademarks`: `GIN(TM)`
-- **WPF Interface and Telegram:**
-  - In the window header next to the language switchers (RU, EN, CZ), added a stylish **`[ ✈️ Telegram (@GinCz) ]`** button linking to `https://t.me/GinCz`.
-  - Added a **`FREEWARE`** badge (green accent) to the computer information block.
-  - Natively applies the branded `app.ico` icon to the window and Windows taskbar.
+- **WPF Интерфейс и Telegram:**
+  - В шапке окна рядом с переключателями языков (RU, EN, CZ) размещена стильная кнопка **`[ ✈️ Telegram (@GinCz) ]`** с переходом на `https://t.me/GinCz`.
+  - В блок информации о компьютере добавлен бейдж **`FREEWARE`** (зеленый акцент).
+  - На окно и панель задач Windows нативно устанавливается фирменная иконка `app.ico`.
 
 ---
 
-## ⚡ Release v033 (November 2, 2026): Autonomous Cleanup of Start Menu Applets & Anti-Restoration Hooks
+## ⚡ Релиз v033 (02 ноября 2026): Автономная очистка апплетов меню «Пуск» и хуки анти-восстановления
 
-### 📌 Resolving Shortcut Reappearance in Start Menu (Accessibility / Accessories)
-- **Root Cause:** After running the optimizer (specifically `cleanmgr.exe /autoclean /d C:`, as well as DISM and SFC checks), the Windows Component Servicing service (CBS / WinSxS) automatically restored shortcuts for legacy system applets (Speech Recognition, Math Input Panel, Steps Recorder, Windows Fax and Scan, Character Map). Due to loss of the `+R` attribute and `desktop.ini`, the folders appeared in English (Accessibility and Accessories) and surfaced at the very top of the alphabetical Start Menu list under the letter "A".
-- **Engineering Solution in v033:**
-  1. Developed the `Purge-StartMenuLegacyJunk` module to purge all these legacy applets and `Accessibility` / `Accessories` folders across all profiles (`ProgramData`, `AppData`, `Default`).
-  2. Integrated 5 autonomous cleanup hooks: at script startup (Self-Healing), during Start Menu configuration, immediately after `cleanmgr.exe`, after `DISM /RestoreHealth`, after `SFC /scannow`, and before restarting Explorer.
-  3. Incremented version to `v033` (strict compliance with Directive #14).
-  4. Updated deployment media `D:\MEGA\WIN-FLASH\Util-WINDOWS\`: retained `v033` and `v032`, deleted obsolete `v031`.
-
----
-
-## 🚀 RELEASE v032 (November 2, 2026): VERSION INCREMENT & VERSIONING VIOLATION INCIDENT
-
-### 🚨 POSTMORTEM: VIOLATION OF VERSION INCREMENT RULE (RULE 16)
-- **Incident Summary:** When adding 4 major system modules (dynamic elastic pagefile on `C:`, clean lock screen/screensaver, dark theme with signature blue accent, inverted large mouse pointers, and restoration of Jump Lists in the Start Menu), the script was mistakenly patched under the previous `v031` version instead of immediately incrementing to `v032`.
-- **Why This Is Critical:** 
-  1. Violates a fundamental engineering rule — **every code edit, module addition, or system policy change MUST increment the project version**.
-  2. Breaks traceability on physical media (`V:\WIN-FLASH\Util-WINDOWS\`, `D:\MEGA\WIN-FLASH\Util-WINDOWS\`): a sysadmin cannot distinguish the baseline `v031` build from a modified build with new modules.
-  3. Violates the Strict 2 Latest Versions Retention Policy.
-- **Systemic Measures Taken:**
-  1. Released full version **GIN-Win-Optimizer_v032.cmd** with 110 active modules.
-  2. Restored the clean original baseline **GIN-Win-Optimizer_v031.cmd** (106 modules with the Best Appearance visual preset).
-  3. Retired obsolete `v030` from active rotation on MEGA drives and Ventoy USB.
-  4. Elevated the mandatory version increment rule to **Directive #14 in the Master AI Manifest (`AGENTS.md`, `GEMINI.md`, `rules.ai`, `RULES.md`, `BASE/05_AI_RULES/`)** as an absolute ban on in-place release modifications.
-
-## 🚨 POSTMORTEM OF INCIDENT v021–v029: WHY 8 BUGS OCCURRED AND WHAT IS STRICTLY FORBIDDEN (HARD RULES)
-
-> **INCIDENT STATUS:** CLOSED IN RELEASE v030 (October 31, 2026).  
-> **PROBLEM SUMMARY:** The user encountered 8 times that after running the optimization script:
-> 1. In Dism++, the update check setting remained at **`Install updates automatically (recommended)`** instead of **`Never check for updates (not recommended)`**, causing the system to continue downloading unwanted updates.
-> 2. After restarting Explorer, an empty gray square for **`Microsoft Edge`** (a browser removed by the user) reappeared on the taskbar with an "Unpin from taskbar" context menu.
+### 📌 Решение проблемы появления ярлыков в «Пуске» (Accessibility / Accessories)
+- **Суть проблемы:** После выполнения оптимизатора (в частности cleanmgr.exe /autoclean /d C:, а также проверок DISM и SFC) служба обслуживания компонентов Windows (CBS / WinSxS) автоматически восстанавливала ярлыки устаревших системных апплетов (Speech Recognition, Math Input Panel, Steps Recorder, Windows Fax and Scan, Character Map). Из-за потери атрибута +R и desktop.ini папки отображались на английском языке (Accessibility и Accessories) и вылезали на самый верх алфавитного списка меню «Пуск» под буквой «A».
+- **Инженерное решение в v033:**
+  1. Разработан модуль Purge-StartMenuLegacyJunk, зачищающий все эти устаревшие апплеты и папки Accessibility / Accessories во всех профилях (ProgramData, AppData, Default).
+  2. Внедрены 5 автономных хуков очистки: на старте скрипта (Self-Healing), при настройке меню «Пуск», сразу после cleanmgr.exe, после DISM /RestoreHealth, после SFC /scannow и перед перезапуском Explorer.
+  3. Повышена версия до 033 (строгое соблюдение Директивы №14).
+  4. Обновлены носители D:\MEGA\WIN-FLASH\Util-WINDOWS\: оставлены 033 и 032, старая 031 удалена.
 
 ---
 
-### ❌ WHY THE ERRORS OCCURRED (ANATOMY OF FAILURES)
+## 🚀 РЕЛИЗ v032 (02 ноября 2026): ПОВЫШЕНИЕ ВЕРСИИ И ИНЦИДЕНТ НАРУШЕНИЯ ВЕРСИОНИРОВАНИЯ
 
-#### 1. BLIND TRUST IN THE POWERSHELL REGISTRY PROVIDER AND `-ErrorAction SilentlyContinue`
-- **What went wrong:** The code used `New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" -Force -ErrorAction SilentlyContinue` and `Set-ItemProperty ...`.
-- **Where the bug hid:** The PowerShell Registry provider (`Registry::`) silently failed to create the `AU` subkey under certain parent key flags or WOW64 branch redirection. The `SilentlyContinue` flag hid the real `Access Denied` or `Parent key not found` error. The script cheerfully reported `[SUCCESS]`, while in the actual `HKLM` registry the `AU` branch did not exist at all!
+### 🚨 ПОСТМОРТЕМ: НАРУШЕНИЕ ПРАВИЛА ПОВЫШЕНИЯ ВЕРСИИ (RULE 16)
+- **Суть ошибки:** При добавлении 4 мощных системных модулей (динамический резиновый pagefile на C:, чистый экран блокировки/заставка, тёмная тема с фирменным синим акцентом, инверсные крупные указатели мыши и восстановление списков переходов Jump Lists в меню «Пуск») скрипт был ошибочно пропатчен под прежней версией 031 вместо немедленного повышения до 032.
+- **Почему это критично:** 
+  1. Нарушает фундаментальное правило инженерии — **любая правка кода, добавление модулей или изменение системных политик ОБЯЗАНЫ увеличивать версию проекта**.
+  2. Разрушает трассируемость на физических носителях (V:\WIN-FLASH\Util-WINDOWS\, D:\MEGA\WIN-FLASH\Util-WINDOWS\): сисадмин не может отличить базовый билд 031 от модифицированного с новыми модулями.
+  3. Нарушает правило ротации двух последних версий (Strict 2 Latest Versions Retention Policy).
+- **Принятые системные меры:**
+  1. Выпущен полноценный релиз **GIN-Win-Optimizer_v032.cmd** со 110 активными модулями.
+  2. Восстановлен чистый исходный эталон **GIN-Win-Optimizer_v031.cmd** (106 модулей с визуальным пресетом Best Appearance).
+  3. Устаревшая версия 030 выведена из рабочей ротации на дисках MEGA и Ventoy USB.
+  4. Правило обязательного повышения версии возведено в статус **Директивы №14 в Базовом манифесте ИИ (AGENTS.md, GEMINI.md, 
+ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет на модификацию релизов in-place.
 
-#### 2. IGNORING THE SYSTEM LIFECYCLE (RACE CONDITION & POLICY RESET BY CLEANMGR)
-- **What went wrong:** Windows Update registry settings were applied in task #58, after which the script continued execution.
-- **Where the bug hid:** In task #98, the system disk cleaner `cleanmgr.exe /autoclean` ran. In Windows 10/11, `cleanmgr` launches the component servicing worker (`TiWorker.exe`), which scans the `SoftwareDistribution` database and forcibly restored default Windows Update policies, overwriting unpersisted keys before Explorer restarted.
+## 🚨 ПОСТМОРТЕМ ИНЦИДЕНТА v021–v029: ПОЧЕМУ БЫЛО 8 ОШИБОК И КАК ДЕЛАТЬ НЕЛЬЗЯ (ЖЕСТКИЕ ПРАВИЛА)
 
-#### 3. FIGHTING UWP SHORTCUTS BY DELETING `.LNK` FILES FROM `User Pinned`
-- **What went wrong:** The script tried cleaning `%APPDATA%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar`.
-- **Where the bug hid:** In Windows 10/11, modern AppX/UWP apps (`Microsoft.MicrosoftEdge_8wekyb3d8bbwe!MicrosoftEdge`) **are NOT stored as `.lnk` files**! They are baked into a binary PIDL stream in the registry at `HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband` (`Favorites` and `FavoritesResolve`).
-- When the user manually deleted Edge folders, Windows left a "dead" package identifier in the registry. When the script ran `Stop-Process -Name explorer`, the restarting Explorer read the system default XML layout and **re-injected** the default Edge pin, rendering it as a blank gray square!
-
-#### 4. "TUNNEL VISION" INSTEAD OF INSPECTING THE SOURCE OF TRUTH
-- **What went wrong:** Instead of immediately opening Dism++'s rules file (`Data.xml`) and inspecting the live registry state with `reg query`, the agent kept patching the same broken PowerShell function.
-
----
-
-### 🛑 IN ALL CAPS: WHAT IS CATEGORICALLY FORBIDDEN!
-
-1. **CATEGORICALLY FORBIDDEN TO USE `Set-ItemProperty` AND `New-Item` FOR CRITICAL HKLM POLICIES!**  
-   Any Group Policies for Windows Update, Defender, UAC, and Edge MUST be written EXCLUSIVELY via native Win32 `reg.exe add ... /f /reg:64` and `/reg:32`. `reg.exe` talks directly to the kernel via `RegCreateKeyEx` / `RegSetValueEx`, automatically creates parent keys, and bypasses PowerShell runtime quirks.
-
-2. **CATEGORICALLY FORBIDDEN TO LEAVE ONE-SHOT SETTING APPLICATION WITHOUT POST-CONTROL!**  
-   When heavy cleanups (`cleanmgr`, `DISM`, `sfc`) run in a script, system components CAN reset tweaks. All critical policies must be enforced via **QUAD-LOCK (4 stages)**:
-   - Stage 1: Self-Healing at script startup.
-   - Stage 2: Inside the module body itself.
-   - Stage 3: In the finalization block (AFTER `cleanmgr` and DISM).
-   - Stage 4: Verification sweep immediately after restarting Explorer.
-
-3. **CATEGORICALLY FORBIDDEN TO RESTART `explorer.exe` WITHOUT PRIOR `LayoutModification.xml` DEPLOYMENT!**  
-   If Explorer is restarted on a system where Edge was removed, Windows will inevitably try to insert its default pin. To block this permanently, a `LayoutModification.xml` override MUST be deployed with `<CustomTaskbarLayoutCollection PinListPlacement="Replace">` and an empty `<taskbar:TaskbarPinList />`.
-
-4. **CATEGORICALLY FORBIDDEN TO TRUST `[SUCCESS]` LOGS WITHOUT VERIFYING THE LIVE REGISTRY!**  
-   Whenever the user reports a failure — the very first step is running a diagnostic `reg query "HKLM\..." /s` and comparing byte-for-byte with what third-party verifiers (Dism++) expect.
+> **СТАТУС ИНЦИДЕНТА:** ЗАКРЫТ В РЕЛИЗЕ v030 (31 октября 2026).  
+> **СУТЬ ПРОБЛЕМЫ:** Пользователь 8 раз сталкивался с тем, что после выполнения скрипта оптимизации:
+> 1. В Dism++ настройка проверки обновлений стояла в значении **`Устанавливать автоматически(по умолчанию)`** вместо **`Не проверять (не рекомендуется)`**, из-за чего система продолжала скачивать мусорные обновления.
+> 2. На панели задач после рестарта Проводника появлялся пустой серый квадрат **`Microsoft Edge`** (удалённого пользователем браузера) с меню «Открепить от панели задач».
 
 ---
 
-### ✅ HOW THIS WAS FINALLY FIXED IN v030
+### ❌ ПОЧЕМУ БЫЛИ СОВЕРШЕНЫ ОШИБКИ (АНАТОМИЯ СБОЕВ)
 
-1. **Dism++ "Never Check for Updates" Registry Lock:**
-   Implemented a monolithic native array of `reg.exe add` calls writing explicitly to both branches (`/reg:64` and `/reg:32`):
+#### 1. СЛЕПАЯ ВЕРА В POWERSHELL-ПРОВАЙДЕР РЕЕСТРА И `-ErrorAction SilentlyContinue`
+- **Что делалось не так:** Код использовал `New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" -Force -ErrorAction SilentlyContinue` и `Set-ItemProperty ...`.
+- **Где крылась ошибка:** Провайдер реестра PowerShell (`Registry::`) при определённых флагах родительского ключа или редирекции ветки WOW64 тихо сбоил при создании подраздела `AU`. Флаг `SilentlyContinue` скрывал реальную ошибку `Access Denied` или `Parent key not found`. Скрипт бодро рапортовал `[SUCCESS]`, а в реальном реестре `HKLM` ветки `AU` не существовало вовсе!
+
+#### 2. НЕУЧЁТ СИСТЕМНОГО ЖИЗНЕННОГО ЦИКЛА (RACE CONDITION И СБРОС ПОЛИТИК СЛУЖБОЙ CLEANMGR)
+- **Что делалось не так:** Настройки реестра Windows Update применялись в задаче №58, после чего скрипт продолжал выполнение.
+- **Где крылась ошибка:** В задаче №98 выполнялся системный диск-клинер `cleanmgr.exe /autoclean`. В Windows 10/11 `cleanmgr` запускает службу обслуживания компонентов (`TiWorker.exe`), которая сканирует базу `SoftwareDistribution` и принудительно восстанавливала дефолтные политики Windows Update, затирая неподтверждённые ключи, пока Explorer не перезапущен.
+
+#### 3. БОРЬБА С UWP-ЯРЛЫКАМИ МЕТОДОМ УДАЛЕНИЯ `.LNK` ИЗ `User Pinned`
+- **Что делалось не так:** Скрипт пытался чистить папку `%APPDATA%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar`.
+- **Где крылась ошибка:** В Windows 10/11 современные AppX/UWP приложения (`Microsoft.MicrosoftEdge_8wekyb3d8bbwe!MicrosoftEdge`) **не хранятся в виде `.lnk` файлов**! Они запекаются в бинарный поток PIDL в реестре `HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband` (`Favorites` и `FavoritesResolve`).
+- Когда пользователь вручную сносил папки Edge, Windows оставляла в реестре "мертвый" идентификатор пакета. А когда скрипт делал `Stop-Process -Name explorer`, перезапускающийся Проводник считывал системный дефолтный XML-макет и **заново инжектировал** дефолтный значок Edge, отображая его как пустой серый квадрат!
+
+#### 4. «ТУННЕЛЬНОЕ ЗРЕНИЕ» ВМЕСТО ИССЛЕДОВАНИЯ SOURCE OF TRUTH
+- **Что делалось не так:** Вместо того чтобы сразу открыть файл правил Dism++ (`Data.xml`) и проверить состояние живого реестра утилитой `reg query`, агент занимался патчингом одной и той же неработающей функции в PowerShell.
+
+---
+
+### 🛑 БОЛЬШИМИ БУКВАМИ: КАК ДЕЛАТЬ КАТЕГОРИЧЕСКИ НЕЛЬЗЯ!
+
+1. **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО ИСПОЛЬЗОВАТЬ `Set-ItemProperty` И `New-Item` ДЛЯ КРИТИЧЕСКИХ ПОЛИТИК HKLM!**  
+   Любые групповые политики Windows Update, Defender, UAC и Edge ДОЛЖНЫ писаться ИСКЛЮЧИТЕЛЬНО через нативный Win32 `reg.exe add ... /f /reg:64` и `/reg:32`. `reg.exe` работает напрямую с ядром через `RegCreateKeyEx` / `RegSetValueEx`, автоматически создает родителей и игнорирует любые причуды рантайма PowerShell.
+
+2. **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО ОСТАВЛЯТЬ ОДНОКРАТНОЕ ПРИМЕНЕНИЕ НАСТРОЕК БЕЗ ПОСТ-КОНТРОЛЯ!**  
+   Если в скрипте выполняются тяжелые очистки (`cleanmgr`, `DISM`, `sfc`), системные компоненты МОГУТ сбросить твики. Все критические политики должны насаждаться **КВАДРО-ЛОКОМ (в 4 этапа)**:
+   - Этап 1: Self-Healing при старте скрипта.
+   - Этап 2: В теле самого модуля.
+   - Этап 3: В блоке финализации (ПОСЛЕ `cleanmgr` и DISM).
+   - Этап 4: Контрольный свип сразу после рестарта Проводника.
+
+3. **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО ПЕРЕЗАПУСКАТЬ `explorer.exe` БЕЗ ПРЕДВАРИТЕЛЬНОГО ДЕПЛОЯ `LayoutModification.xml`!**  
+   Если перезапустить Проводник на системе, где удален Edge, Windows обязательно попытается вставить его дефолтный пин. Чтобы запретить это навсегда, ОБЯЗАТЕЛЬНО должен быть развернут оверрайт `LayoutModification.xml` с `<CustomTaskbarLayoutCollection PinListPlacement="Replace">` и пустым списком `<taskbar:TaskbarPinList />`.
+
+4. **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО ВЕРИТЬ ЛОГАМ ТИПА `[SUCCESS]` БЕЗ ПРОВЕРКИ РЕАЛЬНОГО РЕЕСТРА!**  
+   Если пользователь сообщает о сбое — первым делом выполнить диагностический запрос `reg query "HKLM\..." /s` и сопоставить байт-в-байт с тем, чего ожидает сторонний верификатор (Dism++).
+
+---
+
+### ✅ КАК ЭТО БЫЛО НАКОНЕЦ ИСПРАВЛЕНО В v030
+
+1. **Реестровый замок Dism++ «Не проверять обновления»:**
+   Реализован монолитный нативный массив вызовов `reg.exe add` с явной записью в обе ветки (`/reg:64` и `/reg:32`):
    - `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU` -> `AUOptions = 1`, `NoAutoUpdate = 1`, `AutoInstallMinorUpdates = 0`, `DetectionFrequencyEnabled = 0`.
    - `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` -> `DoNotConnectToWindowsUpdateInternetLocations = 1`, `DisableWindowsUpdateAccess = 1`, `SetDisableUXWUAccess = 1`, `ExcludeWUDriversInQualityUpdate = 1`.
    - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update` -> `AUOptions = 1`, `CachedAUOptions = 1`, `EnableFeaturedSoftware = 0`.
    - `HKLM\SOFTWARE\Policies\Microsoft\MRT` -> `DontOfferThroughWUAU = 1`.
-   - Services `wuauserv`, `UsoSvc`, `WaaSMedicSvc`, `dosvc` permanently stopped and set to Disabled (`Start = 4`).
+   - Службы `wuauserv`, `UsoSvc`, `WaaSMedicSvc`, `dosvc` намертво остановлены и переведены в режим Disabled (`Start = 4`).
 
-2. **Elimination of the Gray Edge Square on the Taskbar:**
-   - Deployed `LayoutModification.xml` to `%LOCALAPPDATA%\Microsoft\Windows\Shell\` and `C:\Users\Default\...` with `PinListPlacement="Replace"`.
-   - Integrated a Shell COM Namespace interceptor (`shell:::{4234d49b-0245-4df3-b780-3893943456e1}`) executing the native unpin verb (`Unpin from taskbar`) for all Edge AUMIDs before and after shell restart.
-   - Blocked Edge shortcut creation in Explorer policies.
-
----
-
-## 🎨 RELEASE v031: INTEGRATION OF "ADJUST FOR BEST APPEARANCE" PRESET
-
-> **DATE:** November 1, 2026  
-> **TASK SUMMARY:** Enable "Adjust for best appearance" (`SystemPropertiesPerformance.exe` -> Visual Effects) as an active default setting (`chk_srv_visual_appearance`), and author comprehensive English documentation in the public `Windows_scripts` repository.
-
-### 🔍 ANALYSIS & IMPLEMENTATION
-1. **Why Users Suffer from Stripped-Down Visuals:**
-   - Most optimization scripts disable font smoothing, shadows, window animations, and thumbnails for microscopic millisecond gains. This turns a modern OS into "Windows 95/2000" with jagged pixels and disabled previews.
-2. **How the Native "Adjust for Best Appearance" Preset Is Implemented in v031:**
-   - Configured `VisualFXSetting = 1` in `HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects` (in the native System Properties dialog, the "Adjust for best appearance" radio button is now active).
-   - Configured registry parameters:
-     - `UserPreferencesMask` = `9E 3E 07 80 12 00 00 00` (enables smooth scrolling, menu fading, combo box and tooltip animations).
-     - `FontSmoothing` = `"2"`, `FontSmoothingType` = `2` (ClearType subpixel anti-aliasing).
-     - `DragFullWindows` = `"1"` (show window contents while dragging).
-     - `MinAnimate` = `"1"` (animate windows when minimizing and maximizing).
-     - `TaskbarAnimations` = `1`, `IconsOnly` = `0` (thumbnails instead of icons), `DropShadow` = `1`, `CursorShadow` = `1`, `ListviewShadow` = `1` (drop shadows for desktop icon labels).
-     - `EnableAeroPeek` = `1`, `AlwaysHibernateThumbnails` = `1`, `Composition` = `1`.
-   - The `chk_srv_visual_appearance` checkbox is enabled by default (`IsChecked = True`) in the WPF GUI across all three languages (EN, CS, RU).
-3. **Public Documentation Release:**
-   - Authored comprehensive English documentation in `Windows_scripts/Windows/GIN-Win-Optimizer/README.md` detailing all 106 modules, architecture, and dual-repository workflow.
-
+2. **Ликвидация серого квадрата Edge на панели задач:**
+   - Развернут `LayoutModification.xml` в `%LOCALAPPDATA%\Microsoft\Windows\Shell\` и `C:\Users\Default\...` с флагом `PinListPlacement="Replace"`.
+   - Интегрирован Shell COM Namespace перехватчик (`shell:::{4234d49b-0245-4df3-b780-3893943456e1}`), выполняющий нативный глагол открепления (`Открепить от панели задач`) для всех AUMID Edge до и после перезапуска shell.
+   - Заблокировано создание ярлыков Edge в политиках Проводника.
 
 ---
 
-## 🚀 RELEASE v035: AUTOMATIC LAUNCH IN FULLSCREEN MAXIMIZED MODE
+## 🎨 РЕЛИЗ v031: ИНТЕГРАЦИЯ ПРЕСЕТА «ОБЕСПЕЧИТЬ НАИЛУЧШИЙ ВИД» (ADJUST FOR BEST APPEARANCE)
 
-> **DATE:** November 3, 2026  
-> **TASK SUMMARY:** Ensure `GIN-Win-Optimizer.exe` (`D:\MEGA\WIN-FLASH\Util-WINDOWS\GIN-Win-Optimizer.exe`) launches in Fullscreen Maximized mode by default on every startup.
+> **ДАТА:** 01 ноября 2026  
+> **СУТЬ ЗАДАЧИ:** Включение функции «Обеспечить наилучший вид» (SystemPropertiesPerformance.exe -> Визуальные эффекты) в качестве активной по умолчанию настройки (`chk_srv_visual_appearance`), а также составление подробной англоязычной документации в публичном репозитории `Windows_scripts`.
 
-### 🔍 ANALYSIS & IMPLEMENTATION
-1. **WPF Window Startup Behavior:**
-   - Previously, the window was created at a fixed size of `1280x890` with `CenterScreen` positioning.
-   - On large monitors, viewing all 110 optimization modules, progress bars, and the live log comfortably required manually clicking the "Maximize" button.
-2. **Implemented Maximized Deployment Architecture (Dual-Lock Maximized State):**
-   - **XAML Level:** Added `WindowState="Maximized"` attribute to the root `<Window ...>` declaration.
-   - **PowerShell Level:** Immediately after loading via `[System.Windows.Markup.XamlReader]::Load($reader)`, forcibly sets `$window.WindowState = [System.Windows.WindowState]::Maximized`.
-   - Preserved baseline dimensions `Height="890" Width="1280"` and `MinHeight="750" MinWidth="1100"`, so clicking "Restore Down" in the title bar returns the window to a neat centered windowed mode.
-3. **PE Metadata Sync & Auto-Increment (`v034` -> `v035`):**
-   - Compiled `GIN-Win-Optimizer.exe` with metadata: `LegalCopyright` = `VladiMIR+AI`, `CompanyName` = `VladiMIR+AI`, `FileDescription` = `GIN-Win-Optimizer_v035`, `ProductName` = `GIN-Win-Optimizer_v035`, `ProductVersion` = `v035`, `FileVersion` = `v035` (`0.35.0.0`).
-   - Deployed to local Samba cloud storage (`/storage/soft/WIN-FLASH/Util-WINDOWS/`), MEGA cloud (`/MEGA/WIN-FLASH/Util-WINDOWS/`), DE-222 node cache, and Desktop (`/MEGA/DOCS/desktop/`).
+### 🔍 АНАЛИЗ И РЕАЛИЗАЦИЯ
+1. **Почему пользователи страдают от урезания визуала:**
+   - Большинство скриптов оптимизации отключают сглаживание шрифтов, тени, анимации окон и эскизы ради микроскопического выигрыша в миллисекундах. Это превращает современную ОС в «Windows 95/2000» с ломаными пикселями и отключенным предпросмотром.
+2. **Как реализован нативный пресет «Обеспечить наилучший вид» в v031:**
+   - Выставлен параметр `VisualFXSetting = 1` в `HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects` (в нативном окне Свойств системы теперь активен radio button «Обеспечить наилучший вид»).
+   - В реестре настроены параметры:
+     - `UserPreferencesMask` = `9E 3E 07 80 12 00 00 00` (включение плавной прокрутки, затухания меню, анимаций комбобоксов и подсказок).
+     - `FontSmoothing` = "2", `FontSmoothingType` = 2 (ClearType субпиксельное сглаживание).
+     - `DragFullWindows` = "1" (отображение содержимого окна при перетаскивании).
+     - `MinAnimate` = "1" (анимация окон при свертывании и развертывании).
+     - `TaskbarAnimations` = 1, `IconsOnly` = 0 (эскизы вместо значков), `DropShadow` = 1, `CursorShadow` = 1, `ListviewShadow` = 1 (тени значков на рабочем столе).
+     - `EnableAeroPeek` = 1, `AlwaysHibernateThumbnails` = 1, `Composition` = 1.
+   - Чекбокс `chk_srv_visual_appearance` включен по умолчанию (`IsChecked = True`) в графическом интерфейсе WPF на всех трёх языках (EN, CS, RU).
+3. **Публичный релиз документации:**
+   - В публичном репозитории `Windows_scripts/Windows/GIN-Win-Optimizer/README.md` составлена подробная документация на английском языке с полным описанием всех 106 модулей, архитектуры и двухрепозиторного регламента.
 
 
 ---
 
-## 🚀 RELEASE v036: 93% BINARY SIZE REDUCTION (FROM 2.45 MB TO 174 KB) VIA NATIVE CSC.EXE & 100% TURNKEY ZERO-PROMPT EXECUTION
+## 🚀 РЕЛИЗ v035: АВТОМАТИЧЕСКИЙ ЗАПУСК В РАЗВЕРНУТОМ НА ВЕСЬ ЭКРАН РЕЖИМЕ (FULLSCREEN MAXIMIZED WINDOW)
 
-> **DATE:** November 3, 2026  
-> **TASK SUMMARY:** Drastically reduce `GIN-Win-Optimizer.exe` size (from 2.45 MB down to micro-footprint) and strictly adhere to 100% autonomous turnkey execution without redundant user prompts.
+> **ДАТА:** 03 ноября 2026  
+> **СУТЬ ЗАДАЧИ:** Реализация открытия программы `GIN-Win-Optimizer.exe` (`D:\MEGA\WIN-FLASH\Util-WINDOWS\GIN-Win-Optimizer.exe`) в развернутом на весь экран виде (Maximized) по умолчанию при каждом запуске.
 
-### 🔍 ANALYSIS & ENGINEERING SOLUTIONS
-1. **Cause of Binary Bloat in v034/v035:**
-   - The Go compiler (`main.go`) was used to build `.exe`, statically bundling the entire heavy Go runtime (Garbage Collector, goroutine scheduler, type tables) into the PE file, exceeding 2.45 MB.
-2. **Migration to Native Windows C# Compiler (`csc.exe`):**
-   - Developed a native C# launcher `Program.cs`, compiled using standard `csc.exe` (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`).
-   - Binary size dropped from **2,461,696 bytes** to **174,592 bytes (170 KB)** — a **93% reduction**!
-   - The `.exe` binary is now even smaller than the uncompressed source `.cmd` script (~242 KB), as it embeds the gzip-compressed `engine.ps1.gz` engine (52 KB) and native multi-layer icon.
-3. **100% Feature Parity Preserved:**
-   - Windows GUI subsystem (`/target:winexe`), zero console flicker (`ProcessWindowStyle.Hidden`, `CreateNoWindow = true`).
-   - Embedded `requireAdministrator` manifest with standard UAC shield.
-   - Windows kernel mutex `Local\GIN_WIN_OPTIMIZER_MUTEX` that brings an existing window to the foreground.
-   - PE file metadata: version `v036` (`0.36.0.0`), company and copyright `VladiMIR+AI`.
-4. **Synchronization & Retention:**
-   - 2-version policy: retained `GIN-Win-Optimizer.exe`, `GIN-Win-Optimizer_v036.cmd`, and `GIN-Win-Optimizer_v035.cmd`. Deleted obsolete `v034.cmd` from working directories.
-   - Synced to `D:\MEGA\WIN-FLASH\Util-WINDOWS\`, `Secret_Privat`, and `Windows_scripts`.
+### 🔍 АНАЛИЗ И РЕАЛИЗАЦИЯ
+1. **Поведение окна WPF при запуске:**
+   - По умолчанию окно создавалось в фиксированном размере `1280x890` с центрированием `CenterScreen`.
+   - Для масштабных мониторов и удобного просмотра 110 оптимизационных модулей, прогресс-баров и живого лога требовалось вручную разворачивать окно кнопкой «Развернуть».
+2. **Внедренная архитектура развертывания (Dual-Lock Maximized State):**
+   - **XAML-уровень:** В корень декларации `<Window ...>` внедрен атрибут `WindowState="Maximized"`.
+   - **PowerShell-уровень:** Сразу после загрузки через `[System.Windows.Markup.XamlReader]::Load($reader)` принудительно устанавливается свойство `$window.WindowState = [System.Windows.WindowState]::Maximized`.
+   - Сохранены базовые размеры `Height="890" Width="1280"` и `MinHeight="750" MinWidth="1100"`, благодаря чему кнопка «Свернуть в окно / Восстановить» (Restore Down) в заголовке возвращает окно в аккуратный центрированный оконный режим.
+3. **Синхронизация PE Metadata и авто-инкремент (v034 -> v035):**
+   - Бинарная сборка `GIN-Win-Optimizer.exe` скомпилирована с метаданными: `LegalCopyright` = `VladiMIR+AI`, `CompanyName` = `VladiMIR+AI`, `FileDescription` = `GIN-Win-Optimizer_v035`, `ProductName` = `GIN-Win-Optimizer_v035`, `ProductVersion` = `v035`, `FileVersion` = `v035` (`0.35.0.0`).
+   - Развернуто в локальное облачное хранилище Samba (`/storage/soft/WIN-FLASH/Util-WINDOWS/`), облако MEGA (`/MEGA/WIN-FLASH/Util-WINDOWS/`), кэш ноды DE-222 и на Рабочий стол (`/MEGA/DOCS/desktop/`).
+
 
 ---
 
-## 🚀 RELEASE v038: UNIVERSAL 32-BIT X86 / 64-BIT NATIVE EXE (172 KB), AUTO-MAXIMIZED STARTUP & NETWORK SERVICE PROTECTION (LAN/NEXUSDB/SPOOLER)
+## 🚀 РЕЛИЗ v036: СОКРАЩЕНИЕ ВЕСА БИНАРНИКА НА 93% (С 2.45 МБ ДО 174 КБ) ЧЕРЕЗ НАЙТИВНЫЙ CSC.EXE И 100% TURNKEY БЕЗ ПОДТВЕРЖДЕНИЙ
 
-> **DATE:** November 4, 2026  
-> **TASK SUMMARY:** Ensure 100% compatibility of `GIN-Win-Optimizer.exe` with 32-bit Windows 10 Pro (x86) while maintaining micro-size (172 KB), automatic Fullscreen Maximized window launch, and elimination of network collisions (auto-start for network discovery, printing, and accounting database services).
+> **ДАТА:** 03 ноября 2026  
+> **СУТЬ ЗАДАЧИ:** Кардинальное уменьшение размера `GIN-Win-Optimizer.exe` (с 2.45 МБ до микро-размера) и строгое следование правилу 100% автономного выполнения под ключ без лишних вопросов пользователю.
 
-### 🔍 ANALYSIS & ENGINEERING SOLUTIONS
-1. **Windows 10 32-bit Incompatibility Issue:**
-   - Previously, `GIN-Win-Optimizer.exe` was compiled with the `x64` flag (PE32+), preventing launch on 32-bit office operating systems (`STATUS_INVALID_IMAGE_NOT_64BIT`).
-   - Rebuilt in pure **PE32 Intel 80386 (x86)** format. This architecture is universal: runs natively on 32-bit OSes and runs via standard WOW64 on 64-bit OSes.
+### 🔍 АНАЛИЗ И ИНЖЕНЕРНЫЕ РЕШЕНИЯ
+1. **Причина разрастания файла в v034/v035:**
+   - Для сборки `.exe` использовался компилятор Go (`main.go`), который статически включает в PE-файл весь тяжелый runtime Go (Garbage Collector, планировщик горутин, таблицы типов), из-за чего размер превышал 2.45 МБ.
+2. **Переход на нативный C# компилятор Windows (`csc.exe`):**
+   - Разработан нативный C# лаунчер `Program.cs`, скомпилированный штатным `csc.exe` (`C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe`).
+   - Размер бинарника упал с **2 461 696 байт** до **174 592 байт (170 КБ)** — сокращение на **93%**!
+   - Бинарник `.exe` теперь меньше даже несжатого исходного скрипта `.cmd` (~242 КБ), так как содержит внутри сжатый gzip-движок `engine.ps1.gz` (52 КБ) и нативную многослойную иконку.
+3. **Сохранение 100% возможностей:**
+   - Подсистема Windows GUI (`/target:winexe`), нулевое мелькание консоли (`ProcessWindowStyle.Hidden`, `CreateNoWindow = true`).
+   - Вшитый манифест `requireAdministrator` со стандартным UAC-щитом.
+   - Мьютекс ядра Windows `Local\GIN_WIN_OPTIMIZER_MUTEX` с разворачиванием существующего окна.
+   - Метаданные PE-файла: версия `v036` (0.36.0.0), компания и копирайт `VladiMIR+AI`.
+4. **Синхронизация и ретеншн:**
+   - Правило 2 версий: оставлены `GIN-Win-Optimizer.exe`, `GIN-Win-Optimizer_v036.cmd` и `GIN-Win-Optimizer_v035.cmd`. Старый `v034.cmd` удален из рабочих каталогов.
+   - Синхронизировано в `D:\MEGA\WIN-FLASH\Util-WINDOWS\`, `Secret_Privat` и `Windows_scripts`.
+
+---
+
+## 🚀 РЕЛИЗ v038: УНИВЕРСАЛЬНЫЙ 32-BIT X86 / 64-BIT NATIVE EXE (172 КБ), АВТО-РАЗВЕРТЫВАНИЕ ВО ВЕСЬ ЭКРАН И ЗАЩИТА СЕТЕВЫХ СЛУЖБ (LAN/NEXUSDB/SPOOLER)
+
+> **ДАТА:** 04 ноября 2026  
+> **СУТЬ ЗАДАЧИ:** Обеспечение 100% совместимости `GIN-Win-Optimizer.exe` с 32-битной Windows 10 Pro (x86) при сохранении микро-размера (172 КБ), автоматическое открытие окна во весь экран (Maximized), устранение сетевых коллизий (авто-старт служб сетевого обнаружения, печати и бухгалтерских баз данных).
+
+### 🔍 АНАЛИЗ И ИНЖЕНЕРНЫЕ РЕШЕНИЯ
+1. **Проблема несовместимости с Windows 10 32-bit:**
+   - Ранее бинарник `GIN-Win-Optimizer.exe` был собран с флагом `x64` (PE32+), что приводило к невозможности запуска на 32-битных ОС офиса (`STATUS_INVALID_IMAGE_NOT_64BIT`).
+   - Пересобрано в чистом формате **PE32 Intel 80386 (x86)**. Данная архитектура универсальна: на 32-битных ОС запускается нативно, а на 64-битных ОС запускается через стандартный слой WOW64.
 2. **Dual-Path PowerShell Resolver (Sysnative vs System32):**
-   - Implemented smart PowerShell launch routing: on 64-bit Windows, the 32-bit launcher invokes the native 64-bit PowerShell via `C:\Windows\Sysnative\WindowsPowerShell\v1.0\powershell.exe` (full access to the 64-bit registry), whereas on 32-bit Windows it invokes the standard `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`.
-3. **Protection of Network Resources, Printing, and Databases (Ultarix Standard):**
-   - Guaranteed auto-start (`Automatic` + `Start-Service`) for services:
-     - `FDResPub` (Function Discovery Resource Publication)
-     - `fdPHost` (Function Discovery Provider Host)
-     - `LanmanWorkstation` and `LanmanServer` (SMB network access)
-     - `lmhosts` and `Dnscache` (Network name resolution)
-     - `Spooler` (Print Spooler)
+   - Внедрена интеллектуальная маршрутизация запуска PowerShell: на 64-битной Windows 32-битный лаунчер вызывает системный 64-битный PowerShell через `C:\Windows\Sysnative\WindowsPowerShell\v1.0\powershell.exe` (полный доступ к 64-битному реестру), а на 32-битной Windows — штатный `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`.
+3. **Защита сетевых ресурсов, печати и баз данных (Ultarix Standard):**
+   - Гарантированный авто-запуск (`Automatic` + `Start-Service`) служб:
+     - `FDResPub` (Публикация ресурсов обнаружения функции)
+     - `fdPHost` (Хост поставщика функции обнаружения)
+     - `LanmanWorkstation` и `LanmanServer` (Сетевой доступ SMB)
+     - `lmhosts` и `Dnscache` (Сетевое разрешение имен)
+     - `Spooler` (Диспетчер очереди печати)
      - `FSServer412Service` (NexusDB Server V4 / FORM studio)
-   - Enabled system policies:
-     - `EnableLinkedConnections = 1` (visibility of mapped network drives `E:`, `S:`, `Z:` in elevated administrator sessions).
-     - `AllowInsecureGuestAuth = 1` (unhindered access to network shares).
-4. **Guaranteed Fullscreen Maximized Launch:**
-   - Locked in both XAML (`WindowState="Maximized"`) and PowerShell code (`$window.WindowState = [System.Windows.WindowState]::Maximized`).
-5. **Retention & Delivery:**
-   - Current versions: `GIN-Win-Optimizer.exe`, `GIN-Win-Optimizer_v038.cmd`, `GIN-Win-Optimizer_v037.cmd`.
-   - Deployed to `D:\MEGA\WIN-FLASH\Util-WINDOWS\` (`/storage/soft/WIN-FLASH/Util-WINDOWS/`).
+   - Активированы системные политики:
+     - `EnableLinkedConnections = 1` (видимость сетевых дисков E:, S:, Z: в сессиях с правами администратора).
+     - `AllowInsecureGuestAuth = 1` (беспрепятственный доступ к сетевым шарам).
+4. **Гарантированное открытие во весь экран (Maximized):**
+   - Зафиксировано в XAML (`WindowState="Maximized"`) и коде PowerShell (`$window.WindowState = [System.Windows.WindowState]::Maximized`).
+5. **Ретеншн и доставка:**
+   - Актуальные версии: `GIN-Win-Optimizer.exe`, `GIN-Win-Optimizer_v038.cmd`, `GIN-Win-Optimizer_v037.cmd`.
+   - Развернуто в `D:\MEGA\WIN-FLASH\Util-WINDOWS\` (`/storage/soft/WIN-FLASH/Util-WINDOWS/`).

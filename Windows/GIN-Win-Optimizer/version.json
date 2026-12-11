@@ -1,10 +1,10 @@
 {
     "project": "GIN-Win-Optimizer",
-    "current_version": "v058",
-    "updated_at": "2026-11-28",
+    "current_version": "v059",
+    "updated_at": "2026-12-11",
     "active_versions": [
-        "GIN-Win-Optimizer_v058.cmd",
-        "GIN-Win-Optimizer_v057.cmd"
+        "GIN-Win-Optimizer_v059.cmd",
+        "GIN-Win-Optimizer_v058.cmd"
     ],
     "sync_targets": {
         "github_privat": "Windows/GIN-Win-Optimizer/",
@@ -13,6 +13,11 @@
         "desktop_copy": true
     },
     "changelog": [
+        {
+            "version": "v059",
+            "date": "2026-12-11",
+            "changes": "Reversible Windows Update Policy & Notification Suppression (Level 2), Scoped Browser Updaters, Terminal/UI Profile Tweaks & Pre-Change Backup: 1) Replaced destructive WU service disabling and task deletion with Microsoft reversible policies (NoAutoUpdate=1, SetUpdateNotificationLevel=1, UpdateNotificationLevel=2), removed UX-blocking keys (DisableWindowsUpdateAccess, SetDisableUXWUAccess, DoNotConnectToWindowsUpdateInternetLocations) so manual Settings -> Windows Update -> Check for updates remains available with zero auto-updates or notifications; 2) Added automatic v058 recovery restoring disabled wuauserv/UsoSvc/WaaSMedicSvc/dosvc to Manual and warning if system WU tasks were previously deleted; 3) Scoped chk_browser_updaters strictly to CentBrowser, Brave, and Firefox (disabling tasks/services reversibly while preserving updater folders); 4) Added Windows Terminal multiLinePasteWarning=false, 110% Accessibility text scale, optional Vista sound scheme, and Windows Server desktop guard; 5) Added pre-change state backup to C:\\GIN-Win-Optimizer-Backup\\v059_<ts>\\."
+        },
         {
             "version": "v058",
             "date": "2026-11-28",

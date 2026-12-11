@@ -6,6 +6,24 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v059] - 2026-12-11
+### Reversible Windows Update Policy (Zero Auto-Updates & Notifications, Manual Check Preserved), Scoped Browser Updaters & Pre-Change Backup
+- **Windows Update (`chk_wu_disable_auto_updates` & Startup/Final Lock)**:
+  - Replaced destructive service disabling (`wuauserv`, `UsoSvc`, `WaaSMedicSvc`, `dosvc`) and scheduled task deletion with Microsoft's two official reversible policies: `NoAutoUpdate = 1` (Configure Automatic Updates) and `UpdateNotificationLevel = 2` / `SetUpdateNotificationLevel = 1` (Display options for update notifications: disable all notifications including restart warnings).
+  - Removed UX-blocking keys (`DisableWindowsUpdateAccess`, `SetDisableUXWUAccess`, `DoNotConnectToWindowsUpdateInternetLocations`) so **Settings -> Windows Update -> Check for updates** remains fully functional for manual checks.
+  - Added automatic v058 recovery: restores disabled WU services (`Start = 4` -> `Start = 3` / demand) and detects if system WU scheduled tasks were previously deleted, logging an explicit warning.
+- **Scoped Browser Updaters (`chk_browser_updaters`)**:
+  - Covers **CentBrowser, Brave, and Firefox** (`MozillaMaintenance`, `DisableAppUpdate = 1`) exclusively.
+  - Disables tasks reversibly instead of deleting them, and **preserves updater folders**.
+- **Windows Terminal, UI & Sound (with Windows Server guard)**:
+  - Added `chk_ui_terminal_no_paste_warn` (`multiLinePasteWarning = false` in user `settings.json`, preserving all other settings).
+  - Added `chk_ui_text_scale_110` (`TextScaleFactor = 110`) and optional `chk_ui_sound_vista` (unchecked by default).
+  - Desktop personalization modules automatically skip on Windows Server (`Test-IsWindowsServer`).
+- **Pre-Change Backup (`Backup-GinOptimizerState`)**:
+  - Saves WU policies, service `Start` values, browser task states, UI settings, and Windows Terminal `settings.json` to `C:\GIN-Win-Optimizer-Backup\v059_<timestamp>\` before applying changes.
+- **Retention & Delivery**: Retained strictly `v059` and `v058`, purged `v057`, deployed to `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/`.
+
+
 ## [v058] - 2026-11-28
 ### Canonical Standard Version Harmonization & Flash Drive Clean Deployment
 - **Canonical Release Architecture**: Synchronized and promoted master release to `GIN-Win-Optimizer_v058.cmd` and `GIN-Win-Optimizer_v058.zip`.
@@ -71,7 +89,7 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ## [v053] - 2026-11-19
 ### Universal Folder View Default: List Mode & Sort by Type Enforcement (All Folders, "This PC", Local Drives & Network Shares)
-- **Implemented `chk_ui_folder_view_list_sort_type`**: Activated full execution logic for "Default Folder View — List & Sort by Type", which was previously declared in UI localization but lacked an optimization action.
+- **Implemented `chk_ui_folder_view_list_sort_type`**: Activated full execution logic for "Вид папок по умолчанию — «Список» (лист) и сортировка по типу", which was previously declared in UI localization but lacked an optimization action.
 - **Global `Apply-FolderViewListSortType` Routine**: Enforced List view layout (`LogicalViewMode=4`, `Mode=3`, `IconSize=16`, `GroupView=0`) and file type sorting (`SortByList="prop:System.ItemType;System.ItemNameDisplay;"`) across HKCU, all loaded user profiles in `HKEY_USERS` (`S-1-5-21-*`), and `C:\Users\Default\NTUSER.DAT` template.
 - **Universal FolderTypes & TopViews Configuration**: Cloned and configured all Windows Explorer `FolderTypes` templates and nested `TopViews` subkeys so any newly opened folder category defaults to List mode sorted by Type.
 - **`AllFolders\Shell` Deep Enforcement**: Populated `AllFolders\Shell` with `FolderType="Generic"` and 20 primary folder GUIDs (Generic, Documents, Downloads, Pictures, Music, Videos, Network shares, Search Results, etc.).
@@ -85,7 +103,7 @@ The project strictly follows semantic engineering discipline: every new feature,
 ## [v052] - 2026-11-19
 ### Taskbar Buttons Never Combine & No Grouping Universal Enforcement (Windows 10 32/64-bit & Windows 11)
 - **Universal Never Combine Taskbar Buttons (`chk_ui_never_combine_taskbar`)**:
-  - Eliminated taskbar buttons collapsing into small grouped icons ("badges") on Windows 10 (32-bit & 64-bit) and Windows 11 (23H2+ / modern shell).
+  - Eliminated taskbar buttons collapsing into small grouped icons ("ярлычки") on Windows 10 (32-bit & 64-bit) and Windows 11 (23H2+ / modern shell).
   - Enforced `TaskbarGlomLevel = 2` (Never combine, show full window titles) and `MMTaskbarGlomLevel = 2` across all user profiles in `HKEY_USERS` (`S-1-5-21-*`), `HKCU`, and `C:\Users\Default\NTUSER.DAT`.
   - Added enterprise policy enforcement: configured `NoTaskGrouping = 1` in `HKCU\Software\Policies\Microsoft\Windows\Explorer`, `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`, `HKLM\SOFTWARE\Policies\Microsoft\Windows\Explorer`, and `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer` (with both 64-bit and 32-bit registry views).
   - Replaced fragile `cmd.exe /c` quote-escaped registry calls in PowerShell with robust native .NET `Set-ItemProperty` and `New-Item` cmdlets, eliminating silent failures on multi-user enumeration.

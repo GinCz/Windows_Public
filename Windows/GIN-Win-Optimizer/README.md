@@ -1,22 +1,22 @@
 # ⚡ GIN-Win-Optimizer — Windows 7 / 8 / 10 / 11 Ultimate Optimizer
 
-[![Download Latest Production Release](https://img.shields.io/badge/📥_DOWNLOAD-GIN--Win--Optimizer_v058.cmd_(LATEST)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd)
-[![View Script on GitHub](https://img.shields.io/badge/💻_VIEW_ON_GITHUB-GIN--Win--Optimizer_v058.cmd-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd)
+[![Download Latest Production Release](https://img.shields.io/badge/📥_DOWNLOAD-GIN--Win--Optimizer_v059.cmd_(LATEST)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v059.cmd)
+[![View Script on GitHub](https://img.shields.io/badge/💻_VIEW_ON_GITHUB-GIN--Win--Optimizer_v059.cmd-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v059.cmd)
 
-[![Version](https://img.shields.io/badge/Version-v058_(Latest_Production)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Win-Optimizer)
+[![Version](https://img.shields.io/badge/Version-v059_(Latest_Production)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)
 [![Platform](https://img.shields.io/badge/Platform-Windows_7_|_8.1_|_10_|_11_|_Server-0078D6.svg?style=flat-square&logo=windows&logoColor=white)](https://microsoft.com/windows)
-[![Architecture](https://img.shields.io/badge/Arch-Universal_x86_|_x64-0284C7.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
-[![Modules](https://img.shields.io/badge/Catalog-119_Active_Modules-FF6D00.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
-[![UI](https://img.shields.io/badge/UI-Modern_WPF_XAML_(Maximized)-7C3AED.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
-[![License](https://img.shields.io/badge/License-Freeware_%7C_100%25_Free-76FF03.svg?style=flat-square)](https://github.com/GinCz/Windows_Public)
+[![Architecture](https://img.shields.io/badge/Arch-Universal_x86_|_x64-0284C7.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
+[![Modules](https://img.shields.io/badge/Catalog-119_Active_Modules-FF6D00.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
+[![UI](https://img.shields.io/badge/UI-Modern_WPF_XAML_(Maximized)-7C3AED.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
+[![License](https://img.shields.io/badge/License-Freeware_%7C_100%25_Free-76FF03.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
 
 > **Architect & Author:** Vladimir Bulantsev ([@GinCz](https://github.com/GinCz)) & AI [VladiMIR + AI]  
-> **Public Repository:** [Windows_Public / Windows / GIN-Win-Optimizer](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Win-Optimizer)  
+> **Public Repository:** [Windows_scripts / Windows / GIN-Win-Optimizer](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)  
 > **Private Master Repository:** [Secret_Privat / Windows / GIN-Win-Optimizer](https://github.com/GinCz/Secret_Privat/tree/main/Windows/GIN-Win-Optimizer)  
 > **Target Operating Systems:** Windows 7 / 8 / 8.1 / 10 / 11 / Windows Server (32-bit x86 & 64-bit x64, all editions)  
-> **Current Version:** `v058` (Active Production)  
-> **Active Retention Policy:** Strictly **2 latest production versions** (`GIN-Win-Optimizer_v058.cmd` and `GIN-Win-Optimizer_v057.cmd`)  
-> **Release History:** Complete technical changelog available in [CHANGELOG.md](CHANGELOG.md)
+> **Current Version:** `v059` (Active Production)  
+> **Active Retention Policy:** Strictly **2 latest production versions** (`GIN-Win-Optimizer_v059.cmd` and `GIN-Win-Optimizer_v058.cmd`)  
+> **Release History:** Complete technical changelog available in [CHANGELOG.md](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/CHANGELOG.md)
 
 ---
 
@@ -24,12 +24,17 @@
 
 ### Direct Download Links
 
-> ⚠️ **Warning:** Do not use right-click "Save link as..." on `.cmd` files in GitHub — it downloads the web interface HTML page! Download the safe **ZIP archive** from the `versions/` folder or run via PowerShell.
+> ⚠️ **Внимание:** Не используйте правый клик «Сохранить ссылку как...» на `.cmd` файлах в GitHub — скачивается HTML-страница веб-интерфейса! Скачивайте безопасный **ZIP-архив** из папки `versions/` или запускайте через PowerShell.
 
 | Release | File | Safe ZIP Archive (Recommended) | Direct CMD | Web UI |
 | :--- | :--- | :---: | :---: | :---: |
-| 🟢 **Latest (v058)** | `GIN-Win-Optimizer_v058.cmd` | [**📦 GIN-Win-Optimizer_v058.zip**](versions/GIN-Win-Optimizer_v058.zip) | [Download .cmd](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd) | [View Code](versions/GIN-Win-Optimizer_v058.cmd) |
-| ⚪ **Previous (v057)** | `GIN-Win-Optimizer_v057.cmd` | [**📦 GIN-Win-Optimizer_v057.zip**](versions/GIN-Win-Optimizer_v057.zip) | [Download .cmd](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v057.cmd) | [View Code](versions/GIN-Win-Optimizer_v057.cmd) |
+| 🟢 **Latest (v059)** | `GIN-Win-Optimizer_v059.cmd` | [**📦 GIN-Win-Optimizer_v059.zip**](versions/GIN-Win-Optimizer_v059.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v059.cmd) | [View Code](versions/GIN-Win-Optimizer_v059.cmd) |
+| ⚪ **Previous (v058)** | `GIN-Win-Optimizer_v058.cmd` | [**📦 GIN-Win-Optimizer_v058.zip**](versions/GIN-Win-Optimizer_v058.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v058.cmd) | [View Code](versions/GIN-Win-Optimizer_v058.cmd) |
+
+| Release | File | Size | Direct Download Button | Web UI |
+| :--- | :--- | :---: | :---: | :---: |
+| 🟢 **Latest (Recommended)** | `GIN-Win-Optimizer_v056.cmd` | ~294 KB | [**📥 Download v055**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd) | [View v055 Code](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd) |
+| ⚪ **Previous Stable** | `GIN-Win-Optimizer_v054.cmd` | ~290 KB | [**📥 Download v054**](https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v054.cmd) | [View v054 Code](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v054.cmd) |
 
 ---
 
@@ -38,15 +43,15 @@
 #### Option A: PowerShell (Run as Administrator)
 Download directly to your Desktop and run immediately:
 ```powershell
-$path = "$([Environment]::GetFolderPath('Desktop'))\GIN-Win-Optimizer_v058.cmd"
-Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd" -OutFile $path
+$path = "$([Environment]::GetFolderPath('Desktop'))\GIN-Win-Optimizer_v056.cmd"
+Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd" -OutFile $path
 Start-Process $path
 ```
 
 #### Option B: Command Prompt (CMD)
 ```cmd
-curl -fLo "%USERPROFILE%\Desktop\GIN-Win-Optimizer_v058.cmd" "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v058.cmd"
-start "" "%USERPROFILE%\Desktop\GIN-Win-Optimizer_v058.cmd"
+curl -fLo "%USERPROFILE%\Desktop\GIN-Win-Optimizer_v056.cmd" "https://raw.githubusercontent.com/GinCz/Windows_scripts/main/Windows/GIN-Win-Optimizer/GIN-Win-Optimizer_v056.cmd"
+start "" "%USERPROFILE%\Desktop\GIN-Win-Optimizer_v056.cmd"
 ```
 
 ---
@@ -162,5 +167,5 @@ Built upon a robust **single-standard polyglot CMD architecture**, the optimizer
 
 ## 🛠️ Build Server & Packaging (`DE-222`)
 - **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
-- **Toolchain:** Pure script project (`.cmd` / `.bat` / `.ps1`), zero compilation required. Packaged on `DE-222` (UTF-8 without BOM + Windows CRLF `\r\n` for `.cmd`/`.bat`) and delivered via `mega-put` to `/MEGA/DOCS/desktop/`.
-- **Policy:** Do **NOT** install build tools locally on Vladimir's Windows PC.
+- **Pre-installed Tools:** `python3` (`validate_release.py`), `mega-put`. Pure `.cmd` + `.ps1` script — zero compilation required (UTF-8 without BOM + Windows CRLF `\r\n`).
+- **Policy:** Do **NOT** install build tools on Vladimir's local PC.
