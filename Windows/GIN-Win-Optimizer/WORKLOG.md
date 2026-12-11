@@ -2,6 +2,14 @@
 
 ---
 
+## 2026-12-11 — GIN-Win-Optimizer v060 Release: Windows 11 Location Popup Suppression & Remote Sonya-ACER-2026 Lockdown
+- **Task**: Suppress Windows 11 `"Location has been turned off"` modal popup triggered by apps (e.g. Autodesk 3ds Max 2023) when Location services are disabled, apply on `Sonya-ACER-2026` (`937-299-835`), and integrate permanently into `GIN-Win-Optimizer` (`v059` ➔ `v060`).
+- **Implementation**:
+  1. **engine.ps1 (`chk_telem_location`)**: Added `DisableWindowsLocationProvider=1`, `DisableLocationScripting=1` (`LocationAndSensors`), `LetAppsAccessLocation=2` (`AppPrivacy`), `ConsentStore\location` `Value="Deny"` + `ShowGlobalPrompts=0` across `HKLM`, `HKCU`, and loaded `HKEY_USERS\S-1-5-21-*`, plus `Windows.SystemToast.Location` `Enabled=0`.
+  2. **Build & Validation**: Built `versions/GIN-Win-Optimizer_v060.cmd` (374,350 bytes, UTF-8 without BOM, 100% CRLF, 0 PowerShell parse errors) and `versions/GIN-Win-Optimizer_v060.zip`. Purged `v058`.
+  3. **Delivery**: Deployed `v060` (`.cmd` + `.zip`) to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`, retaining strictly 2 latest versions (`v060` and `v059`).
+  4. **Remote Host (`Sonya-ACER-2026`)**: Blocked all 17 Rhino 8 / McNeel `.exe`s (34 Firewall rules) + 12 McNeel/Rhino3D domains in `hosts`; blocked all 230 Autodesk `.exe`s (Inbound+Outbound Firewall rules) + 12 additional Autodesk domains in `hosts`; disabled `Autodesk Access*` & `Autodesk CER Service`, removed Autodesk Access/Genuine `Run` keys, terminated 7 background `AdskAccess*`/`GenuineService` processes, and applied the Location popup suppression in `HKEY_USERS` & `HKLM`.
+
 ## 2026-12-11 — GIN-Win-Optimizer v059 Release: Reversible Windows Update Policy, Scoped Browser Updaters & Pre-Change Backup
 - **Task**: Fix v058 issues where disabling WU services (`wuauserv`, `UsoSvc`, `WaaSMedicSvc`, `dosvc`), setting `DisableWindowsUpdateAccess`/`SetDisableUXWUAccess`, and deleting system WU tasks broke manual Windows Update checks, and where `chk_browser_updaters` lacked Firefox, matched unrelated tasks, and deleted updater folders.
 - **Implementation**:
@@ -519,3 +527,7 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 5. **Ретеншн и доставка:**
    - Актуальные версии: `GIN-Win-Optimizer.exe`, `GIN-Win-Optimizer_v038.cmd`, `GIN-Win-Optimizer_v037.cmd`.
    - Развернуто в `D:\MEGA\WIN-FLASH\Util-WINDOWS\` (`/storage/soft/WIN-FLASH/Util-WINDOWS/`).
+
+## [2026-12-11] — Release v061
+- Выпущен `GIN-Win-Optimizer_v061.cmd` + `GIN-Win-Optimizer_v061.zip`: отключение 4 служб Xbox, отключение Windows Audio Enhancements на всех Render-устройствах, `InstallService` в `Manual` (остановлена), отключение телеметрии `dptftcs`, очистка исключений Defender от KMS/AAct и автодобавление рабочих CAD/3D-путей/процессов.
+- Удалена версия `v059`, оставлены `v061` и `v060`, развёрнуто в MEGA Desktop (`D:\MEGA\DOCS\desktop\`) и `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.

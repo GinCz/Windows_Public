@@ -1,10 +1,10 @@
 {
     "project": "GIN-Win-Optimizer",
-    "current_version": "v059",
+    "current_version": "v061",
     "updated_at": "2026-12-11",
     "active_versions": [
-        "GIN-Win-Optimizer_v059.cmd",
-        "GIN-Win-Optimizer_v058.cmd"
+        "GIN-Win-Optimizer_v061.cmd",
+        "GIN-Win-Optimizer_v060.cmd"
     ],
     "sync_targets": {
         "github_privat": "Windows/GIN-Win-Optimizer/",
@@ -13,6 +13,16 @@
         "desktop_copy": true
     },
     "changelog": [
+        {
+            "version": "v061",
+            "date": "2026-12-11",
+            "changes": "Xbox Services, Audio Enhancements, Intel Telemetry & CAD/Clean Defender Exclusions: 1) Enhanced chk_app_xbox to stop and disable all 4 Xbox services (XblAuthManager, XblGameSave, XboxGipSvc, XboxNetApiSvc); 2) Enhanced chk_srv_conexant_audio to disable Windows Audio Enhancements (3D/Echo/FX) on all MMDevices\\Audio\\Render endpoints and keep Microsoft Store InstallService Manual/stopped when idle; 3) Added dptftcs (Intel Dynamic Tuning Telemetry) to chk_srv_intel_graphics; 4) Enhanced chk_sec_defender_exclusions to purge legacy KMSAuto/AAct/Control_OSServices exclusions and auto-add Autodesk/Graphisoft/CodeMeter/FLEXlm/GIN-Agent/GIN-Desktop paths and processes when present; 5) Retained v061 and v060, purged v059, deployed to MEGA Desktop and WIN-FLASH."
+        },
+        {
+            "version": "v060",
+            "date": "2026-12-11",
+            "changes": "Windows 11 Location Popup Suppression ('Location has been turned off'): Enhanced chk_telem_location in engine.ps1 to set DisableWindowsLocationProvider=1, DisableLocationScripting=1 (LocationAndSensors), LetAppsAccessLocation=2 (AppPrivacy), ConsentStore\\location Value='Deny' & ShowGlobalPrompts=0 across HKLM/HKCU/HKEY_USERS, and Windows.SystemToast.Location Enabled=0, eliminating modal 'Location has been turned off' prompts from apps like 3ds Max; retained v060 and v059, purged v058, deployed to MEGA Desktop and WIN-FLASH."
+        },
         {
             "version": "v059",
             "date": "2026-12-11",

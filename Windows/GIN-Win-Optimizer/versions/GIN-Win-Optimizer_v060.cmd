@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-Win-Optimizer v059 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
+title GIN-Win-Optimizer v060 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
 
 :: Detect PowerShell location (supports x86, x64, Sysnative on 32-bit processes in 64-bit OS)
 set "PS_EXE=powershell.exe"
@@ -10,10 +10,10 @@ if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_
 :: Auto-Elevation: Ensure Full Administrator Privileges on Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v059...
-    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v059.cmd" >nul 2>&1
-    if exist "%TEMP%\GIN-Win-Optimizer_v059.cmd" (
-        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v059.cmd""' -Verb RunAs"
+    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v060...
+    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v060.cmd" >nul 2>&1
+    if exist "%TEMP%\GIN-Win-Optimizer_v060.cmd" (
+        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v060.cmd""' -Verb RunAs"
     ) else (
         "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%~f0""' -Verb RunAs"
     )
@@ -123,7 +123,7 @@ start "" "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden 
 exit /b
 #>
 # ==============================================================================
-#  GIN-WIN-OPTIMIZER PLUS                                          v059
+#  GIN-WIN-OPTIMIZER PLUS                                          v060
 #  Windows 7/8/10/11 Ultimate Optimizer & Deep Cleaner
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  License: Freeware (Lifetime Free for Personal & Business Use)
@@ -479,11 +479,11 @@ try {
         return $false
     }
 
-    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v059 changes
+    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v060 changes
     function global:Backup-GinOptimizerState {
         try {
             $ts = Get-Date -Format "yyyyMMdd_HHmmss"
-            $bDir = "C:\GIN-Win-Optimizer-Backup\v059_$ts"
+            $bDir = "C:\GIN-Win-Optimizer-Backup\v060_$ts"
             if (-not (Test-Path $bDir)) { New-Item -Path $bDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
             cmd.exe /c "reg.exe export ""HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"" ""$bDir\wu_policies.reg"" /y" 2>$null | Out-Null
 
@@ -509,7 +509,7 @@ try {
                 SoundScheme = (Get-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(default)" -ErrorAction SilentlyContinue)."(default)"
             }
 
-            $stateObj = @{ Timestamp = $ts; Version = "v059"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
+            $stateObj = @{ Timestamp = $ts; Version = "v060"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
             $stateJson = $stateObj | ConvertTo-Json -Depth 5
             [System.IO.File]::WriteAllText("$bDir\state_backup.json", $stateJson, (New-Object System.Text.UTF8Encoding($false)))
 
@@ -859,9 +859,9 @@ try {
 
 # ==============================================================================
 
-#  GIN-WIN-OPTIMIZER PLUS                                          v059
+#  GIN-WIN-OPTIMIZER PLUS                                          v060
 
-#  Rule: Strict Version Increment Mandate (v032 -> v059)
+#  Rule: Strict Version Increment Mandate (v032 -> v060)
 
 #  Trilingual: [1] English | [2] Čeština | [3] Русский
 
@@ -914,11 +914,11 @@ $t = @{
 
     "en" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
 
         "HeaderTitle" = "Computer Information"
 
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Device: {0} | Windows: {1} | IP: {2}"
 
@@ -1203,9 +1203,9 @@ $t = @{
 
     "cs" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
         "HeaderTitle" = "Údaje o počítači"
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Zařízení: {0} | Windows: {1} | IP: {2}"
 
@@ -1490,11 +1490,11 @@ $t = @{
 
     "ru" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
 
         "HeaderTitle" = "Данные о компьютере"
 
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v060 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Устройство: {0} | Windows: {1} | IP: {2}"
 
@@ -2896,7 +2896,7 @@ $rebootAction = {
         "cs" { "Opravdu chcete nyní restartovat počítač?" }
         "ru" { "Вы действительно хотите перезагрузить компьютер прямо сейчас?" }
     }
-    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v059 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
+    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v060 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($res -eq [System.Windows.MessageBoxResult]::Yes) {
         Log-Message "System restart initiated by user. Restarting in 2 seconds..." "WARN"
         Start-Process shutdown.exe -ArgumentList "/r /t 2 /c `"GIN-Win-Optimizer: Reboot requested by user`""
@@ -3147,6 +3147,31 @@ $executeOptimization = {
             New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Force -ErrorAction SilentlyContinue | Out-Null
 
             Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableLocation" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableWindowsLocationProvider" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableLocationScripting" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+
+            New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Force -ErrorAction SilentlyContinue | Out-Null
+
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Name "LetAppsAccessLocation" -Value 2 -Type DWord -ErrorAction SilentlyContinue
+
+            $locConsentPaths = @(
+                "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location",
+                "HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location"
+            )
+            Get-ChildItem "Registry::HKEY_USERS" -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match "^S-1-5-21-.*(?<!_Classes)$" } | ForEach-Object {
+                $locConsentPaths += "Registry::HKEY_USERS\$($_.PSChildName)\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location"
+            }
+            foreach ($lp in ($locConsentPaths | Select-Object -Unique)) {
+                New-Item -Path $lp -Force -ErrorAction SilentlyContinue | Out-Null
+                Set-ItemProperty -Path $lp -Name "Value" -Value "Deny" -Type String -ErrorAction SilentlyContinue
+                Set-ItemProperty -Path $lp -Name "ShowGlobalPrompts" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+            }
+
+            New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Location" -Force -ErrorAction SilentlyContinue | Out-Null
+
+            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Location" -Name "Enabled" -Value 0 -Type DWord -ErrorAction SilentlyContinue
 
         }}
 
@@ -5917,7 +5942,7 @@ $executeOptimization = {
     if ($backupDir) {
         Log-Message "Backup saved before changes: $backupDir" "INFO"
     }
-    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v059. Total tasks selected: $total" "INFO" 
+    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v060. Total tasks selected: $total" "INFO" 
 
     Log-Message "====================================================================" "INFO"
 

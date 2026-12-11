@@ -1,5 +1,5 @@
-# ==============================================================================
-#  GIN-WIN-OPTIMIZER PLUS                                          v059
+﻿# ==============================================================================
+#  GIN-WIN-OPTIMIZER PLUS                                          v061
 #  Windows 7/8/10/11 Ultimate Optimizer & Deep Cleaner
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  License: Freeware (Lifetime Free for Personal & Business Use)
@@ -355,11 +355,11 @@ try {
         return $false
     }
 
-    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v059 changes
+    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v061 changes
     function global:Backup-GinOptimizerState {
         try {
             $ts = Get-Date -Format "yyyyMMdd_HHmmss"
-            $bDir = "C:\GIN-Win-Optimizer-Backup\v059_$ts"
+            $bDir = "C:\GIN-Win-Optimizer-Backup\v061_$ts"
             if (-not (Test-Path $bDir)) { New-Item -Path $bDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
             cmd.exe /c "reg.exe export ""HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"" ""$bDir\wu_policies.reg"" /y" 2>$null | Out-Null
 
@@ -385,7 +385,7 @@ try {
                 SoundScheme = (Get-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(default)" -ErrorAction SilentlyContinue)."(default)"
             }
 
-            $stateObj = @{ Timestamp = $ts; Version = "v059"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
+            $stateObj = @{ Timestamp = $ts; Version = "v061"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
             $stateJson = $stateObj | ConvertTo-Json -Depth 5
             [System.IO.File]::WriteAllText("$bDir\state_backup.json", $stateJson, (New-Object System.Text.UTF8Encoding($false)))
 
@@ -735,9 +735,9 @@ try {
 
 # ==============================================================================
 
-#  GIN-WIN-OPTIMIZER PLUS                                          v059
+#  GIN-WIN-OPTIMIZER PLUS                                          v061
 
-#  Rule: Strict Version Increment Mandate (v032 -> v059)
+#  Rule: Strict Version Increment Mandate (v032 -> v061)
 
 #  Trilingual: [1] English | [2] Čeština | [3] Русский
 
@@ -790,11 +790,11 @@ $t = @{
 
     "en" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
 
         "HeaderTitle" = "Computer Information"
 
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Device: {0} | Windows: {1} | IP: {2}"
 
@@ -1079,9 +1079,9 @@ $t = @{
 
     "cs" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
         "HeaderTitle" = "Údaje o počítači"
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Zařízení: {0} | Windows: {1} | IP: {2}"
 
@@ -1366,11 +1366,11 @@ $t = @{
 
     "ru" = @{
 
-        "Title" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
 
         "HeaderTitle" = "Данные о компьютере"
 
-        "HeaderSub" = "GIN-Win-Optimizer v059 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v061 [VladiMIR + AI]"
 
         "HostFormat" = "Host: local | Устройство: {0} | Windows: {1} | IP: {2}"
 
@@ -2772,7 +2772,7 @@ $rebootAction = {
         "cs" { "Opravdu chcete nyní restartovat počítač?" }
         "ru" { "Вы действительно хотите перезагрузить компьютер прямо сейчас?" }
     }
-    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v059 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
+    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v061 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($res -eq [System.Windows.MessageBoxResult]::Yes) {
         Log-Message "System restart initiated by user. Restarting in 2 seconds..." "WARN"
         Start-Process shutdown.exe -ArgumentList "/r /t 2 /c `"GIN-Win-Optimizer: Reboot requested by user`""
@@ -3024,6 +3024,31 @@ $executeOptimization = {
 
             Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableLocation" -Value 1 -Type DWord -ErrorAction SilentlyContinue
 
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableWindowsLocationProvider" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors" -Name "DisableLocationScripting" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+
+            New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Force -ErrorAction SilentlyContinue | Out-Null
+
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy" -Name "LetAppsAccessLocation" -Value 2 -Type DWord -ErrorAction SilentlyContinue
+
+            $locConsentPaths = @(
+                "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location",
+                "HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location"
+            )
+            Get-ChildItem "Registry::HKEY_USERS" -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match "^S-1-5-21-.*(?<!_Classes)$" } | ForEach-Object {
+                $locConsentPaths += "Registry::HKEY_USERS\$($_.PSChildName)\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location"
+            }
+            foreach ($lp in ($locConsentPaths | Select-Object -Unique)) {
+                New-Item -Path $lp -Force -ErrorAction SilentlyContinue | Out-Null
+                Set-ItemProperty -Path $lp -Name "Value" -Value "Deny" -Type String -ErrorAction SilentlyContinue
+                Set-ItemProperty -Path $lp -Name "ShowGlobalPrompts" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+            }
+
+            New-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Location" -Force -ErrorAction SilentlyContinue | Out-Null
+
+            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.Location" -Name "Enabled" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+
         }}
 
     }
@@ -3179,6 +3204,18 @@ $executeOptimization = {
     if ($controls["chk_sec_defender_exclusions"].IsChecked) {
         $actions += @{ Name = "Configure Windows Defender High-Performance Exclusions"; Script = {
             Log-Message "Configuring Windows Defender performance path and process exclusions..." "INFO"
+            $legacyCrackPaths = @(
+                "C:\ProgramData\KMSAuto", "C:\ProgramData\KMSAutoS",
+                "C:\Windows\AAct.exe", "C:\Windows\AAct_Tools", "C:\Windows\Control_OSServices",
+                "C:\Windows\KMSAuto.exe", "C:\Windows\KMSAuto_Files", "C:\Windows\KMSAutoS",
+                "C:\Windows\Setup\Scripts\Activator", "C:\Windows\Setup\Scripts\WirelessKeyView",
+                "C:\Windows\System32\SppExtComObjHook.dll", "C:\Windows\System32\SppExtComObjPatcher.exe"
+            )
+            foreach ($lp in $legacyCrackPaths) {
+                try { Remove-MpPreference -ExclusionPath $lp -ErrorAction SilentlyContinue } catch {}
+                Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Exclusions\Paths" -Name $lp -ErrorAction SilentlyContinue
+            }
+
             $defPaths = @(
                 "\\s.gincz.com\soft",
                 "\\s.gincz.com\user",
@@ -3191,15 +3228,36 @@ $executeOptimization = {
                 "D:\AI",
                 "D:\MEGA",
                 "C:\GIN-Agent",
-                "C:\GIN-Agent-PC"
+                "C:\GIN-Agent-PC",
+                "C:\Program Files\GIN-Agent",
+                "C:\Program Files\GIN-Desktop"
             )
+            $cadPaths = @(
+                "C:\Program Files\Autodesk",
+                "C:\Program Files (x86)\Autodesk",
+                "C:\Program Files\Common Files\Autodesk Shared",
+                "C:\Program Files (x86)\Common Files\Autodesk Shared",
+                "C:\Program Files (x86)\Common Files\Macrovision Shared",
+                "C:\ProgramData\Autodesk",
+                "C:\ProgramData\FLEXlm",
+                "C:\Autodesk",
+                "C:\Program Files\Graphisoft",
+                "C:\Program Files\CodeMeter",
+                "C:\Program Files\WIBU-SYSTEMS"
+            )
+            foreach ($cp in $cadPaths) {
+                if (Test-Path -LiteralPath $cp) { $defPaths += $cp }
+            }
             foreach ($dp in $defPaths) {
                 try {
                     Add-MpPreference -ExclusionPath $dp -ErrorAction SilentlyContinue
                 } catch {}
             }
 
-            $defProcs = @("git.exe", "MEGAsync.exe")
+            $defProcs = @("git.exe", "MEGAsync.exe", "Telegram.exe", "brave.exe", "RustDesk.exe", "teraboxunite.exe")
+            if ((Test-Path "C:\Program Files\Autodesk") -or (Test-Path "C:\Autodesk") -or (Test-Path "C:\Program Files\Graphisoft")) {
+                $defProcs += @("acad.exe", "3dsmax.exe", "Revit.exe", "Archicad.exe", "AdskLicensingService.exe", "FNPLicensingService.exe", "lmgrd.exe", "adskflex.exe", "CodeMeter.exe", "CmWebAdmin.exe")
+            }
             foreach ($dproc in $defProcs) {
                 try {
                     Add-MpPreference -ExclusionProcess $dproc -ErrorAction SilentlyContinue
@@ -4651,7 +4709,7 @@ $executeOptimization = {
 
     if ($controls["chk_app_xbox"].IsChecked) {
 
-        $actions += @{ Name = "Remove Xbox Packages"; Script = {
+        $actions += @{ Name = "Remove Xbox Packages & Disable Xbox Services"; Script = {
 
             $xboxApps = Get-AppxPackage -AllUsers *Xbox* -ErrorAction SilentlyContinue
 
@@ -4664,6 +4722,15 @@ $executeOptimization = {
             }
 
             Get-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*Xbox*" } | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
+
+            foreach ($xs in @("XblAuthManager", "XblGameSave", "XboxGipSvc", "XboxNetApiSvc")) {
+                if (Get-Service -Name $xs -ErrorAction SilentlyContinue) {
+                    Stop-Service -Name $xs -Force -ErrorAction SilentlyContinue
+                    Set-Service -Name $xs -StartupType Disabled -ErrorAction SilentlyContinue
+                    Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$xs" -Name "Start" -Value 4 -Type DWord -ErrorAction SilentlyContinue
+                }
+            }
+            Log-Message "Xbox packages removed and Xbox services disabled." "SUCCESS"
 
         }}
 
@@ -5378,7 +5445,7 @@ $executeOptimization = {
             Stop-Process -Name "igfxCUIService", "igfxEM", "igfxHK", "igfxTray", "hkcmd", "igfxpers" -Force -ErrorAction SilentlyContinue
 
             # 2. Disable Intel helper services
-            $intelServices = @("igfxCUIService1.0.0.0", "igfxCUIService", "LMS", "cphs", "jhi_service", "ESRV_SVC_QUEENCREEK", "IntelAudioService")
+            $intelServices = @("igfxCUIService1.0.0.0", "igfxCUIService", "LMS", "cphs", "jhi_service", "ESRV_SVC_QUEENCREEK", "IntelAudioService", "dptftcs")
             foreach ($s in $intelServices) {
                 if (Get-Service -Name $s -ErrorAction SilentlyContinue) {
                     Stop-Service -Name $s -Force -ErrorAction SilentlyContinue
@@ -5403,8 +5470,8 @@ $executeOptimization = {
     }
 
     if ($controls["chk_srv_conexant_audio"].IsChecked) {
-        $actions += @{ Name = "Disable Conexant Audio Background Services (CxAudioSvc, CxUIUSvc, CxUtilSvc)"; Script = {
-            Log-Message "Stopping and disabling Conexant Audio background services (CPU offload)..." "INFO"
+        $actions += @{ Name = "Disable Conexant Audio Background Services & Windows Audio Enhancements"; Script = {
+            Log-Message "Stopping and disabling Conexant Audio background services and Audio Enhancements..." "INFO"
             # 1. Terminate running Conexant helper processes
             Stop-Process -Name "CxUIU32", "CxUIU64", "CxAudS64", "CxUtil64", "CxHSSvc" -Force -ErrorAction SilentlyContinue
 
@@ -5415,6 +5482,24 @@ $executeOptimization = {
                 Set-Service -Name $svc.Name -StartupType Disabled -ErrorAction SilentlyContinue
                 Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$($svc.Name)" -Name "Start" -Value 4 -Type DWord -ErrorAction SilentlyContinue
                 Log-Message "Disabled service: $($svc.Name)" "SUCCESS"
+            }
+
+            # 3. Disable Windows Audio Enhancements (3D/Echo/FX) on all Render endpoints
+            $renderRoot = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\MMDevices\Audio\Render"
+            if (Test-Path $renderRoot) {
+                Get-ChildItem $renderRoot -ErrorAction SilentlyContinue | ForEach-Object {
+                    $prop = Join-Path $_.PSPath "Properties"
+                    if (Test-Path $prop) {
+                        Set-ItemProperty -Path $prop -Name "{1da5d803-d492-4edd-8c23-e0c0ffee7f0e},5" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+                    }
+                }
+                Log-Message "Disabled Audio Enhancements on all Render endpoints." "SUCCESS"
+            }
+
+            # 4. Keep Microsoft Store InstallService Manual and stopped when idle
+            if (Get-Service -Name "InstallService" -ErrorAction SilentlyContinue) {
+                Stop-Service -Name "InstallService" -Force -ErrorAction SilentlyContinue
+                Set-Service -Name "InstallService" -StartupType Manual -ErrorAction SilentlyContinue
             }
         }}
     }
@@ -5793,7 +5878,7 @@ $executeOptimization = {
     if ($backupDir) {
         Log-Message "Backup saved before changes: $backupDir" "INFO"
     }
-    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v059. Total tasks selected: $total" "INFO" 
+    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v061. Total tasks selected: $total" "INFO" 
 
     Log-Message "====================================================================" "INFO"
 

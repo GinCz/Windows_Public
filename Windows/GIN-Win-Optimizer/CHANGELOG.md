@@ -6,6 +6,15 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v060] - 2026-12-11
+### Windows 11 Location Popup Suppression (`Location has been turned off`)
+- **Geolocation & Location Consent (`chk_telem_location`)**:
+  - Added `DisableWindowsLocationProvider = 1` and `DisableLocationScripting = 1` under `HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors`.
+  - Added `LetAppsAccessLocation = 2` (Force Deny) under `HKLM\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy`.
+  - Set `Value = "Deny"` and `ShowGlobalPrompts = 0` under `CapabilityAccessManager\ConsentStore\location` across `HKLM`, `HKCU`, and all loaded `HKEY_USERS\S-1-5-21-*` user hives to suppress Windows 11 `"Location has been turned off"` modal prompts (e.g., triggered by Autodesk 3ds Max).
+  - Disabled `Windows.SystemToast.Location` (`Enabled = 0`).
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v060.cmd` + `GIN-Win-Optimizer_v060.zip`, purged `v058` (retaining `v060` and `v059`), deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
+
 ## [v059] - 2026-12-11
 ### Reversible Windows Update Policy (Zero Auto-Updates & Notifications, Manual Check Preserved), Scoped Browser Updaters & Pre-Change Backup
 - **Windows Update (`chk_wu_disable_auto_updates` & Startup/Final Lock)**:
@@ -642,3 +651,9 @@ The project strictly follows semantic engineering discipline: every new feature,
   - Purged Windows Update download cache (`SoftwareDistribution\Download`).
   - Cleared obsolete thumbnail and icon caches to resolve explorer rendering issues.
   - Basic debloating routines and telemetry service neutralization.
+
+## [v061] — 2026-12-11
+- **Xbox Services (`chk_app_xbox`):** Автоматическая остановка и отключение (`Disabled`) всех 4 служб Xbox (`XblAuthManager`, `XblGameSave`, `XboxGipSvc`, `XboxNetApiSvc`).
+- **Audio Enhancements & Store (`chk_srv_conexant_audio`):** Отключение системных аудиоэффектов (3D/эхо/FX) на всех устройствах вывода `MMDevices\Audio\Render` (`{1da5d803-d492-4edd-8c23-e0c0ffee7f0e},5 = 1`) и перевод/остановка `InstallService` (Microsoft Store) в `Manual`.
+- **Intel Telemetry (`chk_srv_intel_graphics`):** Добавлено отключение `dptftcs` (Intel Dynamic Tuning Technology Telemetry Service).
+- **Clean Defender Exclusions (`chk_sec_defender_exclusions`):** Удаление устаревших исключений кряков (`KMSAuto`, `AAct`, `Control_OSServices`, `SppExtComObjHook/Patcher`) и автодобавление рабочих исключений `Autodesk`/`FLEXlm`/`Graphisoft`/`CodeMeter`/`WIBU-SYSTEMS`/`GIN-Agent`/`GIN-Desktop` при их наличии.
