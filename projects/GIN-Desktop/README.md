@@ -14,7 +14,7 @@
 
 <br/>
 
-[Download GIN-Desktop v064 Setup.exe](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_v064_Setup.exe)
+[Download GIN-Desktop v064 Setup.exe](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_v064_Setup.exe)
 
 </div>
 
@@ -68,4 +68,4 @@
 
 - **OS**: Windows 10 / 11 (32-bit or 64-bit)
 - **Runtime**: Built-in .NET Framework 4.5+ (Standard on all modern Windows installations)
-- **Installer**: Run `GIN-Desktop_v050_Setup.exe` for turnkey 1-click deployment.
+- **Installer**: Run `GIN-Desktop_v064_Setup.exe` to install or update.

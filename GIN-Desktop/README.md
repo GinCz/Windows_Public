@@ -14,7 +14,7 @@
 
 <br/>
 
-[Download GIN-Desktop v064 Setup.exe](https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_v064_Setup.exe)
+[Download GIN-Desktop v064 Setup.exe](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_v064_Setup.exe)
 
 </div>
 
