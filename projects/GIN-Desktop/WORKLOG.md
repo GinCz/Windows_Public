@@ -495,3 +495,10 @@
 - **Build & Delivery:**
   - Compiled `GIN-Desktop_v063_Setup.exe` (`894464` bytes, SHA-256 `a34ebc5ee1d7f0ffa6eaa0cc67dcc806d9e65b8d8919e6d61e1dd6a0e6121722`).
   - Deployed to `/MEGA/DOCS/desktop/` (purged `v062`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/` (purged `v061`), mirrored to `GIN-Desktop/` and `GIN-Wallpaper/`.
+
+## [2026-12-11] Release `v064` — Windows settings migration and setup elevation
+
+- On E14--HOME (Windows 10), invoking the v062 update handler fetched and installed v063. The previous report of a CDN delay did not establish the cause of the original tray failure. The installed v063 binary independently reproduced a `MissingMethodException` for `String.TrimEnd(Char)`, which prevented config migration.
+- Use the .NET Framework `TrimEnd(Char[])` overload, match complete Program Files path components, and compile all release executables against Mono's .NET 4.5 reference assemblies on DE-222. Setup now preserves the quoted update target when relaunching with elevation and stops if elevation fails.
+- Tested the v064 installer in `/update` mode on E14--HOME. The installed process restarted from `C:\Program Files\GIN-Desktop`, reported `0.64.0.0`, and migrated `ShowWeather: true` and `WallpaperIntervalMinutes: 360` to the current user's roaming profile. Also checked that a similarly named portable path does not match Program Files.
+- Installer: 894,976 bytes, SHA-256 `c13a91abc4e8fa52a3ccafc5b71006453958d7bbe3dd306f624e73059b16b744`. For rollback, v063 remains in the release directory and the E14--HOME pre-update installation and config were saved locally.

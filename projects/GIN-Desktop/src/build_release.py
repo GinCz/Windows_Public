@@ -10,14 +10,15 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v063"
+VERSION = "v064"
+PREVIOUS_VERSION = "v063"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
     CSC_PATH = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
     COMPILER = [CSC_PATH]
 else:
-    COMPILER = ["mcs"]
+    COMPILER = ["mcs", "-sdk:4.5"]
 
 APP_EXE = os.path.join(SCRIPT_DIR, "GIN-Desktop.exe")
 UNINST_EXE = os.path.join(SCRIPT_DIR, "Uninstall.exe")
@@ -35,14 +36,9 @@ print("==> Bumping version strings in installer_setup.cs and Uninstall.cs...")
 with open(INSTALLER_SRC, "r", encoding="utf-8") as f:
     inst_txt = f.read()
 
-inst_txt = inst_txt.replace('AssemblyTitle("GIN-Desktop_v062")', 'AssemblyTitle("GIN-Desktop_v063")')
-inst_txt = inst_txt.replace('AssemblyDescription("GIN-Desktop_v062 Setup")', 'AssemblyDescription("GIN-Desktop_v063 Setup")')
-inst_txt = inst_txt.replace('AssemblyProduct("GIN-Desktop_v062")', 'AssemblyProduct("GIN-Desktop_v063")')
-inst_txt = inst_txt.replace('AssemblyVersion("0.62.0.0")', 'AssemblyVersion("0.63.0.0")')
-inst_txt = inst_txt.replace('AssemblyFileVersion("0.62.0.0")', 'AssemblyFileVersion("0.63.0.0")')
-inst_txt = inst_txt.replace('"GIN Desktop v062"', '"GIN Desktop v063"')
-inst_txt = inst_txt.replace('"DisplayVersion", "v062"', '"DisplayVersion", "v063"')
-inst_txt = inst_txt.replace('GIN Desktop v062 has been successfully installed!', 'GIN Desktop v063 has been successfully installed!')
+old_assembly_version = f"0.{int(PREVIOUS_VERSION[1:])}.0.0"
+new_assembly_version = f"0.{int(VERSION[1:])}.0.0"
+inst_txt = inst_txt.replace(PREVIOUS_VERSION, VERSION).replace(old_assembly_version, new_assembly_version)
 
 with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
     f.write(inst_txt)
@@ -50,11 +46,7 @@ with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
 with open(UNINST_SRC, "r", encoding="utf-8") as f:
     uninst_txt = f.read()
 
-uninst_txt = uninst_txt.replace('AssemblyTitle("GIN-Desktop_v062")', 'AssemblyTitle("GIN-Desktop_v063")')
-uninst_txt = uninst_txt.replace('AssemblyDescription("GIN-Desktop_v062")', 'AssemblyDescription("GIN-Desktop_v063")')
-uninst_txt = uninst_txt.replace('AssemblyProduct("GIN-Desktop_v062")', 'AssemblyProduct("GIN-Desktop_v063")')
-uninst_txt = uninst_txt.replace('AssemblyVersion("0.62.0.0")', 'AssemblyVersion("0.63.0.0")')
-uninst_txt = uninst_txt.replace('AssemblyFileVersion("0.62.0.0")', 'AssemblyFileVersion("0.63.0.0")')
+uninst_txt = uninst_txt.replace(PREVIOUS_VERSION, VERSION).replace(old_assembly_version, new_assembly_version)
 
 with open(UNINST_SRC, "w", encoding="utf-8") as f:
     f.write(uninst_txt)
@@ -127,7 +119,7 @@ with open(INSTALLER_SRC, "w", encoding="utf-8") as f:
     f.write(inst_code)
 print(f"    Injected base64 payload into {INSTALLER_SRC}")
 
-# Step 5: Compile GIN-Desktop_v058_Setup.exe
+# Step 5: Compile the setup executable
 print(f"==> [4/4] Compiling {SETUP_EXE}...")
 cmd3 = COMPILER + [
     "/nologo" if IS_WINDOWS else "-nologo",
@@ -162,6 +154,7 @@ v_data = {
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_scripts/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Windows .NET Framework compatibility for settings migration and preservation of the update target when setup requests elevation",
         "Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex: Implemented mesmerizing optical-illusion hypnotic wheel animation when downloading wallpapers and generating desktop calendar HUD upon tray double-click. Features a smooth 50 FPS Archimedean spiral vortex with alternating glowing cyan/violet blades, pulsating mystic core, rotating starlight outer ring, and synchronized 32x32 tray icon spin with zero GDI handle leaks (NativeMethods.DestroyIcon cleanup)",
         "Double-Click Instant Sound Acknowledgment & Sync: Added immediate acoustic confirmation on tray double-click and guaranteed gentle completion chime playback when desktop wallpaper and calendar are fully applied",
         "Local Shortcut (.lnk) Full Shell Icon Extraction (Zero White Squares): Fixed icon rendering for Windows shortcuts (e.g., PC - Off, PC - Restart, PLANY) by expanding environment variables (%SystemRoot%), resolving system DLLs (shell32.dll/imageres.dll), and querying the local shortcut directly via SHGetFileInfo, eliminating fallback white square boxes",
@@ -184,7 +177,10 @@ with open(VERSION_JSON, "w", encoding="utf-8") as f:
     json.dump(v_data, f, indent=2, ensure_ascii=False)
 print(f"==> Updated {VERSION_JSON}")
 
-allowed_versions = ["v062", "v063"]
+if sys.argv[1:] == ["--build-only"]:
+    sys.exit(0)
+
+allowed_versions = [PREVIOUS_VERSION, VERSION]
 
 # Step 6: Deploy to Target 1 (Flash) and Target 2 (Desktop)
 if IS_WINDOWS:
@@ -229,17 +225,17 @@ else:
     print("==> [Target 2: Desktop] Uploading via mega-put to /MEGA/DOCS/desktop/...")
     subprocess.run(["mega-put", "-c", SETUP_EXE, "/MEGA/DOCS/desktop/"], check=True)
 
-    # Purge older version from Desktop (strictly 1 active latest: v063)
+    # Keep one release on Desktop and two on Flash.
+    obsolete_version = f"v{int(PREVIOUS_VERSION[1:]) - 1:03}"
     try:
-        subprocess.run(["mega-rm", "/MEGA/DOCS/desktop/GIN-Desktop_v062_Setup.exe"], capture_output=True)
-        print("    [Desktop] Purged older release v062 via mega-rm (strictly 1 active version)")
+        subprocess.run(["mega-rm", f"/MEGA/DOCS/desktop/GIN-Desktop_{PREVIOUS_VERSION}_Setup.exe"], check=True, capture_output=True)
+        print(f"    [Desktop] Purged older release {PREVIOUS_VERSION}")
     except Exception as e:
         print("    [Desktop] mega-rm:", e)
 
-    # Purge obsolete v061 from Flash (strictly 2 active versions: v062, v063)
     try:
-        subprocess.run(["mega-rm", "/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v061_Setup.exe"], capture_output=True)
-        print("    [Flash] Purged obsolete release v061 via mega-rm (strictly 2 active versions)")
+        subprocess.run(["mega-rm", f"/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_{obsolete_version}_Setup.exe"], check=True, capture_output=True)
+        print(f"    [Flash] Purged obsolete release {obsolete_version}")
     except Exception as e:
         print("    [Flash] mega-rm:", e)
 

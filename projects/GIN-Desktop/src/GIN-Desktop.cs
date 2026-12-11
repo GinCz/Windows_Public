@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v063")]
-[assembly: AssemblyDescription("GIN-Desktop_v063")]
+[assembly: AssemblyTitle("GIN-Desktop_v064")]
+[assembly: AssemblyDescription("GIN-Desktop_v064")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v063")]
+[assembly: AssemblyProduct("GIN-Desktop_v064")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.63.0.0")]
-[assembly: AssemblyFileVersion("0.63.0.0")]
+[assembly: AssemblyVersion("0.64.0.0")]
+[assembly: AssemblyFileVersion("0.64.0.0")]
 
 namespace GINDesktop {
 
@@ -1203,12 +1203,12 @@ namespace GINDesktop {
 
         private static bool IsUnderProgramFiles(string path) {
             if (string.IsNullOrEmpty(path)) return false;
-            string norm = Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            char[] separators = { Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar };
+            string norm = Path.GetFullPath(path).TrimEnd(separators) + Path.DirectorySeparatorChar;
             string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
             string pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
-            if (!string.IsNullOrEmpty(pf) && norm.StartsWith(pf.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase)) return true;
-            if (!string.IsNullOrEmpty(pf86) && norm.StartsWith(pf86.TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase)) return true;
-            return false;
+            return (!string.IsNullOrEmpty(pf) && norm.StartsWith(pf.TrimEnd(separators) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                || (!string.IsNullOrEmpty(pf86) && norm.StartsWith(pf86.TrimEnd(separators) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase));
         }
 
         public static string AppDataDir {
@@ -4123,7 +4123,7 @@ namespace GINDesktop {
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v063");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop " + SettingsForm.CURRENT_VERSION);
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
@@ -6053,7 +6053,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v063";
+        public const string CURRENT_VERSION = "v064";
 
         private static int ParseVersionDigits(string v) {
             if (string.IsNullOrEmpty(v)) return 0;
@@ -6424,7 +6424,7 @@ namespace GINDesktop {
             _dockForm = new DockBarForm(_config, ShowSettings);
 
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "⚡ GIN Desktop v063";
+            _trayIcon.Text = "⚡ GIN Desktop " + SettingsForm.CURRENT_VERSION;
 
             try {
                 string icoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "app.ico");
@@ -6504,7 +6504,7 @@ namespace GINDesktop {
             ContextMenuStrip trayMenu = new ContextMenuStrip();
             trayMenu.Renderer = new DynamicMenuRenderer(theme);
 
-            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop v063");
+            ToolStripMenuItem title = new ToolStripMenuItem("⚡ GIN Desktop " + SettingsForm.CURRENT_VERSION);
             title.Enabled = false;
             title.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
             title.ForeColor = theme.Accent;
