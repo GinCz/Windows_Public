@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v065"
-PREVIOUS_VERSION = "v064"
+VERSION = "v066"
+PREVIOUS_VERSION = "v065"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -154,6 +154,7 @@ v_data = {
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Responsive settings and startup: dock directory and shell icon loading run off the UI thread, with no background dock scan while disabled",
         "Clean-install defaults: dock and Windows startup off, Animals/Nature/Ocean wallpapers every six hours, medium Palatino Linotype calendar, weather enabled, English interface",
         "Windows .NET Framework compatibility for settings migration and preservation of the update target when setup requests elevation",
         "Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD) & Animated Spinning Tray Vortex: Implemented mesmerizing optical-illusion hypnotic wheel animation when downloading wallpapers and generating desktop calendar HUD upon tray double-click. Features a smooth 50 FPS Archimedean spiral vortex with alternating glowing cyan/violet blades, pulsating mystic core, rotating starlight outer ring, and synchronized 32x32 tray icon spin with zero GDI handle leaks (NativeMethods.DestroyIcon cleanup)",

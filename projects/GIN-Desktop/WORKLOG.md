@@ -510,3 +510,11 @@
 - Existing profiles retain saved choices and historical fallbacks for missing keys. The updater now uses the canonical `Windows_Public` repository URL.
 - Built on DE-222 and checked the release binary's config loader and Settings form on E14--HOME with isolated empty, saved, and partial profiles. The clean form selected exactly the three requested categories. The existing installation was not used for the test.
 - Installer: 896,000 bytes, SHA-256 `100002cfda70a2b0e6ad65a44a1c7f88edb460245037ad3dc7f0c60d7465815b`. v064 is retained as a rollback installer.
+
+## [2026-12-11] Release `v066` — Responsive startup and settings
+
+- Startup and settings updates performed synchronous folder scans and Windows shell icon lookups, including when the dock was disabled. The UI also waited for finalizers when hiding the dock, at startup, and on reload.
+- Dock directory enumeration, shortcut resolution, icon loading, and watcher startup now run on a background STA thread. Disabled docks do not scan or watch the folder. Settings changes reuse the current dock contents unless the folder or icon size changes. Removed forced GC/finalizer waits and dispatched tray animation updates to WinForms' UI thread. Weather requests use existing network timeouts.
+- Verified with 121 local shortcuts on E14--HOME: loading ran while the settings form was created in 98 ms, checkbox changes saved in 7 ms, and a theme change saved and applied in 15 ms. The background loader supplied icons, the watcher added the 122nd shortcut, and turning the dock off stopped the watcher.
+- Installed v066 over the running version on E14--HOME and verified the restarted process and unchanged profile hash. Pre-update installation and profile backed up locally.
+- Setup: 900,096 bytes, SHA-256 `47dd80db79fe53977e5dc56252a0fbcd30d3dfb285473ffd4e5a16e69bd95d5f`. v065 is retained for rollback.

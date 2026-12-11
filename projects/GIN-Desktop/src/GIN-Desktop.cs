@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v065")]
-[assembly: AssemblyDescription("GIN-Desktop_v065")]
+[assembly: AssemblyTitle("GIN-Desktop_v066")]
+[assembly: AssemblyDescription("GIN-Desktop_v066")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v065")]
+[assembly: AssemblyProduct("GIN-Desktop_v066")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.65.0.0")]
-[assembly: AssemblyFileVersion("0.65.0.0")]
+[assembly: AssemblyVersion("0.66.0.0")]
+[assembly: AssemblyFileVersion("0.66.0.0")]
 
 namespace GINDesktop {
 
@@ -42,12 +42,6 @@ namespace GINDesktop {
         public const int SPI_SETDESKWALLPAPER = 0x0014;
         public const int SPIF_UPDATEINIFILE = 0x01;
         public const int SPIF_SENDCHANGE = 0x02;
-
-        [DllImport("user32.dll")]
-        public static extern bool SetProcessWorkingSetSize(IntPtr hProcess, int dwMinimumWorkingSetSize, int dwMaximumWorkingSetSize);
-
-        [DllImport("kernel32.dll")]
-        public static extern IntPtr GetCurrentProcess();
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Auto)]
         public struct SHFILEINFO {
@@ -79,13 +73,6 @@ namespace GINDesktop {
         public const uint FILE_ATTRIBUTE_NORMAL = 0x00000080;
         public const uint FILE_ATTRIBUTE_DIRECTORY = 0x00000010;
 
-        public static void TrimMemory() {
-            try {
-                GC.Collect();
-                GC.WaitForPendingFinalizers();
-                SetProcessWorkingSetSize(GetCurrentProcess(), -1, -1);
-            } catch { }
-        }
     }
 
 
@@ -212,7 +199,7 @@ namespace GINDesktop {
             }
 
             try {
-                using (WebClient wc = new WebClient()) {
+                using (WebClient wc = new TimeoutWebClient()) {
                     wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
                     wc.Encoding = Encoding.UTF8;
 
@@ -1790,11 +1777,13 @@ namespace GINDesktop {
             }
         }
 
-        public static Image GetIconImage(string path, int targetSize) {
+        public static Image GetIconImage(string path, int targetSize, bool useCache = true) {
             bool large = targetSize >= 32;
             string key = path + "_" + targetSize;
-            lock (_iconCache) {
-                if (_iconCache.ContainsKey(key)) return _iconCache[key];
+            if (useCache) {
+                lock (_iconCache) {
+                    if (_iconCache.ContainsKey(key)) return _iconCache[key];
+                }
             }
 
             Image img = null;
@@ -1867,7 +1856,7 @@ namespace GINDesktop {
 
             // 4. Try SHGetFileInfo directly on the local shortcut file (path) - this extracts the exact Windows Explorer icon
             // (e.g. PC - Off, PC - Restart, PLANY, etc. with their custom shell32/imageres icons)
-            if (img == null && File.Exists(path) && IsSafeLocalPath(path)) {
+            if (img == null && IsSafeLocalPath(path) && File.Exists(path)) {
                 try {
                     NativeMethods.SHFILEINFO shinfo = new NativeMethods.SHFILEINFO();
                     uint flags = NativeMethods.SHGFI_ICON | (large ? NativeMethods.SHGFI_LARGEICON : NativeMethods.SHGFI_SMALLICON);
@@ -1923,8 +1912,10 @@ namespace GINDesktop {
                 img = bmp;
             }
 
-            lock (_iconCache) {
-                _iconCache[key] = img;
+            if (useCache) {
+                lock (_iconCache) {
+                    _iconCache[key] = img;
+                }
             }
             return img;
         }
@@ -1953,7 +1944,7 @@ namespace GINDesktop {
             if (!string.IsNullOrEmpty(iconPath)) {
                 try {
                     iconPath = Environment.ExpandEnvironmentVariables(iconPath);
-                    if (!File.Exists(iconPath)) {
+                    if (IsSafeLocalPath(iconPath) && !File.Exists(iconPath)) {
                         string sys = Path.Combine(Environment.SystemDirectory, Path.GetFileName(iconPath));
                         if (File.Exists(sys)) iconPath = sys;
                     }
@@ -2009,6 +2000,7 @@ namespace GINDesktop {
         public string TargetFolder;
         public string Extension;
         public DateTime LastModified;
+        public Image DockIcon;
 
         public static DockItem FromPath(string path) {
             DockItem item = new DockItem();
@@ -2034,9 +2026,6 @@ namespace GINDesktop {
             return item;
         }
 
-        public Image GetIcon(int size) {
-            return ShellHelper.GetIconImage(FullPath, size);
-        }
     }
 
     // ==========================================
@@ -2140,7 +2129,6 @@ namespace GINDesktop {
                             finalWallpaper,
                             NativeMethods.SPIF_UPDATEINIFILE | NativeMethods.SPIF_SENDCHANGE
                         );
-                        NativeMethods.TrimMemory();
                     } catch { }
                 });
             } else {
@@ -2194,8 +2182,6 @@ namespace GINDesktop {
                             finalWallpaper,
                             NativeMethods.SPIF_UPDATEINIFILE | NativeMethods.SPIF_SENDCHANGE
                         );
-
-                        NativeMethods.TrimMemory();
 
                         if (_config.EnableSound) {
                             if (!_suppressFirstChime) {
@@ -2941,7 +2927,7 @@ namespace GINDesktop {
             // 2. Draw Icon (with zoom scale if hovered)
             int baseIconSz = Math.Max(16, Math.Min(64, _config.DockIconSize));
             int targetIconSz = (int)(baseIconSz * _currentScale);
-            Image icon = _item.GetIcon(Math.Max(baseIconSz, (int)(baseIconSz * 1.5f)));
+            Image icon = _item.DockIcon;
 
             bool showLabel = _config.ShowItemLabels;
             int iconX, iconY;
@@ -3027,6 +3013,13 @@ namespace GINDesktop {
         private int _totalItemsLength = 0;
         private ToolTip _toolTip;
         private FileSystemWatcher _fsWatcher;
+        private readonly WindowsFormsSynchronizationContext _dockContext = new WindowsFormsSynchronizationContext();
+        private string _dockRoot;
+        private int _requestedIconSize;
+        private bool _loadingItems;
+        private bool _reloadPending;
+        private int _watchReloadPosted;
+        public bool SettingsOpen { get; set; }
         private Action _openSettingsAction;
         private bool _isShellMenuOpen = false;
 
@@ -3351,11 +3344,7 @@ namespace GINDesktop {
             _watchdogTimer = new System.Windows.Forms.Timer();
             _watchdogTimer.Interval = 50;
             _watchdogTimer.Tick += WatchdogTimer_Tick;
-            _watchdogTimer.Start();
-            
-            SetupFileSystemWatcher();
-            LoadItems();
-            if (_config.DockAlwaysVisible) ShowDock(); else HideDockImmediate();
+            SetEnabled(_config.EnableDock);
         }
 
         private void ItemsPanel_MouseWheel(object sender, MouseEventArgs e) {
@@ -3376,15 +3365,30 @@ namespace GINDesktop {
 
         public void SetEnabled(bool enable) {
             _config.EnableDock = enable;
-            if (enable) {
-                _watchdogTimer.Start();
-                SetupFileSystemWatcher();
-                LoadItems();
-                UpdateDockGeometry();
-            } else {
+            if (!enable) {
+                _watchdogTimer.Stop();
                 TeardownFileSystemWatcher();
+                _dockRoot = null;
+                CloseActiveDropDown();
                 HideDockImmediate();
+                return;
             }
+
+            _watchdogTimer.Start();
+            string root = _config.RootFolder ?? "";
+            if (!string.Equals(_dockRoot, root, StringComparison.OrdinalIgnoreCase)) {
+                TeardownFileSystemWatcher();
+                _dockRoot = root;
+                ReplaceDockItems(new List<DockItem>());
+                LoadItems();
+            } else {
+                CloseActiveDropDown();
+                _hoveredFolder = null;
+                ApplySorting();
+                BuildDockUI();
+                if (_requestedIconSize != GetDockIconSize()) LoadItems();
+            }
+            if (_config.DockAlwaysVisible) ShowDock();
         }
 
         private void TeardownFileSystemWatcher() {
@@ -3397,17 +3401,76 @@ namespace GINDesktop {
             } catch { }
         }
 
+        private int GetDockIconSize() {
+            return (int)(Math.Max(16, Math.Min(64, _config.DockIconSize)) * 1.5f);
+        }
+
         public void LoadItems() {
+            if (IsDisposed || _dockRoot == null) return;
+            if (_loadingItems) {
+                _reloadPending = true;
+                return;
+            }
+            _loadingItems = true;
+            string root = _dockRoot;
+            int iconSize = GetDockIconSize();
+            _requestedIconSize = iconSize;
+            bool needsWatcher = _fsWatcher == null;
+            string executable = Application.ExecutablePath;
+            Thread worker = new Thread(() => {
+                FileSystemWatcher watcher = needsWatcher ? CreateFileSystemWatcher(root) : null;
+                List<DockItem> items = ReadDockItems(root, executable, iconSize);
+                _dockContext.Post(_ => {
+                    _loadingItems = false;
+                    if (!IsDisposed && string.Equals(root, _dockRoot, StringComparison.OrdinalIgnoreCase)) {
+                        if (_fsWatcher == null) {
+                            _fsWatcher = watcher;
+                            watcher = null;
+                        }
+                        ReplaceDockItems(items);
+                    } else {
+                        foreach (DockItem item in items) {
+                            if (item.DockIcon != null) item.DockIcon.Dispose();
+                        }
+                    }
+                    if (watcher != null) watcher.Dispose();
+                    if (_reloadPending) {
+                        _reloadPending = false;
+                        LoadItems();
+                    }
+                }, null);
+            });
+            worker.IsBackground = true;
+            worker.SetApartmentState(ApartmentState.STA);
+            worker.Start();
+        }
+
+        private void ReplaceDockItems(List<DockItem> items) {
+            CloseActiveDropDown();
+            _hoveredFolder = null;
+            foreach (DockItem item in _folders) {
+                if (item.DockIcon != null) item.DockIcon.Dispose();
+            }
+            foreach (DockItem item in _shortcuts) {
+                if (item.DockIcon != null) item.DockIcon.Dispose();
+            }
             _folders.Clear();
             _shortcuts.Clear();
-            _folderMap.Clear();
-            _hoveredFolder = null;
+            foreach (DockItem item in items) {
+                if (item.IsFolder) _folders.Add(item);
+                else _shortcuts.Add(item);
+            }
             ShellHelper.ClearCache();
+            ApplySorting();
+            BuildDockUI();
+        }
 
-            if (Directory.Exists(_config.RootFolder)) {
+        private static List<DockItem> ReadDockItems(string root, string executable, int iconSize) {
+            List<DockItem> items = new List<DockItem>();
+            if (Directory.Exists(root)) {
                 try {
-                    string[] entries = Directory.GetFileSystemEntries(_config.RootFolder);
-                    string myExe = Path.GetFileNameWithoutExtension(Application.ExecutablePath);
+                    string[] entries = Directory.GetFileSystemEntries(root);
+                    string myExe = Path.GetFileNameWithoutExtension(executable);
                     foreach (string entry in entries) {
                         try {
                             string baseName = Path.GetFileNameWithoutExtension(entry);
@@ -3425,21 +3488,20 @@ namespace GINDesktop {
                                         tName.Equals("GIN-Desktop", StringComparison.OrdinalIgnoreCase) ||
                                         tName.Equals("GIN-Dock-Wallpaper", StringComparison.OrdinalIgnoreCase) ||
                                         tName.Equals(myExe, StringComparison.OrdinalIgnoreCase) ||
-                                        target.Equals(Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) {
+                                        target.Equals(executable, StringComparison.OrdinalIgnoreCase)) {
                                         continue;
                                     }
                                 }
                             }
                             DockItem item = DockItem.FromPath(entry);
-                            if (item.IsFolder) _folders.Add(item);
-                            else _shortcuts.Add(item);
+                            item.DockIcon = ShellHelper.GetIconImage(entry, iconSize, false);
+                            items.Add(item);
                         } catch { }
                     }
                 } catch { }
             }
 
-            ApplySorting();
-            BuildDockUI();
+            return items;
         }
 
         public void HandleItemDrag(DockButton sourceBtn, Point screenPt) {
@@ -3941,7 +4003,7 @@ namespace GINDesktop {
         }
 
         private void WatchdogTimer_Tick(object sender, EventArgs e) {
-            if (_isShellMenuOpen) {
+            if (_isShellMenuOpen || SettingsOpen) {
                 _outOfBoundsTicks = 0;
                 return;
             }
@@ -4080,7 +4142,6 @@ namespace GINDesktop {
             _scrollOffset = 0;
             _hoveredFolder = null;
             RelayoutItems();
-            NativeMethods.TrimMemory();
         }
 
         private void HideDockImmediate() {
@@ -4170,30 +4231,29 @@ namespace GINDesktop {
             menu.Show(anchor, new Point(0, anchor.Height + 2));
         }
 
-        private void SetupFileSystemWatcher() {
-            if (_fsWatcher != null) {
-                _fsWatcher.Dispose();
-                _fsWatcher = null;
-            }
-            if (Directory.Exists(_config.RootFolder)) {
-                try {
-                    _fsWatcher = new FileSystemWatcher(_config.RootFolder);
-                    _fsWatcher.NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite;
-                    _fsWatcher.Changed += (s, e) => SafeReload();
-                    _fsWatcher.Created += (s, e) => SafeReload();
-                    _fsWatcher.Deleted += (s, e) => SafeReload();
-                    _fsWatcher.Renamed += (s, e) => SafeReload();
-                    _fsWatcher.EnableRaisingEvents = true;
-                } catch { }
+        private FileSystemWatcher CreateFileSystemWatcher(string root) {
+            FileSystemWatcher watcher = null;
+            try {
+                watcher = new FileSystemWatcher(root);
+                watcher.NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite;
+                watcher.Changed += (s, e) => SafeReload();
+                watcher.Created += (s, e) => SafeReload();
+                watcher.Deleted += (s, e) => SafeReload();
+                watcher.Renamed += (s, e) => SafeReload();
+                watcher.EnableRaisingEvents = true;
+                return watcher;
+            } catch {
+                if (watcher != null) watcher.Dispose();
+                return null;
             }
         }
 
         private void SafeReload() {
-            if (this.InvokeRequired) {
-                this.BeginInvoke(new Action(SafeReload));
-                return;
-            }
-            LoadItems();
+            if (Interlocked.Exchange(ref _watchReloadPosted, 1) != 0) return;
+            _dockContext.Post(_ => {
+                Interlocked.Exchange(ref _watchReloadPosted, 0);
+                LoadItems();
+            }, null);
         }
 
         protected override void Dispose(bool disposing) {
@@ -5178,7 +5238,6 @@ namespace GINDesktop {
                 _config.ShowGpuUsage = _chkGpu.Checked;
                 _config.ShowGpuTemp = _chkGpuTemp.Checked;
                 _config.Save();
-                if (_wallpaperEngine != null) _wallpaperEngine.RefreshActiveWallpaperHUD();
                 if (_onConfigChanged != null) _onConfigChanged();
             };
 
@@ -6054,7 +6113,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v065";
+        public const string CURRENT_VERSION = "v066";
         private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {
@@ -6440,24 +6499,15 @@ namespace GINDesktop {
             }
             _baseTrayIcon = _trayIcon.Icon;
 
+            SynchronizationContext uiContext = TrayNotificationHUD.MainSyncContext;
             _wallpaperEngine.DownloadStateChanged += (isBusy) => {
-                if (_dockForm != null && _dockForm.InvokeRequired) {
-                    _dockForm.BeginInvoke((Action)(() => {
-                        try {
-                            if (isBusy) StartTrayHypnoAnimation();
-                            else StopTrayHypnoAnimation();
-                        } catch { }
-                        _dockForm.SetDownloadingState(isBusy);
-                    }));
-                } else {
+                uiContext.Post(_ => {
                     try {
                         if (isBusy) StartTrayHypnoAnimation();
                         else StopTrayHypnoAnimation();
                     } catch { }
-                    if (_dockForm != null) {
-                        _dockForm.SetDownloadingState(isBusy);
-                    }
-                }
+                    _dockForm.SetDownloadingState(isBusy);
+                }, null);
             };
 
             BuildTrayMenu();
@@ -6481,8 +6531,6 @@ namespace GINDesktop {
             if (_config.CheckUpdatesOnStartup && !isPostUpdate) {
                 SettingsForm.RunAutoUpdateWorkflow(null, false);
             }
-
-            NativeMethods.TrimMemory();
 
             if (isPostUpdate) {
                 System.Windows.Forms.Timer postUpdTimer = new System.Windows.Forms.Timer { Interval = 700 };
@@ -6526,8 +6574,6 @@ namespace GINDesktop {
                 _wallpaperEngine.TriggerNextWallpaperAsync(true);
             };
             trayMenu.Items.Add(nextWall);
-            nextWall.Click += (s, e) => _wallpaperEngine.TriggerNextWallpaperAsync();
-            trayMenu.Items.Add(nextWall);
 
             ToolStripMenuItem showDock = new ToolStripMenuItem("🚀 " + I18n.T("ShowDock"));
             showDock.Click += (s, e) => _dockForm.ShowDock();
@@ -6542,10 +6588,7 @@ namespace GINDesktop {
             trayMenu.Items.Add(openAppDir);
 
             ToolStripMenuItem reload = new ToolStripMenuItem("🔄 " + I18n.T("Reload"));
-            reload.Click += (s, e) => {
-                _dockForm.LoadItems();
-                NativeMethods.TrimMemory();
-            };
+            reload.Click += (s, e) => _dockForm.LoadItems();
             trayMenu.Items.Add(reload);
 
             ToolStripMenuItem checkUpd = new ToolStripMenuItem("⬆️ " + I18n.T("CheckUpdates"));
@@ -6561,19 +6604,24 @@ namespace GINDesktop {
             };
             trayMenu.Items.Add(exit);
 
+            ContextMenuStrip oldMenu = _trayIcon.ContextMenuStrip;
             _trayIcon.ContextMenuStrip = trayMenu;
+            if (oldMenu != null) oldMenu.Dispose();
         }
 
         private void ShowSettings() {
-            using (SettingsForm sf = new SettingsForm(_config, () => {
-                BuildTrayMenu();
-                _dockForm.SetEnabled(_config.EnableDock);
-                _dockForm.LoadItems();
-                _dockForm.UpdateDockGeometry();
-                if (_config.DockAlwaysVisible) _dockForm.ShowDock();
-                if (_wallpaperEngine != null) _wallpaperEngine.RefreshActiveWallpaperHUD();
-            }, _wallpaperEngine)) {
-                sf.ShowDialog();
+            if (_dockForm.SettingsOpen) return;
+            _dockForm.SettingsOpen = true;
+            try {
+                using (SettingsForm sf = new SettingsForm(_config, () => {
+                    BuildTrayMenu();
+                    _dockForm.SetEnabled(_config.EnableDock);
+                    if (_config.EnableWallpaper) _wallpaperEngine.RefreshActiveWallpaperHUD();
+                }, _wallpaperEngine)) {
+                    sf.ShowDialog();
+                }
+            } finally {
+                _dockForm.SettingsOpen = false;
             }
         }
 
@@ -6628,8 +6676,10 @@ namespace GINDesktop {
 
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
-                TrayNotificationHUD.MainSyncContext = SynchronizationContext.Current;
-                Application.Run(new DockWallpaperApplicationContext(isPostUpdate));
+                using (WindowsFormsSynchronizationContext uiContext = new WindowsFormsSynchronizationContext()) {
+                    TrayNotificationHUD.MainSyncContext = uiContext;
+                    Application.Run(new DockWallpaperApplicationContext(isPostUpdate));
+                }
             }
         }
     }
