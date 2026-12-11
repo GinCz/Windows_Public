@@ -518,3 +518,9 @@
 - Verified with 121 local shortcuts on E14--HOME: loading ran while the settings form was created in 98 ms, checkbox changes saved in 7 ms, and a theme change saved and applied in 15 ms. The background loader supplied icons, the watcher added the 122nd shortcut, and turning the dock off stopped the watcher.
 - Installed v066 over the running version on E14--HOME and verified the restarted process and unchanged profile hash. Pre-update installation and profile backed up locally.
 - Setup: 900,096 bytes, SHA-256 `47dd80db79fe53977e5dc56252a0fbcd30d3dfb285473ffd4e5a16e69bd95d5f`. v065 is retained for rollback.
+- Deployment verified: the public update manifest advertises v066, the GitHub download and synced MEGA desktop copy match the setup hash, and the MEGA flash copy is present. E14--HOME was updated by explicitly running setup during verification.
+
+### Update check behavior
+
+- With `CheckUpdatesOnStartup` enabled (the default, also confirmed on E14--HOME), GIN-Desktop checks once during a normal launch. It skips that check on the immediate post-update launch and has no periodic update timer while running.
+- A manual check is available from the tray and Settings. The check fetches the small `version.json` manifest on a background thread; setup is downloaded and run only when the manifest advertises a newer version.
