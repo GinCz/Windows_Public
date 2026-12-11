@@ -1,3 +1,14 @@
+## Update: v067 (2026-12-12)
+- **Weather HUD Single-Line Auto-Fit & GDI+ Emoji Normalization**:
+  - **Root Cause 1 (Tofu `[]` Boxes in Weather Badge):** Both `wttr.in` (`%c`) and `Open-Meteo` (`GetWeatherIcon` codes `<= 67` and `<= 82`) returned supplementary-plane emojis (`🌧` `U+1F327`, `🌦` `U+1F326`, `🌨` `U+1F328`, `🌩` `U+1F329`, `🌫` `U+1F32B`, etc.). Windows GDI+ `Graphics.DrawString` with `Segoe UI` fails to font-link SMP surrogate pairs and renders `[]`.
+  - **Fix 1:** Updated `WeatherService.SanitizeWeatherString` to map all SMP weather emojis (`🌧`, `🌦`, `🌨`, `🌩`, `🌤`, `🌥`, `🌫`, `🌬`, `💨`, `💧`, `🌙`, `⛈`, `☃`, `⛄`) to reliable GDI+ BMP weather symbols (`☀`, `⛅`, `☁`, `☔`, `❄`, `⚡`, `☾`) and strip any remaining surrogate characters (`char.IsSurrogate`). Updated `GetWeatherIcon` to return `\u2614` (`☔`) instead of SMP rain emojis.
+  - **Root Cause 2 (Weather Text Wrapping & Overflow):** Fixed font formula `Math.Max(9.0f, cardW * 0.042f)` with `FontStyle.Bold` was too large for long localized strings (e.g., `Краснодар: ☔ +0°C (Слабый дождь, гололёд)`), causing 2-line wrapping inside the `32 * scale` px badge and clipping at the bottom edge.
+  - **Fix 2:** Reduced base font size to `Math.Max(7.5f, Math.Min(11.5f, cardW * 0.032f))` (`FontStyle.Regular`) and added a `MeasureString` auto-shrink loop (down to `6.5f`) with `StringFormatFlags.NoWrap` and `StringTrimming.EllipsisCharacter` so weather text always fits cleanly on a single centered line.
+- **v067 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v067_Setup.exe` (903,168 bytes, SHA-256: `61e2b30aa69e45605bcb0f8c95fbf9772063cbd643eb65074fe065717ab01e58`).
+  - Delivered via `mega-put` to `/MEGA/DOCS/desktop/GIN-Desktop_v067_Setup.exe` (purged `v066`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v067_Setup.exe` (purged `v065`).
+  - Mirrored to `GIN-Desktop/` and `projects/GIN-Wallpaper/`.
+
 ## Update: v062 (2026-11-30)
 - **Enchanting Hypnotic Wheel (HypnoHUD) & Synchronized Tray Icon Animation**:
   - **Task Context:** Vladimir requested: "When I double-click the bottom-right tray icon with the left mouse button, and the desktop wallpaper and calendar change with sound, while the image is downloading and the desktop is updating, there needs to be something animated down where the icon is—like some spinning magic wheel that, you know, mesmerizes you like when they do hypnosis."

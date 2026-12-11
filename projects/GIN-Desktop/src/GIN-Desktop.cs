@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v066")]
-[assembly: AssemblyDescription("GIN-Desktop_v066")]
+[assembly: AssemblyTitle("GIN-Desktop_v067")]
+[assembly: AssemblyDescription("GIN-Desktop_v067")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v066")]
+[assembly: AssemblyProduct("GIN-Desktop_v067")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.66.0.0")]
-[assembly: AssemblyFileVersion("0.66.0.0")]
+[assembly: AssemblyVersion("0.67.0.0")]
+[assembly: AssemblyFileVersion("0.67.0.0")]
 
 namespace GINDesktop {
 
@@ -307,22 +307,44 @@ namespace GINDesktop {
 
         private static string SanitizeWeatherString(string input) {
             if (string.IsNullOrEmpty(input)) return "";
-            return input
+            // Map supplementary-plane weather emojis (which GDI+ DrawString renders as tofu []) to BMP symbols
+            string normalized = input
                 .Replace("\uFE0F", "")
                 .Replace("\uFE0E", "")
                 .Replace("\u200D", "")
                 .Replace("\uFFFD", "")
-                .Trim();
+                .Replace("\uD83C\uDF27", "\u2614") // 🌧 -> ☔
+                .Replace("\uD83C\uDF26", "\u2614") // 🌦 -> ☔
+                .Replace("\uD83D\uDCA7", "\u2614") // 💧 -> ☔
+                .Replace("\uD83C\uDF28", "\u2744") // 🌨 -> ❄
+                .Replace("\u2603", "\u2744")       // ☃ -> ❄
+                .Replace("\u26C4", "\u2744")       // ⛄ -> ❄
+                .Replace("\uD83C\uDF29", "\u26A1") // 🌩 -> ⚡
+                .Replace("\u26C8", "\u26A1")       // ⛈ -> ⚡
+                .Replace("\uD83C\uDF24", "\u26C5") // 🌤 -> ⛅
+                .Replace("\uD83C\uDF25", "\u2601") // 🌥 -> ☁
+                .Replace("\uD83C\uDF2B", "\u2601") // 🌫 -> ☁
+                .Replace("\uD83C\uDF2C", "\u2601") // 🌬 -> ☁
+                .Replace("\uD83D\uDCA8", "\u2601") // 💨 -> ☁
+                .Replace("\uD83C\uDF19", "\u263E"); // 🌙 -> ☾
+
+            StringBuilder sb = new StringBuilder(normalized.Length);
+            foreach (char c in normalized) {
+                if (!char.IsSurrogate(c)) {
+                    sb.Append(c);
+                }
+            }
+            return sb.ToString().Trim();
         }
 
         private static string GetWeatherIcon(int code) {
-            if (code == 0) return "☀";      // U+2600 Clean sun (NO \uFE0F)
-            if (code <= 3) return "⛅";     // U+26C5 Sun behind cloud (NO \uFE0F)
-            if (code <= 48) return "☁";     // U+2601 Cloud / Fog (NO \uFE0F)
-            if (code <= 67) return "🌧";     // U+1F327 Rain
-            if (code <= 77) return "❄";     // U+2744 Snowflake (NO \uFE0F)
-            if (code <= 82) return "🌦";     // U+1F326 Sun behind rain
-            return "⚡";                     // U+26A1 Lightning / Storm (NO \uFE0F)
+            if (code == 0) return "\u2600";      // ☀ Clean sun (BMP)
+            if (code <= 3) return "\u26C5";     // ⛅ Sun behind cloud (BMP)
+            if (code <= 48) return "\u2601";    // ☁ Cloud / Fog (BMP)
+            if (code <= 67) return "\u2614";    // ☔ Umbrella with rain (BMP, GDI+ safe)
+            if (code <= 77) return "\u2744";    // ❄ Snowflake (BMP)
+            if (code <= 82) return "\u2614";    // ☔ Rain showers (BMP, GDI+ safe)
+            return "\u26A1";                    // ⚡ Lightning / Storm (BMP)
         }
 
         private static string GetWeatherDescription(int code) {
@@ -2598,12 +2620,31 @@ namespace GINDesktop {
                         using (GraphicsPath wPath = GetRoundedRect(weatherRect, 10))
                         using (SolidBrush wBgBrush = new SolidBrush(Color.FromArgb(170, theme.Background.R, theme.Background.G, theme.Background.B)))
                         using (Pen wPen = new Pen(Color.FromArgb(200, theme.Border.R, theme.Border.G, theme.Border.B), 1.2f))
-                        using (Font wFont = new Font("Segoe UI", Math.Max(9.0f, cardW * 0.042f), FontStyle.Bold))
                         using (SolidBrush wTextBrush = new SolidBrush(theme.TextPrimary)) {
                             g.FillPath(wBgBrush, wPath);
                             g.DrawPath(wPen, wPath);
-                            StringFormat sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                            g.DrawString(weatherText, wFont, wTextBrush, weatherRect, sf);
+
+                            float maxW = Math.Max(40f, weatherRect.Width - 16f);
+                            float fontSize = Math.Max(7.5f, Math.Min(11.5f, cardW * 0.032f));
+                            Font wFont = new Font("Segoe UI", fontSize, FontStyle.Regular);
+                            try {
+                                using (StringFormat measureSf = new StringFormat(StringFormatFlags.NoWrap)) {
+                                    while (fontSize > 6.5f && g.MeasureString(weatherText, wFont, int.MaxValue, measureSf).Width > maxW) {
+                                        fontSize -= 0.5f;
+                                        wFont.Dispose();
+                                        wFont = new Font("Segoe UI", fontSize, FontStyle.Regular);
+                                    }
+                                    using (StringFormat drawSf = new StringFormat(StringFormatFlags.NoWrap) {
+                                        Alignment = StringAlignment.Center,
+                                        LineAlignment = StringAlignment.Center,
+                                        Trimming = StringTrimming.EllipsisCharacter
+                                    }) {
+                                        g.DrawString(weatherText, wFont, wTextBrush, weatherRect, drawSf);
+                                    }
+                                }
+                            } finally {
+                                wFont.Dispose();
+                            }
                         }
                         nextBadgeY = weatherY + weatherH + 8;
                     } catch { }
@@ -6113,7 +6154,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v066";
+        public const string CURRENT_VERSION = "v067";
         private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {
