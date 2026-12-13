@@ -1,3 +1,15 @@
+## Update: v072 (2026-12-14)
+- **Split Retro Wallpaper Categories (`80s`, `90s`, `2000s`) & 3-Column Grid**:
+  - Split `CatRetrowave` into 3 separate categories:
+    - `retro80s`: `📼 Ретро 80-е (Synthwave)` / `📼 Retro 80s (Synthwave)` (`"80s retro"`, `"retrowave"`, `"synthwave"`, `"outrun 80s"`), preserving `"retrowave"` alias compatibility.
+    - `retro90s`: `🕹️ Ретро 90-е (Vaporwave)` / `🕹️ Retro 90s (Vaporwave)` (`"90s retro"`, `"90s aesthetic"`, `"vaporwave"`, `"90s vintage"`).
+    - `retro00s`: `💿 Ретро 2000-е (Нулевые)` / `💿 Retro 2000s (Y2K)` (`"y2k aesthetic"`, `"2000s retro"`, `"frutiger aero"`, `"2000s vintage"`).
+  - Updated the Wallpaper category grid from 2 columns × 10 rows to 3 columns × 8 rows (accommodating 22 categories cleanly above the separator).
+- **v072 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v072_Setup.exe` (919,552 bytes, SHA-256: `4742458b46021db9fecddb8a648f771f6758257f292a0616e697be773e0212e2`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v072_Setup.exe` (purged `v071`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v072_Setup.exe` (purged `v070`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v071 (2026-12-14)
 - **Wallpaper Categories Refinement (`Horses`, Merged `Ocean + Underwater`, New `Aurora`)**:
   - Renamed `CatDarkHorse` (`"darkhorse"`) from "Тёмная лошадка (Таинственное)" to **"🐎 Лошади"** (`🐎 Horses` / `🐎 Koně`) with general horse queries (`horses`, `wild horses`, `stallion horse`, `horse`).
