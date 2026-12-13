@@ -1,3 +1,17 @@
+## Update: v068 (2026-12-14)
+- **App Title & Version Cleanup (`GIN Dock Wallpaper` ➔ `GIN-Desktop`)**:
+  - Updated all remaining legacy `GIN Dock Wallpaper` and `v059` strings in `GIN-Desktop.cs` (I18n `AppTitle` & `AboutTitle` across EN/RU/CS, `SettingsForm` title, `About` label, `MessageBox` dialogs, and `User-Agent` headers) to `GIN-Desktop` / `v068`.
+- **Fixed Double Wallpaper Change on Apply**:
+  - **Root Cause:** `CommitSettings(true)` called `_wallpaperEngine.SetEnabled(_config.EnableWallpaper)` (which unconditionally called `TriggerNextWallpaperAsync()`) and then immediately called `_wallpaperEngine.TriggerNextWallpaperAsync()` a second time, queuing a second download via `_queuedRequest` and changing the wallpaper twice in ~1 second.
+  - **Fix:** Updated `WallpaperEngine.SetEnabled(bool enable, bool triggerImmediately = true)` to only auto-trigger on a `false -> true` transition when `triggerImmediately` is true, and updated `CommitSettings` to pass `triggerImmediately: false` and trigger `TriggerNextWallpaperAsync` strictly once.
+- **Persistent 350-Item Per-Category History & Round-Robin Category Rotation**:
+  - **Root Cause:** `DownloadWallpaperImage()` used narrow multi-word Wallhaven queries, only read the first `"path":"..."` result on page 1, used `new Random()` per call, and had no history tracking—causing 4–5 images (e.g., in Cars/Trucks) to loop repeatedly.
+  - **Fix:** Added persistent `wallpaper_history.txt` in `Config.AppDataDir` storing up to **350** seen URLs per category (and 1,200 globally). Updated `DownloadWallpaperImage()` to rotate strictly round-robin through selected categories (`GetNextCategory()`), use expanded per-category query pools (`GetQueriesForCategory`), parse all 24 Wallhaven results per page, paginate across `last_page` when candidates are exhausted, and filter out all previously seen URLs across Tiers 1–3 using a single thread-safe `_rng`.
+- **v068 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v068_Setup.exe` (915,456 bytes, SHA-256: `d5e62a41d8585f3b9be9659ed3315732c6d716939002fca969605449eb188ae8`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v068_Setup.exe` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v068_Setup.exe` (purged `v066`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v067 (2026-12-12)
 - **Weather HUD Single-Line Auto-Fit & GDI+ Emoji Normalization**:
   - **Root Cause 1 (Tofu `[]` Boxes in Weather Badge):** Both `wttr.in` (`%c`) and `Open-Meteo` (`GetWeatherIcon` codes `<= 67` and `<= 82`) returned supplementary-plane emojis (`🌧` `U+1F327`, `🌦` `U+1F326`, `🌨` `U+1F328`, `🌩` `U+1F329`, `🌫` `U+1F32B`, etc.). Windows GDI+ `Graphics.DrawString` with `Segoe UI` fails to font-link SMP surrogate pairs and renders `[]`.

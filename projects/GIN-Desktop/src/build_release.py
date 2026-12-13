@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v067"
-PREVIOUS_VERSION = "v066"
+VERSION = "v068"
+PREVIOUS_VERSION = "v067"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -150,10 +150,13 @@ v_data = {
     "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
     "author": "GinCz / Vladimir Bulantsev & Antigravity",
     "github": "https://github.com/GinCz/Windows_Public/tree/main/GIN-Desktop",
-    "date": "2026-12-12",
+    "date": "2026-12-14",
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Renamed remaining legacy 'GIN Dock Wallpaper' titles, message boxes, and About labels to 'GIN-Desktop v068'",
+        "Fixed double wallpaper change on Apply (CommitSettings no longer triggers WallpaperEngine twice via SetEnabled + TriggerNextWallpaperAsync)",
+        "Added persistent 350-item per-category wallpaper history (wallpaper_history.txt), multi-result Wallhaven parsing with pagination, expanded category queries, and strict round-robin rotation across selected categories",
         "Weather HUD single-line auto-fit font and GDI+ BMP emoji normalization (fixes tofu [] boxes from wttr.in/Open-Meteo and prevents multi-line text overflow)",
         "Responsive settings and startup: dock directory and shell icon loading run off the UI thread, with no background dock scan while disabled",
         "Clean-install defaults: dock and Windows startup off, Animals/Nature/Ocean wallpapers every six hours, medium Palatino Linotype calendar, weather enabled, English interface",

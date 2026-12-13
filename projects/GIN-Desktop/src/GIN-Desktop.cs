@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v067")]
-[assembly: AssemblyDescription("GIN-Desktop_v067")]
+[assembly: AssemblyTitle("GIN-Desktop_v068")]
+[assembly: AssemblyDescription("GIN-Desktop_v068")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v067")]
+[assembly: AssemblyProduct("GIN-Desktop_v068")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.67.0.0")]
-[assembly: AssemblyFileVersion("0.67.0.0")]
+[assembly: AssemblyVersion("0.68.0.0")]
+[assembly: AssemblyFileVersion("0.68.0.0")]
 
 namespace GINDesktop {
 
@@ -200,7 +200,7 @@ namespace GINDesktop {
 
             try {
                 using (WebClient wc = new TimeoutWebClient()) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
                     wc.Encoding = Encoding.UTF8;
 
                     if (string.Equals(source, "wttr.in", StringComparison.OrdinalIgnoreCase)) {
@@ -643,7 +643,7 @@ namespace GINDesktop {
 
         static I18n() {
             var en = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-                { "AppTitle", "GIN Dock Wallpaper" },
+                { "AppTitle", "GIN-Desktop" },
                 { "ShowDock", "Show Dock" },
                 { "NextWallpaper", "Next Wallpaper Now" },
                 { "OpenFolder", "Open Dock Folder" },
@@ -656,7 +656,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Wallpaper & Calendar" },
                 { "TabDock", "⚡ Dock Bar" },
                 { "TabAbout", "About" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
+                { "AboutTitle", "⚡ GIN-Desktop v068" },
                 { "AboutDesc", "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD" },
                 { "GitHubRepo", "🌐 GitHub Open Source Repository" },
                 { "DockTop", "Top" },
@@ -800,7 +800,7 @@ namespace GINDesktop {
             Dictionaries["en"] = en;
 
             var ru = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-                { "AppTitle", "GIN Dock Wallpaper" },
+                { "AppTitle", "GIN-Desktop" },
                 { "ShowDock", "Показать докер" },
                 { "NextWallpaper", "Следующие обои сейчас" },
                 { "OpenFolder", "Открыть папку докера" },
@@ -813,7 +813,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Обои и Календарь" },
                 { "TabDock", "⚡ Панель Докер" },
                 { "TabAbout", "О программе" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
+                { "AboutTitle", "⚡ GIN-Desktop v068" },
                 { "AboutDesc", "Автор: Владимир Буланцев (@GinCz) и Antigravity\nOpen Source / Лицензия MIT\nУниверсальная 32/64-битная архитектура для Windows 10 и 11\nПлатформа: Native WinAPI и GDI+ (~2-4 МБ ОЗУ в фоне)\n\nДва интегрированных движка:\n• Выезжающая панель Dock для папок и приложений из горячего угла\n• Автозагрузчик 4K обоев с живым полупрозрачным календарем HUD" },
                 { "GitHubRepo", "🌐 Открытый репозиторий на GitHub" },
                 { "DockTop", "Вверху" },
@@ -957,7 +957,7 @@ namespace GINDesktop {
             Dictionaries["ru"] = ru;
 
             var cs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
-                { "AppTitle", "GIN Dock Wallpaper" },
+                { "AppTitle", "GIN-Desktop" },
                 { "ShowDock", "Zobrazit Dock" },
                 { "NextWallpaper", "Další tapeta nyní" },
                 { "OpenFolder", "Otevřít složku Docku" },
@@ -970,7 +970,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Tapeta a Kalendář" },
                 { "TabDock", "⚡ Panel Dock" },
                 { "TabAbout", "O aplikaci" },
-                { "AboutTitle", "⚡ GIN Dock Wallpaper v059" },
+                { "AboutTitle", "⚡ GIN-Desktop v068" },
                 { "AboutDesc", "Autor: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / Licence MIT\nUniverzální 32/64-bitová architektura pro Windows 10 a 11\nPlatforma: Native WinAPI a GDI+ (~2-4 MB RAM na pozadí)\n\nDva integrované motory:\n• Vysouvací dokovací panel pro složky a aplikace z aktivního rohu\n• Stahovač 4K tapet s živým poloprůhledným kalendářem HUD" },
                 { "GitHubRepo", "🌐 Otevřený repozitář na GitHubu" },
                 { "DockTop", "Nahoře" },
@@ -2078,12 +2078,24 @@ namespace GINDesktop {
         private DateTime _lastMidnightTriggerDate = DateTime.MinValue;
         private string _lastDownloadedPath = null;
         private bool _suppressFirstChime = true;
+        private static readonly Random _rng = new Random();
+        private readonly object _historyLock = new object();
+        private const int MAX_HISTORY_PER_CATEGORY = 350;
+        private Dictionary<string, List<string>> _categoryHistory = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        private HashSet<string> _globalRecentSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private List<string> _globalRecentList = new List<string>();
+        private int _categoryRoundRobinIndex = 0;
+
+        private static string HistoryFilePath {
+            get { return Path.Combine(Config.AppDataDir, "wallpaper_history.txt"); }
+        }
 
         public event Action<string> WallpaperChanged;
         public event Action<bool> DownloadStateChanged;
 
         public WallpaperEngine(Config config) {
             _config = config;
+            LoadHistory();
             _timer = new System.Windows.Forms.Timer();
             UpdateInterval();
             _timer.Tick += (s, e) => {
@@ -2125,13 +2137,16 @@ namespace GINDesktop {
             _timer.Interval = mins * 60 * 1000;
         }
 
-        public void SetEnabled(bool enable) {
+        public void SetEnabled(bool enable, bool triggerImmediately = true) {
+            bool wasEnabled = _config.EnableWallpaper;
             _config.EnableWallpaper = enable;
             if (enable) {
                 UpdateInterval();
                 _timer.Start();
                 if (_midnightTimer != null) _midnightTimer.Start();
-                TriggerNextWallpaperAsync();
+                if (!wasEnabled && triggerImmediately) {
+                    TriggerNextWallpaperAsync();
+                }
             } else {
                 _timer.Stop();
                 if (_midnightTimer != null) _midnightTimer.Stop();
@@ -2271,7 +2286,7 @@ namespace GINDesktop {
 
         public void SaveActiveWallpaperToPictures() {
             if (string.IsNullOrEmpty(_lastDownloadedPath) || !File.Exists(_lastDownloadedPath)) {
-                MessageBox.Show("No active wallpaper downloaded yet.", "GIN Dock Wallpaper", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("No active wallpaper downloaded yet.", "GIN-Desktop", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -2285,69 +2300,220 @@ namespace GINDesktop {
 
                 Process.Start("explorer.exe", "/select,\"" + destFile + "\"");
             } catch (Exception ex) {
-                MessageBox.Show("Error saving picture: " + ex.Message, "GIN Dock Wallpaper", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error saving picture: " + ex.Message, "GIN-Desktop", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private string DownloadWallpaperImage() {
-            string[] enabled = (_config.WallpaperCategories ?? "all").Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-            List<string> queries = new List<string>();
+        private void LoadHistory() {
+            lock (_historyLock) {
+                _categoryHistory.Clear();
+                _globalRecentSet.Clear();
+                _globalRecentList.Clear();
+                try {
+                    string path = HistoryFilePath;
+                    if (!File.Exists(path)) return;
+                    string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+                    foreach (string line in lines) {
+                        if (string.IsNullOrWhiteSpace(line)) continue;
+                        int tab = line.IndexOf('\t');
+                        if (tab <= 0 || tab >= line.Length - 1) continue;
+                        string cat = line.Substring(0, tab).Trim().ToLowerInvariant();
+                        string url = line.Substring(tab + 1).Trim();
+                        if (string.IsNullOrEmpty(cat) || string.IsNullOrEmpty(url)) continue;
 
-            foreach (string cat in enabled) {
-                string c = cat.Trim().ToLowerInvariant();
-                if (c == "3d") queries.Add("3d abstract render");
-                else if (c == "flowers") queries.Add("flowers blossom");
-                else if (c == "ocean") queries.Add("ocean sea coast");
-                else if (c == "space") queries.Add("space galaxy nebula");
-                else if (c == "nature") queries.Add("nature landscape forest mountains");
-                else if (c == "animals") queries.Add("wildlife animals");
-                else if (c == "cars") queries.Add("supercar luxury car");
-                else if (c == "trucks") queries.Add("truck offroad 4x4");
-                else if (c == "darkhorse") queries.Add("dark horse stallion mystery fantasy");
-                else if (c == "macro") queries.Add("macro photography detailed texture");
-                else if (c == "architecture") queries.Add("architecture modern bridge building");
-                else if (c == "aircraft") queries.Add("aviation fighter jet aircraft airplane");
-                else if (c == "retrowave") queries.Add("retrowave 80s outrun vaporwave synth");
-                else if (c == "fantasy") queries.Add("fantasy mythical landscape castle dragon");
-                else if (c == "underwater") queries.Add("underwater coral reef ocean life deep sea");
-                else if (c == "girls") queries.Add("fashion model portrait");
-                else if (c == "city") queries.Add("cityscape architecture night");
-                else if (c == "cyberpunk") queries.Add("cyberpunk synthwave neon");
-                else if (c == "minimalism") queries.Add("minimalism dark clean");
-                else if (c == "anime") queries.Add("anime scenery digital art");
-                else if (c == "all") {
-                    queries.Add("nature landscape");
-                    queries.Add("space nebula");
-                    queries.Add("cyberpunk neon");
-                    queries.Add("3d abstract");
-                    queries.Add("ocean waves");
-                    queries.Add("supercar luxury");
-                    queries.Add("mountains forest");
-                }
+                        List<string> list;
+                        if (!_categoryHistory.TryGetValue(cat, out list)) {
+                            list = new List<string>();
+                            _categoryHistory[cat] = list;
+                        }
+                        if (!list.Contains(url)) {
+                            list.Add(url);
+                            if (list.Count > MAX_HISTORY_PER_CATEGORY) {
+                                list.RemoveAt(0);
+                            }
+                        }
+                        if (_globalRecentSet.Add(url)) {
+                            _globalRecentList.Add(url);
+                            if (_globalRecentList.Count > 1200) {
+                                string oldest = _globalRecentList[0];
+                                _globalRecentList.RemoveAt(0);
+                                _globalRecentSet.Remove(oldest);
+                            }
+                        }
+                    }
+                } catch { }
             }
+        }
 
-            if (queries.Count == 0) queries.Add("nature landscape");
-            string query = queries[new Random().Next(queries.Count)];
+        private bool IsSeen(string category, string url) {
+            if (string.IsNullOrEmpty(url)) return true;
+            lock (_historyLock) {
+                if (_globalRecentSet.Contains(url)) return true;
+                List<string> list;
+                if (_categoryHistory.TryGetValue(category ?? "all", out list)) {
+                    for (int i = 0; i < list.Count; i++) {
+                        if (string.Equals(list[i], url, StringComparison.OrdinalIgnoreCase)) return true;
+                    }
+                }
+                return false;
+            }
+        }
 
-            string seed = Guid.NewGuid().ToString("N").Substring(0, 6);
-            string categoriesCode = query.Contains("portrait") || query.Contains("model") ? "001" : (query.Contains("anime") ? "010" : "100");
-            string apiUrl = "https://wallhaven.cc/api/v1/search?q=" + Uri.EscapeDataString(query) + "&categories=" + categoriesCode + "&purity=100&atleast=1920x1080&sorting=random&seed=" + seed;
+        private void RecordHistory(string category, string url) {
+            if (string.IsNullOrEmpty(url)) return;
+            string cat = string.IsNullOrEmpty(category) ? "all" : category.Trim().ToLowerInvariant();
+            lock (_historyLock) {
+                List<string> list;
+                if (!_categoryHistory.TryGetValue(cat, out list)) {
+                    list = new List<string>();
+                    _categoryHistory[cat] = list;
+                }
+                list.RemoveAll(u => string.Equals(u, url, StringComparison.OrdinalIgnoreCase));
+                list.Add(url);
+                while (list.Count > MAX_HISTORY_PER_CATEGORY) {
+                    list.RemoveAt(0);
+                }
+
+                if (_globalRecentSet.Add(url)) {
+                    _globalRecentList.Add(url);
+                    while (_globalRecentList.Count > 1200) {
+                        string oldest = _globalRecentList[0];
+                        _globalRecentList.RemoveAt(0);
+                        _globalRecentSet.Remove(oldest);
+                    }
+                }
+
+                try {
+                    string path = HistoryFilePath;
+                    string tmp = path + ".tmp";
+                    List<string> lines = new List<string>();
+                    foreach (var kvp in _categoryHistory) {
+                        foreach (string u in kvp.Value) {
+                            lines.Add(kvp.Key + "\t" + u);
+                        }
+                    }
+                    File.WriteAllLines(tmp, lines.ToArray(), Encoding.UTF8);
+                    File.Copy(tmp, path, true);
+                    try { File.Delete(tmp); } catch { }
+                } catch { }
+            }
+        }
+
+        private string GetNextCategory() {
+            string[] raw = (_config.WallpaperCategories ?? "all").Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            List<string> active = new List<string>();
+            bool hasAll = false;
+            foreach (string item in raw) {
+                string c = item.Trim().ToLowerInvariant();
+                if (string.IsNullOrEmpty(c)) continue;
+                if (c == "all") {
+                    hasAll = true;
+                    break;
+                }
+                if (!active.Contains(c)) active.Add(c);
+            }
+            if (hasAll || active.Count == 0) {
+                active = new List<string> { "nature", "space", "cyberpunk", "3d", "ocean", "cars", "animals", "city" };
+            }
+            lock (_historyLock) {
+                int idx = _categoryRoundRobinIndex % active.Count;
+                _categoryRoundRobinIndex = (idx + 1) % active.Count;
+                return active[idx];
+            }
+        }
+
+        private static string[] GetQueriesForCategory(string c) {
+            if (c == "3d") return new string[] { "3d abstract", "3d render", "cgi 3d", "abstract 3d art" };
+            if (c == "flowers") return new string[] { "flowers", "blossom flowers", "floral nature" };
+            if (c == "ocean") return new string[] { "ocean waves", "sea coast", "ocean", "tropical beach" };
+            if (c == "space") return new string[] { "space galaxy", "nebula cosmos", "space planet", "universe stars" };
+            if (c == "nature") return new string[] { "nature landscape", "mountains forest", "nature", "waterfall" };
+            if (c == "animals") return new string[] { "wildlife", "animals", "wild animal", "nature animal" };
+            if (c == "cars") return new string[] { "supercar", "sports car", "luxury car", "car" };
+            if (c == "trucks") return new string[] { "pickup truck", "offroad 4x4", "semi truck", "truck" };
+            if (c == "darkhorse") return new string[] { "dark horse", "black horse", "stallion horse", "horse" };
+            if (c == "macro") return new string[] { "macro photography", "macro nature", "macro" };
+            if (c == "architecture") return new string[] { "modern architecture", "architecture", "bridge architecture", "skyscraper" };
+            if (c == "aircraft") return new string[] { "fighter jet", "aircraft", "aviation", "airplane" };
+            if (c == "retrowave") return new string[] { "retrowave", "synthwave", "outrun", "vaporwave" };
+            if (c == "fantasy") return new string[] { "fantasy landscape", "fantasy castle", "fantasy art", "dragon fantasy" };
+            if (c == "underwater") return new string[] { "underwater", "coral reef", "deep sea", "ocean underwater" };
+            if (c == "girls") return new string[] { "portrait model", "fashion portrait", "woman portrait" };
+            if (c == "city") return new string[] { "cityscape night", "city skyline", "cyber city", "city" };
+            if (c == "cyberpunk") return new string[] { "cyberpunk", "neon city", "futuristic cyberpunk" };
+            if (c == "minimalism") return new string[] { "minimalism dark", "minimalist", "minimalism" };
+            if (c == "anime") return new string[] { "anime scenery", "anime landscape", "anime art" };
+            return new string[] { "nature landscape", "space nebula", "ocean waves", "mountains forest" };
+        }
+
+        private string DownloadWallpaperImage() {
+            string chosenCat = GetNextCategory();
+            string[] catQueries = GetQueriesForCategory(chosenCat);
+            int startQIdx;
+            lock (_historyLock) {
+                startQIdx = _rng.Next(catQueries.Length);
+            }
 
             string targetJpg = Path.Combine(Config.CacheDir, "wallpaper_" + DateTime.Now.Ticks + ".jpg");
 
-            // Tier 1: Wallhaven Search API
+            // Tier 1: Wallhaven Search API with multi-result parsing, pagination & 350-item history deduplication
             try {
-                using (TimeoutWebClient wc = new TimeoutWebClient(8000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
-                    string json = wc.DownloadString(apiUrl);
-                    int pIdx = json.IndexOf("\"path\":\"");
-                    if (pIdx != -1) {
-                        pIdx += 8;
-                        int pEnd = json.IndexOf("\"", pIdx);
-                        if (pEnd != -1) {
-                            string imgUrl = json.Substring(pIdx, pEnd - pIdx).Replace("\\/", "/");
-                            wc.DownloadFile(imgUrl, targetJpg);
+                for (int attempt = 0; attempt < catQueries.Length + 2; attempt++) {
+                    string query = catQueries[(startQIdx + attempt) % catQueries.Length];
+                    string seed = Guid.NewGuid().ToString("N").Substring(0, 6);
+                    string categoriesCode = (chosenCat == "girls" || query.Contains("portrait") || query.Contains("model")) ? "001" : (chosenCat == "anime" ? "010" : "100");
+                    int page = 1;
+                    if (attempt >= catQueries.Length) {
+                        lock (_historyLock) { page = _rng.Next(2, 16); }
+                    }
+                    string apiUrl = "https://wallhaven.cc/api/v1/search?q=" + Uri.EscapeDataString(query)
+                        + "&categories=" + categoriesCode
+                        + "&purity=100&atleast=1920x1080&sorting=random&seed=" + seed
+                        + "&page=" + page;
+
+                    using (TimeoutWebClient wc = new TimeoutWebClient(8000)) {
+                        wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
+                        string json = wc.DownloadString(apiUrl);
+
+                        List<string> candidates = new List<string>();
+                        var matches = System.Text.RegularExpressions.Regex.Matches(json, "\"path\":\"([^\"]+)\"");
+                        foreach (System.Text.RegularExpressions.Match m in matches) {
+                            string url = m.Groups[1].Value.Replace("\\/", "/");
+                            if (!IsSeen(chosenCat, url)) {
+                                candidates.Add(url);
+                            }
+                        }
+
+                        if (candidates.Count == 0) {
+                            var lpMatch = System.Text.RegularExpressions.Regex.Match(json, "\"last_page\":(\\d+)");
+                            int lastPage = 1;
+                            if (lpMatch.Success) int.TryParse(lpMatch.Groups[1].Value, out lastPage);
+                            if (lastPage > 1 && page == 1) {
+                                int randPage;
+                                lock (_historyLock) { randPage = _rng.Next(2, Math.Min(lastPage, 50) + 1); }
+                                string pageUrl = "https://wallhaven.cc/api/v1/search?q=" + Uri.EscapeDataString(query)
+                                    + "&categories=" + categoriesCode
+                                    + "&purity=100&atleast=1920x1080&sorting=random&seed=" + seed
+                                    + "&page=" + randPage;
+                                string json2 = wc.DownloadString(pageUrl);
+                                var matches2 = System.Text.RegularExpressions.Regex.Matches(json2, "\"path\":\"([^\"]+)\"");
+                                foreach (System.Text.RegularExpressions.Match m in matches2) {
+                                    string url = m.Groups[1].Value.Replace("\\/", "/");
+                                    if (!IsSeen(chosenCat, url)) {
+                                        candidates.Add(url);
+                                    }
+                                }
+                            }
+                        }
+
+                        if (candidates.Count > 0) {
+                            string chosenUrl;
+                            lock (_historyLock) {
+                                chosenUrl = candidates[_rng.Next(candidates.Count)];
+                            }
+                            wc.DownloadFile(chosenUrl, targetJpg);
                             if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
+                                RecordHistory(chosenCat, chosenUrl);
                                 return targetJpg;
                             }
                         }
@@ -2357,12 +2523,14 @@ namespace GINDesktop {
 
             // Tier 2: Lorem Picsum (Ultra-resilient, fast global CDN, no API key required)
             try {
-                int seedVal = new Random().Next(1, 100000);
+                int seedVal;
+                lock (_historyLock) { seedVal = _rng.Next(1, 1000000); }
                 string picsumUrl = "https://picsum.photos/seed/" + seedVal + "/2560/1440";
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
                     wc.DownloadFile(picsumUrl, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
+                        RecordHistory(chosenCat, picsumUrl);
                         return targetJpg;
                     }
                 }
@@ -2382,11 +2550,18 @@ namespace GINDesktop {
                 "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=2560&q=80"
             };
             try {
-                string randUnsplash = unsplashPool[new Random().Next(unsplashPool.Length)];
+                List<string> unseenUnsplash = new List<string>();
+                foreach (string u in unsplashPool) {
+                    if (!IsSeen(chosenCat, u)) unseenUnsplash.Add(u);
+                }
+                if (unseenUnsplash.Count == 0) unseenUnsplash.AddRange(unsplashPool);
+                string randUnsplash;
+                lock (_historyLock) { randUnsplash = unseenUnsplash[_rng.Next(unseenUnsplash.Count)]; }
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v059 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
                     wc.DownloadFile(randUnsplash, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
+                        RecordHistory(chosenCat, randUnsplash);
                         return targetJpg;
                     }
                 }
@@ -4907,7 +5082,7 @@ namespace GINDesktop {
             _topBar = new Panel { Location = new Point(12, 6), Size = new Size(736, 34), BackColor = Color.Transparent };
 
             _lblHeaderTitle = new Label {
-                Text = "⚡ GIN Dock Wallpaper by VladiMIR+AI",
+                Text = "⚡ GIN-Desktop by VladiMIR+AI",
                 Font = new Font("Segoe UI", 11.5f, FontStyle.Bold),
                 Location = new Point(4, 5),
                 AutoSize = true,
@@ -5594,7 +5769,7 @@ namespace GINDesktop {
             // =====================================
             _tabAbout = new TabPage { Text = I18n.T("TabAbout") };
 
-            _lblAboutTitle = new Label { Text = "⚡ GIN Dock Wallpaper v059", Font = new Font("Segoe UI", 13f, FontStyle.Bold), Location = new Point(25, 25), AutoSize = true, ForeColor = theme.Accent };
+            _lblAboutTitle = new Label { Text = "⚡ GIN-Desktop " + CURRENT_VERSION, Font = new Font("Segoe UI", 13f, FontStyle.Bold), Location = new Point(25, 25), AutoSize = true, ForeColor = theme.Accent };
             _lblAboutDesc = new Label {
                 Text = "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD",
                 Location = new Point(25, 70),
@@ -6095,6 +6270,7 @@ namespace GINDesktop {
         }
 
         private void CommitSettings(bool triggerImmediateApply) {
+            bool wasWallEnabled = _config.EnableWallpaper;
             _config.EnableDock = _chkEnableDock.Checked;
             _config.EnableWallpaper = _chkEnableWall.Checked;
             _config.StartWithWindows = _chkAutoStart.Checked;
@@ -6133,10 +6309,10 @@ namespace GINDesktop {
             _config.Save();
 
             if (_wallpaperEngine != null) {
-                _wallpaperEngine.SetEnabled(_config.EnableWallpaper);
+                _wallpaperEngine.SetEnabled(_config.EnableWallpaper, false);
                 _wallpaperEngine.UpdateInterval();
-                if (triggerImmediateApply && _config.EnableWallpaper) {
-                    _wallpaperEngine.TriggerNextWallpaperAsync();
+                if (_config.EnableWallpaper && (triggerImmediateApply || !wasWallEnabled)) {
+                    _wallpaperEngine.TriggerNextWallpaperAsync(triggerImmediateApply);
                 }
             }
 
@@ -6154,7 +6330,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v067";
+        public const string CURRENT_VERSION = "v068";
         private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {
@@ -6707,8 +6883,8 @@ namespace GINDesktop {
             using (Mutex mutex = new Mutex(true, "GIN_Dock_Wallpaper_SingleInstance_Mutex", out createdNew)) {
                 if (!createdNew) {
                     MessageBox.Show(
-                        "GIN Dock Wallpaper is already running in the background!\nLook for the Sand G icon in your system tray (bottom-right).",
-                        "GIN Dock Wallpaper",
+                        "GIN-Desktop is already running in the background!\nLook for the Sand G icon in your system tray (bottom-right).",
+                        "GIN-Desktop",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information
                     );
