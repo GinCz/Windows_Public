@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v069"
-PREVIOUS_VERSION = "v068"
+VERSION = "v070"
+PREVIOUS_VERSION = "v069"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -154,6 +154,7 @@ v_data = {
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Replaced duplicate 'Architecture & Cities' wallpaper category with 'Mountains & Peaks' (🏔️ Горы и Вершины)",
         "Fixed dock right-click context menu closing immediately when moving the mouse down onto it (added _isContextMenuOpen guard against auto-hide and folder hover, and positioned menu at Cursor.Position)",
         "Renamed remaining legacy 'GIN Dock Wallpaper' titles, message boxes, and About labels to 'GIN-Desktop v068'",
         "Fixed double wallpaper change on Apply (CommitSettings no longer triggers WallpaperEngine twice via SetEnabled + TriggerNextWallpaperAsync)",

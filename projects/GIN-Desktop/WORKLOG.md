@@ -1,3 +1,11 @@
+## Update: v070 (2026-12-14)
+- **Replaced Duplicate Wallpaper Category (`Architecture & Cities`) with `Mountains & Peaks`**:
+  - `CatCity` and `CatArchitecture` both referenced "Cities & Architecture" in EN/RU/CS. Replaced `CatArchitecture` (`"architecture"`) in the UI, I18n (`🏔️ Mountains & Peaks` / `🏔️ Горы и Вершины` / `🏔️ Hory a vrcholy`), and query mapping with `"mountains"` (`"mountain peaks"`, `"snowy mountains"`, `"alpine landscape"`, `"mountains"`), while keeping `"architecture"` alias compatibility in `GetQueriesForCategory`.
+- **v070 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v070_Setup.exe` (916,480 bytes, SHA-256: `b8738c5fefccb48fdfc140e71550f318c5ac99a2f23dce7b04b5da4a569f5a16`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v070_Setup.exe` (purged `v069`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v070_Setup.exe` (purged `v068`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v069 (2026-12-14)
 - **Fixed Dock Right-Click Context Menu Disappearing on Mouse Move**:
   - **Root Cause:** `ShowMainMenu` opened `ContextMenuStrip` at `(0, anchor.Height + 2)` instead of `Cursor.Position`, and moving the mouse down across folder buttons on the dock triggered `OpenFolderDropDown()` (`MouseEnter`/`MouseMove`/timer), which called `CloseActiveDropDown()` and immediately closed the context menu; additionally, the dock auto-hide timer could hide the dock while the menu was open.
