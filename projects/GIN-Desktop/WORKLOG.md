@@ -1,3 +1,12 @@
+## Update: v069 (2026-12-14)
+- **Fixed Dock Right-Click Context Menu Disappearing on Mouse Move**:
+  - **Root Cause:** `ShowMainMenu` opened `ContextMenuStrip` at `(0, anchor.Height + 2)` instead of `Cursor.Position`, and moving the mouse down across folder buttons on the dock triggered `OpenFolderDropDown()` (`MouseEnter`/`MouseMove`/timer), which called `CloseActiveDropDown()` and immediately closed the context menu; additionally, the dock auto-hide timer could hide the dock while the menu was open.
+  - **Fix:** Added `_isContextMenuOpen` guard in `DockBarForm` (set in `ShowMainMenu`, cleared in `menu.Closed`), paused dock auto-hide and folder hover dropdowns while `_isContextMenuOpen` (or a visible `ContextMenuStrip`) is active, and positioned the menu at `Cursor.Position`.
+- **v069 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v069_Setup.exe` (916,480 bytes, SHA-256: `61dd1e871cb47e58793b875fc8b1963402df9deeacf3d03ca5815ae147aa4745`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v069_Setup.exe` (purged `v068`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v069_Setup.exe` (purged `v067`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v068 (2026-12-14)
 - **App Title & Version Cleanup (`GIN Dock Wallpaper` ➔ `GIN-Desktop`)**:
   - Updated all remaining legacy `GIN Dock Wallpaper` and `v059` strings in `GIN-Desktop.cs` (I18n `AppTitle` & `AboutTitle` across EN/RU/CS, `SettingsForm` title, `About` label, `MessageBox` dialogs, and `User-Agent` headers) to `GIN-Desktop` / `v068`.

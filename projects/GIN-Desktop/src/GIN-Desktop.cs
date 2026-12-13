@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v068")]
-[assembly: AssemblyDescription("GIN-Desktop_v068")]
+[assembly: AssemblyTitle("GIN-Desktop_v069")]
+[assembly: AssemblyDescription("GIN-Desktop_v069")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v068")]
+[assembly: AssemblyProduct("GIN-Desktop_v069")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.68.0.0")]
-[assembly: AssemblyFileVersion("0.68.0.0")]
+[assembly: AssemblyVersion("0.69.0.0")]
+[assembly: AssemblyFileVersion("0.69.0.0")]
 
 namespace GINDesktop {
 
@@ -200,7 +200,7 @@ namespace GINDesktop {
 
             try {
                 using (WebClient wc = new TimeoutWebClient()) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v069 (Windows; WinAPI)");
                     wc.Encoding = Encoding.UTF8;
 
                     if (string.Equals(source, "wttr.in", StringComparison.OrdinalIgnoreCase)) {
@@ -656,7 +656,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Wallpaper & Calendar" },
                 { "TabDock", "⚡ Dock Bar" },
                 { "TabAbout", "About" },
-                { "AboutTitle", "⚡ GIN-Desktop v068" },
+                { "AboutTitle", "⚡ GIN-Desktop v069" },
                 { "AboutDesc", "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD" },
                 { "GitHubRepo", "🌐 GitHub Open Source Repository" },
                 { "DockTop", "Top" },
@@ -813,7 +813,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Обои и Календарь" },
                 { "TabDock", "⚡ Панель Докер" },
                 { "TabAbout", "О программе" },
-                { "AboutTitle", "⚡ GIN-Desktop v068" },
+                { "AboutTitle", "⚡ GIN-Desktop v069" },
                 { "AboutDesc", "Автор: Владимир Буланцев (@GinCz) и Antigravity\nOpen Source / Лицензия MIT\nУниверсальная 32/64-битная архитектура для Windows 10 и 11\nПлатформа: Native WinAPI и GDI+ (~2-4 МБ ОЗУ в фоне)\n\nДва интегрированных движка:\n• Выезжающая панель Dock для папок и приложений из горячего угла\n• Автозагрузчик 4K обоев с живым полупрозрачным календарем HUD" },
                 { "GitHubRepo", "🌐 Открытый репозиторий на GitHub" },
                 { "DockTop", "Вверху" },
@@ -970,7 +970,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Tapeta a Kalendář" },
                 { "TabDock", "⚡ Panel Dock" },
                 { "TabAbout", "O aplikaci" },
-                { "AboutTitle", "⚡ GIN-Desktop v068" },
+                { "AboutTitle", "⚡ GIN-Desktop v069" },
                 { "AboutDesc", "Autor: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / Licence MIT\nUniverzální 32/64-bitová architektura pro Windows 10 a 11\nPlatforma: Native WinAPI a GDI+ (~2-4 MB RAM na pozadí)\n\nDva integrované motory:\n• Vysouvací dokovací panel pro složky a aplikace z aktivního rohu\n• Stahovač 4K tapet s živým poloprůhledným kalendářem HUD" },
                 { "GitHubRepo", "🌐 Otevřený repozitář na GitHubu" },
                 { "DockTop", "Nahoře" },
@@ -2472,7 +2472,7 @@ namespace GINDesktop {
                         + "&page=" + page;
 
                     using (TimeoutWebClient wc = new TimeoutWebClient(8000)) {
-                        wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
+                        wc.Headers.Add("User-Agent", "GIN-Desktop/v069 (Windows; WinAPI)");
                         string json = wc.DownloadString(apiUrl);
 
                         List<string> candidates = new List<string>();
@@ -2527,7 +2527,7 @@ namespace GINDesktop {
                 lock (_historyLock) { seedVal = _rng.Next(1, 1000000); }
                 string picsumUrl = "https://picsum.photos/seed/" + seedVal + "/2560/1440";
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v069 (Windows; WinAPI)");
                     wc.DownloadFile(picsumUrl, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         RecordHistory(chosenCat, picsumUrl);
@@ -2558,7 +2558,7 @@ namespace GINDesktop {
                 string randUnsplash;
                 lock (_historyLock) { randUnsplash = unseenUnsplash[_rng.Next(unseenUnsplash.Count)]; }
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v068 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v069 (Windows; WinAPI)");
                     wc.DownloadFile(randUnsplash, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         RecordHistory(chosenCat, randUnsplash);
@@ -3222,6 +3222,7 @@ namespace GINDesktop {
 
         private Panel _itemsPanel;
         private ToolStripDropDown _activeDropDown = null;
+        private bool _isContextMenuOpen = false;
         private System.Windows.Forms.Timer _watchdogTimer;
         private int _outOfBoundsTicks = 0;
         private bool _isDockVisible = false;
@@ -3867,13 +3868,13 @@ namespace GINDesktop {
                 if (isFolderItem) _folderMap[btn] = fItem;
 
                 btn.MouseEnter += (s, e) => {
-                    if (btn.IsDragging) return;
+                    if (btn.IsDragging || _isContextMenuOpen) return;
                     if (isFolderItem && _hoveredFolder != fItem) {
                         OpenFolderDropDown(btn, fItem);
                     }
                 };
                 btn.MouseMove += (s, e) => {
-                    if (btn.IsDragging) return;
+                    if (btn.IsDragging || _isContextMenuOpen) return;
                     if (isFolderItem && (_hoveredFolder != fItem || _activeDropDown == null || !_activeDropDown.Visible)) {
                         OpenFolderDropDown(btn, fItem);
                     }
@@ -4255,6 +4256,11 @@ namespace GINDesktop {
                     ShowDock();
                 }
             } else {
+                if (_isContextMenuOpen || (_activeDropDown is ContextMenuStrip && _activeDropDown.Visible)) {
+                    _outOfBoundsTicks = 0;
+                    return;
+                }
+
                 bool overDock = this.Bounds.Contains(cursor);
                 bool overDropDown = IsCursorOverDropDownHierarchy(_activeDropDown, cursor);
 
@@ -4443,8 +4449,14 @@ namespace GINDesktop {
             exit.Click += (s, e) => Application.Exit();
             menu.Items.Add(exit);
 
+            _isContextMenuOpen = true;
+            menu.Closed += (s, e) => {
+                _isContextMenuOpen = false;
+                if (_activeDropDown == menu) _activeDropDown = null;
+            };
             _activeDropDown = menu;
-            menu.Show(anchor, new Point(0, anchor.Height + 2));
+            Point pt = Cursor.Position;
+            menu.Show(pt);
         }
 
         private FileSystemWatcher CreateFileSystemWatcher(string root) {
@@ -6330,7 +6342,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v068";
+        public const string CURRENT_VERSION = "v069";
         private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {
