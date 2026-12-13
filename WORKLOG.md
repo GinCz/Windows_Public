@@ -1,0 +1,42 @@
+
+## [2026-12-11] GIN-Win-Optimizer v062
+- **Fix:** Set desktop "This PC" icon (`HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}`) `(Default)` value to `$env:COMPUTERNAME` when `chk_ui_show_this_pc` is enabled, so the desktop icon keeps the computer's network name instead of resetting to "This PC".
+- **Deployment:** Generated `GIN-Win-Optimizer_v062.cmd` and `GIN-Win-Optimizer_v062.zip`; deployed to `D:\MEGA\WIN-FLASH\Util-WINDOWS\` and `D:\MEGA\DOCS\desktop\`.
+
+
+## [2026-12-12] Windows Installers: Pre-Download Existence Check in PowerShell
+- **Change:** Updated 1-click PowerShell launch & download commands in `README.md` across Windows projects to check whether the target installer/script already exists and is non-empty (`if (-not (Test-Path $f) -or (Get-Item $f).Length -eq 0)`) before downloading.
+- **Files updated:**
+  - `projects/GIN-Wallpaper/README.md`
+  - `Windows/GIN-Wallpaper/README.md`
+  - `Windows/GIN-NetScan/README.md`
+  - `Windows/GIN-NetSpeed/README.md`
+  - `Windows/GIN-Win-Optimizer/README.md`
+  - `Windows/CODEX_ChatGPT/README.md`
+
+
+## [2026-12-13] GIN-Win-Optimizer v066
+- **Changes:**
+  - Separated font size (`cmbSetupFontSize`: `(Auto)`, `10 pt`–`15 pt`) from font style (`cmbSetupFont`) in Quick Setup Bar.
+  - Synchronized `txtSetupHostname` -> `txtSetupDescription` and unified Computer NetBIOS Name, `srvcomment`, and Desktop "This PC" CLSID `{20D04FE0-3AEA-1069-A2D8-08002B30309D}` `(Default)` label so all three share one name and never reset to "Этот компьютер".
+- **Deployment:** Built `GIN-Win-Optimizer_v066.cmd` and `GIN-Win-Optimizer_v066.zip`, purged `v064`, delivered to MEGA `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/`, and pushed to GitHub.
+
+
+## [2026-12-13] GIN-Win-Optimizer v067 (Hotfix)
+- **Fix:** Restored `@(` array prefix in `$xamlBase64 = (@(...) -join '')` in `engine.ps1`, resolving the PowerShell `ParseException` on startup.
+- **Deployment:** Built `GIN-Win-Optimizer_v067.cmd` and `GIN-Win-Optimizer_v067.zip`, purged `v066`, delivered to MEGA `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/`, and pushed to GitHub.
+
+
+## [2026-12-13] GIN-Win-Optimizer v073
+- **Fixes:**
+  - Fixed rogue `.\HKCU\` directory creation in working directory by passing `"HKCU:"` (with colon) to `$configureUserHive` in `engine.ps1`.
+  - Fixed Desktop "This PC" (`{20D04FE0-3AEA-1069-A2D8-08002B30309D}`) icon renaming: enforces `$unifiedName` on both `(Default)` and `LocalizedString` across `HKCU`, active `HKEY_USERS\S-1-5-21-*`, and `HKCU:\Software\Classes\CLSID` instead of skipping when `"Мой компьютер"` / `"Этот компьютер"` is present.
+- **Deployment:** Built `GIN-Win-Optimizer_v073.cmd` and `GIN-Win-Optimizer_v073.zip` (purged `v071`), uploaded to MEGA `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/` via `de222`, and pushed to `GinCz/Windows_scripts`.
+
+
+## [2026-12-13] GIN-Win-Optimizer v074
+- **Fixes:**
+  - **Sort by Type in All Folders:** Enforced `SortByList = "prop:System.ItemTypeText;System.ItemNameDisplay"` and `LogicalViewMode = 4` directly in `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderTypes\*\TopViews\*` (64-bit & 32-bit) via `SeRestorePrivilege` (`REG_OPTION_BACKUP_RESTORE`), since Windows 10/11 ignores `HKCU\...\FolderTypes`.
+  - **Desktop "This PC" Icon Name (`Set-GinThisPcIconName`):** Pure .NET 64/32-bit `RegistryKey` enforcement across `Explorer\CLSID` and `Classes\CLSID` (`HKCU` + `HKU\S-1-5-21-*` + `_Classes`), preserving manual custom names (e.g. `Vlad`) or applying Quick Setup hostname, re-asserted while `explorer.exe` is stopped.
+  - **Live DPI-Aware Explorer Font Size (10–18 pt):** Added Win32 `SystemParametersInfoW` (`SPI_SETICONTITLELOGFONT` + `SPI_SETNONCLIENTMETRICS`) with real monitor DPI + proportional `Accessibility\TextScaleFactor` (without `chk_ui_text_scale_110` overwrite).
+  - **Cleanup & Delivery:** Purged `/MEGA/DOCS/desktop/HKCU` and obsolete versions in MEGA; uploaded `GIN-Win-Optimizer_v074.cmd` to `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/` (retaining `v074` & `v073`).

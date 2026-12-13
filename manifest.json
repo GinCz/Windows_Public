@@ -1,0 +1,8 @@
+{
+  "version": "v062",
+  "filename": "GIN-Agent_Windows.cmd",
+  "size": 128466,
+  "sha256": "b531ea2d4098ce4d8c91980dae928a74f7b896b9fbd60d5571f1ab2ae4dcb0ea",
+  "release_date": "2026-12-13",
+  "notes": "Lightweight Auto-Update: removed redundant GIN-Agent-Update-Logon task (single autostart GIN-Agent-Service only), first update check 5 min after start, then every 6 hours."
+}

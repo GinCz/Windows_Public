@@ -1,0 +1,157 @@
+{
+  "project": "GIN-Win-Optimizer",
+  "current_version": "v075",
+  "updated_at": "2026-12-13",
+  "active_versions": [
+    "GIN-Win-Optimizer_v075.cmd",
+    "GIN-Win-Optimizer_v074.cmd"
+  ],
+  "sync_targets": {
+    "github_privat": "Windows/GIN-Win-Optimizer/",
+    "github_public": "Windows/GIN-Win-Optimizer/",
+    "mega_cloud": "WIN-FLASH/Util-WINDOWS/",
+    "desktop_copy": true
+  },
+  "changelog": [
+    {
+      "version": "v075",
+      "date": "2026-12-13",
+      "changes": "Samba / Network Share Access & Explorer Token Fix: 1) Changed Quick Setup DNS default ($cmbSetupDns) to '(Current / ISP DHCP)' (KEEP) so local/router DNS resolution for LAN Samba hostnames is never overwritten silently; 2) Added RequireSecuritySignature=0 on LanmanWorkstation\\Parameters alongside AllowInsecureGuestAuth=1 for Windows 11 24H2 Samba compatibility; 3) Relaunched explorer.exe via runas.exe /trustlevel:0x20000 (Medium integrity) after Shell restart so mapped drives and SMB sessions remain accessible without waiting for reboot; 4) Retained v075 and v074, purged v073."
+    },
+    {
+      "version": "v072",
+      "date": "2026-12-13",
+      "changes": "Desktop Context Menu: Remove OpenGit & Add Admin CMD / PowerShell: 1) Added OpenGit / Git Bash / Git GUI context menu removal (git_shell, git_gui, git_shell_ext64, and dynamic OpenGit/Git Bash/GUI scan across HKCR/HKLM/HKCU Directory\\Background\\shell & Directory\\shell) to chk_ctx_cleanup_bloat (enabled by default); 2) Updated chk_ui_classic_context (enabled by default) to clean legacy admin shell keys and register '=> CMD - Admin' (01CmdAdmin) and '=> PowerShell - Admin' (02PowerShellAdmin) with HasLUAShield and RunAs elevation on Desktop/folder background right-click; 3) Retained v072 and v071, purged v070."
+    },
+    {
+      "version": "v071",
+      "date": "2026-12-13",
+      "changes": "Permanent UTF-8 / OEM / UTF-16LE Output Encoding Fix + Cleanup: 1) Added chcp 65001 in CMD header and [Console]::OutputEncoding / [Console]::InputEncoding / $OutputEncoding = UTF8 in engine.ps1; 2) Fixed Invoke-ProcessWithLiveOutput StandardOutputEncoding/StandardErrorEncoding: uses Unicode (UTF-16LE) for sfc.exe and system OEMCodePage for dism.exe/cleanmgr.exe, plus null-byte stripping so Cyrillic/Czech DISM and SFC output renders cleanly without mojibake or blank lines; 3) Removed duplicate $btnPresetFast enable line; 4) Retained v071 and v070, purged v069."
+    },
+    {
+      "version": "v070",
+      "date": "2026-12-13",
+      "changes": "Approximate Freed Disk Space Reporting in Final Summary: 1) Captures fixed-drive free space (TotalFreeSpace across all ready Fixed drives via [System.IO.DriveInfo]::GetDrives()) before and after optimization; 2) Computes net freed space in GB/MB/KB plus per-drive positive gains (e.g. [C: +4.25 GB]); 3) Displays the result in Terminal Log, localized completion banner (EN/CS/RU), and status bar ($txtSubStatus); 4) Retained v070 and v069, purged v068."
+    },
+    {
+      "version": "v069",
+      "date": "2026-12-13",
+      "changes": "Smart First-Run vs Repeat-Run Presets (Fast Clean + Max Clean): 1) Added btnPresetFast ('Fast Clean (Default)') excluding all red/heavy slow tasks (OneDrive, ReTrim, Event Logs, Cleanmgr, DISM, SFC) and activation checks; 2) Updated btnSelectAll ('Select All (Max Clean + Heavy)') to include all red/heavy tasks while still protecting Windows activation (chk_wu_license_checks=false); 3) Auto-detects previous optimization via C:\\GIN-Win-Optimizer-Backup or HKLM\\SOFTWARE\\GIN-Win-Optimizer: first run defaults to Max Clean, subsequent runs default automatically to Fast Clean; 4) Retained v069 and v068, purged v067."
+    },
+    {
+      "version": "v068",
+      "date": "2026-12-13",
+      "changes": "Activation Protection, Custom 'This PC' Icon Preservation, Slow Operations Marked Red & Unchecked by Default, and LAN Step Speedup: 1) Disabled chk_wu_license_checks by default (and in all presets), marked it bright red (#ff4d4f) with activation-risk warning, and removed legacy KMSAuto/AAct/SppExtComObj exclusion stripping from chk_sec_defender_exclusions so Windows activation is never touched; 2) Preserved any existing custom 'This PC' Desktop icon label ({20D04FE0-3AEA-1069-A2D8-08002B30309D}) using native Registry::GetValue and removed the overwrite in chk_ui_show_this_pc; 3) Marked slow tasks (chk_cloud_onedrive, chk_srv_ssd_trim, chk_clean_event_logs, chk_clean_cleanmgr, chk_deep_sfc_compact) bright red + bold and unchecked by default (and in all presets); 4) Removed redundant WMI Get-NetFirewallRule scan in LAN step [116] (cuts 80s -> ~2s); 5) Retained v068 and v067, purged v065."
+    },
+    {
+      "version": "v067",
+      "date": "2026-12-13",
+      "changes": "Hotfix: Restored PowerShell array literal prefix (@( ... ) -join '') on $xamlBase64 in engine.ps1 (eliminates ParseException on launch), keeping all v066 features (separate 10-15 pt font size selector and unified PC name / description / This PC shortcut). Retained v067 and v065, purged v066."
+    },
+    {
+      "version": "v066",
+      "date": "2026-12-13",
+      "changes": "Separate Font Size Selector (10-15 pt) & Unified Computer Name / Description / This PC Shortcut: 1) Removed hardcoded sizes from cmbSetupFont font style dropdown and added separate cmbSetupFontSize dropdown on the right with (Auto), 10 pt, 11 pt, 12 pt, 13 pt, 14 pt, 15 pt (supports changing size independently or together with font style); 2) Synchronized txtSetupHostname -> txtSetupDescription in real time and unified all three identifiers (NetBIOS Computer Name, Network Description srvcomment, and Desktop 'This PC' CLSID {20D04FE0-3AEA-1069-A2D8-08002B30309D} icon label) so Desktop shortcut never resets back to 'Этот компьютер'; 3) Retained v066 and v065, purged v064."
+    },
+    {
+      "version": "v065",
+      "date": "2026-12-13",
+      "changes": "Numbered Blocks, Expanded Defender Exclusions, Opera Updaters, DNS Presets & Custom DNS, System UI/Explorer Fonts & Removal of Network Offload Toggle: 1) Numbered all 10 GroupBoxes (1..10) in RU/EN/CZ; 2) Removed obsolete chk_srv_network_offload toggle (kept taskoffload=enabled for stable Gigabit SMB/NexusDB throughput); 3) Expanded chk_sec_defender_exclusions with C:\\ProgramData\\GIN-Agent, C:\\ProgramData\\GIN-Desktop, C:\\GIN-Desktop, RustDesk paths, and GIN-Agent/GIN-Desktop/xray/sing-box/tun2socks processes; 4) Added Opera & Opera GX background updaters to chk_browser_updaters; 5) Set Google+Cloudflare (8.8.8.8/1.1.1.1) as default DNS in Quick Setup Bar with ISP DHCP, Cloudflare, Google, AdGuard, AdGuard Family (94.140.14.15), and Custom DNS manual input; 6) Added 6 cross-version Windows 7/10/11 font styles (Segoe UI, Trebuchet MS, Calibri, Verdana, Candara, Tahoma) with larger Explorer file-list and non-bold window title metrics; 7) Retained v065 and v064, purged v062."
+    },
+    {
+      "version": "v064",
+      "date": "2026-12-13",
+      "changes": "Quick System Setup Bar (Fresh Windows Identity, Region, Time & Network): 1) Added top Quick Setup Bar (brdQuickSetup) visible immediately on launch with Computer NetBIOS Name and Network Description (srvcomment) pre-filled from current system values (keeps current defaults if unchanged); 2) Added dropdown selectors for TimeZone (Prague, Moscow, Kyiv, London, Dubai, New York, or Current), Region/GeoID (CZ, RU, DE, US, GB, or Current), Regional Date/Time Formats (ru-RU, cs-CZ, en-GB, en-US, or Current), Keyboard Layouts (EN+CZ+RU, EN+RU, CZ+EN+RU, or Current), and DNS (Current/DHCP, Cloudflare, Google, AdGuard); 3) Added quick toggles for NTP Time Sync (W32Time), Private Network + SMB Discovery, and Remote Desktop (RDP 3389); 4) Updated Top Header HostFormat to show both Computer Name and Description; 5) Pure UTF-8 without BOM, 100% CRLF, retained v064 and v062."
+    },
+    {
+      "version": "v061",
+      "date": "2026-12-11",
+      "changes": "Xbox Services, Audio Enhancements, Intel Telemetry & CAD/Clean Defender Exclusions: 1) Enhanced chk_app_xbox to stop and disable all 4 Xbox services (XblAuthManager, XblGameSave, XboxGipSvc, XboxNetApiSvc); 2) Enhanced chk_srv_conexant_audio to disable Windows Audio Enhancements (3D/Echo/FX) on all MMDevices\\Audio\\Render endpoints and keep Microsoft Store InstallService Manual/stopped when idle; 3) Added dptftcs (Intel Dynamic Tuning Telemetry) to chk_srv_intel_graphics; 4) Enhanced chk_sec_defender_exclusions to purge legacy KMSAuto/AAct/Control_OSServices exclusions and auto-add Autodesk/Graphisoft/CodeMeter/FLEXlm/GIN-Agent/GIN-Desktop paths and processes when present; 5) Retained v061 and v060, purged v059, deployed to MEGA Desktop and WIN-FLASH."
+    },
+    {
+      "version": "v060",
+      "date": "2026-12-11",
+      "changes": "Windows 11 Location Popup Suppression ('Location has been turned off'): Enhanced chk_telem_location in engine.ps1 to set DisableWindowsLocationProvider=1, DisableLocationScripting=1 (LocationAndSensors), LetAppsAccessLocation=2 (AppPrivacy), ConsentStore\\location Value='Deny' & ShowGlobalPrompts=0 across HKLM/HKCU/HKEY_USERS, and Windows.SystemToast.Location Enabled=0, eliminating modal 'Location has been turned off' prompts from apps like 3ds Max; retained v060 and v059, purged v058, deployed to MEGA Desktop and WIN-FLASH."
+    },
+    {
+      "version": "v059",
+      "date": "2026-12-11",
+      "changes": "Reversible Windows Update Policy & Notification Suppression (Level 2), Scoped Browser Updaters, Terminal/UI Profile Tweaks & Pre-Change Backup: 1) Replaced destructive WU service disabling and task deletion with Microsoft reversible policies (NoAutoUpdate=1, SetUpdateNotificationLevel=1, UpdateNotificationLevel=2), removed UX-blocking keys (DisableWindowsUpdateAccess, SetDisableUXWUAccess, DoNotConnectToWindowsUpdateInternetLocations) so manual Settings -> Windows Update -> Check for updates remains available with zero auto-updates or notifications; 2) Added automatic v058 recovery restoring disabled wuauserv/UsoSvc/WaaSMedicSvc/dosvc to Manual and warning if system WU tasks were previously deleted; 3) Scoped chk_browser_updaters strictly to CentBrowser, Brave, and Firefox (disabling tasks/services reversibly while preserving updater folders); 4) Added Windows Terminal multiLinePasteWarning=false, 110% Accessibility text scale, optional Vista sound scheme, and Windows Server desktop guard; 5) Added pre-change state backup to C:\\GIN-Win-Optimizer-Backup\\v059_<ts>\\."
+    },
+    {
+      "version": "v058",
+      "date": "2026-11-28",
+      "changes": "Canonical Flash Deployment & Standard Version Harmonization: 1) Enforced canonical naming GIN-Win-Optimizer_v058 across all deployment targets; 2) Completely eliminated legacy ad-hoc alien scripts from flash directory; 3) Integrated full Lenovo ITS/Power Management whitelist and mobile APU Balanced power profile into official release; 4) Retained strictly 2 latest versions (v058 and v057) in D:\\MEGA\\WIN-FLASH\\Util-WINDOWS\\ and D:\\MEGA\\DOCS\\desktop\\; 5) Gatekeeper verified 100% CRLF, 0 BOM, 0 syntax errors."
+    },
+    {
+      "version": "v057",
+      "date": "2026-11-28",
+      "changes": "Critical Hardware Thermal Safeguard & APU Power Scheme Normalization: 1) Implemented critical whitelist ($criticalWhitelist = @('LITSSVC', 'IBMPMSVC', 'IBMPMDRV', 'LenovoFnAndFunctionKeys', 'LPlatSvc')) in chk_srv_oem_lenovo protecting Lenovo Notebook Intelligent Thermal Solution (ITS) and Power Management services from being stopped or disabled, preventing fail-safe EC GPU clock throttling on ThinkPad/IdeaPad hardware; 2) Fixed power scheme duplication flaw in chk_srv_power_plan, adding laptop chassis detection (ChassisTypes / Win32_Battery) to automatically enforce Balanced power plan on mobile APUs (Ryzen / Intel Core) protecting GPU TDP headroom, while desktops receive High Performance; 3) Retained strictly 2 latest versions (v057 and v056), purged v055; 4) Deployed to D:\\MEGA\\DOCS\\desktop\\ and D:\\MEGA\\WIN-FLASH\\Util-WINDOWS\\."
+    },
+    {
+      "version": "v056",
+      "date": "2026-11-19",
+      "changes": "Hardcore Autostart, Scheduled Tasks & Windows License Purge: 1) Added chk_wu_license_checks to grpWinUpdate to disable and unregister all license validation and activation tasks (SoftwareProtectionPlatform SvcRestartTask/LicenseValidation, Windows Activation Technologies ValidationTask, Subscription EnableLicenseAcquisition, Clip License Validation) and set sppsvc to manual demand; 2) Added chk_srv_office_tasks to grpApps to recursively purge all Microsoft Office scheduled tasks (Office Automatic Updates 2.0, ClickToRun Service Monitor, Feature Updates/Logon, Telemetry), configure ClickToRunSvc to Demand (manual on-demand execution only with zero background polling), and wipe Office autostart Run keys; 3) Added chk_srv_startup_apps_clean to grpServices to audit and purge third-party programs from Run/RunOnce keys and Startup folders (Lenovo, Office, Driver Booster, CCleaner, Adobe, Discord, Spotify, Steam, Chrome, Edge) while strictly preserving GIN-Agent and RustDesk remote access; 4) Enhanced chk_srv_oem_lenovo with deep recursive schtasks query and unregistration across all nested Lenovo folders (\\Lenovo\\BatteryGauge, \\Lenovo\\ImController\\Plugins, \\Lenovo\\ImController\\TimeBasedEvents GUID tasks, \\Lenovo\\Power Manager) and deletion of empty task directories; 5) Enhanced chk_browser_updaters to eliminate root updater tasks (Driver Booster, Intel PTT EK Recertification, MicrosoftEdgeUpdate, GoogleUpdate, Adobe); 6) Enhanced chk_wu_disable_auto_updates to unregister and delete all WindowsUpdate and UpdateOrchestrator scanner tasks; 7) Total optimization modules expanded to 119; delivered GIN-Win-Optimizer_v056.cmd to D:\\MEGA\\DOCS\\desktop."
+    },
+    {
+      "version": "v055",
+      "date": "2026-11-19",
+      "changes": "Universal Folder View Default: List Mode & Sort by Type Fix (System.ItemTypeText Canonical Property Enforcement): 1) Fixed critical sorting flaw where Explorer fell back to sorting by Name because SortByList utilized raw extension property 'System.ItemType' instead of canonical Windows Shell display property 'System.ItemTypeText'; 2) Configured 'SortByList'='prop:System.ItemTypeText;System.ItemNameDisplay;' across all Windows Explorer FolderTypes and their nested TopViews templates; 3) Injected '0System.ItemTypeText;' into ColumnList of all TopViews templates to guarantee file type property is present in column definitions; 4) Updated AllFolders\\Shell and AllFolders\\ComDlg across both HKCU Classes and Standard Windows Shell Bags with Mode=3 (List), LogicalViewMode=4, IconSize=16, GroupView=0 and SortByList='prop:System.ItemTypeText;System.ItemNameDisplay;'; 5) Configured This PC Root Bags (Slot 1) and all 20 primary folder GUIDs; 6) Injected immediate CMD elevation launcher header with updated SortByList and view keys; 7) Integrated live Windows Shell COM automation (Shell.Application) in post-restart sweep to immediately force active Explorer windows to List view (Mode 3) sorted by Type; 8) Embedded persistent logon hook GIN-FolderViewListSortType in Run keys; delivered GIN-Win-Optimizer_v055.cmd."
+    },
+    {
+      "version": "v054",
+      "date": "2026-11-19",
+      "changes": "Folder View List Default Stabilization: Maintained default folder view configuration to List mode across Windows Explorer FolderTypes and Bags templates; delivered GIN-Win-Optimizer_v054.cmd."
+    },
+    {
+      "version": "v053",
+      "date": "2026-11-19",
+      "changes": "Universal Folder View Default: List Mode & Sort by Type Enforcement (All Folders, 'This PC', Local Drives & Network Shares): 1) Activated and implemented full execution logic for chk_ui_folder_view_list_sort_type ('Вид папок по умолчанию — «Список» (лист) и сортировка по типу'); 2) Engineered global Apply-FolderViewListSortType routine enforcing List view (LogicalViewMode=4, Mode=3, IconSize=16, GroupView=0) and Type sorting (SortByList='prop:System.ItemType;System.ItemNameDisplay;') across HKCU, all loaded user profiles in HKEY_USERS (S-1-5-21-*), and C:\\Users\\Default\\NTUSER.DAT template; 3) Cloned and configured all Windows Explorer FolderTypes and their nested TopViews templates; 4) Configured AllFolders\\Shell with Generic FolderType and 20 primary folder GUIDs; 5) Configured root Bags (Slot 1) for 'This PC' ({5C4F28B5-F869-4E84-8E60-F11DB97C5CC7}) ensuring drives and root folders display in clean list; 6) Purged stale per-folder view caches (Bags / BagMRU / Streams\\Defaults) during Explorer restart so previously opened folders immediately adopt List view sorted by Type; 7) Integrated immediate folder view registry injection into CMD polyglot elevation header; 8) Embedded persistent logon hook GIN-FolderViewListSortType in Run keys; delivered GIN-Win-Optimizer_v053.cmd."
+    },
+    {
+      "version": "v052",
+      "date": "2026-11-19",
+      "changes": "Taskbar Buttons Never Combine & No Grouping Universal Enforcement (Windows 10 32/64-bit & Windows 11): 1) Fixed taskbar buttons collapsing into grouped icons ('ярлычки') by enforcing TaskbarGlomLevel=2 and MMTaskbarGlomLevel=2 across HKCU, HKLM, Policies\\Microsoft\\Windows\\Explorer, CurrentVersion\\Policies\\Explorer, all loaded user profiles in HKEY_USERS (S-1-5-21-*), and C:\\Users\\Default\\NTUSER.DAT template; 2) Enforced system-wide NoTaskGrouping=1 Group Policy preventing taskbar items from ever grouping; 3) Replaced fragile cmd.exe quote-escaped registry calls with robust native PowerShell .NET registry cmdlets; 4) Enhanced CMD elevation header with 32-bit and 64-bit safe unconditional reg add commands for immediate ungrouping at launcher start; 5) Multi-stage Explorer shell lifecycle: pre-restart sweep, mid-restart enforcement while Explorer is terminated, and post-restart sweep; 6) Embedded persistent logon hook GIN-NeverCombineTaskbar in Run keys; delivered GIN-Win-Optimizer_v052.cmd."
+    },
+    {
+      "version": "v051",
+      "date": "2026-11-18",
+      "changes": "Task View Universal Multi-Profile Suppression, Taskbar Button Ungrouping & Classic Windows 7 Blue Theme: 1) Fixed elevated execution flaw where ShowTaskViewButton and TaskbarGlomLevel were only applied to Administrator HKCU, causing Task View button to appear and taskbar buttons to group on Explorer restart; 2) Implemented global Apply-TaskbarPreferences routine enforcing ShowTaskViewButton=0, TaskbarGlomLevel=2 (Never combine buttons / wide window titles) and MMTaskbarGlomLevel=2 across HKLM (64/32), HKCU, all loaded user profiles in HKEY_USERS (S-1-5-21-*), and C:\\Users\\Default\\NTUSER.DAT template; 3) Integrated authentic Windows 7 Blue theme (Apply-Win7BlueTheme) featuring Aero Sky Blue accent (#1964BA, AccentColor=4290405401, ColorizationColor=3289998522), Light App background (AppsUseLightTheme=1) and Dark System surfaces with Start/Taskbar/Titlebars colorization; 4) Injected immediate Task View suppression, ungrouping, and Win7 theme keys into CMD polyglot elevation header; 5) Re-asserted preferences in post-restart Explorer sweep; delivered GIN-Win-Optimizer_v051.cmd."
+    },
+    {
+      "version": "v050",
+      "date": "2026-11-17",
+      "changes": "Universal System Tray Unhiding & Multi-User Icon Promotion (chk_ui_show_all_tray_icons): 1) Fixed critical elevated execution flaw where NotifyIconSettings was only promoted in Administrator HKCU instead of interactive user hives; 2) Implemented global Promote-AllTrayIcons routine propagating IsPromoted=1 across all loaded user profiles in HKEY_USERS (S-1-5-21-*) and C:\\Users\\Default\\NTUSER.DAT template; 3) Set machine-wide NoAutoTray=1 and EnableAutoTray=0 across HKLM and HKCU to eradicate chevron auto-hiding on Windows 10 & 11; 4) Added immediate tray unhiding keys to CMD polyglot elevation header; 5) Embedded persistent startup hook in HKLM Run to automatically promote newly spawned tray icons on user logon; 6) Re-asserted promotion in post-restart Explorer sweep; delivered GIN-Win-Optimizer_v050.cmd."
+    },
+    {
+      "version": "v049",
+      "date": "2026-11-17",
+      "changes": "Windows 11 Taskbar Search Box/Pill Complete Suppression: 1) Enforced SearchOnTaskbarMode=0 in HKLM and HKCU Policies\\Microsoft\\Windows\\Windows Search (remedying misnamed policy); 2) Added immediate Taskbar Search suppression to CMD polyglot elevation header; 3) Integrated autonomous Taskbar Search suppression into startup SELF-HEALING & ENVIRONMENT CLEANUP routine; 4) Enhanced chk_ui_hide_search module to propagate SearchOnTaskbarMode and SearchboxTaskbarMode across 64-bit/32-bit native reg, all loaded user profiles in HKEY_USERS, and C:\\Users\\Default\\NTUSER.DAT template; 5) Re-asserted Search suppression in post-restart sweep to prevent Explorer shell reset from displaying search pill; delivered GIN-Win-Optimizer_v049.cmd."
+    },
+    {
+      "version": "v048",
+      "date": "2026-11-14",
+      "changes": "Windows Defender High-Performance Exclusions: 1) Added chk_sec_defender_exclusions to grpSecurity; 2) Configured trusted network shares (\\\\s.gincz.com\\soft, \\\\s.gincz.com\\user, \\\\s.gincz.com\\Storage, \\\\p.gincz.com\\soft, \\\\152.53.182.222\\soft, \\\\152.53.182.222\\storage) preventing SMB/VPN file transfer hangs; 3) Configured local admin & dev paths (D:\\UTIL, C:\\UTIL, D:\\AI, D:\\MEGA, C:\\GIN-Agent, C:\\GIN-Agent-PC); 4) Configured high-I/O processes (git.exe, MEGAsync.exe) eliminating MsMpEng CPU spikes during file sync and git commands; 5) Total optimization modules expanded to 115; delivered GIN-Win-Optimizer_v048.cmd to D:\\MEGA\\DOCS\\desktop."
+    },
+    {
+      "version": "v047",
+      "date": "2026-11-14",
+      "changes": "OEM & Driver Bloatware Purge: 1) Added chk_ctx_intel_graphics to remove Intel Graphics context menu handlers (igfxDTCM, igfxCUI), disable rotation hotkeys (Ctrl+Alt+Arrows) and tray icon; 2) Added chk_srv_oem_lenovo to detect non-Lenovo hardware and completely delete Lenovo ImController bloat, services (ImControllerService), and C:\\Windows\\Lenovo folder (or disable background drain on Lenovo devices); 3) Added chk_srv_intel_graphics to disable igfxCUIService, LMS, and background modules; 4) Added chk_srv_conexant_audio to stop and disable all Cx* audio services (CxAudioSvc, CxUIUSvc, CxUtilSvc) eliminating CPU load; 5) Total optimization modules expanded to 114; delivered GIN-Win-Optimizer_v047.cmd to D:\\MEGA\\DOCS\\desktop."
+    },
+    {
+      "version": "v046",
+      "date": "2026-11-05",
+      "changes": "Console Log Terminal & Status Completion Highlighting: Upgraded txtConsoleLog to RichTextBox with zero-margin FlowDocument styling; applied vibrant bold yellow/gold (#facc15) highlight to completion banner ('ALL OPTIMIZATION OPERATIONS SUCCESSFULLY COMPLETED!') and bottom status bar (txtStatus); added backwards-compatible dynamic .Text ScriptProperty and safe methods for Clear, Copy, and Export; delivered GIN-Win-Optimizer_v046.cmd to D:\\MEGA\\DOCS\\desktop."
+    },
+    {
+      "version": "v045",
+      "date": "2026-11-05",
+      "changes": "Comprehensive Total Zero-UAC Enforcement: 1) Hardcoded immediate reg add at CMD launcher elevation to disable UAC permanently in registry (EnableLUA=0, ConsentPromptBehaviorAdmin=0, ConsentPromptBehaviorUser=0, PromptOnSecureDesktop=0, FilterAdministratorToken=0, EnableInstallerDetection=0, ValidateAdminCodeSignatures=0); 2) Updated taskMap['chk_sec_uac_quiet'] to enforce EnableLUA=0 and all zero-prompt keys on optimization; 3) Replaced destructive New-Item -Force on Policies\\System with safe non-destructive checks; 4) Updated EN/RU/CS localization to 'Total Zero-UAC (EnableLUA=0)'; 5) Synced directly to D:\\MEGA\\DOCS\\desktop\\GIN-Win-Optimizer_v045.cmd."
+    },
+    {
+      "version": "v044",
+      "date": "2026-11-05",
+      "changes": "Critical CMD Launcher Header Restoration: Fixed corrupted cmd polyglot header that contained stray duplicate comment closers and escaped variables preventing execution on Windows 10; completely purged accidental batch header remnants from pure PowerShell engine.ps1; verified clean execution via both non-elevated double-click auto-elevation and direct 'Run as Administrator'; synchronized to D:\\MEGA\\DOCS\\desktop\\GIN-Win-Optimizer_v044.cmd."
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIN-Voice — Инструкция и Руководство пользователя</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #131c2e;
+      --card-border: #1e293b;
+      --accent: #00e5ff;
+      --accent-glow: rgba(0, 229, 255, 0.18);
+      --accent-hover: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --border: #334155;
+      --font-family: "Comfortaa", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 36px 20px 60px 20px; }
+    .container { max-width: 860px; margin: 0 auto; }
+    
+    /* Top Language Switcher */
+    .lang-switcher-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .lang-btn {
+      flex: 1;
+      max-width: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .lang-btn:hover {
+      border-color: var(--accent-hover);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #00e5ff 100%);
+      color: #04101d;
+      border-color: #00e5ff;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .header { text-align: center; margin-bottom: 36px; }
+    .badge { display: inline-block; background: var(--accent-glow); color: var(--accent); padding: 6px 16px; border-radius: 9999px; font-size: 13px; font-weight: 700; margin-bottom: 12px; border: 1px solid var(--accent); }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .subtitle { color: var(--text-muted); font-size: 16px; max-width: 650px; margin: 0 auto; }
+    
+    .card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 26px; margin-bottom: 22px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
+    .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .step-num { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: linear-gradient(135deg, #0284c7, #00e5ff); color: #04101d; border-radius: 50%; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+    .step-title { font-size: 19px; font-weight: 700; }
+    
+    .hotkey-badge { display: inline-flex; align-items: center; background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 2px 10px; font-family: Consolas, monospace; font-size: 14px; font-weight: bold; color: var(--accent); box-shadow: 0 2px 0 #334155; }
+    ul { list-style: none; padding-left: 0; margin-top: 8px; }
+    li { margin-bottom: 10px; position: relative; padding-left: 24px; color: #cbd5e1; }
+    li::before { content: "•"; position: absolute; left: 8px; color: var(--accent); font-weight: bold; font-size: 18px; line-height: 1.2; }
+    .btn-link { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0284c7 0%, #00e5ff 100%); color: #04101d; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 10px; margin-top: 10px; font-size: 15px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 14px rgba(0, 229, 255, 0.3); }
+    .btn-link:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 229, 255, 0.45); }
+    .footer { text-align: center; color: var(--text-muted); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 22px; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Top 3-Language Switcher -->
+    <div class="lang-switcher-wrap">
+      <button class="lang-btn active" id="btnLangRU" onclick="switchLang('ru')">
+        <span>🇷🇺</span> Русский (RU)
+      </button>
+      <button class="lang-btn" id="btnLangEN" onclick="switchLang('en')">
+        <span>🇬🇧</span> English (EN)
+      </button>
+      <button class="lang-btn" id="btnLangCS" onclick="switchLang('cs')">
+        <span>🇨🇿</span> Čeština (CS)
+      </button>
+    </div>
+
+    <!-- ================= RUSSIAN SECTION ================= -->
+    <div id="section-ru" class="lang-section active">
+      <div class="header">
+        <span class="badge">VladiMIR+AI Release</span>
+        <h1>🎙️ GIN-Voice [v057]</h1>
+        <p class="subtitle">Мгновенный голосовой ввод и умная AI-диктовка на базе Whisper Large v3 для Windows 10/11</p>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">Быстрый старт: Как получить ключ Groq API</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+          GIN-Voice использует бесплатный сверхбыстрый облачный движок Whisper Large v3 (скорость распознавания до 300+ слов в секунду):
+        </p>
+        <ul>
+          <li>Перейдите в консоль Groq Cloud по ссылке ниже.</li>
+          <li>Войдите через Google или GitHub аккаунт.</li>
+          <li>Нажмите <strong>Create API Key</strong>, скопируйте ключ вида <span class="hotkey-badge">gsk_...</span>.</li>
+          <li>Вставьте его в поле настройки GIN-Voice и нажмите <strong>💾 Сохранить и Применить</strong>.</li>
+        </ul>
+        <a href="https://console.groq.com/keys" target="_blank" class="btn-link">🔑 Получить бесплатный Groq API Key ↗</a>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">Управление диктовкой (Горячая клавиша F4)</div>
+        </div>
+        <ul>
+          <li><strong>Поставьте курсор в любое место:</strong> Браузер, редактор кода, Word, Telegram, WhatsApp, командная строка.</li>
+          <li><strong>Нажмите <span class="hotkey-badge">F4</span>:</strong> Прозвучит мягкий приятный звуковой сигнал, иконка в трее возле часов станет красной (мигающий индикатор).</li>
+          <li><strong>Говорите свободно:</strong> Диктуйте мысль на русском, английском, чешском или любом из 18 поддерживаемых языков.</li>
+          <li><strong>Нажмите <span class="hotkey-badge">F4</span> повторно:</strong> Запись завершится, нейросеть за доли секунды распознает речь и мгновенно вставит готовый текст прямо у вашего курсора!</li>
+          <li><strong>Режим Push-To-Talk:</strong> Вы также можете просто зажать <span class="hotkey-badge">F4</span>, сказать фразу и отпустить клавишу — текст сразу же напечатается.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">Чистый интерфейс без помех экрану</div>
+        </div>
+        <ul>
+          <li><strong>Никаких перекрывающих оверлеев:</strong> Вся визуальная индикация сосредоточена в системном трее (красный микрофон при записи, синий спиннер при распознавании). Верхняя область экрана и вкладки браузера всегда на 100% свободны.</li>
+          <li><strong>Информативная подсказка:</strong> При наведении мыши на иконку возле часов вы всегда видите статус, горячую клавишу и точную версию программы.</li>
+          <li><strong>История диктовок:</strong> Правый клик по иконке в трее открывает последние 7 диктовок для быстрого копирования любого ранее сказанного текста.</li>
+          <li><strong>Папка программы и удаление:</strong> В меню есть пункт <em>«📂 Открыть папку программы»</em>, где находится красивый деинсталлятор <em>Uninstall.exe</em> для чистого удаления в один клик.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= ENGLISH SECTION ================= -->
+    <div id="section-en" class="lang-section">
+      <div class="header">
+        <span class="badge">VladiMIR+AI Release</span>
+        <h1>🎙️ GIN-Voice [v057]</h1>
+        <p class="subtitle">Ultra-Fast Voice Typing & AI Dictation with Whisper Large v3 for Windows 10/11</p>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">Quick Start: Get Your Free Groq API Key</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+          GIN-Voice utilizes the ultra-fast Whisper Large v3 model (processing speech at 300+ words per second):
+        </p>
+        <ul>
+          <li>Open the Groq Cloud console using the button below.</li>
+          <li>Sign in with your Google or GitHub account.</li>
+          <li>Click <strong>Create API Key</strong> and copy your key starting with <span class="hotkey-badge">gsk_...</span>.</li>
+          <li>Paste it into GIN-Voice settings and click <strong>💾 Save & Apply</strong>.</li>
+        </ul>
+        <a href="https://console.groq.com/keys" target="_blank" class="btn-link">🔑 Get Free Groq API Key ↗</a>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">How to Use (Single F4 Hotkey)</div>
+        </div>
+        <ul>
+          <li><strong>Place your cursor anywhere:</strong> Browser, text editor, IDE, Word, Telegram, Chat.</li>
+          <li><strong>Press <span class="hotkey-badge">F4</span>:</strong> A soft chime sounds and the tray icon turns into a pulsing red recording indicator.</li>
+          <li><strong>Speak naturally:</strong> Dictate in English, Russian, Czech, or any of the 18 supported languages.</li>
+          <li><strong>Press <span class="hotkey-badge">F4</span> again:</strong> Recording stops, Whisper AI transcribes your voice in milliseconds, and pastes the text directly at your cursor!</li>
+          <li><strong>Push-To-Talk Mode:</strong> You can also hold <span class="hotkey-badge">F4</span> while speaking and release it to finish.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">Zero Screen Obstruction & Tray Control</div>
+        </div>
+        <ul>
+          <li><strong>No intrusive overlays:</strong> All state indication lives cleanly in your system tray without blocking your browser tabs or toolbar buttons.</li>
+          <li><strong>Rich Tooltip:</strong> Hovering over the tray icon displays current status, hotkey, and exact version.</li>
+          <li><strong>Dictation History:</strong> Right-click the tray icon to access your last 7 dictations with one-click clipboard copying.</li>
+          <li><strong>Clean Management:</strong> Right-click menu includes <em>"📂 Open Program Folder"</em> where a dedicated <em>Uninstall.exe</em> allows complete removal at any time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= CZECH SECTION ================= -->
+    <div id="section-cs" class="lang-section">
+      <div class="header">
+        <span class="badge">VladiMIR+AI Release</span>
+        <h1>🎙️ GIN-Voice [v057]</h1>
+        <p class="subtitle">Bleskové hlasové psaní a AI diktování s modelem Whisper Large v3 pro Windows 10/11</p>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">Rychlý start: Získejte bezplatný klíč Groq API</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 12px;">
+          GIN-Voice využívá extrémně rychlý cloudový engine Whisper Large v3 (přepis rychlostí přes 300 slov za sekundu):
+        </p>
+        <ul>
+          <li>Otevřete konzoli Groq Cloud pomocí odkazu níže.</li>
+          <li>Přihlaste se přes účet Google nebo GitHub.</li>
+          <li>Klikněte na <strong>Create API Key</strong> a zkopírujte klíč začínající na <span class="hotkey-badge">gsk_...</span>.</li>
+          <li>Vložte jej do nastavení GIN-Voice a klikněte na <strong>💾 Uložit a Použít</strong>.</li>
+        </ul>
+        <a href="https://console.groq.com/keys" target="_blank" class="btn-link">🔑 Získat bezplatný Groq API Key ↗</a>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">Jak používat (Klávesová zkratka F4)</div>
+        </div>
+        <ul>
+          <li><strong>Umístěte kurzor kamkoliv:</strong> Webový prohlížeč, editor kódu, Word, Telegram nebo formulář.</li>
+          <li><strong>Stiskněte <span class="hotkey-badge">F4</span>:</strong> Ozve se jemný zvukový tón a ikona v liště začne červeně blikat.</li>
+          <li><strong>Mluvte přirozeně:</strong> Diktujte česky, anglicky, rusky nebo v jakémkoliv z 18 podporovaných jazyků.</li>
+          <li><strong>Stiskněte <span class="hotkey-badge">F4</span> znovu:</strong> Nahrávání se ukončí a rozpoznaný text se během zlomku vteřiny vloží přímo na pozici kurzoru!</li>
+          <li><strong>Režim Push-To-Talk:</strong> Můžete také klávesu <span class="hotkey-badge">F4</span> pouze podržet během mluvení a uvolnit pro okamžité vložení.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">Čisté rozhraní a ovládání v systémové liště</div>
+        </div>
+        <ul>
+          <li><strong>Žádná překážející okna na obrazovce:</strong> Veškerá indikace je decentně integrována do ikony v liště, takže vaše záložky a tlačítka v prohlížeči zůstávají vždy volné.</li>
+          <li><strong>Informační nápověda:</strong> Po najetí myší na ikonu v liště se zobrazí stav, zkratka i verze aplikace.</li>
+          <li><strong>Historie diktátů:</strong> Pravým tlačítkem myši otevřete menu s posledními 7 diktáty pro snadné opětovné zkopírování.</li>
+          <li><strong>Složka a odinstalace:</strong> V menu najdete položku <em>„📂 Otevřít složku programu“</em>, kde je k dispozici přehledný <em>Uninstall.exe</em> pro kompletní odinstalaci na jedno kliknutí.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      GIN-Voice [v057] by VladiMIR+AI &bull; <a href="https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice" target="_blank" style="color: var(--accent); text-decoration: none;">GitHub Repository ↗</a>
+    </div>
+  </div>
+
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+
+      if (lang === 'ru') {
+        document.getElementById('section-ru').classList.add('active');
+        document.getElementById('btnLangRU').classList.add('active');
+      } else if (lang === 'cs') {
+        document.getElementById('section-cs').classList.add('active');
+        document.getElementById('btnLangCS').classList.add('active');
+      } else {
+        document.getElementById('section-en').classList.add('active');
+        document.getElementById('btnLangEN').classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
