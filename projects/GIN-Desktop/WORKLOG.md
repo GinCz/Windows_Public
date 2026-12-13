@@ -1,3 +1,11 @@
+## Update: v073 (2026-12-14)
+- **Tray-Only Spinning Hypno Icon (Disabled Large Floating HypnoHUD)**:
+  - Removed `_hypnoHUD.StartHypno()` from `StartTrayHypnoAnimation()` so only the small system tray icon itself transforms into the spinning hypnotic ball during wallpaper downloads/transitions, without spawning the 110×110 floating overlay window on the desktop.
+- **v073 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v073_Setup.exe` (919,552 bytes, SHA-256: `77c6987a06ace934491d845c893f34dab0b7293f18e6b9f129ae7657d4d055f0`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v073_Setup.exe` (purged `v072`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v073_Setup.exe` (purged `v071`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v072 (2026-12-14)
 - **Split Retro Wallpaper Categories (`80s`, `90s`, `2000s`) & 3-Column Grid**:
   - Split `CatRetrowave` into 3 separate categories:

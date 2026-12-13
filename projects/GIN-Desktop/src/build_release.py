@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v072"
-PREVIOUS_VERSION = "v071"
+VERSION = "v073"
+PREVIOUS_VERSION = "v072"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -154,6 +154,7 @@ v_data = {
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Disabled large floating HypnoHUD overlay during wallpaper transitions, keeping strictly the animated spinning hypnotic vortex directly inside the system tray icon",
         "Split Retro into 3 separate categories: Retro 80s (Synthwave), Retro 90s (Vaporwave), and Retro 2000s (Y2K / Нулевые) in a clean 3-column category grid",
         "Renamed 'Dark Horse' category to 'Horses' (🐎 Лошади), merged 'Ocean' and 'Underwater' into 'Ocean, Sea & Underwater', and added 'Aurora & Northern Lights' (🌌 Северное сияние)",
         "Replaced duplicate 'Architecture & Cities' wallpaper category with 'Mountains & Peaks' (🏔️ Горы и Вершины)",
