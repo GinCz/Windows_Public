@@ -14,14 +14,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v070")]
-[assembly: AssemblyDescription("GIN-Desktop_v070")]
+[assembly: AssemblyTitle("GIN-Desktop_v071")]
+[assembly: AssemblyDescription("GIN-Desktop_v071")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v070")]
+[assembly: AssemblyProduct("GIN-Desktop_v071")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.70.0.0")]
-[assembly: AssemblyFileVersion("0.70.0.0")]
+[assembly: AssemblyVersion("0.71.0.0")]
+[assembly: AssemblyFileVersion("0.71.0.0")]
 
 namespace GINDesktop {
 
@@ -200,7 +200,7 @@ namespace GINDesktop {
 
             try {
                 using (WebClient wc = new TimeoutWebClient()) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v070 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v071 (Windows; WinAPI)");
                     wc.Encoding = Encoding.UTF8;
 
                     if (string.Equals(source, "wttr.in", StringComparison.OrdinalIgnoreCase)) {
@@ -656,7 +656,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Wallpaper & Calendar" },
                 { "TabDock", "⚡ Dock Bar" },
                 { "TabAbout", "About" },
-                { "AboutTitle", "⚡ GIN-Desktop v070" },
+                { "AboutTitle", "⚡ GIN-Desktop v071" },
                 { "AboutDesc", "Author: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / MIT License\nUniversal 32/64-bit Architecture for Windows 10 & 11\nPlatform: Native WinAPI & GDI+ (~2-4 MB RAM in idle)\n\nDual Integrated Engine:\n• Auto-hiding hot-corner Application & Folder Dock Bar\n• Dynamic 4K Wallpaper Downloader with semi-transparent Calendar HUD" },
                 { "GitHubRepo", "🌐 GitHub Open Source Repository" },
                 { "DockTop", "Top" },
@@ -678,7 +678,7 @@ namespace GINDesktop {
                 { "CatAll", "🎲 All Random (Mix of all themes)" },
                 { "Cat3D", "🔮 3D Renders, Textures & Abstract" },
                 { "CatFlowers", "🌸 Flowers & Blossom" },
-                { "CatOcean", "🌊 Ocean, Sea & Coastal" },
+                { "CatOcean", "🌊 Ocean, Sea & Underwater" },
                 { "CatSpace", "🚀 Space & Galaxies (Nebula)" },
                 { "CatNature", "🌿 Nature & Landscapes" },
                 { "CatAnimals", "🐾 Wildlife & Animals" },
@@ -701,13 +701,13 @@ namespace GINDesktop {
                 { "Calendar", "Calendar" },
                 { "CalScaleNone", "Off" },
                 { "DockBrandIcon", "Dock Button Icon:" },
-                { "CatDarkHorse", "🐴 Dark Horse (Mystery & Dark)" },
+                { "CatDarkHorse", "🐎 Horses" },
                 { "CatMacro", "🔍 Macro & Textures" },
                 { "CatMountains", "🏔️ Mountains & Peaks" },
                 { "CatAircraft", "✈️ Aviation & Jets" },
                 { "CatRetrowave", "🌴 Retrowave & 80s" },
                 { "CatFantasy", "🐉 Fantasy & Mythical" },
-                { "CatUnderwater", "🐬 Deep Underwater" },
+                { "CatAurora", "🌌 Aurora & Northern Lights" },
                 { "ShowCalendar", "Overlay Anti-Aliased Live Calendar HUD" },
                 { "CalendarFont", "Calendar Font Family:" },
                 { "CalendarScale", "Calendar HUD Scale:" },
@@ -813,7 +813,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Обои и Календарь" },
                 { "TabDock", "⚡ Панель Докер" },
                 { "TabAbout", "О программе" },
-                { "AboutTitle", "⚡ GIN-Desktop v070" },
+                { "AboutTitle", "⚡ GIN-Desktop v071" },
                 { "AboutDesc", "Автор: Владимир Буланцев (@GinCz) и Antigravity\nOpen Source / Лицензия MIT\nУниверсальная 32/64-битная архитектура для Windows 10 и 11\nПлатформа: Native WinAPI и GDI+ (~2-4 МБ ОЗУ в фоне)\n\nДва интегрированных движка:\n• Выезжающая панель Dock для папок и приложений из горячего угла\n• Автозагрузчик 4K обоев с живым полупрозрачным календарем HUD" },
                 { "GitHubRepo", "🌐 Открытый репозиторий на GitHub" },
                 { "DockTop", "Вверху" },
@@ -835,7 +835,7 @@ namespace GINDesktop {
                 { "CatAll", "🎲 Все подряд (Случайный микс)" },
                 { "Cat3D", "🔮 3D Рендеры, Фактуры и Абстракция" },
                 { "CatFlowers", "🌸 Цветы и ботаника" },
-                { "CatOcean", "🌊 Океан, море и побережье" },
+                { "CatOcean", "🌊 Океан, море и подводный мир" },
                 { "CatSpace", "🚀 Космос и Галактики (Nebula)" },
                 { "CatNature", "🌿 Природа и пейзажи" },
                 { "CatAnimals", "🐾 Животные и Дикая природа" },
@@ -858,13 +858,13 @@ namespace GINDesktop {
                 { "Calendar", "Календарь" },
                 { "CalScaleNone", "Нет (Выкл)" },
                 { "DockBrandIcon", "Иконка кнопки Докера:" },
-                { "CatDarkHorse", "🐴 Тёмная лошадка (Таинственное)" },
+                { "CatDarkHorse", "🐎 Лошади" },
                 { "CatMacro", "🔍 Макро и текстуры" },
                 { "CatMountains", "🏔️ Горы и Вершины" },
                 { "CatAircraft", "✈️ Авиация и истребители" },
                 { "CatRetrowave", "🌴 Ретровейв и 80-е" },
                 { "CatFantasy", "🐉 Фэнтези и миры" },
-                { "CatUnderwater", "🐬 Подводный океан" },
+                { "CatAurora", "🌌 Северное сияние" },
                 { "ShowCalendar", "Отображать живой календарь на обоях" },
                 { "CalendarFont", "Шрифт календаря:" },
                 { "CalendarScale", "Масштаб календаря:" },
@@ -970,7 +970,7 @@ namespace GINDesktop {
                 { "TabWallpaper", "🖼️ Tapeta a Kalendář" },
                 { "TabDock", "⚡ Panel Dock" },
                 { "TabAbout", "O aplikaci" },
-                { "AboutTitle", "⚡ GIN-Desktop v070" },
+                { "AboutTitle", "⚡ GIN-Desktop v071" },
                 { "AboutDesc", "Autor: Vladimir Bulantsev (@GinCz) & Antigravity\nOpen Source / Licence MIT\nUniverzální 32/64-bitová architektura pro Windows 10 a 11\nPlatforma: Native WinAPI a GDI+ (~2-4 MB RAM na pozadí)\n\nDva integrované motory:\n• Vysouvací dokovací panel pro složky a aplikace z aktivního rohu\n• Stahovač 4K tapet s živým poloprůhledným kalendářem HUD" },
                 { "GitHubRepo", "🌐 Otevřený repozitář na GitHubu" },
                 { "DockTop", "Nahoře" },
@@ -992,7 +992,7 @@ namespace GINDesktop {
                 { "CatAll", "🎲 Vše náhodně (Mix)" },
                 { "Cat3D", "🔮 3D Rendery a Abstrakce" },
                 { "CatFlowers", "🌸 Květiny a botanika" },
-                { "CatOcean", "🌊 Oceán a moře" },
+                { "CatOcean", "🌊 Oceán, moře a podmořský svět" },
                 { "CatSpace", "🚀 Vesmír a Galaxie" },
                 { "CatNature", "🌿 Příroda a krajiny" },
                 { "CatAnimals", "🐾 Zvířata a divočina" },
@@ -1015,13 +1015,13 @@ namespace GINDesktop {
                 { "Calendar", "Kalendář" },
                 { "CalScaleNone", "Vypnuto" },
                 { "DockBrandIcon", "Ikona tlačítka panelu:" },
-                { "CatDarkHorse", "🐴 Černý kůň (Tajemství)" },
+                { "CatDarkHorse", "🐎 Koně" },
                 { "CatMacro", "🔍 Makro a detaily" },
                 { "CatMountains", "🏔️ Hory a vrcholy" },
                 { "CatAircraft", "✈️ Letectví a stíhačky" },
                 { "CatRetrowave", "🌴 Retrowave a 80. léta" },
                 { "CatFantasy", "🐉 Fantasy a světy" },
-                { "CatUnderwater", "🐬 Podmořský svět" },
+                { "CatAurora", "🌌 Polární záře" },
                 { "ShowCalendar", "Vykreslit živý kalendář na ploše" },
                 { "CalendarFont", "Písmo kalendáře:" },
                 { "CalendarScale", "Měřítko kalendáře:" },
@@ -2425,19 +2425,19 @@ namespace GINDesktop {
         private static string[] GetQueriesForCategory(string c) {
             if (c == "3d") return new string[] { "3d abstract", "3d render", "cgi 3d", "abstract 3d art" };
             if (c == "flowers") return new string[] { "flowers", "blossom flowers", "floral nature" };
-            if (c == "ocean") return new string[] { "ocean waves", "sea coast", "ocean", "tropical beach" };
+            if (c == "ocean" || c == "underwater") return new string[] { "ocean waves", "sea coast", "underwater coral reef", "ocean" };
             if (c == "space") return new string[] { "space galaxy", "nebula cosmos", "space planet", "universe stars" };
             if (c == "nature") return new string[] { "nature landscape", "mountains forest", "nature", "waterfall" };
             if (c == "animals") return new string[] { "wildlife", "animals", "wild animal", "nature animal" };
             if (c == "cars") return new string[] { "supercar", "sports car", "luxury car", "car" };
             if (c == "trucks") return new string[] { "pickup truck", "offroad 4x4", "semi truck", "truck" };
-            if (c == "darkhorse") return new string[] { "dark horse", "black horse", "stallion horse", "horse" };
+            if (c == "darkhorse") return new string[] { "horses", "wild horses", "stallion horse", "horse" };
             if (c == "macro") return new string[] { "macro photography", "macro nature", "macro" };
             if (c == "mountains" || c == "architecture") return new string[] { "mountain peaks", "snowy mountains", "alpine landscape", "mountains" };
             if (c == "aircraft") return new string[] { "fighter jet", "aircraft", "aviation", "airplane" };
             if (c == "retrowave") return new string[] { "retrowave", "synthwave", "outrun", "vaporwave" };
             if (c == "fantasy") return new string[] { "fantasy landscape", "fantasy castle", "fantasy art", "dragon fantasy" };
-            if (c == "underwater") return new string[] { "underwater", "coral reef", "deep sea", "ocean underwater" };
+            if (c == "aurora") return new string[] { "aurora borealis", "northern lights", "aurora night sky", "aurora" };
             if (c == "girls") return new string[] { "portrait model", "fashion portrait", "woman portrait" };
             if (c == "city") return new string[] { "cityscape night", "city skyline", "cyber city", "city" };
             if (c == "cyberpunk") return new string[] { "cyberpunk", "neon city", "futuristic cyberpunk" };
@@ -2472,7 +2472,7 @@ namespace GINDesktop {
                         + "&page=" + page;
 
                     using (TimeoutWebClient wc = new TimeoutWebClient(8000)) {
-                        wc.Headers.Add("User-Agent", "GIN-Desktop/v070 (Windows; WinAPI)");
+                        wc.Headers.Add("User-Agent", "GIN-Desktop/v071 (Windows; WinAPI)");
                         string json = wc.DownloadString(apiUrl);
 
                         List<string> candidates = new List<string>();
@@ -2527,7 +2527,7 @@ namespace GINDesktop {
                 lock (_historyLock) { seedVal = _rng.Next(1, 1000000); }
                 string picsumUrl = "https://picsum.photos/seed/" + seedVal + "/2560/1440";
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v070 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v071 (Windows; WinAPI)");
                     wc.DownloadFile(picsumUrl, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         RecordHistory(chosenCat, picsumUrl);
@@ -2558,7 +2558,7 @@ namespace GINDesktop {
                 string randUnsplash;
                 lock (_historyLock) { randUnsplash = unseenUnsplash[_rng.Next(unseenUnsplash.Count)]; }
                 using (TimeoutWebClient wc = new TimeoutWebClient(10000)) {
-                    wc.Headers.Add("User-Agent", "GIN-Desktop/v070 (Windows; WinAPI)");
+                    wc.Headers.Add("User-Agent", "GIN-Desktop/v071 (Windows; WinAPI)");
                     wc.DownloadFile(randUnsplash, targetJpg);
                     if (File.Exists(targetJpg) && new FileInfo(targetJpg).Length > 25000) {
                         RecordHistory(chosenCat, randUnsplash);
@@ -5219,11 +5219,11 @@ namespace GINDesktop {
 
             string[] catKeys = new string[] {
                 "3d", "nature", "flowers", "animals", "ocean", "cars", "space", "trucks", "girls", "city",
-                "cyberpunk", "minimalism", "anime", "darkhorse", "macro", "mountains", "aircraft", "retrowave", "fantasy", "underwater"
+                "cyberpunk", "minimalism", "anime", "darkhorse", "macro", "mountains", "aircraft", "retrowave", "fantasy", "aurora"
             };
             string[] catNames = new string[] {
                 "Cat3D", "CatNature", "CatFlowers", "CatAnimals", "CatOcean", "CatCars", "CatSpace", "CatTrucks", "CatGirls", "CatCity",
-                "CatCyberpunk", "CatMinimalism", "CatAnime", "CatDarkHorse", "CatMacro", "CatMountains", "CatAircraft", "CatRetrowave", "CatFantasy", "CatUnderwater"
+                "CatCyberpunk", "CatMinimalism", "CatAnime", "CatDarkHorse", "CatMacro", "CatMountains", "CatAircraft", "CatRetrowave", "CatFantasy", "CatAurora"
             };
 
             string activeCats = (_config.WallpaperCategories ?? "all").ToLowerInvariant();
@@ -6175,11 +6175,11 @@ namespace GINDesktop {
 
             string[] catKeys = new string[] {
                 "3d", "nature", "flowers", "animals", "ocean", "cars", "space", "trucks", "girls", "city",
-                "cyberpunk", "minimalism", "anime", "darkhorse", "macro", "mountains", "aircraft", "retrowave", "fantasy", "underwater"
+                "cyberpunk", "minimalism", "anime", "darkhorse", "macro", "mountains", "aircraft", "retrowave", "fantasy", "aurora"
             };
             string[] catNames = new string[] {
                 "Cat3D", "CatNature", "CatFlowers", "CatAnimals", "CatOcean", "CatCars", "CatSpace", "CatTrucks", "CatGirls", "CatCity",
-                "CatCyberpunk", "CatMinimalism", "CatAnime", "CatDarkHorse", "CatMacro", "CatMountains", "CatAircraft", "CatRetrowave", "CatFantasy", "CatUnderwater"
+                "CatCyberpunk", "CatMinimalism", "CatAnime", "CatDarkHorse", "CatMacro", "CatMountains", "CatAircraft", "CatRetrowave", "CatFantasy", "CatAurora"
             };
             for (int i = 0; i < catKeys.Length; i++) {
                 if (_catCheckBoxes.ContainsKey(catKeys[i])) {
@@ -6342,7 +6342,7 @@ namespace GINDesktop {
             } catch { }
         }
 
-        public const string CURRENT_VERSION = "v070";
+        public const string CURRENT_VERSION = "v071";
         private const string UpdateDirectory = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/";
 
         private static int ParseVersionDigits(string v) {

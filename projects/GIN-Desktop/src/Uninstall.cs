@@ -5,15 +5,15 @@ using System.Reflection;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-Desktop_v070")]
-[assembly: AssemblyDescription("GIN-Desktop_v070")]
+[assembly: AssemblyTitle("GIN-Desktop_v071")]
+[assembly: AssemblyDescription("GIN-Desktop_v071")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
-[assembly: AssemblyProduct("GIN-Desktop_v070")]
+[assembly: AssemblyProduct("GIN-Desktop_v071")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
 [assembly: AssemblyTrademark("VladiMIR+AI")]
-[assembly: AssemblyVersion("0.70.0.0")]
-[assembly: AssemblyFileVersion("0.70.0.0")]
+[assembly: AssemblyVersion("0.71.0.0")]
+[assembly: AssemblyFileVersion("0.71.0.0")]
 
 namespace GINDesktop {
     static class Uninstaller {

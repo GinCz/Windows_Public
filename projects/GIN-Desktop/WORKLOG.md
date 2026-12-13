@@ -1,3 +1,13 @@
+## Update: v071 (2026-12-14)
+- **Wallpaper Categories Refinement (`Horses`, Merged `Ocean + Underwater`, New `Aurora`)**:
+  - Renamed `CatDarkHorse` (`"darkhorse"`) from "Тёмная лошадка (Таинственное)" to **"🐎 Лошади"** (`🐎 Horses` / `🐎 Koně`) with general horse queries (`horses`, `wild horses`, `stallion horse`, `horse`).
+  - Merged `CatOcean` and `CatUnderwater` into **"🌊 Океан, море и подводный мир"** (`🌊 Ocean, Sea & Underwater` / `🌊 Oceán, moře a podmořský svět`) with underwater queries included (keeping `"underwater"` alias compatibility).
+  - Replaced the freed `CatUnderwater` slot with **"🌌 Северное сияние"** (`🌌 Aurora & Northern Lights` / `🌌 Polární záře`, key `"aurora"`, queries: `aurora borealis`, `northern lights`, `aurora night sky`, `aurora`).
+- **v071 Release Build & Cloud Delivery**:
+  - Compiled `GIN-Desktop_v071_Setup.exe` (916,480 bytes, SHA-256: `35d128f07be73ef1388107c68877728e57af6cab23a3cc5103da861b04b93133`).
+  - Delivered via `mega-put` (via `de222`) to `/MEGA/DOCS/desktop/GIN-Desktop_v071_Setup.exe` (purged `v070`) and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v071_Setup.exe` (purged `v069`).
+  - Mirrored to `Windows_scripts/GIN-Desktop/` and `Windows_Public/GIN-Desktop/`.
+
 ## Update: v070 (2026-12-14)
 - **Replaced Duplicate Wallpaper Category (`Architecture & Cities`) with `Mountains & Peaks`**:
   - `CatCity` and `CatArchitecture` both referenced "Cities & Architecture" in EN/RU/CS. Replaced `CatArchitecture` (`"architecture"`) in the UI, I18n (`🏔️ Mountains & Peaks` / `🏔️ Горы и Вершины` / `🏔️ Hory a vrcholy`), and query mapping with `"mountains"` (`"mountain peaks"`, `"snowy mountains"`, `"alpine landscape"`, `"mountains"`), while keeping `"architecture"` alias compatibility in `GetQueriesForCategory`.
