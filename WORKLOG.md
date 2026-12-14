@@ -40,3 +40,12 @@
   - **Desktop "This PC" Icon Name (`Set-GinThisPcIconName`):** Pure .NET 64/32-bit `RegistryKey` enforcement across `Explorer\CLSID` and `Classes\CLSID` (`HKCU` + `HKU\S-1-5-21-*` + `_Classes`), preserving manual custom names (e.g. `Vlad`) or applying Quick Setup hostname, re-asserted while `explorer.exe` is stopped.
   - **Live DPI-Aware Explorer Font Size (10–18 pt):** Added Win32 `SystemParametersInfoW` (`SPI_SETICONTITLELOGFONT` + `SPI_SETNONCLIENTMETRICS`) with real monitor DPI + proportional `Accessibility\TextScaleFactor` (without `chk_ui_text_scale_110` overwrite).
   - **Cleanup & Delivery:** Purged `/MEGA/DOCS/desktop/HKCU` and obsolete versions in MEGA; uploaded `GIN-Win-Optimizer_v074.cmd` to `/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/` (retaining `v074` & `v073`).
+
+
+## [2026-12-14] MEGAsync_5.16_Setup_v001 (Classic Red Tray Icon + Update Lock)
+- **Root Cause & Hosting:** Official `mega.nz/MEGAsyncSetup64.exe` always serves the latest monochrome black-icon release, and MEGAsync's built-in `MEGAupdater.exe` silently overwrites older installs. Published `MEGAsync_5.16.exe` (78.7 MB, SHA-256 `995E2FA47947C7101428A83506C01884AEBA314BB0B31874A66F17630177C0D7`) to GitHub Releases (`GinCz/Windows_Public` tag `megasync-v5.16`) for fast, zero-auth direct CDN delivery.
+- **Installer (`Windows/MEGA/MEGAsync_5.16_Setup_v001.cmd`):**
+  - Auto-elevates to Administrator (`fltmc` + `Start-Process -Verb RunAs`), UTF-8 without BOM, CRLF line endings.
+  - Hybrid source: checks local `%~dp0MEGAsync_5.16.exe` first with SHA-256 verification; falls back to GitHub Releases CDN with TLS 1.2 + live 70-char progress bar and SHA-256 verification.
+  - Stops running `MEGAsync.exe`/`MEGAupdater.exe`, runs silent NSIS install (`/S`), and permanently locks auto-updates via IFEO (`HKLM\...\Image File Execution Options\MEGAupdater.exe` -> `rundll32.exe`) plus renaming `MEGAupdater.exe` -> `MEGAupdater.exe.bak`.
+- **Deployment:** Generated companion `MEGAsync_5.16_Setup_v001.zip`, uploaded `MEGAsync_5.16_Setup_v001.cmd` to MEGA `/MEGA/WIN-FLASH/Util-WINDOWS/N E T/CLOUDs/MEGA/`, and pushed to `GinCz/Windows_scripts`.
