@@ -1,2 +1,1 @@
-vless://003be168-dcbe-4039-84c3-4af09cf9935e@104.202.107.109:1443?security=reality&encryption=none&pbk=WOMyNpwqQbRJVlUQ7-ztTUThmQkdpIHSlnA50kUf7VM&sni=itunes.apple.com&sid=a3611c44&fp=edge&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
-vless://003be168-dcbe-4039-84c3-4af09cf9935e@166.0.16.224:443?security=reality&encryption=none&pbk=0tAGXaD0CulEYgNcDcytA36c__eOqJ6SMj_S4I_1Mzg&sni=itunes.apple.com&sid=05bb9363&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
+vless://408f08d0-898a-43ab-80b8-574c739ecfb1@198.46.187.31:52001?security=reality&encryption=none&pbk=BlGA_6mnhd_yhrrlaD48mnFsp4oZaI-TCC1RNoYSuis&sni=www.cloudflare.com&sid=ef48b69e71f89afb&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
