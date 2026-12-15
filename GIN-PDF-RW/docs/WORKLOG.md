@@ -1,5 +1,13 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-15 - v028 100% Silent Self-Update (Matching GIN-VPN / GIN-Desktop)
+
+- **Root cause:** `Setup.cs` still displayed the Setup window and a final `MessageBox` even when invoked with `--auto`, and `App.cs` still had browser fallback links to GitHub.
+- **Fix:**
+  - `src/App.cs`: Replaced `CheckForManualUpdate()` with multi-mirror version + binary resolution (`<commitSha>` + `main?t=<ticks>`), `NoCacheNoStore`, >50 KB payload verification, and zero browser redirects.
+  - `src/Setup.cs`: When `autoInstall` (`--auto`) is set, hides the Setup window (`Opacity = 0`, `ShowInTaskbar = false`) and skips the completion `MessageBox`, silently replacing binaries, cleaning up any duplicate `CommonDesktopDirectory` shortcut, and relaunching `GIN-PDF-RW.exe`.
+- **Build & Delivery:** Compiled `GIN-PDF-RW_v028_Setup.exe` (`182,272` bytes) on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v027`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), pushed to `GinCz/Windows_Public`, and verified `HTTP/2 200`.
+
 ## 2026-12-15 - v027 Fix 404 on Self-Update Binary Download (.gitignore)
 
 - **Root cause:** `.gitignore` contained `*.exe` without `!releases/*.exe`, so `releases/GIN-PDF-RW_vXXX_Setup.exe` was never committed or pushed to `GinCz/Windows_Public`. When `CheckForManualUpdate()` downloaded `GIN-PDF-RW_v026_Setup.exe` from `raw.githubusercontent.com`, GitHub returned `HTTP 404` and the `catch` block opened the browser fallback.

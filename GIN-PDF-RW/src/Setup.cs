@@ -10,13 +10,13 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v027_Setup")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v027_Setup")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v027_Setup")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v028_Setup")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v028_Setup")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v028_Setup")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.027.0.0")]
-[assembly: AssemblyVersion("0.027.0.0")]
+[assembly: AssemblyFileVersion("0.028.0.0")]
+[assembly: AssemblyVersion("0.028.0.0")]
 
 namespace GinPdfRwSetup
 {
@@ -79,13 +79,18 @@ namespace GinPdfRwSetup
 
             if (autoInstall)
             {
+                WindowStyle = WindowStyle.None;
+                ShowInTaskbar = false;
+                Opacity = 0;
+                Width = 1;
+                Height = 1;
                 Loaded += delegate { DoInstall(); };
             }
         }
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v027 Setup";
+            Title = "GIN-PDF-RW v028 Setup";
             Width = 580;
             Height = 540;
             MinWidth = 580;
@@ -105,7 +110,7 @@ namespace GinPdfRwSetup
             // 1. Header in English
             var headerStack = new StackPanel { Margin = new Thickness(0, 0, 0, 16) };
             var txtTitle = new TextBlock {
-                Text = "Install GIN-PDF-RW v027?",
+                Text = "Install GIN-PDF-RW v028?",
                 FontSize = 22,
                 FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(Color.FromRgb(137, 180, 250))
@@ -305,13 +310,16 @@ namespace GinPdfRwSetup
                 // 7. Register Uninstall in Windows Programs & Features
                 RegisterUninstall(targetUninstall, targetDir);
 
-                string successMsg;
-                if (selectedLang == "ru") successMsg = "GIN-PDF-RW v027 успешно установлен на ваш компьютер!\nПолноэкранный режим и масштабирование активированы.";
-                else if (selectedLang == "uk") successMsg = "GIN-PDF-RW v027 успішно встановлено на ваш комп'ютер!\nПовноекранний режим та масштабування активовано.";
-                else if (selectedLang == "cs") successMsg = "GIN-PDF-RW v027 byl úspěšně nainstalován na váš počítač!\nRežim celé obrazovky a změna měřítka byla aktivována.";
-                else successMsg = "GIN-PDF-RW v027 has been successfully installed!\nDefault fullscreen & Fit-Page enabled.";
+                if (!autoInstall)
+                {
+                    string successMsg;
+                    if (selectedLang == "ru") successMsg = "GIN-PDF-RW v028 успешно установлен на ваш компьютер!\nПолноэкранный режим и масштабирование активированы.";
+                    else if (selectedLang == "uk") successMsg = "GIN-PDF-RW v028 успішно встановлено на ваш комп'ютер!\nПовноекранний режим та масштабування активовано.";
+                    else if (selectedLang == "cs") successMsg = "GIN-PDF-RW v028 byl úspěšně nainstalován na váš počítač!\nRežim celé obrazovky a změna měřítka byla aktivována.";
+                    else successMsg = "GIN-PDF-RW v028 has been successfully installed!\nDefault fullscreen & Fit-Page enabled.";
 
-                MessageBox.Show(successMsg, "GIN-PDF-RW Setup", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(successMsg, "GIN-PDF-RW Setup", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
 
                 // Launch installed app with language passed directly
                 Process.Start(targetExe, "-lang " + selectedLang);
@@ -383,7 +391,7 @@ namespace GinPdfRwSetup
                 try
                 {
                     string linkPath = Path.Combine(userDesktop, "GIN-PDF-RW.lnk");
-                    CreateShortcutFile(linkPath, targetExe, workDir, "GIN-PDF-RW v027 by VladiMIR+AI");
+                    CreateShortcutFile(linkPath, targetExe, workDir, "GIN-PDF-RW v028 by VladiMIR+AI");
                 }
                 catch { }
             }
@@ -425,8 +433,8 @@ namespace GinPdfRwSetup
                 {
                     if (key != null)
                     {
-                        key.SetValue("DisplayName", "GIN-PDF-RW v027 [VladiMIR+AI]");
-                        key.SetValue("DisplayVersion", "v027");
+                        key.SetValue("DisplayName", "GIN-PDF-RW v028 [VladiMIR+AI]");
+                        key.SetValue("DisplayVersion", "v028");
                         key.SetValue("Publisher", "VladiMIR+AI");
                         key.SetValue("DisplayIcon", Path.Combine(installDir, "GIN-PDF-RW.exe") + ",0");
                         key.SetValue("UninstallString", "\"" + uninstallExe + "\"");

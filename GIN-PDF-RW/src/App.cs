@@ -14,13 +14,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v027")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v027")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v027")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v028")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v028")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v028")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.027.0.0")]
-[assembly: AssemblyVersion("0.027.0.0")]
+[assembly: AssemblyFileVersion("0.028.0.0")]
+[assembly: AssemblyVersion("0.028.0.0")]
 
 namespace GinPdfRw
 {
@@ -340,7 +340,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v027 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v028 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -348,9 +348,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v027 (Update)");
+            en.Add("UpdateBtn", "v028 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v027)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v028)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -385,7 +385,7 @@ namespace GinPdfRw
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v027 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v028 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -393,9 +393,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v027 (обновить)");
+            ru.Add("UpdateBtn", "v028 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v027)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v028)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -430,7 +430,7 @@ namespace GinPdfRw
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v027 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v028 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -438,9 +438,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v027 (оновити)");
+            uk.Add("UpdateBtn", "v028 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v027)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v028)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -475,7 +475,7 @@ namespace GinPdfRw
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v027 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v028 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -483,9 +483,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v027 (aktualizovat)");
+            cs.Add("UpdateBtn", "v028 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v027)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v028)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -718,7 +718,7 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v027";
+            Title = "GIN-PDF-RW v028";
             Width = 1240;
             Height = 880;
             MinWidth = 800;
@@ -951,7 +951,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v027 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v028 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -1153,7 +1153,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v027 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v028 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1769,7 +1769,7 @@ namespace GinPdfRw
                     if (currentLang == "ru")
                     {
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
-                        secHeader = "Добро пожаловать в GIN-PDF-RW v027!";
+                        secHeader = "Добро пожаловать в GIN-PDF-RW v028!";
                         welcome = 
                             "Основные возможности программы:\n\n" +
                             "• Прокрутка колесом мыши: вертикальный скроллинг документа и перелистывание страниц\n" +
@@ -1788,7 +1788,7 @@ namespace GinPdfRw
                     else if (currentLang == "uk")
                     {
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
-                        secHeader = "Ласкаво просимо до GIN-PDF-RW v027!";
+                        secHeader = "Ласкаво просимо до GIN-PDF-RW v028!";
                         welcome = 
                             "Основні можливості програми:\n\n" +
                             "• Прокручування коліщатком миші: вертикальний скролінг документа та перегортання сторінок\n" +
@@ -1807,7 +1807,7 @@ namespace GinPdfRw
                     else if (currentLang == "cs")
                     {
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
-                        secHeader = "Vítejte v GIN-PDF-RW v027!";
+                        secHeader = "Vítejte v GIN-PDF-RW v028!";
                         welcome = 
                             "Hlavní funkce programu:\n\n" +
                             "• Rolování kolečkem myši: svislé posouvání dokumentu a přepínání stránek\n" +
@@ -1826,7 +1826,7 @@ namespace GinPdfRw
                     else
                     {
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
-                        secHeader = "Welcome to GIN-PDF-RW v027!";
+                        secHeader = "Welcome to GIN-PDF-RW v028!";
                         welcome = 
                             "Key Application Features:\n\n" +
                             "• Mouse Wheel Scroll: Smooth vertical page scrolling and page navigation\n" +
@@ -1935,6 +1935,7 @@ namespace GinPdfRw
             System.Threading.ThreadPool.QueueUserWorkItem(delegate {
                 string latestVer = null;
                 string commitSha = "main";
+                string lastErr = null;
                 try
                 {
                     try { System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12; } catch {}
@@ -1950,31 +1951,38 @@ namespace GinPdfRw
                         }
                         catch {}
 
-                        string verUrl = "https://raw.githubusercontent.com/GinCz/Windows_Public/" + commitSha + "/GIN-PDF-RW/src/version.json?t=" + DateTime.UtcNow.Ticks;
-                        string json = wc.DownloadString(verUrl);
-                        var m = System.Text.RegularExpressions.Regex.Match(json, "\"current_version\"\\s*:\\s*\"([^\"]+)\"");
-                        if (m.Success)
+                        string[] verUrls = new string[] {
+                            "https://raw.githubusercontent.com/GinCz/Windows_Public/" + commitSha + "/GIN-PDF-RW/src/version.json",
+                            "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/src/version.json?t=" + DateTime.UtcNow.Ticks
+                        };
+                        foreach (string vu in verUrls)
                         {
-                            latestVer = m.Groups[1].Value.Trim();
+                            try
+                            {
+                                string json = wc.DownloadString(vu);
+                                var m = System.Text.RegularExpressions.Regex.Match(json, "\"current_version\"\\s*:\\s*\"([^\"]+)\"");
+                                if (m.Success)
+                                {
+                                    latestVer = m.Groups[1].Value.Trim();
+                                    break;
+                                }
+                            }
+                            catch (Exception ex) { lastErr = ex.Message; }
                         }
                     }
                 }
-                catch {}
+                catch (Exception ex) { lastErr = ex.Message; }
 
                 Dispatcher.BeginInvoke(new Action(delegate {
                     if (btnUpdate != null) btnUpdate.Content = T("UpdateBtn");
 
                     if (string.IsNullOrEmpty(latestVer))
                     {
-                        var res = MessageBox.Show(T("UpdateAvailable", "GitHub (Windows_Public)"), T("UpdateTitle"), MessageBoxButton.YesNo, MessageBoxImage.Information);
-                        if (res == MessageBoxResult.Yes)
-                        {
-                            try { System.Diagnostics.Process.Start("https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases"); } catch {}
-                        }
+                        MessageBox.Show("Unable to check for updates" + (string.IsNullOrEmpty(lastErr) ? "." : ": " + lastErr), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
 
-                    int localNum = 27;
+                    int localNum = 28;
                     int remoteNum = 0;
                     var rm = System.Text.RegularExpressions.Regex.Match(latestVer, "(\\d+)");
                     if (rm.Success) int.TryParse(rm.Groups[1].Value, out remoteNum);
@@ -1988,27 +1996,51 @@ namespace GinPdfRw
                         var res = MessageBox.Show(T("UpdateAvailable", latestVer), T("UpdateTitle"), MessageBoxButton.YesNo, MessageBoxImage.Information);
                         if (res == MessageBoxResult.Yes)
                         {
-                            string setupUrl = "https://raw.githubusercontent.com/GinCz/Windows_Public/" + commitSha + "/GIN-PDF-RW/releases/GIN-PDF-RW_" + latestVer + "_Setup.exe";
+                            string[] dlUrls = new string[] {
+                                "https://raw.githubusercontent.com/GinCz/Windows_Public/" + commitSha + "/GIN-PDF-RW/releases/GIN-PDF-RW_" + latestVer + "_Setup.exe",
+                                "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_" + latestVer + "_Setup.exe?t=" + DateTime.UtcNow.Ticks
+                            };
                             string tmpSetup = Path.Combine(Path.GetTempPath(), "GIN-PDF-RW_" + latestVer + "_Setup.exe");
-                            try
+                            bool ok = false;
+                            string dlErr = null;
+                            foreach (string u in dlUrls)
                             {
-                                using (var dl = new System.Net.WebClient())
+                                try
                                 {
-                                    dl.Headers.Add("User-Agent", "GIN-PDF-RW-Client");
-                                    dl.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
-                                    dl.DownloadFile(setupUrl, tmpSetup);
+                                    if (File.Exists(tmpSetup)) File.Delete(tmpSetup);
+                                    using (var dl = new System.Net.WebClient())
+                                    {
+                                        dl.Headers.Add("User-Agent", "GIN-PDF-RW-Client");
+                                        dl.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
+                                        dl.DownloadFile(u, tmpSetup);
+                                    }
+                                    if (File.Exists(tmpSetup) && new FileInfo(tmpSetup).Length > 50000)
+                                    {
+                                        ok = true;
+                                        break;
+                                    }
                                 }
-                                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo {
-                                    FileName = tmpSetup,
-                                    Arguments = "--auto --lang " + currentLang,
-                                    UseShellExecute = true
-                                });
-                                Close();
+                                catch (Exception ex) { dlErr = ex.Message; }
                             }
-                            catch (Exception ex)
+                            if (ok)
                             {
-                                MessageBox.Show("Download failed: " + ex.Message, T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
-                                try { System.Diagnostics.Process.Start("https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases"); } catch {}
+                                try
+                                {
+                                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo {
+                                        FileName = tmpSetup,
+                                        Arguments = "--auto --lang " + currentLang,
+                                        UseShellExecute = true
+                                    });
+                                    Close();
+                                }
+                                catch (Exception ex)
+                                {
+                                    MessageBox.Show("Failed to launch update: " + ex.Message, T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
+                                }
+                            }
+                            else
+                            {
+                                MessageBox.Show("Update download failed" + (string.IsNullOrEmpty(dlErr) ? "." : ": " + dlErr), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Error);
                             }
                         }
                     }
