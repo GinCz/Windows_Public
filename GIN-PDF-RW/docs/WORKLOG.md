@@ -1,5 +1,16 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-15 - v024 4-Corner Resize Handles for Inserted Images & Signatures
+
+- **Root cause:** `ImageBox` in `src/App.cs` previously created only a single bottom-right `Thumb` handle, so inserted signature/stamp images could only be resized from the bottom-right corner.
+- **Fix in `src/App.cs`:**
+  - Replaced single `handle` with a 4-corner `Thumb[] handles` array (`Top-Left`, `Top-Right`, `Bottom-Left`, `Bottom-Right`) via `CreateHandle(ha, va, cursor, signX, signY)`.
+  - Preserved original aspect ratio (`nw / aspect`) using the dominant drag axis (`Math.Abs(dx) >= Math.Abs(dy) * aspect`), clamping minimum width to `16`.
+  - Anchored the opposite corner by shifting `Canvas.Left` when dragging left handles (`signX < 0`) and `Canvas.Top` when dragging top handles (`signY < 0`) by `actualDW` / `actualDH` so minimum-size clamping never drifts the image.
+  - Updated `UpdateHandle(zoom)` and `SetSelected(bool)` across all 4 handles.
+- **Version & Build:** Bumped `v023` -> `v024` (`0.024.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`. Compiled `Uninstall.exe`, `GIN-PDF-RW.exe` (with `TextExtract.cs` and PdfPig DLLs), and `releases/GIN-PDF-RW_v024_Setup.exe` (`180,736` bytes) via .NET 4.8 `csc.exe` on `AWS-32---WIN-10`.
+- **Delivery:** Uploaded `GIN-PDF-RW_v024_Setup.exe` to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`) and pushed to `GinCz/Windows_Public`.
+
 ## 2026-12-12 - v023 Public Zero-Cache Auto-Update via GinCz/Windows_Public
 
 - **Root cause:** `CheckForManualUpdate()` in `src/App.cs` previously queried the retired/unavailable `GinCz/GIN-PDF-RW` repository and opened `https://github.com/GinCz/GIN-PDF-RW/releases`, which is inaccessible to end users.

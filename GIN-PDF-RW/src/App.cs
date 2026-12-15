@@ -14,13 +14,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v023")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v023")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v023")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v024")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v024")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v024")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.023.0.0")]
-[assembly: AssemblyVersion("0.023.0.0")]
+[assembly: AssemblyFileVersion("0.024.0.0")]
+[assembly: AssemblyVersion("0.024.0.0")]
 
 namespace GinPdfRw
 {
@@ -340,7 +340,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v023 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v024 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -348,9 +348,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v023 (Update)");
+            en.Add("UpdateBtn", "v024 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v023)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v024)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -385,7 +385,7 @@ namespace GinPdfRw
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v023 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v024 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -393,9 +393,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v023 (обновить)");
+            ru.Add("UpdateBtn", "v024 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v023)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v024)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -430,7 +430,7 @@ namespace GinPdfRw
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v023 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v024 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -438,9 +438,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v023 (оновити)");
+            uk.Add("UpdateBtn", "v024 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v023)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v024)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -475,7 +475,7 @@ namespace GinPdfRw
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v023 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v024 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -483,9 +483,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v023 (aktualizovat)");
+            cs.Add("UpdateBtn", "v024 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v023)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v024)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -718,7 +718,7 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v023";
+            Title = "GIN-PDF-RW v024";
             Width = 1240;
             Height = 880;
             MinWidth = 800;
@@ -951,7 +951,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v023 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v024 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -1153,7 +1153,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v023 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v024 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1769,7 +1769,7 @@ namespace GinPdfRw
                     if (currentLang == "ru")
                     {
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
-                        secHeader = "Добро пожаловать в GIN-PDF-RW v023!";
+                        secHeader = "Добро пожаловать в GIN-PDF-RW v024!";
                         welcome = 
                             "Основные возможности программы:\n\n" +
                             "• Прокрутка колесом мыши: вертикальный скроллинг документа и перелистывание страниц\n" +
@@ -1788,7 +1788,7 @@ namespace GinPdfRw
                     else if (currentLang == "uk")
                     {
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
-                        secHeader = "Ласкаво просимо до GIN-PDF-RW v023!";
+                        secHeader = "Ласкаво просимо до GIN-PDF-RW v024!";
                         welcome = 
                             "Основні можливості програми:\n\n" +
                             "• Прокручування коліщатком миші: вертикальний скролінг документа та перегортання сторінок\n" +
@@ -1807,7 +1807,7 @@ namespace GinPdfRw
                     else if (currentLang == "cs")
                     {
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
-                        secHeader = "Vítejte v GIN-PDF-RW v023!";
+                        secHeader = "Vítejte v GIN-PDF-RW v024!";
                         welcome = 
                             "Hlavní funkce programu:\n\n" +
                             "• Rolování kolečkem myši: svislé posouvání dokumentu a přepínání stránek\n" +
@@ -1826,7 +1826,7 @@ namespace GinPdfRw
                     else
                     {
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
-                        secHeader = "Welcome to GIN-PDF-RW v023!";
+                        secHeader = "Welcome to GIN-PDF-RW v024!";
                         welcome = 
                             "Key Application Features:\n\n" +
                             "• Mouse Wheel Scroll: Smooth vertical page scrolling and page navigation\n" +
@@ -1973,7 +1973,7 @@ namespace GinPdfRw
                         return;
                     }
 
-                    int localNum = 23;
+                    int localNum = 24;
                     int remoteNum = 0;
                     var rm = System.Text.RegularExpressions.Regex.Match(latestVer, "(\\d+)");
                     if (rm.Success) int.TryParse(rm.Groups[1].Value, out remoteNum);
@@ -2352,7 +2352,7 @@ namespace GinPdfRw
                 redoStack.Clear();
                 box.UpdateHandle(zoom);
                 box.Select();
-                statusText.Text = "Image placed: drag to move, drag the corner handle to resize (aspect kept), Delete to remove.";
+                statusText.Text = "Image placed: drag to move, drag any corner handle to resize (aspect kept), Delete to remove.";
             }
             catch (Exception ex)
             {
@@ -2394,7 +2394,7 @@ namespace GinPdfRw
         private readonly double aspect;
         private readonly System.Windows.Controls.Image img;
         private readonly Border frame;
-        private readonly System.Windows.Controls.Primitives.Thumb handle;
+        private readonly System.Windows.Controls.Primitives.Thumb[] handles;
         private bool dragging;
         private System.Windows.Point dragStart;
         private double startLeft, startTop;
@@ -2407,24 +2407,15 @@ namespace GinPdfRw
             img = new System.Windows.Controls.Image { Source = src, Stretch = Stretch.Fill, Cursor = Cursors.SizeAll };
             RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
             frame = new Border { BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0, 120, 215)), BorderThickness = new Thickness(1), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
-            handle = new System.Windows.Controls.Primitives.Thumb {
-                Width = 14, Height = 14,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Bottom,
-                Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0, 120, 215)),
-                Cursor = Cursors.SizeNWSE,
-                Visibility = Visibility.Collapsed
+            handles = new[] {
+                CreateHandle(HorizontalAlignment.Left, VerticalAlignment.Top, Cursors.SizeNWSE, -1, -1),
+                CreateHandle(HorizontalAlignment.Right, VerticalAlignment.Top, Cursors.SizeNESW, 1, -1),
+                CreateHandle(HorizontalAlignment.Left, VerticalAlignment.Bottom, Cursors.SizeNESW, -1, 1),
+                CreateHandle(HorizontalAlignment.Right, VerticalAlignment.Bottom, Cursors.SizeNWSE, 1, 1)
             };
             Children.Add(img);
             Children.Add(frame);
-            Children.Add(handle);
-
-            handle.DragDelta += delegate(object s, System.Windows.Controls.Primitives.DragDeltaEventArgs e) {
-                double nw = Math.Max(16, Width + e.HorizontalChange);
-                Width = nw;
-                Height = nw / aspect;
-                e.Handled = true;
-            };
+            foreach (var h in handles) Children.Add(h);
             img.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e) {
                 Select();
                 var parent = Parent as UIElement;
@@ -2450,12 +2441,58 @@ namespace GinPdfRw
             };
         }
 
+        private System.Windows.Controls.Primitives.Thumb CreateHandle(HorizontalAlignment ha, VerticalAlignment va, Cursor cursor, int signX, int signY)
+        {
+            var h = new System.Windows.Controls.Primitives.Thumb {
+                Width = 14, Height = 14,
+                HorizontalAlignment = ha,
+                VerticalAlignment = va,
+                Background = new SolidColorBrush(System.Windows.Media.Color.FromRgb(0, 120, 215)),
+                Cursor = cursor,
+                Visibility = Visibility.Collapsed
+            };
+            h.DragDelta += delegate(object s, System.Windows.Controls.Primitives.DragDeltaEventArgs e) {
+                double dx = e.HorizontalChange;
+                double dy = e.VerticalChange;
+                double dW = (Math.Abs(dx) >= Math.Abs(dy) * aspect) ? (signX * dx) : (signY * dy * aspect);
+                double oldW = Width;
+                double oldH = Height;
+                double nw = Math.Max(16, oldW + dW);
+                double nh = nw / aspect;
+                double actualDW = nw - oldW;
+                double actualDH = nh - oldH;
+                Width = nw;
+                Height = nh;
+                if (signX < 0)
+                {
+                    double left = double.IsNaN(Canvas.GetLeft(this)) ? 0 : Canvas.GetLeft(this);
+                    Canvas.SetLeft(this, left - actualDW);
+                }
+                if (signY < 0)
+                {
+                    double top = double.IsNaN(Canvas.GetTop(this)) ? 0 : Canvas.GetTop(this);
+                    Canvas.SetTop(this, top - actualDH);
+                }
+                e.Handled = true;
+            };
+            return h;
+        }
+
         public void UpdateHandle(double zoom)
         {
             double z = zoom <= 0 ? 1 : zoom;
-            handle.Width = 14 / z;
-            handle.Height = 14 / z;
-            handle.Margin = new Thickness(0, 0, -7 / z, -7 / z);
+            double sz = 14 / z;
+            double off = -7 / z;
+            foreach (var h in handles)
+            {
+                h.Width = sz;
+                h.Height = sz;
+                h.Margin = new Thickness(
+                    h.HorizontalAlignment == HorizontalAlignment.Left ? off : 0,
+                    h.VerticalAlignment == VerticalAlignment.Top ? off : 0,
+                    h.HorizontalAlignment == HorizontalAlignment.Right ? off : 0,
+                    h.VerticalAlignment == VerticalAlignment.Bottom ? off : 0);
+            }
             frame.BorderThickness = new Thickness(1 / z);
         }
 
@@ -2469,7 +2506,8 @@ namespace GinPdfRw
         private void SetSelected(bool on)
         {
             frame.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
-            handle.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+            Visibility v = on ? Visibility.Visible : Visibility.Collapsed;
+            foreach (var h in handles) h.Visibility = v;
         }
 
         public static void DeselectAll()

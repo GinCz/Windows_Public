@@ -1,7 +1,7 @@
 # GIN-PDF-RW — High-Performance Zen PDF Reader & Editor
 
 [![Latest Release](https://img.shields.io/github/v/release/GinCz/GIN-PDF-RW?color=89B4FA&label=Latest%20Version&logo=github&style=for-the-badge)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases/latest)
-[![Direct Download](https://img.shields.io/badge/Download-Latest%20Installer%20(1--Click)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v023_Setup.exe)
+[![Direct Download](https://img.shields.io/badge/Download-Latest%20Installer%20(1--Click)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v024_Setup.exe)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%2Farm64)-89b4fa?style=for-the-badge&logo=windows)](https://github.com/GinCz/GIN-PDF-RW)
 [![License](https://img.shields.io/badge/License-MIT-f9e2af?style=for-the-badge)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-cba6f7?style=for-the-badge&logo=github)](https://github.com/GinCz)
@@ -16,7 +16,7 @@ Get the official latest release directly without complicated package managers or
 
 | Release Package | Type | Target Architecture | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **`GIN-PDF-RW_v023_Setup.exe`** | Standalone Native GUI Installer with Icon | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download Now (1-Click)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v023_Setup.exe) |
+| **`GIN-PDF-RW_v024_Setup.exe`** | Standalone Native GUI Installer with Icon | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download Now (1-Click)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v024_Setup.exe) |
 | **All Releases & History** | GitHub Release Archive | All versions & changelogs | [📦 View All Releases](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases) |
 
 ---
@@ -56,11 +56,11 @@ All transforms execute via hardware GPU acceleration across all pages simultaneo
 
 ### ✏ Edit Existing Text & Insert Images
 - **Edit Text** tool: click any line of real (non-scanned) PDF text, it becomes an editable text box that covers the original line.
-- **Stamp / Image**: insert PNG/JPG, drag to move, drag the corner handle to resize with the original aspect ratio locked, `Delete` removes it.
+- **Stamp / Image**: insert PNG/JPG, drag to move, drag any of the 4 corner handles (top-left, top-right, bottom-left, bottom-right) to resize with the original aspect ratio locked, `Delete` removes it.
 - Undo / Redo (`Ctrl+Z` / `Ctrl+Y`), Save, Save As (`Ctrl+Shift+S`), Save & Exit, Cancel. Powered by [PdfPig](https://github.com/UglyToad/PdfPig) (Apache-2.0) for text positions.
 
 ### 🔄 On-Demand GitHub Version Checker
-- Integrated non-intrusive `v023 (Update)` toolbar button to verify new releases on GitHub without unsolicited background network polls.
+- Integrated non-intrusive `v024 (Update)` toolbar button to verify new releases on GitHub without unsolicited background network polls.
 
 ---
 
@@ -70,7 +70,7 @@ All transforms execute via hardware GPU acceleration across all pages simultaneo
 - **Prerequisites:** .NET Framework 4.8 (pre-installed by default on Windows 10 and 11).
 - **Zero Dependencies:** Pure standalone portable architecture. No external runtimes or heavy bloated frameworks needed.
 
-Simply download and launch **`GIN-PDF-RW_v023_Setup.exe`**.
+Simply download and launch **`GIN-PDF-RW_v024_Setup.exe`**.
 
 ---
 
@@ -96,7 +96,11 @@ Simply download and launch **`GIN-PDF-RW_v023_Setup.exe`**.
 <details>
 <summary><b>Click to expand full changelog</b></summary>
 
-### v023 (Latest)
+### v024 (Latest)
+* Added all 4 corner resize handles (top-left, top-right, bottom-left, bottom-right) for inserted images/signatures (`ImageBox`), preserving aspect ratio and anchoring the opposite corner.
+* Updated version metadata across `GIN-PDF-RW.exe`, `Uninstall.exe`, and `GIN-PDF-RW_v024_Setup.exe`.
+
+### v023
 * Fixed delayed `0xc0000005` crash on exit in legacy GPU drivers (`atidxx64.dll` / AMD D3D11 teardown) by enabling `RenderMode.SoftwareOnly` and clean `TerminateProcess` exit after window shutdown.
 * Updated version metadata across `GIN-PDF-RW.exe`, `Uninstall.exe`, and `GIN-PDF-RW_v023_Setup.exe`.
 
@@ -122,3 +126,10 @@ Simply download and launch **`GIN-PDF-RW_v023_Setup.exe`**.
 ## 📄 License
 Licensed under the [MIT License](docs/LICENSE).  
 Copyright © 2026 Vladimir Bulantsev ([@GinCz](https://github.com/GinCz)). All rights reserved.
+
+
+---
+
+## 🛠️ Build Server & Toolchain
+- **Build Environment:** Local Windows PC (`D:\AI\`, pre-installed `.NET SDK` `dotnet.exe` + `Inno Setup`).
+- **Policy:** Use only the existing pre-installed `.NET SDK` / `Inno Setup` on `D:\AI\` — do **NOT** install extra toolchains or duplicate SDKs.
