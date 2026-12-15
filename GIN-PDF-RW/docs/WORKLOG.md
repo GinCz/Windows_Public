@@ -1,5 +1,13 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-15 - v025 1-Click Silent Self-Update via GinCz/Windows_Public
+
+- **Root cause:** Clicking Update in `v021` opened the retired private `GinCz/GIN-PDF-RW/releases` page; additionally, `v023`–`v024` launched the downloaded Setup without `--auto`, requiring manual wizard clicks, and `Setup.cs` did not close running `GIN-PDF-RW` instances before overwriting `GIN-PDF-RW.exe`.
+- **Fix:**
+  - `src/App.cs`: `CheckForManualUpdate()` now launches the downloaded `GIN-PDF-RW_<ver>_Setup.exe` with `--auto --lang <currentLang>` and `UseShellExecute = true`, matching `GIN-VPN` / `GIN-Desktop` 1-click updates.
+  - `src/Setup.cs`: Terminates any running `GIN-PDF-RW` process before extracting `GIN-PDF-RW.exe`.
+- **Build & Delivery:** Bumped `v024` -> `v025` (`0.025.0.0`, `localNum = 25`), compiled `GIN-PDF-RW_v025_Setup.exe` (`180,736` bytes) via .NET 4.8 `csc.exe` on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v024`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), pushed to `GinCz/Windows_Public`, and deployed to `VLAD-E14-HOME` (`175-800-661`).
+
 ## 2026-12-15 - v024 4-Corner Resize Handles for Inserted Images & Signatures
 
 - **Root cause:** `ImageBox` in `src/App.cs` previously created only a single bottom-right `Thumb` handle, so inserted signature/stamp images could only be resized from the bottom-right corner.
