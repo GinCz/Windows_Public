@@ -1,5 +1,13 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-15 - v026 Single User Desktop Shortcut Only
+
+- **Root cause:** `CreateShortcuts()` in `src/Setup.cs` created `GIN-PDF-RW.lnk` in `D:\MEGA\DOCS\desktop`, `SpecialFolder.DesktopDirectory`, AND `SpecialFolder.CommonDesktopDirectory` (`C:\Users\Public\Desktop`), resulting in two identical shortcuts on Vladimir's desktop (one personal, one All-Users).
+- **Fix in `src/Setup.cs`:**
+  - Removed `CommonDesktopDirectory` and hardcoded `D:\MEGA\DOCS\desktop` from `CreateShortcuts()`, creating only a single `GIN-PDF-RW.lnk` in `Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)`.
+  - Added cleanup to delete any existing `GIN-PDF-RW.lnk` in `CommonDesktopDirectory` from earlier installations.
+- **Build & Delivery:** Bumped `v025` -> `v026` (`0.026.0.0`, `localNum = 26`), compiled `GIN-PDF-RW_v026_Setup.exe` (`180,736` bytes) on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v025`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), and pushed to `GinCz/Windows_Public`.
+
 ## 2026-12-15 - v025 1-Click Silent Self-Update via GinCz/Windows_Public
 
 - **Root cause:** Clicking Update in `v021` opened the retired private `GinCz/GIN-PDF-RW/releases` page; additionally, `v023`–`v024` launched the downloaded Setup without `--auto`, requiring manual wizard clicks, and `Setup.cs` did not close running `GIN-PDF-RW` instances before overwriting `GIN-PDF-RW.exe`.
