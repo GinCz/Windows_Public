@@ -10,13 +10,13 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v026_Setup")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v026_Setup")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v026_Setup")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v027_Setup")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v027_Setup")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v027_Setup")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.026.0.0")]
-[assembly: AssemblyVersion("0.026.0.0")]
+[assembly: AssemblyFileVersion("0.027.0.0")]
+[assembly: AssemblyVersion("0.027.0.0")]
 
 namespace GinPdfRwSetup
 {
@@ -85,7 +85,7 @@ namespace GinPdfRwSetup
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v026 Setup";
+            Title = "GIN-PDF-RW v027 Setup";
             Width = 580;
             Height = 540;
             MinWidth = 580;
@@ -105,7 +105,7 @@ namespace GinPdfRwSetup
             // 1. Header in English
             var headerStack = new StackPanel { Margin = new Thickness(0, 0, 0, 16) };
             var txtTitle = new TextBlock {
-                Text = "Install GIN-PDF-RW v026?",
+                Text = "Install GIN-PDF-RW v027?",
                 FontSize = 22,
                 FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(Color.FromRgb(137, 180, 250))
@@ -306,10 +306,10 @@ namespace GinPdfRwSetup
                 RegisterUninstall(targetUninstall, targetDir);
 
                 string successMsg;
-                if (selectedLang == "ru") successMsg = "GIN-PDF-RW v026 успешно установлен на ваш компьютер!\nПолноэкранный режим и масштабирование активированы.";
-                else if (selectedLang == "uk") successMsg = "GIN-PDF-RW v026 успішно встановлено на ваш комп'ютер!\nПовноекранний режим та масштабування активовано.";
-                else if (selectedLang == "cs") successMsg = "GIN-PDF-RW v026 byl úspěšně nainstalován na váš počítač!\nRežim celé obrazovky a změna měřítka byla aktivována.";
-                else successMsg = "GIN-PDF-RW v026 has been successfully installed!\nDefault fullscreen & Fit-Page enabled.";
+                if (selectedLang == "ru") successMsg = "GIN-PDF-RW v027 успешно установлен на ваш компьютер!\nПолноэкранный режим и масштабирование активированы.";
+                else if (selectedLang == "uk") successMsg = "GIN-PDF-RW v027 успішно встановлено на ваш комп'ютер!\nПовноекранний режим та масштабування активовано.";
+                else if (selectedLang == "cs") successMsg = "GIN-PDF-RW v027 byl úspěšně nainstalován na váš počítač!\nRežim celé obrazovky a změna měřítka byla aktivována.";
+                else successMsg = "GIN-PDF-RW v027 has been successfully installed!\nDefault fullscreen & Fit-Page enabled.";
 
                 MessageBox.Show(successMsg, "GIN-PDF-RW Setup", MessageBoxButton.OK, MessageBoxImage.Information);
 
@@ -383,7 +383,7 @@ namespace GinPdfRwSetup
                 try
                 {
                     string linkPath = Path.Combine(userDesktop, "GIN-PDF-RW.lnk");
-                    CreateShortcutFile(linkPath, targetExe, workDir, "GIN-PDF-RW v026 by VladiMIR+AI");
+                    CreateShortcutFile(linkPath, targetExe, workDir, "GIN-PDF-RW v027 by VladiMIR+AI");
                 }
                 catch { }
             }
@@ -425,8 +425,8 @@ namespace GinPdfRwSetup
                 {
                     if (key != null)
                     {
-                        key.SetValue("DisplayName", "GIN-PDF-RW v026 [VladiMIR+AI]");
-                        key.SetValue("DisplayVersion", "v026");
+                        key.SetValue("DisplayName", "GIN-PDF-RW v027 [VladiMIR+AI]");
+                        key.SetValue("DisplayVersion", "v027");
                         key.SetValue("Publisher", "VladiMIR+AI");
                         key.SetValue("DisplayIcon", Path.Combine(installDir, "GIN-PDF-RW.exe") + ",0");
                         key.SetValue("UninstallString", "\"" + uninstallExe + "\"");

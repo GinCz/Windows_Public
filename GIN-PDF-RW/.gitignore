@@ -5,6 +5,7 @@ dist/
 out/
 build/
 *.exe
+!releases/*.exe
 *.dll
 *.pdb
 

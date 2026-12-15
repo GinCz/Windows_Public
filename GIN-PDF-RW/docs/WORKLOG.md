@@ -1,5 +1,13 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-15 - v027 Fix 404 on Self-Update Binary Download (.gitignore)
+
+- **Root cause:** `.gitignore` contained `*.exe` without `!releases/*.exe`, so `releases/GIN-PDF-RW_vXXX_Setup.exe` was never committed or pushed to `GinCz/Windows_Public`. When `CheckForManualUpdate()` downloaded `GIN-PDF-RW_v026_Setup.exe` from `raw.githubusercontent.com`, GitHub returned `HTTP 404` and the `catch` block opened the browser fallback.
+- **Fix:**
+  - `.gitignore`: Added `!releases/*.exe` so `GIN-PDF-RW_vXXX_Setup.exe` installers are tracked and pushed to `GinCz/Windows_Public`.
+  - `src/App.cs`: Added `RequestCacheLevel.NoCacheNoStore` + `?t=<ticks>` cache-buster on `api.github.com/repos/GinCz/Windows_Public/commits/main` and `WebClient` download, and surfaced download error messages instead of failing silently.
+- **Build & Delivery:** Bumped `v026` -> `v027` (`0.027.0.0`, `localNum = 27`), compiled `GIN-PDF-RW_v027_Setup.exe` on `AWS-32---WIN-10`, pushed to `GinCz/Windows_Public`, verified `HTTP/2 200` on `raw.githubusercontent.com`, and uploaded to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
+
 ## 2026-12-15 - v026 Single User Desktop Shortcut Only
 
 - **Root cause:** `CreateShortcuts()` in `src/Setup.cs` created `GIN-PDF-RW.lnk` in `D:\MEGA\DOCS\desktop`, `SpecialFolder.DesktopDirectory`, AND `SpecialFolder.CommonDesktopDirectory` (`C:\Users\Public\Desktop`), resulting in two identical shortcuts on Vladimir's desktop (one personal, one All-Users).
