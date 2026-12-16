@@ -1,1 +1,1 @@
-vless://2ff1811e-b948-43c4-8f43-2f0f004ced75@104.233.251.223:443?security=reality&encryption=none&pbk=v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4&sni=www.17173.com&sid=8bf0455972fa9141&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B2%F0%9F%87%BE%20GIN-MY-01
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@151.247.44.7:52014?security=reality&encryption=none&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sni=cloudflare.com&sid=d4b7e8c1a9f2b3e5&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AD%F0%9F%87%B0%20GIN-HK-01
