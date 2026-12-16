@@ -12,7 +12,22 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>⚡ Релиз v058 (07.12.2026) — Deep Idle Resource Optimization: событийный хук WH_KEYBOARD_LL (0% idle CPU) и оптимизация памяти [Актуальная версия]</b></summary>
+<summary><b>🛡️ Релиз v059 (16.12.2026) — Anti-Truncation VAD & Whisper Segment-Level Hallucination Guard [Актуальная версия]</b></summary>
+<br>
+
+* **Проблема (v058):**
+  - В `trimAudioSilence()` порог речи вычислялся от `maxEnergy` и достигал `600`, а post-roll составлял всего `350 мс` — из-за этого более тихие 1–2 предложения в конце фразы воспринимались как тишина и физически обрезались перед отправкой в Whisper.
+  - В `captureAudioLoop()` / `stopRecordingWaveIn()` остаточные буферы `waveHeaders[0..7]` собирались по фиксированному индексу вместо кольцевого порядка `waveHeadIdx`, что могло нарушать порядок последних кадров при сбросе.
+  - `transcribeAudioBytes()` использовал `response_format=json` без метрик сегментов, а `hallucinationRegexes` не покрывал расширенные вариации YouTube-аутро («подписывайтесь на канал и ставьте лайки» и т.п.).
+* **Системное решение (v059):**
+  1. **Noise-Floor VAD в `trimAudioSilence()`:** Порог рассчитывается по 20-му перцентилю шума (`noiseFloor*2 + 40`, диапазон `[120, 260]`), а post-roll увеличен до `800 мс` (pre-roll `300 мс`). Тихие финальные предложения полностью сохраняются.
+  2. **FIFO-порядок кольцевого аудиобуфера (`waveHeadIdx`):** Сбор кадров в `captureAudioLoop()` и `stopRecordingWaveIn()` выполняется строго в хронологическом порядке кольца.
+  3. **Фильтрация сегментов Groq Whisper (`verbose_json`):** Автоматическое отбрасывание галлюцинаций на тишине по `no_speech_prob`, `avg_logprob` и `compression_ratio` + расширенные регулярные выражения для YouTube/Telegram/аутро-фраз (RU/EN/CS).
+
+</details>
+
+<details>
+<summary><b>⚡ Релиз v058 (07.12.2026) — Deep Idle Resource Optimization: событийный хук WH_KEYBOARD_LL (0% idle CPU) и оптимизация памяти</b></summary>
 <br>
 
 * **Проблема (v057):**
