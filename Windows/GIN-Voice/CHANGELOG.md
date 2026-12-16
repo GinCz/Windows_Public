@@ -12,7 +12,15 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>🌐 Релиз v063 (16.12.2026) — Bulletproof EN→RU Translation (Groq LPU + Instant Google Translate GTX Fallback) [Актуальная версия]</b></summary>
+<summary><b>🛡️ Релиз v064 (16.12.2026) — Triple-Engine Translation Fallback (Groq + Google GTX + MyMemory) & Error Diagnostics [Актуальная версия]</b></summary>
+
+- **Тройная страховка перевода:** К Groq LPU и Google Translate GTX добавлен третий независимый движок **MyMemory API** (`translateWithMyMemory`) для гарантированного перевода даже при блокировках или лимитах первых двух сервисов.
+- **Прозрачная диагностика:** Если все три сервиса недоступны, в окне отображается конкретная причина (`Groq=... | GTX=... | MM=...`) вместо общего текста ошибки.
+
+</details>
+
+<details>
+<summary><b>🌐 Релиз v063 (16.12.2026) — Bulletproof EN→RU Translation (Groq LPU + Instant Google Translate GTX Fallback)</b></summary>
 
 - **Гарантированный перевод на русский язык (Zero Untranslated Fallback):**
   - Добавлен сверхбыстрый (~100 мс) резервный движок перевода **Google Translate GTX** (`translateWithGoogleGTX`), который срабатывает мгновенно и без API-ключа, если Groq LLM вернул ошибку, лимит (429/403) или вернул непереведённый английский текст.
