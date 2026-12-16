@@ -1,1 +1,1 @@
-vless://eb49d7c0-b97f-470a-86eb-323587467980@109.66.98.115:25336?security=reality&encryption=none&pbk=thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0&sni=cdn-us.floweb.club&sid=d5f229ca5b84385c&fp=firefox&type=grpc&serviceName=assets&mode=gun#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://eb49d7c0-b97f-470a-86eb-323587467980@109.66.98.237:25336?security=reality&encryption=none&pbk=thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0&sni=cdn-us.floweb.club&sid=d5f229ca5b84385c&fp=firefox&type=grpc&serviceName=assets&mode=gun#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
