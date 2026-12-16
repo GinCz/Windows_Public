@@ -12,7 +12,16 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>🔧 Релиз v066 (17.12.2026) — Fix F4 Silent Dictation Drop, Clipboard Retry & Tray Menu Version Display [Актуальная версия]</b></summary>
+<summary><b>v067 (2026-12-17) вЂ” Groq rate-limit fallback for dictation</b></summary>
+
+- Retry the same audio once with Whisper Large v3 Turbo when Groq limits Whisper Large v3 (HTTP 429).
+- Show an explicit rate-limit message when both models reject the request, including for split recordings.
+- Apply the same fallback to the connection check in Settings.
+
+</details>
+
+<details open>
+<summary><b>🔧 Релиз v066 (17.12.2026) — Fix F4 Silent Dictation Drop, Clipboard Retry & Tray Menu Version Display</b></summary>
 
 - **Устранена причина «синий индикатор погас, текст не вставлен, буфер старый» после F4:**
   - Смягчены пороги VAD в `trimAudioSilence()` (`maxEnergy` снижен со `140` до `45`, добавлен fallback к исходному PCM при короткой обрезке, чтобы тихие микрофоны и короткие фразы не отбрасывались).

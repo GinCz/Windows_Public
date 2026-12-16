@@ -49,3 +49,10 @@
   - Hybrid source: checks local `%~dp0MEGAsync_5.16.exe` first with SHA-256 verification; falls back to GitHub Releases CDN with TLS 1.2 + live 70-char progress bar and SHA-256 verification.
   - Stops running `MEGAsync.exe`/`MEGAupdater.exe`, runs silent NSIS install (`/S`), and permanently locks auto-updates via IFEO (`HKLM\...\Image File Execution Options\MEGAupdater.exe` -> `rundll32.exe`) plus renaming `MEGAupdater.exe` -> `MEGAupdater.exe.bak`.
 - **Deployment:** Generated companion `MEGAsync_5.16_Setup_v001.zip`, uploaded `MEGAsync_5.16_Setup_v001.cmd` to MEGA `/MEGA/WIN-FLASH/Util-WINDOWS/N E T/CLOUDs/MEGA/`, and pushed to `GinCz/Windows_scripts`.
+
+### 2026-12-17 вЂ” GIN-Voice v067: recover from Groq dictation rate limits
+
+- Diagnosis: v066 recorded normally, but Groq returned HTTP 429 with 100/100 daily requests used for Whisper Large v3. A long recording lost both chunks. Whisper Large v3 Turbo accepted the same account and audio format.
+- Fix: retry once on Turbo after HTTP 429 in dictation and the Settings check. Report an explicit localized rate-limit error if both models are limited; do not silently insert incomplete text when a chunk is rate-limited on both.
+- Verification: DE-222 safe_build; Windows tests passed for primary success, fallback, dual rate limit, and invalid key. Live API accepted a synthetic speech sample, and the installed v067 initialized its F4 hook. Microphone and paste with real user speech were not exercised.
+- Delivery: v067 was copied to the MEGA desktop and MUSIC mirror. SHA-256: 762ff758e2e68194e899aa9edc59606e9ef3e59bf926e21fb49e862de550c865. Rollback: reinstall v066 from the retained installer; the previous local executable was backed up before updating.

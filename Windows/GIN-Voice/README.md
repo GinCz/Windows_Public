@@ -1,4 +1,6 @@
-# 🎙️ GIN-Voice: Автономный голосовой ввод и AI-распознавание речи (v052)
+# 🎙️ GIN-Voice: Автономный голосовой ввод и AI-распознавание речи (v067)
+
+[Download GIN-Voice v067 for Windows](https://github.com/GinCz/Windows_Public/releases/tag/gin-voice-v067)
 
 > **Владелец:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz))  
 > **Репозиторий исходников (Приватный):** [Secret_Privat / Windows / GIN-Voice ↗](https://github.com/GinCz/Secret_Privat/tree/main/Windows/GIN-Voice)  
