@@ -12,7 +12,16 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>🔄 Релиз v062 (16.12.2026) — Zero-Cache GitHub API Auto-Updater & Settings Update Button [Актуальная версия]</b></summary>
+<summary><b>🌐 Релиз v063 (16.12.2026) — Bulletproof EN→RU Translation (Groq LPU + Instant Google Translate GTX Fallback) [Актуальная версия]</b></summary>
+
+- **Гарантированный перевод на русский язык (Zero Untranslated Fallback):**
+  - Добавлен сверхбыстрый (~100 мс) резервный движок перевода **Google Translate GTX** (`translateWithGoogleGTX`), который срабатывает мгновенно и без API-ключа, если Groq LLM вернул ошибку, лимит (429/403) или вернул непереведённый английский текст.
+  - Исправлено затирание статуса ошибки в `startLiveTranslation()` и добавлена явная пометка `⚠️ [Ошибка перевода]` при полном сбое обоих сервисов вместо тихого вывода оригинала.
+
+</details>
+
+<details>
+<summary><b>🔄 Релиз v062 (16.12.2026) — Zero-Cache GitHub API Auto-Updater & Settings Update Button</b></summary>
 
 - **Исправлено автообновление (Zero-Cache GitHub API):**
   - `triggerCheckForUpdates()` переключён с `raw.githubusercontent.com` (кэш Fastly CDN до 5 минут + редирект со старого имени `Windows_scripts`) на прямой GitHub Contents API (`api.github.com/repos/GinCz/Windows_Public/contents/Windows/GIN-Voice/version.json` с заголовком `Accept: application/vnd.github.raw+json`), что мгновенно видит новый релиз без задержки CDN.
