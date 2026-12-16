@@ -1,1 +1,2 @@
 vless://5c9233e1-3c55-405b-8f7e-90fb9379b72c@16rgr.bblog-sbed.stagbleenodecc.com:443?security=reality&encryption=none&pbk=i61R7WrZLeo3pOjltwX6omMBEngQwcabr4VT4s7-FU0&sni=jssg1.xmsalgirn.com&sid=43b3b75e292ab1&fp=ios&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
+vless://1235431b-b6b8-4add-bff4-a6d71bcc4d71@94.74.111.192:443?security=reality&encryption=none&pbk=qzoG-cG8dG_C1T2tsWnWgooE9eekntARY0fVGIyg4Fg&sni=dl.google.com&sid=c11a9913&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AD%F0%9F%87%B0%20GIN-HK-02
