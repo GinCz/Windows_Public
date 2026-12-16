@@ -12,7 +12,17 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>🔧 Релиз v061 (16.12.2026) — Fix Live Translator LLM Cancellation, Multi-Model Fallback & UI Contrast [Актуальная версия]</b></summary>
+<summary><b>🔄 Релиз v062 (16.12.2026) — Zero-Cache GitHub API Auto-Updater & Settings Update Button [Актуальная версия]</b></summary>
+
+- **Исправлено автообновление (Zero-Cache GitHub API):**
+  - `triggerCheckForUpdates()` переключён с `raw.githubusercontent.com` (кэш Fastly CDN до 5 минут + редирект со старого имени `Windows_scripts`) на прямой GitHub Contents API (`api.github.com/repos/GinCz/Windows_Public/contents/Windows/GIN-Voice/version.json` с заголовком `Accept: application/vnd.github.raw+json`), что мгновенно видит новый релиз без задержки CDN.
+  - `performSelfUpdate()` обновлён на прямой URL `github.com/GinCz/Windows_Public/raw/main/Windows/GIN-Voice/GIN-Voice.exe`.
+- **Кнопка «Проверить обновления» в Настройках:** В окно Настроек добавлена кнопка **`🔄 Проверить обновления`** (`IDC_BTN_UPDATE`) рядом с «Сохранить» и «Словарь».
+
+</details>
+
+<details>
+<summary><b>🔧 Релиз v061 (16.12.2026) — Fix Live Translator LLM Cancellation, Multi-Model Fallback & UI Contrast</b></summary>
 
 - **Исправлен перевод при остановке (`⏹ Stop`):** `translateWithGroqLLM()` больше не отменяется при нажатии `Stop` — уже распознанная фраза гарантированно допереводится на целевой язык (ранее при отмене контекста выводился непереведённый английский оригинал).
 - **Мультимодельный Fallback Groq LPU:** Добавлен автоматический перебор моделей (`llama-3.3-70b-versatile` → `llama-3.1-8b-instant` → `qwen/qwen3-32b`) для максимальной точности и отказоустойчивости перевода, а также явная индикация ошибки в статусе.
