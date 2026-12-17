@@ -1,5 +1,23 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-17 - v029 Fullscreen Text Selection (Ctrl+C) & Tight Sheet-Wrapping Window Mode
+
+- **Target (requested by Vladimir & Svetlana Pogoda):**
+  1. Allow selecting and copying text (`Ctrl+C` / `Ctrl+A` / double-click word / triple-click line / right-click Copy) directly in fullscreen and Reader mode without activating text editing.
+  2. When toggling out of fullscreen via middle mouse click (scroll wheel click), size the normal window to tightly wrap only the PDF sheet instead of maximizing with wide empty sidebars.
+- **Actions:**
+  - `src/TextExtract.cs`: Replaced external `UglyToad.PdfPig` dependency with a self-contained zero-dependency pure C# PDF text & word-box extractor (`DeflateStream`, `/ObjStm` + PNG predictor, `/ToUnicode` CMap, `/Differences`, `/Widths`/`/W`, `BT..ET` operators, Form `Do` XObjects).
+  - `src/App.cs`:
+    - Added `selectionCanvas` + `selectionHost` (`Viewbox`) in `pageGrid` for zoom- and rotation-accurate linear text selection highlights.
+    - Added `Cursors.IBeam` hover detection over text, drag-selection, double-click word selection, triple-click line selection, `Ctrl+A`, `Ctrl+C`, and right-click `Copy (Ctrl+C)` in Reader/Fullscreen mode (while preserving panning on empty margins when zoomed in).
+    - Updated `ExitFullscreenToWindow()` to use `WindowState.Normal` sized and centered tightly around the rendered PDF sheet (`effW` x `effH` + toolbar/statusBar/chrome), lowered `MinWidth`/`MinHeight` to `360x320`, and switched `toolbar` layout from 4-column `Grid` to `WrapPanel`.
+    - Bumped version to `v029` (`0.029.0.0`, `localNum = 29`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`.
+  - `src/build.cmd`: Added `/lib:"%WPFDIR%"` and `TextExtract.cs` to `csc.exe` build.
+- **Build & Delivery:**
+  - Compiled `GIN-PDF-RW_v029_Setup.exe` (`208,896` bytes, PE `VladiMIR+AI` / `0.029.0.0`) on `AWS-32---WIN-10` via .NET 4.8 `csc.exe`.
+  - Delivered to MEGA (`/MEGA/DOCS/desktop/GIN-PDF-RW_v029_Setup.exe` rotating out `v028`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/` retaining `v028` and `v029`).
+  - Pushed to `GinCz/GIN-PDF-RW` and `GinCz/Windows_Public`.
+
 ## 2026-12-15 - v028 100% Silent Self-Update (Matching GIN-VPN / GIN-Desktop)
 
 - **Root cause:** `Setup.cs` still displayed the Setup window and a final `MessageBox` even when invoked with `--auto`, and `App.cs` still had browser fallback links to GitHub.

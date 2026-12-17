@@ -14,13 +14,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v028")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v028")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v028")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v029")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v029")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v029")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.028.0.0")]
-[assembly: AssemblyVersion("0.028.0.0")]
+[assembly: AssemblyFileVersion("0.029.0.0")]
+[assembly: AssemblyVersion("0.029.0.0")]
 
 namespace GinPdfRw
 {
@@ -248,6 +248,12 @@ namespace GinPdfRw
         private Dictionary<int, List<UIElement>> pageEdits = new Dictionary<int, List<UIElement>>();
         private Dictionary<int, PdfPageText> textCache = new Dictionary<int, PdfPageText>();
         private Viewbox overlayHost;
+        private Viewbox selectionHost;
+        private Canvas selectionCanvas;
+        private bool isSelectingText = false;
+        private System.Windows.Point selStartDocPt;
+        private System.Windows.Point selEndDocPt;
+        private string selectedText = "";
         private Button toolEdit;
         private bool textEngineWarned = false;
         private Button btnPrint;
@@ -340,7 +346,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v028 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v029 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -348,9 +354,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v028 (Update)");
+            en.Add("UpdateBtn", "v029 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v028)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v029)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -382,10 +388,12 @@ namespace GinPdfRw
             en.Add("ToolEdit", "✏ Edit Text");
             en.Add("ClickToEdit", "Click on existing text to edit it.");
             en.Add("NoTextHere", "No text found here (scanned page?).");
+            en.Add("CmCopy", "📋 Copy (Ctrl+C)");
+            en.Add("Copied", "Copied to clipboard.");
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v028 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v029 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -393,9 +401,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v028 (обновить)");
+            ru.Add("UpdateBtn", "v029 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v028)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v029)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -427,10 +435,12 @@ namespace GinPdfRw
             ru.Add("ToolEdit", "✏ Править текст");
             ru.Add("ClickToEdit", "Кликните по тексту документа, чтобы его изменить.");
             ru.Add("NoTextHere", "Здесь нет текста (скан?).");
+            ru.Add("CmCopy", "📋 Копировать (Ctrl+C)");
+            ru.Add("Copied", "Скопировано в буфер обмена.");
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v028 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v029 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -438,9 +448,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v028 (оновити)");
+            uk.Add("UpdateBtn", "v029 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v028)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v029)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -472,10 +482,12 @@ namespace GinPdfRw
             uk.Add("ToolEdit", "✏ Редагувати текст");
             uk.Add("ClickToEdit", "Клікніть по тексту документа, щоб його змінити.");
             uk.Add("NoTextHere", "Тут немає тексту (скан?).");
+            uk.Add("CmCopy", "📋 Копіювати (Ctrl+C)");
+            uk.Add("Copied", "Скопійовано в буфер обміну.");
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v028 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v029 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -483,9 +495,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v028 (aktualizovat)");
+            cs.Add("UpdateBtn", "v029 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v028)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v029)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -517,6 +529,8 @@ namespace GinPdfRw
             cs.Add("ToolEdit", "✏ Upravit text");
             cs.Add("ClickToEdit", "Klikněte na existující text a upravte jej.");
             cs.Add("NoTextHere", "Zde není žádný text (sken?).");
+            cs.Add("CmCopy", "📋 Kopírovat (Ctrl+C)");
+            cs.Add("Copied", "Zkopírováno do schránky.");
             loc.Add("cs", cs);
         }
 
@@ -718,11 +732,11 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v028";
+            Title = "GIN-PDF-RW v029";
             Width = 1240;
             Height = 880;
-            MinWidth = 800;
-            MinHeight = 550;
+            MinWidth = 360;
+            MinHeight = 320;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             FontFamily = new System.Windows.Media.FontFamily("Segoe UI, Segoe UI Variable, sans-serif");
 
@@ -738,11 +752,7 @@ namespace GinPdfRw
                 Padding = new Thickness(8, 6, 8, 6)
             };
 
-            var tbGrid = new Grid();
-            tbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            tbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            tbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            tbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            var tbGrid = new WrapPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Stretch };
 
             // Left Group
             var leftGroup = new StackPanel { Orientation = Orientation.Horizontal };
@@ -755,7 +765,7 @@ namespace GinPdfRw
             leftGroup.Children.Add(btnSaveAs);
             leftGroup.Children.Add(btnPrint);
             leftGroup.Children.Add(CreateSep());
-            Grid.SetColumn(leftGroup, 0);
+            leftGroup.Margin = new Thickness(0, 2, 0, 2);
             tbGrid.Children.Add(leftGroup);
 
             // High-Contrast Mode Selector (Tab design)
@@ -769,7 +779,7 @@ namespace GinPdfRw
             modeGroup.Children.Add(btnModeReader);
             modeGroup.Children.Add(btnModeEditor);
             modeGroup.Children.Add(CreateSep());
-            Grid.SetColumn(modeGroup, 1);
+            modeGroup.Margin = new Thickness(0, 2, 0, 2);
             tbGrid.Children.Add(modeGroup);
 
             // Center Group
@@ -790,7 +800,7 @@ namespace GinPdfRw
             centerGroup.Children.Add(txtZoom);
             centerGroup.Children.Add(btnZoomIn);
             centerGroup.Children.Add(btnFit);
-            Grid.SetColumn(centerGroup, 2);
+            centerGroup.Margin = new Thickness(0, 2, 0, 2);
             tbGrid.Children.Add(centerGroup);
 
             // Right Group: Themes (Day, Cloud, Night), Fullscreen, Language
@@ -951,7 +961,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v028 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v029 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -959,7 +969,7 @@ namespace GinPdfRw
             rightGroup.Children.Add(btnFullscreen);
             rightGroup.Children.Add(cmbLang);
             rightGroup.Children.Add(btnUpdate);
-            Grid.SetColumn(rightGroup, 3);
+            rightGroup.Margin = new Thickness(0, 2, 0, 2);
             tbGrid.Children.Add(rightGroup);
 
             toolbar.Child = tbGrid;
@@ -1034,7 +1044,7 @@ namespace GinPdfRw
                 }
             };
 
-            // Left click dragging to pan document up/down and sideways smoothly when zoomed in
+            // Left click: select text (when over text or page fits without scrolling), or pan when zoomed in on empty margin
             docScroll.PreviewMouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e) {
                 if (activeTool == "None") {
                     if (!IsChildOfScrollBar(e.OriginalSource as DependencyObject) &&
@@ -1042,18 +1052,45 @@ namespace GinPdfRw
                         !(e.OriginalSource is Button) &&
                         !(e.OriginalSource is CheckBox) &&
                         !ImageBox.IsInside(e.OriginalSource as DependencyObject)) {
-                        isDragging = true;
-                        dragStartMousePoint = e.GetPosition(docScroll);
-                        dragStartHorizontalOffset = docScroll.HorizontalOffset;
-                        dragStartVerticalOffset = docScroll.VerticalOffset;
-                        docScroll.CaptureMouse();
-                        docScroll.Cursor = Cursors.Hand;
+                        var docPt = e.GetPosition(overlayCanvas);
+                        if (e.ClickCount == 2 && SelectWordAt(docPt)) {
+                            e.Handled = true;
+                            return;
+                        }
+                        if (e.ClickCount >= 3 && SelectLineAt(docPt)) {
+                            e.Handled = true;
+                            return;
+                        }
+                        bool canPan = (docScroll.ScrollableWidth > 1 || docScroll.ScrollableHeight > 1);
+                        if (!canPan || IsPointOverText(docPt)) {
+                            isSelectingText = true;
+                            selStartDocPt = docPt;
+                            selEndDocPt = docPt;
+                            docScroll.CaptureMouse();
+                            docScroll.Cursor = Cursors.IBeam;
+                            UpdateTextSelectionVisual();
+                        } else {
+                            ClearTextSelection();
+                            isDragging = true;
+                            dragStartMousePoint = e.GetPosition(docScroll);
+                            dragStartHorizontalOffset = docScroll.HorizontalOffset;
+                            dragStartVerticalOffset = docScroll.VerticalOffset;
+                            docScroll.CaptureMouse();
+                            docScroll.Cursor = Cursors.Hand;
+                        }
                     }
                 }
             };
 
             docScroll.PreviewMouseMove += delegate(object s, MouseEventArgs e) {
-                if (isDragging && e.LeftButton == MouseButtonState.Pressed) {
+                if (isSelectingText && e.LeftButton == MouseButtonState.Pressed) {
+                    selEndDocPt = e.GetPosition(overlayCanvas);
+                    UpdateTextSelectionVisual();
+                    e.Handled = true;
+                } else if (isSelectingText && e.LeftButton != MouseButtonState.Pressed) {
+                    isSelectingText = false;
+                    docScroll.ReleaseMouseCapture();
+                } else if (isDragging && e.LeftButton == MouseButtonState.Pressed) {
                     var currentPoint = e.GetPosition(docScroll);
                     double deltaX = currentPoint.X - dragStartMousePoint.X;
                     double deltaY = currentPoint.Y - dragStartMousePoint.Y;
@@ -1065,11 +1102,18 @@ namespace GinPdfRw
                     isDragging = false;
                     docScroll.ReleaseMouseCapture();
                     docScroll.Cursor = Cursors.Arrow;
+                } else if (activeTool == "None") {
+                    docScroll.Cursor = IsPointOverText(e.GetPosition(overlayCanvas)) ? Cursors.IBeam : Cursors.Arrow;
                 }
             };
 
             docScroll.PreviewMouseLeftButtonUp += delegate(object s, MouseButtonEventArgs e) {
-                if (isDragging) {
+                if (isSelectingText) {
+                    isSelectingText = false;
+                    docScroll.ReleaseMouseCapture();
+                    UpdateTextSelectionVisual();
+                    e.Handled = true;
+                } else if (isDragging) {
                     isDragging = false;
                     docScroll.ReleaseMouseCapture();
                     docScroll.Cursor = Cursors.Arrow;
@@ -1078,6 +1122,7 @@ namespace GinPdfRw
 
             docScroll.LostMouseCapture += delegate {
                 isDragging = false;
+                isSelectingText = false;
                 docScroll.Cursor = Cursors.Arrow;
             };
 
@@ -1129,6 +1174,9 @@ namespace GinPdfRw
             };
 
             pageGrid.Children.Add(pdfView);
+            selectionCanvas = new Canvas { Background = null, IsHitTestVisible = false, Width = baseDocWidth, Height = baseDocHeight };
+            selectionHost = new Viewbox { Stretch = Stretch.Fill, IsHitTestVisible = false, Child = selectionCanvas };
+            pageGrid.Children.Add(selectionHost);
             overlayHost = new Viewbox { Stretch = Stretch.Fill, Child = overlayCanvas };
             overlayCanvas.Width = baseDocWidth;
             overlayCanvas.Height = baseDocHeight;
@@ -1153,7 +1201,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v028 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v029 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1244,6 +1292,8 @@ namespace GinPdfRw
                     else if (e.Key == Key.Z) { UndoEdit(); e.Handled = true; }
                     else if (e.Key == Key.Y) { RedoEdit(); e.Handled = true; }
                     else if (e.Key == Key.P) { ExecutePrint(); e.Handled = true; }
+                    else if (e.Key == Key.C && !(Keyboard.FocusedElement is TextBox)) { CopySelectedText(); e.Handled = true; }
+                    else if (e.Key == Key.A && activeTool == "None" && !(Keyboard.FocusedElement is TextBox)) { SelectAllText(); e.Handled = true; }
                 }
             };
 
@@ -1373,20 +1423,58 @@ namespace GinPdfRw
             hasSwitchedToWindowMode = true;
             isFullscreen = false;
             WindowStyle = WindowStyle.SingleBorderWindow;
-            WindowState = WindowState.Maximized; // Maximized window view as requested!
+            WindowState = WindowState.Normal;
             btnFullscreen.Content = T("Fullscreen");
             toolbar.Visibility = Visibility.Visible;
             statusBar.Visibility = Visibility.Visible;
-            if (isFitMode)
-                Dispatcher.BeginInvoke(new Action(DoFitPage), System.Windows.Threading.DispatcherPriority.Background);
-            else
-                Dispatcher.BeginInvoke(new Action(ApplyZoomToPage), System.Windows.Threading.DispatcherPriority.Background);
+            UpdateLayout();
+
+            var wa = SystemParameters.WorkArea;
+            double effW = (Math.Abs(rotationAngle % 180) == 90) ? baseDocHeight : baseDocWidth;
+            double effH = (Math.Abs(rotationAngle % 180) == 90) ? baseDocWidth : baseDocHeight;
+            if (effW <= 0) effW = 794;
+            if (effH <= 0) effH = 1123;
+
+            double tbH = toolbar.ActualHeight > 0 ? toolbar.ActualHeight : 44;
+            double sbH = statusBar.ActualHeight > 0 ? statusBar.ActualHeight : 26;
+            double chromeW = SystemParameters.WindowNonClientFrameThickness.Left + SystemParameters.WindowNonClientFrameThickness.Right + 28;
+            double chromeH = SystemParameters.WindowCaptionHeight + SystemParameters.WindowNonClientFrameThickness.Top + SystemParameters.WindowNonClientFrameThickness.Bottom + tbH + sbH + 28;
+
+            double maxWinH = wa.Height - 24;
+            double maxWinW = wa.Width - 24;
+            double availPageW = Math.Max(200, maxWinW - chromeW);
+            double availPageH = Math.Max(200, maxWinH - chromeH);
+
+            double fitScale = Math.Min(availPageW / effW, availPageH / effH);
+            double pageW = effW * fitScale;
+            double pageH = effH * fitScale;
+
+            Width = Math.Max(MinWidth, Math.Min(maxWinW, Math.Ceiling(pageW + chromeW)));
+            Height = Math.Max(MinHeight, Math.Min(maxWinH, Math.Ceiling(pageH + chromeH)));
+
+            UpdateLayout();
+            double tbH2 = toolbar.ActualHeight > 0 ? toolbar.ActualHeight : tbH;
+            if (Math.Abs(tbH2 - tbH) > 2)
+            {
+                Height = Math.Min(maxWinH, Height + (tbH2 - tbH));
+            }
+
+            Left = wa.Left + (wa.Width - Width) / 2.0;
+            Top = wa.Top + (wa.Height - Height) / 2.0;
+
+            isFitMode = true;
+            Dispatcher.BeginInvoke(new Action(DoFitPage), System.Windows.Threading.DispatcherPriority.Background);
         }
 
         private void ToggleFullscreen()
         {
             if (isDragging) {
                 isDragging = false;
+                docScroll.ReleaseMouseCapture();
+                docScroll.Cursor = Cursors.Arrow;
+            }
+            if (isSelectingText) {
+                isSelectingText = false;
                 docScroll.ReleaseMouseCapture();
                 docScroll.Cursor = Cursors.Arrow;
             }
@@ -1408,10 +1496,13 @@ namespace GinPdfRw
             if (availHeight <= 50) availHeight = ActualHeight - 80;
             if (availHeight <= 50) availHeight = SystemParameters.PrimaryScreenHeight - 80;
 
-            if (availWidth > 100 && availHeight > 100 && baseDocWidth > 0 && baseDocHeight > 0)
+            double effW = (Math.Abs(rotationAngle % 180) == 90) ? baseDocHeight : baseDocWidth;
+            double effH = (Math.Abs(rotationAngle % 180) == 90) ? baseDocWidth : baseDocHeight;
+
+            if (availWidth > 100 && availHeight > 100 && effW > 0 && effH > 0)
             {
-                double scaleX = Math.Max(0.1, (availWidth - 24) / baseDocWidth);
-                double scaleY = Math.Max(0.1, (availHeight - 24) / baseDocHeight);
+                double scaleX = Math.Max(0.1, (availWidth - 24) / effW);
+                double scaleY = Math.Max(0.1, (availHeight - 24) / effH);
                 zoom = Math.Min(scaleX, scaleY);
                 txtZoom.Text = string.Format("{0:P0}", zoom);
                 ApplyZoomToPage();
@@ -1466,6 +1557,7 @@ namespace GinPdfRw
         {
             pageBorder.Width = baseDocWidth * zoom;
             pageBorder.Height = baseDocHeight * zoom;
+            if (selectionCanvas != null) { selectionCanvas.Width = baseDocWidth; selectionCanvas.Height = baseDocHeight; }
             if (overlayCanvas != null) { overlayCanvas.Width = baseDocWidth; overlayCanvas.Height = baseDocHeight; }
             if (overlayCanvas != null) foreach (UIElement ue in overlayCanvas.Children) { ImageBox ib = ue as ImageBox; if (ib != null) ib.UpdateHandle(zoom); }
             if (docScroll != null && container != null)
@@ -1540,6 +1632,18 @@ namespace GinPdfRw
             cm.FontSize = 16;
             cm.FontWeight = FontWeights.Medium;
             cm.Padding = new Thickness(4);
+
+            var miCopy = new MenuItem { Header = T("CmCopy"), FontSize = 16, FontWeight = FontWeights.SemiBold };
+            miCopy.Click += delegate { CopySelectedText(); };
+            var sepCopy = new Separator();
+            cm.Items.Add(miCopy);
+            cm.Items.Add(sepCopy);
+
+            cm.Opened += delegate {
+                var vis = string.IsNullOrEmpty(selectedText) ? Visibility.Collapsed : Visibility.Visible;
+                miCopy.Visibility = vis;
+                sepCopy.Visibility = vis;
+            };
 
             var miRotR90 = new MenuItem { Header = T("CmR90"), FontSize = 16 };
             miRotR90.Click += delegate { rotationAngle = (rotationAngle + 90) % 360; ApplyPageTransforms(); };
@@ -1769,7 +1873,7 @@ namespace GinPdfRw
                     if (currentLang == "ru")
                     {
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
-                        secHeader = "Добро пожаловать в GIN-PDF-RW v028!";
+                        secHeader = "Добро пожаловать в GIN-PDF-RW v029!";
                         welcome = 
                             "Основные возможности программы:\n\n" +
                             "• Прокрутка колесом мыши: вертикальный скроллинг документа и перелистывание страниц\n" +
@@ -1788,7 +1892,7 @@ namespace GinPdfRw
                     else if (currentLang == "uk")
                     {
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
-                        secHeader = "Ласкаво просимо до GIN-PDF-RW v028!";
+                        secHeader = "Ласкаво просимо до GIN-PDF-RW v029!";
                         welcome = 
                             "Основні можливості програми:\n\n" +
                             "• Прокручування коліщатком миші: вертикальний скролінг документа та перегортання сторінок\n" +
@@ -1807,7 +1911,7 @@ namespace GinPdfRw
                     else if (currentLang == "cs")
                     {
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
-                        secHeader = "Vítejte v GIN-PDF-RW v028!";
+                        secHeader = "Vítejte v GIN-PDF-RW v029!";
                         welcome = 
                             "Hlavní funkce programu:\n\n" +
                             "• Rolování kolečkem myši: svislé posouvání dokumentu a přepínání stránek\n" +
@@ -1826,7 +1930,7 @@ namespace GinPdfRw
                     else
                     {
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
-                        secHeader = "Welcome to GIN-PDF-RW v028!";
+                        secHeader = "Welcome to GIN-PDF-RW v029!";
                         welcome = 
                             "Key Application Features:\n\n" +
                             "• Mouse Wheel Scroll: Smooth vertical page scrolling and page navigation\n" +
@@ -1982,7 +2086,7 @@ namespace GinPdfRw
                         return;
                     }
 
-                    int localNum = 28;
+                    int localNum = 29;
                     int remoteNum = 0;
                     var rm = System.Text.RegularExpressions.Regex.Match(latestVer, "(\\d+)");
                     if (rm.Success) int.TryParse(rm.Groups[1].Value, out remoteNum);
@@ -2072,6 +2176,7 @@ namespace GinPdfRw
             overlayCanvas.Children.Clear();
             pageEdits.Clear();
             textCache.Clear();
+            ClearTextSelection();
             redoStack.Clear();
             isFitMode = true; // Automatically fit page completely in screen!
             hasSwitchedToWindowMode = false;
@@ -2407,6 +2512,7 @@ namespace GinPdfRw
         private void PrevPage()
         {
             if (currentPage > 1) {
+                ClearTextSelection();
                 StashEdits(currentPage);
                 currentPage--;
                 RestoreEdits(currentPage);
@@ -2418,12 +2524,233 @@ namespace GinPdfRw
         private void NextPage()
         {
             if (currentPage < totalPages) {
+                ClearTextSelection();
                 StashEdits(currentPage);
                 currentPage++;
                 RestoreEdits(currentPage);
                 txtPage.Text = T("PageOf", currentPage, totalPages);
                 RefreshView();
             }
+        }
+
+        private void ClearTextSelection()
+        {
+            selectedText = "";
+            if (selectionCanvas != null) selectionCanvas.Children.Clear();
+        }
+
+        private void CopySelectedText()
+        {
+            if (string.IsNullOrEmpty(selectedText)) return;
+            try
+            {
+                Clipboard.SetText(selectedText);
+                statusText.Text = T("Copied");
+            }
+            catch {}
+        }
+
+        private PdfPageText GetPageTextSilent()
+        {
+            if (string.IsNullOrEmpty(docPath) || !File.Exists(docPath)) return null;
+            PdfPageText t;
+            if (textCache.TryGetValue(currentPage - 1, out t)) return t;
+            try { t = TextExtract.Extract(docPath, currentPage - 1); }
+            catch { return null; }
+            textCache[currentPage - 1] = t;
+            return t;
+        }
+
+        private bool IsPointOverText(System.Windows.Point docPt)
+        {
+            PdfPageText pt = GetPageTextSilent();
+            if (pt == null || pt.PageWidth <= 0 || pt.PageHeight <= 0 || pt.Words.Count == 0) return false;
+            double sx = baseDocWidth / pt.PageWidth, sy = baseDocHeight / pt.PageHeight;
+            foreach (PdfTextWord w in pt.Words)
+            {
+                double x0 = w.X * sx - 4, y0 = w.Y * sy - 3;
+                double x1 = (w.X + w.W) * sx + 4, y1 = (w.Y + w.H) * sy + 3;
+                if (docPt.X >= x0 && docPt.X <= x1 && docPt.Y >= y0 && docPt.Y <= y1) return true;
+            }
+            return false;
+        }
+
+        private bool SelectWordAt(System.Windows.Point docPt)
+        {
+            PdfPageText pt = GetPageTextSilent();
+            if (pt == null || pt.PageWidth <= 0 || pt.PageHeight <= 0 || pt.Words.Count == 0) return false;
+            double sx = baseDocWidth / pt.PageWidth, sy = baseDocHeight / pt.PageHeight;
+            foreach (PdfTextWord w in pt.Words)
+            {
+                double x0 = w.X * sx - 4, y0 = w.Y * sy - 3;
+                double x1 = (w.X + w.W) * sx + 4, y1 = (w.Y + w.H) * sy + 3;
+                if (docPt.X >= x0 && docPt.X <= x1 && docPt.Y >= y0 && docPt.Y <= y1)
+                {
+                    selectionCanvas.Children.Clear();
+                    AddSelHighlight(w.X * sx, w.Y * sy, w.W * sx, w.H * sy);
+                    selectedText = w.Text;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private bool SelectLineAt(System.Windows.Point docPt)
+        {
+            PdfPageText pt = GetPageTextSilent();
+            if (pt == null || pt.PageWidth <= 0 || pt.PageHeight <= 0 || pt.Words.Count == 0) return false;
+            double sx = baseDocWidth / pt.PageWidth, sy = baseDocHeight / pt.PageHeight;
+            PdfTextWord hit = null;
+            foreach (PdfTextWord w in pt.Words)
+            {
+                double x0 = w.X * sx - 4, y0 = w.Y * sy - 3;
+                double x1 = (w.X + w.W) * sx + 4, y1 = (w.Y + w.H) * sy + 3;
+                if (docPt.X >= x0 && docPt.X <= x1 && docPt.Y >= y0 && docPt.Y <= y1) { hit = w; break; }
+            }
+            if (hit == null) return false;
+            double hitCy = hit.Y + hit.H / 2.0;
+            selectionCanvas.Children.Clear();
+            var sb = new StringBuilder();
+            foreach (PdfTextWord w in pt.Words)
+            {
+                double cy = w.Y + w.H / 2.0;
+                if (Math.Abs(cy - hitCy) <= Math.Max(hit.H, w.H) * 0.5)
+                {
+                    AddSelHighlight(w.X * sx, w.Y * sy, w.W * sx, w.H * sy);
+                    if (sb.Length > 0) sb.Append(" ");
+                    sb.Append(w.Text);
+                }
+            }
+            selectedText = sb.ToString();
+            return selectedText.Length > 0;
+        }
+
+        private void SelectAllText()
+        {
+            PdfPageText pt = GetPageTextSilent();
+            if (pt == null || pt.PageWidth <= 0 || pt.PageHeight <= 0 || pt.Words.Count == 0) return;
+            double sx = baseDocWidth / pt.PageWidth, sy = baseDocHeight / pt.PageHeight;
+            selectionCanvas.Children.Clear();
+            var sb = new StringBuilder();
+            double prevCy = double.NaN;
+            double prevH = 0;
+            foreach (PdfTextWord w in pt.Words)
+            {
+                AddSelHighlight(w.X * sx, w.Y * sy, w.W * sx, w.H * sy);
+                double cy = w.Y + w.H / 2.0;
+                if (sb.Length > 0)
+                {
+                    if (!double.IsNaN(prevCy) && Math.Abs(cy - prevCy) > Math.Max(prevH, w.H) * 0.55)
+                        sb.Append(Environment.NewLine);
+                    else
+                        sb.Append(" ");
+                }
+                sb.Append(w.Text);
+                prevCy = cy;
+                prevH = w.H;
+            }
+            selectedText = sb.ToString();
+        }
+
+        private void AddSelHighlight(double x, double y, double w, double h)
+        {
+            if (selectionCanvas == null || w <= 0 || h <= 0) return;
+            var rect = new System.Windows.Shapes.Rectangle {
+                Width = w,
+                Height = h,
+                Fill = new SolidColorBrush(System.Windows.Media.Color.FromArgb(85, 0, 120, 215)),
+                IsHitTestVisible = false
+            };
+            Canvas.SetLeft(rect, x);
+            Canvas.SetTop(rect, y);
+            selectionCanvas.Children.Add(rect);
+        }
+
+        private int FindNearestWordIndex(PdfPageText pt, double sx, double sy, System.Windows.Point docPt, out int charIdx)
+        {
+            charIdx = 0;
+            int bestIdx = -1;
+            double bestDist = double.MaxValue;
+            for (int i = 0; i < pt.Words.Count; i++)
+            {
+                var w = pt.Words[i];
+                double wx0 = w.X * sx, wy0 = w.Y * sy, wx1 = (w.X + w.W) * sx, wy1 = (w.Y + w.H) * sy;
+                double dx = (docPt.X < wx0) ? (wx0 - docPt.X) : (docPt.X > wx1 ? docPt.X - wx1 : 0);
+                double dy = (docPt.Y < wy0) ? (wy0 - docPt.Y) : (docPt.Y > wy1 ? docPt.Y - wy1 : 0);
+                double d = dy * 4.0 + dx; // prioritize same line
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    bestIdx = i;
+                }
+            }
+            if (bestIdx >= 0)
+            {
+                var bw = pt.Words[bestIdx];
+                double wx0 = bw.X * sx, ww = Math.Max(1.0, bw.W * sx);
+                double frac = Math.Max(0.0, Math.Min(1.0, (docPt.X - wx0) / ww));
+                charIdx = (int)Math.Round(frac * bw.Text.Length);
+            }
+            return bestIdx;
+        }
+
+        private void UpdateTextSelectionVisual()
+        {
+            if (selectionCanvas == null) return;
+            selectionCanvas.Children.Clear();
+            selectedText = "";
+
+            double dragDist = Math.Abs(selEndDocPt.X - selStartDocPt.X) + Math.Abs(selEndDocPt.Y - selStartDocPt.Y);
+            if (dragDist < 3.0) return;
+
+            PdfPageText pt = GetPageTextSilent();
+            if (pt == null || pt.PageWidth <= 0 || pt.PageHeight <= 0 || pt.Words.Count == 0) return;
+            double sx = baseDocWidth / pt.PageWidth, sy = baseDocHeight / pt.PageHeight;
+
+            int cStart, cEnd;
+            int wStart = FindNearestWordIndex(pt, sx, sy, selStartDocPt, out cStart);
+            int wEnd = FindNearestWordIndex(pt, sx, sy, selEndDocPt, out cEnd);
+            if (wStart < 0 || wEnd < 0) return;
+
+            if (wStart > wEnd || (wStart == wEnd && cStart > cEnd))
+            {
+                int tmpW = wStart; wStart = wEnd; wEnd = tmpW;
+                int tmpC = cStart; cStart = cEnd; cEnd = tmpC;
+            }
+
+            var sb = new StringBuilder();
+            double prevCy = double.NaN;
+            double prevH = 0;
+
+            for (int i = wStart; i <= wEnd; i++)
+            {
+                var w = pt.Words[i];
+                int len = w.Text.Length;
+                int i0 = (i == wStart) ? Math.Max(0, Math.Min(len, cStart)) : 0;
+                int i1 = (i == wEnd) ? Math.Max(0, Math.Min(len, cEnd)) : len;
+                if (i1 <= i0) continue;
+
+                string sub = w.Text.Substring(i0, i1 - i0);
+                double f0 = (double)i0 / Math.Max(1, len);
+                double f1 = (double)i1 / Math.Max(1, len);
+                double hx = (w.X + w.W * f0) * sx;
+                double hw = Math.Max(2.0, w.W * (f1 - f0) * sx);
+                AddSelHighlight(hx, w.Y * sy, hw, w.H * sy);
+
+                double cy = w.Y + w.H / 2.0;
+                if (sb.Length > 0)
+                {
+                    if (!double.IsNaN(prevCy) && Math.Abs(cy - prevCy) > Math.Max(prevH, w.H) * 0.55)
+                        sb.Append(Environment.NewLine);
+                    else
+                        sb.Append(" ");
+                }
+                sb.Append(sub);
+                prevCy = cy;
+                prevH = w.H;
+            }
+
+            selectedText = sb.ToString();
         }
     }
 

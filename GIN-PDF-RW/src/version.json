@@ -1,13 +1,13 @@
 {
   "name": "GIN-PDF-RW",
-  "current_version": "v028",
-  "release_name": "GIN-PDF-RW v028 - Edit Existing Text, Insert Move Resize Images",
-  "version_number": "0.028.0.0",
+  "current_version": "v029",
+  "release_name": "GIN-PDF-RW v029 - Edit Existing Text, Insert Move Resize Images",
+  "version_number": "0.029.0.0",
   "release_date": "2028-11-23",
   "author": "Vladimir Bulantsev (@GinCz)",
   "copyright": "VladiMIR+AI",
   "license": "MIT",
   "encoding": "UTF-8",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v028_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v029_Setup.exe",
   "repository": "https://github.com/GinCz/GIN-PDF-RW"
 }
