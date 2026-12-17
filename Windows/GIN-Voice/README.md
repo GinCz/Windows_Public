@@ -1,6 +1,8 @@
-# 🎙️ GIN-Voice: Автономный голосовой ввод и AI-распознавание речи (v067)
+# 🎙️ GIN-Voice: Автономный голосовой ввод и AI-распознавание речи (v068)
 
-[Download GIN-Voice v067 for Windows](https://github.com/GinCz/Windows_Public/releases/tag/gin-voice-v067)
+[Download GIN-Voice v068 for Windows](https://github.com/GinCz/Windows_Public/releases/tag/gin-voice-v068)
+
+**Dictation log:** In Settings, enable or disable the local UTF-8 log, select 7 days, 30 days, 3 months, 6 months, or 12 months, and use **Open dictation log** to view it. Logging starts enabled for 30 days.
 
 > **Владелец:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz))  
 > **Репозиторий исходников (Приватный):** [Secret_Privat / Windows / GIN-Voice ↗](https://github.com/GinCz/Secret_Privat/tree/main/Windows/GIN-Voice)  

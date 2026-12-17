@@ -12,7 +12,16 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
-<summary><b>v067 (2026-12-17) вЂ” Groq rate-limit fallback for dictation</b></summary>
+<summary><b>v068 (2026-12-17) — Local UTF-8 dictation log</b></summary>
+
+- Add a Settings toggle, retention selector (7 days, 30 days, 3/6/12 months), and a button to open the local `dictation.txt` file.
+- Save each new successful F4 dictation as one timestamped line under its local date. Default: enabled for 30 days, including upgrades.
+- Remove expired date groups automatically. Disabling the log stops new entries without clearing unexpired entries.
+
+</details>
+
+<details>
+<summary><b>v067 (2026-12-17) — Groq rate-limit fallback for dictation</b></summary>
 
 - Retry the same audio once with Whisper Large v3 Turbo when Groq limits Whisper Large v3 (HTTP 429).
 - Show an explicit rate-limit message when both models reject the request, including for split recordings.

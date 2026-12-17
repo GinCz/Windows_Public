@@ -56,3 +56,10 @@
 - Fix: retry once on Turbo after HTTP 429 in dictation and the Settings check. Report an explicit localized rate-limit error if both models are limited; do not silently insert incomplete text when a chunk is rate-limited on both.
 - Verification: DE-222 safe_build; Windows tests passed for primary success, fallback, dual rate limit, and invalid key. Live API accepted a synthetic speech sample, and the installed v067 initialized its F4 hook. Microphone and paste with real user speech were not exercised.
 - Delivery: v067 was copied to the MEGA desktop and MUSIC mirror. SHA-256: 762ff758e2e68194e899aa9edc59606e9ef3e59bf926e21fb49e862de550c865. Rollback: reinstall v066 from the retained installer; the previous local executable was backed up before updating.
+
+### 2026-12-17 - GIN-Voice v068: local dictation log
+
+- Add a Settings toggle, five retention options, and an Open dictation log button. New installations and upgrades default to enabled for 30 days.
+- Store new successful dictations locally in UTF-8 in dictation.txt, grouped by local date and timestamped per line. Expired days are pruned on startup and at midnight, and when retention changes. Turning logging off stops new entries; the existing short tray history stays independent.
+- Verification: Windows regression tests passed for UTF-8, grouping, disabling, calendar cutoffs, pruning, migration, and existing Groq fallback. The installed v068 Settings window was inspected and verified checked, with 30 days selected and all five options present.
+- Built on DE-222 via safe_build; SHA-256: 064c94b31bdc04f7259f45296a7ba54edf10392f5ec6f5f45686037dbf1a08c7. Delivered to both MEGA mirrors. Rollback: reinstall retained v067; local v067 binary and configuration backed up before updating.
