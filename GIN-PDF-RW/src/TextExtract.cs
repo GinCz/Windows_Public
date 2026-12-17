@@ -961,6 +961,17 @@ namespace GinPdfRw
                         if (p < len) p++;
                         curList.Add(new ContentTok { Kind = TokKind.Bytes, Bytes = ms.ToArray() });
                     }
+                    else if (b == '>')
+                    {
+                        if (p + 1 < len && buf[p + 1] == '>') p += 2;
+                        else p++;
+                        continue;
+                    }
+                    else if (b == '{' || b == '}' || b == ')')
+                    {
+                        p++;
+                        continue;
+                    }
                     else if (b == '[')
                     {
                         p++;
@@ -989,6 +1000,7 @@ namespace GinPdfRw
                     {
                         int st = p;
                         while (p < len && !IsDelimOrWhite(buf[p])) p++;
+                        if (p == st) { p++; continue; }
                         string s = Encoding.ASCII.GetString(buf, st, p - st);
                         double num;
                         if (double.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out num))

@@ -1,5 +1,16 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-17 - v030 Fix Infinite Loop & Freeze in PDF Content Tokenizer
+
+- **Target (reported by Vladimir):**
+  - Opening Excel-generated tagged PDFs (e.g. `PROFORMA_INV_COIN 075-26_04.11.2026_147.000.pdf`) caused `GIN-PDF-RW v029` to hang completely (UI unresponsive to mouse/Escape, 100% CPU, 2.58+ GB RAM).
+- **Root Cause:**
+  - In `src/TextExtract.cs` (`PdfDocParser.TokenizeContent`), PDF delimiters `>`, `>>`, `{`, `}`, and stray `)` were classified as delimiters by `IsDelimOrWhite`, but not handled in the `if/else if` chain. When encountering `<< /MCID 0 >>` (emitted by Excel 2016 tagged PDFs), the fallback `else` branch read 0 bytes (`p == st`) without advancing `p`, spinning in an infinite loop allocating `ContentTok` objects.
+- **Actions:**
+  - `src/TextExtract.cs`: Handled `>` / `>>`, `{`, `}`, and `)` delimiters in `TokenizeContent`, and added a mandatory `if (p == st) { p++; continue; }` progress guard in the fallback branch.
+  - Bumped version to `v030` (`0.030.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`.
+  - Compiled `GIN-PDF-RW_v030_Setup.exe`, installed locally, and delivered to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
+
 ## 2026-12-17 - v029 Fullscreen Text Selection (Ctrl+C) & Tight Sheet-Wrapping Window Mode
 
 - **Target (requested by Vladimir & Svetlana Pogoda):**
