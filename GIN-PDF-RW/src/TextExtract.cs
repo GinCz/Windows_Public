@@ -285,7 +285,7 @@ namespace GinPdfRw
                 var words = new List<PdfTextWord>();
                 InterpretContent(allContent, fonts, xobjects, bx0, by0, result.PageHeight, new double[] { 1, 0, 0, 1, 0, 0 }, words, 0);
 
-                // Sort words into reading order and build lines
+                // Sort words into reading order and merge kerned/split glyph runs into whole words
                 words.Sort(delegate(PdfTextWord a, PdfTextWord b) {
                     int r = (a.Y + a.H / 2).CompareTo(b.Y + b.H / 2);
                     if (r != 0 && Math.Abs((a.Y + a.H / 2) - (b.Y + b.H / 2)) > Math.Max(a.H, b.H) * 0.45)
@@ -293,8 +293,49 @@ namespace GinPdfRw
                     return a.X.CompareTo(b.X);
                 });
 
+                words = MergeAdjacentWordFragments(words);
+
                 result.Words.AddRange(words);
                 GroupWordsIntoLines(words, result.Lines);
+            }
+
+            private static List<PdfTextWord> MergeAdjacentWordFragments(List<PdfTextWord> words)
+            {
+                if (words == null || words.Count <= 1) return words;
+                var merged = new List<PdfTextWord>(words.Count);
+                PdfTextWord cur = words[0];
+                for (int i = 1; i < words.Count; i++)
+                {
+                    PdfTextWord next = words[i];
+                    double cy1 = cur.Y + cur.H / 2.0;
+                    double cy2 = next.Y + next.H / 2.0;
+                    double maxH = Math.Max(cur.H, next.H);
+                    double maxPt = Math.Max(Math.Max(cur.FontPt, next.FontPt), 4.0);
+                    double gap = next.X - (cur.X + cur.W);
+                    bool sameLine = Math.Abs(cy1 - cy2) <= maxH * 0.45;
+                    bool sameSize = Math.Abs(cur.FontPt - next.FontPt) <= maxPt * 0.35 + 1.0;
+                    bool noSpaceGap = gap >= -maxPt * 0.5 && gap <= maxPt * 0.22;
+
+                    if (sameLine && sameSize && noSpaceGap)
+                    {
+                        double right = Math.Max(cur.X + cur.W, next.X + next.W);
+                        double top = Math.Min(cur.Y, next.Y);
+                        double bot = Math.Max(cur.Y + cur.H, next.Y + next.H);
+                        cur.Text += next.Text;
+                        cur.X = Math.Min(cur.X, next.X);
+                        cur.Y = top;
+                        cur.W = right - cur.X;
+                        cur.H = bot - top;
+                        cur.FontPt = Math.Max(cur.FontPt, next.FontPt);
+                    }
+                    else
+                    {
+                        merged.Add(cur);
+                        cur = next;
+                    }
+                }
+                merged.Add(cur);
+                return merged;
             }
 
             private class PageEntry
@@ -640,7 +681,8 @@ namespace GinPdfRw
                 if (code >= 32 && code <= 126) return ((char)code).ToString();
                 if (code >= 128 && code <= 255)
                 {
-                    return Encoding.GetEncoding(1252).GetString(new byte[] { (byte)code });
+                    int cp = (font != null && font.BaseEncoding == "MacRoman") ? 10000 : 1252;
+                    return Encoding.GetEncoding(cp).GetString(new byte[] { (byte)code });
                 }
                 return "";
             }
@@ -746,13 +788,42 @@ namespace GinPdfRw
                     else if (block[p] == '<')
                     {
                         string dstHex = ReadHex(block, ref p);
-                        int baseVal = ParseHexInt(dstHex);
-                        for (int c = c1; c <= c2 && (c - c1) < 2048; c++)
+                        if (dstHex.Length > 4)
                         {
-                            map[c] = char.ConvertFromUtf32(baseVal + (c - c1));
+                            // Surrogate pair / multi-code-unit UTF-16BE (e.g. emoji)
+                            string baseStr = DecodeUtf16Hex(dstHex);
+                            int cp = (baseStr.Length > 0 && char.IsHighSurrogate(baseStr, 0))
+                                ? char.ConvertToUtf32(baseStr, 0)
+                                : ParseHexInt(dstHex);
+                            for (int c = c1; c <= c2 && (c - c1) < 2048; c++)
+                            {
+                                string s = SafeFromUtf32(cp + (c - c1));
+                                if (s.Length > 0) map[c] = s;
+                            }
+                        }
+                        else
+                        {
+                            int baseVal = ParseHexInt(dstHex);
+                            for (int c = c1; c <= c2 && (c - c1) < 2048; c++)
+                            {
+                                string s = SafeFromUtf32(baseVal + (c - c1));
+                                if (s.Length > 0) map[c] = s;
+                            }
                         }
                     }
+                    else
+                    {
+                        p++;
+                    }
                 }
+            }
+
+            private static string SafeFromUtf32(int codePoint)
+            {
+                if (codePoint < 0 || codePoint > 0x10FFFF) return "";
+                if (codePoint >= 0xD800 && codePoint <= 0xDFFF) return "";
+                try { return char.ConvertFromUtf32(codePoint); }
+                catch { return ""; }
             }
 
             private static List<string> ExtractHexTokens(string s)
@@ -834,14 +905,29 @@ namespace GinPdfRw
                 if (name == "iacute") return "í"; if (name == "Iacute") return "Í";
                 if (name == "oacute") return "ó"; if (name == "Oacute") return "Ó";
                 if (name == "uacute") return "ú"; if (name == "Uacute") return "Ú";
-                if (name == "dcaron") return "ď"; if (name == "tcaron") return "ť";
-                if (name == "ncaron") return "ň"; if (name == "endash") return "–";
-                if (name == "emdash") return "—"; if (name == "Euro") return "€";
-                if (name.StartsWith("uni") && name.Length == 7)
+                if (name == "dcaron") return "ď"; if (name == "Dcaron") return "Ď";
+                if (name == "tcaron") return "ť"; if (name == "Tcaron") return "Ť";
+                if (name == "ncaron") return "ň"; if (name == "Ncaron") return "Ň";
+                if (name == "endash") return "–"; if (name == "emdash") return "—";
+                if (name == "Euro") return "€"; if (name == "perthousand") return "‰";
+                if (name == "quotedblbase") return "„"; if (name == "quotedblleft") return "“";
+                if (name == "quotedblright") return "”"; if (name == "quotesinglbase") return "‚";
+                if (name == "guilsinglleft") return "‹"; if (name == "guilsinglright") return "›";
+                if (name == "section") return "§"; if (name == "degree") return "°";
+                if (name == "bullet") return "•"; if (name == "copyright") return "©";
+                if (name == "registered") return "®"; if (name == "trademark") return "™";
+                if (name == "nonbreakingspace" || name == "nbspace") return " ";
+                if (name.StartsWith("uni") && name.Length >= 7)
                 {
                     int u;
-                    if (int.TryParse(name.Substring(3), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out u))
-                        return ((char)u).ToString();
+                    if (int.TryParse(name.Substring(3, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out u))
+                        return SafeFromUtf32(u);
+                }
+                if (name.StartsWith("u") && name.Length >= 5 && name.Length <= 7)
+                {
+                    int u;
+                    if (int.TryParse(name.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out u))
+                        return SafeFromUtf32(u);
                 }
                 return null;
             }

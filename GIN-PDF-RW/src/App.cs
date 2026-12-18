@@ -14,13 +14,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v030")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v030")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v030")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v033")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v033")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v033")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.030.0.0")]
-[assembly: AssemblyVersion("0.030.0.0")]
+[assembly: AssemblyFileVersion("0.033.0.0")]
+[assembly: AssemblyVersion("0.033.0.0")]
 
 namespace GinPdfRw
 {
@@ -186,8 +186,9 @@ namespace GinPdfRw
             }
             MethodInfo asTask = asTaskGeneric.MakeGenericMethod(returnType);
             object task = asTask.Invoke(null, new object[] { asyncOp });
-            MethodInfo waitMethod = task.GetType().GetMethod("Wait", Type.EmptyTypes);
-            waitMethod.Invoke(task, null);
+            MethodInfo waitMethod = task.GetType().GetMethod("Wait", new Type[] { typeof(int) });
+            bool completed = (bool)waitMethod.Invoke(task, new object[] { 15000 });
+            if (!completed) throw new TimeoutException("WinRT operation timed out");
             PropertyInfo resultProp = task.GetType().GetProperty("Result");
             return resultProp.GetValue(task, null);
         }
@@ -205,8 +206,9 @@ namespace GinPdfRw
                 }
             }
             object task = asTask.Invoke(null, new object[] { asyncAction });
-            MethodInfo waitMethod = task.GetType().GetMethod("Wait", Type.EmptyTypes);
-            waitMethod.Invoke(task, null);
+            MethodInfo waitMethod = task.GetType().GetMethod("Wait", new Type[] { typeof(int) });
+            bool completed = (bool)waitMethod.Invoke(task, new object[] { 15000 });
+            if (!completed) throw new TimeoutException("WinRT operation timed out");
         }
     }
 
@@ -334,6 +336,14 @@ namespace GinPdfRw
                 RerenderAtCurrentZoom();
             };
 
+            var autoUpdateTimer = new System.Windows.Threading.DispatcherTimer();
+            autoUpdateTimer.Interval = TimeSpan.FromSeconds(2);
+            autoUpdateTimer.Tick += delegate {
+                autoUpdateTimer.Stop();
+                CheckForUpdates(true);
+            };
+            autoUpdateTimer.Start();
+
             Loaded += delegate {
                 DoFitPage();
             };
@@ -346,7 +356,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v030 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v033 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -354,9 +364,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v030 (Update)");
+            en.Add("UpdateBtn", "v033 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v030)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v033)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -393,7 +403,7 @@ namespace GinPdfRw
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v030 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v033 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -401,9 +411,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v030 (обновить)");
+            ru.Add("UpdateBtn", "v033 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v030)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v033)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -440,7 +450,7 @@ namespace GinPdfRw
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v030 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v033 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -448,9 +458,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v030 (оновити)");
+            uk.Add("UpdateBtn", "v033 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v030)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v033)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -487,7 +497,7 @@ namespace GinPdfRw
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v030 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v033 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -495,9 +505,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v030 (aktualizovat)");
+            cs.Add("UpdateBtn", "v033 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v030)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v033)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -732,7 +742,7 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v030";
+            Title = "GIN-PDF-RW v033";
             Width = 1240;
             Height = 880;
             MinWidth = 360;
@@ -961,7 +971,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v030 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v033 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -1201,7 +1211,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v030 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v033 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1859,104 +1869,96 @@ namespace GinPdfRw
                 using (var brushDark = new SolidBrush(System.Drawing.Color.FromArgb(24, 24, 37)))
                 using (var brushAccent = new SolidBrush(System.Drawing.Color.FromArgb(0, 102, 204)))
                 using (var brushGray = new SolidBrush(System.Drawing.Color.FromArgb(100, 105, 125)))
-                using (var fontHeader = new System.Drawing.Font("Segoe UI", 36, System.Drawing.FontStyle.Bold))
-                using (var fontSub = new System.Drawing.Font("Segoe UI", 16, System.Drawing.FontStyle.Regular))
-                using (var fontSection = new System.Drawing.Font("Segoe UI", 18, System.Drawing.FontStyle.Bold))
-                using (var fontBody = new System.Drawing.Font("Segoe UI", 14, System.Drawing.FontStyle.Regular))
+                using (var fontHeader = new System.Drawing.Font("Segoe UI", 54, System.Drawing.FontStyle.Bold))
+                using (var fontSub = new System.Drawing.Font("Segoe UI", 24, System.Drawing.FontStyle.Regular))
+                using (var fontSection = new System.Drawing.Font("Segoe UI", 30, System.Drawing.FontStyle.Bold))
+                using (var fontBody = new System.Drawing.Font("Segoe UI", 23, System.Drawing.FontStyle.Regular))
                 using (var penLine = new System.Drawing.Pen(System.Drawing.Color.FromArgb(220, 225, 235), 2))
-                using (var penAccent = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0, 102, 204), 4))
+                using (var penAccent = new System.Drawing.Pen(System.Drawing.Color.FromArgb(0, 102, 204), 5))
                 {
-                    g.DrawLine(penAccent, 100, 100, 300, 100);
-                    g.DrawString("GIN-PDF-RW", fontHeader, brushDark, 100, 120);
+                    g.DrawLine(penAccent, 100, 90, 340, 90);
+                    g.DrawString("GIN-PDF-RW", fontHeader, brushDark, 100, 110);
 
                     string subTitle, secHeader, welcome, footerText;
                     if (currentLang == "ru")
                     {
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
-                        secHeader = "Добро пожаловать в GIN-PDF-RW v030!";
-                        welcome = 
-                            "Основные возможности программы:\n\n" +
-                            "• Прокрутка колесом мыши: вертикальный скроллинг документа и перелистывание страниц\n" +
-                            "• Перемещение документа левой кнопкой мыши при увеличении (плавный панорамный drag-скроллинг)\n" +
-                            "• Клик по колесику мыши или клавиша Enter: циклическое переключение во весь экран и в окно\n" +
-                            "• Клавиши PageUp и PageDown: быстрое переключение на предыдущий и следующий PDF-файл в папке\n" +
-                            "• Масштабирование: Ctrl + колесико мыши, либо клавиши «+» и «-» на клавиатуре (включая Numpad)\n" +
-                            "• Полноэкранный режим по умолчанию с быстрым возвратом в окно (Escape, Enter, клик скролла, F11)\n" +
-                            "• Идеальное вмещение страниц (Fit Page): документ полностью виден на экране без искажений\n" +
-                            "• 3 темы оформления: Светлая [День], Нейтральная [Облако], Тёмная [Ночь]\n" +
-                            "• Аппаратный движок рендеринга PDF WinRT (DirectX Windows.Data.Pdf)\n" +
-                            "• Интерактивные AcroForms (галочки и текстовые поля) и цифровая подпись\n" +
-                            "• Высококонтрастный интерфейс и полная поддержка UTF-8";
+                        secHeader = "Добро пожаловать в GIN-PDF-RW!";
+                        welcome =
+                            "Последние изменения (v029 – v033):\n\n" +
+                            "• v033: Крупный читаемый стартовый экран и история последних 5 версий\n" +
+                            "• v033: Автопроверка обновлений через 2 с, защита от зависаний CMap/WinRT, эмоджи и все чешские символы\n" +
+                            "• v031: Двойной клик выделяет целое слово или длинное число вместо одного символа\n" +
+                            "• v030: Исправлено зависание парсера на Tagged PDF документах\n" +
+                            "• v029: Выделение текста мышью, тройной клик по строке, Ctrl+C и Ctrl+A\n\n" +
+                            "Управление:\n\n" +
+                            "• Колесо мыши: прокрутка и смена страниц  |  Ctrl + колесо / + / -: масштаб\n" +
+                            "• Левая кнопка мыши: выделение текста или перетаскивание при увеличении\n" +
+                            "• Клик по колесу / Enter / F11: полный экран  |  PageUp / PageDown: следующий PDF";
                         footerText = "Нажмите «Открыть (Ctrl+O)» для выбора вашего PDF-документа.";
                     }
                     else if (currentLang == "uk")
                     {
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
-                        secHeader = "Ласкаво просимо до GIN-PDF-RW v030!";
-                        welcome = 
-                            "Основні можливості програми:\n\n" +
-                            "• Прокручування коліщатком миші: вертикальний скролінг документа та перегортання сторінок\n" +
-                            "• Перетягування документа лівою кнопкою миші при масштабуванні (панорамний скролінг)\n" +
-                            "• Клік по коліщатку миші або клавіша Enter: циклічне перемикання на весь екран і у вікно\n" +
-                            "• Клавіші PageUp та PageDown: швидке перемикання на попередній та наступний PDF-файл у папці\n" +
-                            "• Масштабування: Ctrl + коліщатко миші, або клавіші «+» та «-» на клавіатурі (включно з Numpad)\n" +
-                            "• Повноекранний режим за замовчуванням зі швидким поверненням у вікно (Escape, Enter, скрол, F11)\n" +
-                            "• Ідеальне вміщення сторінок (Fit Page): документ повністю видно на екрані без спотворень\n" +
-                            "• 3 теми оформлення: Світла [День], Нейтральна [Хмара], Темна [Ніч]\n" +
-                            "• Апаратний рушій рендерингу PDF WinRT (Windows.Data.Pdf)\n" +
-                            "• Інтерактивні AcroForms (позначки та текстові поля) і цифровий підпис\n" +
-                            "• Висококонтрастний інтерфейс і повна підтримка UTF-8";
+                        secHeader = "Ласкаво просимо до GIN-PDF-RW!";
+                        welcome =
+                            "Останні зміни (v029 – v033):\n\n" +
+                            "• v033: Великий читабельний стартовий екран та історія останніх 5 версій\n" +
+                            "• v033: Автоперевірка оновлень через 2 с, захист від зависань CMap/WinRT, емоджі та чеські символи\n" +
+                            "• v031: Подвійний клік виділяє ціле слово або довге число замість одного символу\n" +
+                            "• v030: Виправлено зависання парсера на Tagged PDF документах\n" +
+                            "• v029: Виділення тексту мишею, потрійний клік по рядку, Ctrl+C і Ctrl+A\n\n" +
+                            "Керування:\n\n" +
+                            "• Коліщатко миші: прокрутка і сторінки  |  Ctrl + коліщатко / + / -: масштаб\n" +
+                            "• Ліва кнопка миші: виділення тексту або перетягування при збільшенні\n" +
+                            "• Клік по коліщатку / Enter / F11: повний екран  |  PageUp / PageDown: наступний PDF";
                         footerText = "Натисніть «Відкрити (Ctrl+O)» для вибору вашого PDF-документа.";
                     }
                     else if (currentLang == "cs")
                     {
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
-                        secHeader = "Vítejte v GIN-PDF-RW v030!";
-                        welcome = 
-                            "Hlavní funkce programu:\n\n" +
-                            "• Rolování kolečkem myši: svislé posouvání dokumentu a přepínání stránek\n" +
-                            "• Posouvání dokumentu levým tlačítkem myši při přiblížení (plynulé přetahování nahoru/dolů)\n" +
-                            "• Kliknutí na kolečko myši nebo klávesa Enter: cyklické přepínání mezi celou obrazovkou a oknem\n" +
-                            "• Klávesy PageUp a PageDown: rychlé přepínání na předchozí a další PDF soubor ve složce\n" +
-                            "• Zvětšení a zmenšení: Ctrl + kolečko myši, nebo klávesy «+» a «-» na klávesnici (včetně Numpadu)\n" +
-                            "• Režim celé obrazovky s rychlým návratem do okna (Escape, Enter, kolečko, F11)\n" +
-                            "• Přizpůsobení na stránku (Fit Page): dokument je celý viditelný na obrazovce bez zkreslení\n" +
-                            "• 3 motivy vzhledu: Světlý [Den], Neutrální šedý [Oblak], Tmavý [Noc]\n" +
-                            "• Hardwarově akcelerované vykreslování PDF WinRT (DirectX)\n" +
-                            "• Interaktivní AcroForms (zaškrtávací pole a text) a digitální podpis\n" +
-                            "• Vysoce kontrastní rozhraní a plná podpora UTF-8";
+                        secHeader = "Vítejte v GIN-PDF-RW!";
+                        welcome =
+                            "Poslední změny (v029 – v033):\n\n" +
+                            "• v033: Větší čitelná úvodní obrazovka a přehled posledních 5 verzí\n" +
+                            "• v033: Automatická kontrola aktualizací po 2 s, ochrana proti zamrznutí, emoji a všechny české znaky\n" +
+                            "• v031: Dvojklik označí celé slovo nebo dlouhé číslo místo jednoho znaku\n" +
+                            "• v030: Opraveno zamrznutí parseru u Tagged PDF dokumentů\n" +
+                            "• v029: Výběr textu myší, trojklik pro celý řádek, Ctrl+C a Ctrl+A\n\n" +
+                            "Ovládání:\n\n" +
+                            "• Kolečko myši: posun a stránky  |  Ctrl + kolečko / + / -: přiblížení\n" +
+                            "• Levé tlačítko: výběr textu nebo posouvání při přiblížení\n" +
+                            "• Klik na kolečko / Enter / F11: celá obrazovka  |  PageUp / PageDown: další PDF";
                         footerText = "Klikněte na «Otevřít (Ctrl+O)» pro otevření vašeho PDF dokumentu.";
                     }
                     else
                     {
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
-                        secHeader = "Welcome to GIN-PDF-RW v030!";
-                        welcome = 
-                            "Key Application Features:\n\n" +
-                            "• Mouse Wheel Scroll: Smooth vertical page scrolling and page navigation\n" +
-                            "• Left-Click Drag Panning: Effortlessly drag document up, down and across when zoomed in\n" +
-                            "• Mouse Wheel Click or Enter: Cyclically toggles fullscreen and normal window with menu\n" +
-                            "• PageUp and PageDown keys: Fast navigation to previous/next PDF file in folder\n" +
-                            "• Zoom control: Ctrl + Mouse Wheel, or '+' / '-' keys on keyboard (including Numpad)\n" +
-                            "• Borderless Fullscreen by default with quick restore to window (Escape, Enter, Wheel click, F11)\n" +
-                            "• Automatic Fit Page: Document fits 100% inside screen height & width without distortion\n" +
-                            "• 3-Way Theme Switcher: Day [Light], Neutral Cloud [Slate Gray], Night [Dark]\n" +
-                            "• Native Windows WinRT PDF Hardware Rendering Engine (DirectX)\n" +
-                            "• Interactive AcroForms Fill & Sign with X.509 Cryptographic Digital Signatures\n" +
-                            "• High-Contrast UI & Universal UTF-8 Localization";
+                        secHeader = "Welcome to GIN-PDF-RW!";
+                        welcome =
+                            "Recent Changes (v029 – v033):\n\n" +
+                            "• v033: Larger, high-legibility welcome screen and last 5 versions changelog\n" +
+                            "• v033: Auto-update check 2s after launch, CMap/WinRT hang protection, emoji & full Czech support\n" +
+                            "• v031: Double-click selects whole words and long numbers instead of a single character\n" +
+                            "• v030: Fixed PDF content tokenizer hang on Tagged PDFs\n" +
+                            "• v029: Full mouse text selection, triple-click line select, Ctrl+C and Ctrl+A\n\n" +
+                            "Controls:\n\n" +
+                            "• Mouse Wheel: scroll & turn pages  |  Ctrl + Wheel / + / -: zoom\n" +
+                            "• Left Mouse Button: select text or drag-pan when zoomed in\n" +
+                            "• Wheel Click / Enter / F11: fullscreen  |  PageUp / PageDown: next/previous PDF";
                         footerText = "Click 'Open (Ctrl+O)' to open your PDF documents.";
                     }
 
-                    g.DrawString(subTitle, fontSub, brushGray, 100, 185);
-                    g.DrawLine(penLine, 100, 230, 1488, 230);
+                    g.DrawString(subTitle, fontSub, brushGray, 100, 200);
+                    g.DrawLine(penLine, 100, 255, 1488, 255);
 
-                    g.DrawString(secHeader, fontSection, brushDark, 100, 270);
-                    g.DrawString(welcome, fontBody, brushDark, new RectangleF(100, 340, 1388, 1400));
+                    g.DrawString(secHeader, fontSection, brushDark, 100, 290);
+                    g.DrawString(welcome, fontBody, brushDark, new RectangleF(100, 365, 1388, 1650));
 
-                    g.DrawLine(penLine, 100, 1850, 1488, 1850);
-                    using (var fontFoot = new System.Drawing.Font("Segoe UI", 15, System.Drawing.FontStyle.Bold))
+                    g.DrawLine(penLine, 100, 2045, 1488, 2045);
+                    using (var fontFoot = new System.Drawing.Font("Segoe UI", 24, System.Drawing.FontStyle.Bold))
                     {
-                        g.DrawString(footerText, fontFoot, brushAccent, 100, 1890);
+                        g.DrawString(footerText, fontFoot, brushAccent, 100, 2080);
                     }
                 }
             }
@@ -2035,7 +2037,12 @@ namespace GinPdfRw
 
         private void CheckForManualUpdate()
         {
-            if (btnUpdate != null) btnUpdate.Content = T("CheckingUpdate");
+            CheckForUpdates(false);
+        }
+
+        private void CheckForUpdates(bool silent)
+        {
+            if (!silent && btnUpdate != null) btnUpdate.Content = T("CheckingUpdate");
             System.Threading.ThreadPool.QueueUserWorkItem(delegate {
                 string latestVer = null;
                 string commitSha = "main";
@@ -2078,22 +2085,24 @@ namespace GinPdfRw
                 catch (Exception ex) { lastErr = ex.Message; }
 
                 Dispatcher.BeginInvoke(new Action(delegate {
-                    if (btnUpdate != null) btnUpdate.Content = T("UpdateBtn");
+                    if (!silent && btnUpdate != null) btnUpdate.Content = T("UpdateBtn");
 
                     if (string.IsNullOrEmpty(latestVer))
                     {
-                        MessageBox.Show("Unable to check for updates" + (string.IsNullOrEmpty(lastErr) ? "." : ": " + lastErr), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
+                        if (!silent)
+                            MessageBox.Show("Unable to check for updates" + (string.IsNullOrEmpty(lastErr) ? "." : ": " + lastErr), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
 
-                    int localNum = 29;
+                    int localNum = Assembly.GetExecutingAssembly().GetName().Version.Minor;
                     int remoteNum = 0;
                     var rm = System.Text.RegularExpressions.Regex.Match(latestVer, "(\\d+)");
                     if (rm.Success) int.TryParse(rm.Groups[1].Value, out remoteNum);
 
                     if (remoteNum <= localNum)
                     {
-                        MessageBox.Show(T("UpdateUpToDate"), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
+                        if (!silent)
+                            MessageBox.Show(T("UpdateUpToDate"), T("UpdateTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                     else
                     {
