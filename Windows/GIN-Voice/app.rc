@@ -19,8 +19,8 @@
 1 24 "app.manifest"
 
 1 VERSIONINFO
-FILEVERSION 0,66,0,0
-PRODUCTVERSION 0,66,0,0
+FILEVERSION 0,70,0,0
+PRODUCTVERSION 0,70,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -32,13 +32,13 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "VladiMIR+AI"
-            VALUE "FileDescription", "GIN-Voice_v066"
-            VALUE "FileVersion", "v066"
+            VALUE "FileDescription", "GIN-Voice_v070"
+            VALUE "FileVersion", "v070"
             VALUE "InternalName", "GIN-Voice"
             VALUE "LegalCopyright", "VladiMIR+AI"
             VALUE "OriginalFilename", "GIN-Voice_Setup.exe"
-            VALUE "ProductName", "GIN-Voice_v066"
-            VALUE "ProductVersion", "v066"
+            VALUE "ProductName", "GIN-Voice_v070"
+            VALUE "ProductVersion", "v070"
         END
     END
     BLOCK "VarFileInfo"

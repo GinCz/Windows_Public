@@ -12,6 +12,31 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
+<summary><b>⚡ Релиз v070 (20.12.2026) — Sticky 1-Hour Groq Model Failover (whisper-large-v3 ➔ whisper-large-v3-turbo)</b></summary>
+
+- **Автоматический переход на `whisper-large-v3-turbo` на 1 час при лимите основной модели (`HTTP 429`):**
+  - При получении `HTTP 429` от `whisper-large-v3` приложение автоматически переключает активную модель на `whisper-large-v3-turbo` ровно на **1 час**, исключая лишние повторные запросы в лимитированную основную модель.
+  - Через 1 час после переключения `GIN-Voice` автоматически возвращается на основную качественную модель `whisper-large-v3`.
+  - В окне проверки ключа (`Test Key`) при активном fallback отображается статус использования `whisper-large-v3-turbo` и время возврата на основную модель.
+  - Добавлен unit-тест `TestGroqTranscriptionCooldownAndRecovery` для проверки 1-часового окна и автоматического возврата.
+
+</details>
+
+<details>
+<summary><b>🔧 Релиз v069 (20.12.2026) — Fix Tray Exit Opening Folder, Transcription Segment Drop & Clipboard Reliability</b></summary>
+
+- **Исправлено открытие рабочей папки при нажатии «Выход» в трее:**
+  - Устранена коллизия идентификаторов меню (`IDM_OPEN_APP_DIR` и `IDM_EXIT` оба имели ID `1008`, из-за чего клик по «Выход» открывал папку программы вместо завершения работы). `IDM_OPEN_APP_DIR` перенесён на уникальный ID `1015`.
+- **Исправлен пропуск распознанной речи при высоком `no_speech_prob`:**
+  - В `transcribeAudioBytes()` убрано ограничение `maxNoSpeech < 0.95` для fallback на `parsed.Text`, когда фильтр сегментов отбрасывает все сегменты, хотя `trimAudioSilence()` подтвердил наличие речи и `cleanHallucinations()` вернул непустой текст.
+  - Добавлено логирование пустых ответов Groq и результатов фильтрации галлюцинаций.
+- **Усилена надёжность буфера обмена (`setClipboardText` / `pasteText`):**
+  - Увеличено число попыток `OpenClipboard(hwndMain)` до 20 (по 20 мс) с резервным вызовом `OpenClipboard(0)` и детальным логированием Win32-ошибок.
+  - В `pasteText()` добавлена проверка результата `setClipboardText()` перед отправкой `Ctrl+V`.
+
+</details>
+
+<details>
 <summary><b>v068 (2026-12-17) — Local UTF-8 dictation log</b></summary>
 
 - Add a Settings toggle, retention selector (7 days, 30 days, 3/6/12 months), and a button to open the local `dictation.txt` file.
