@@ -1,1 +1,1 @@
-vless://c6d16010-019b-473a-ac32-4cff0b34ae8b@176.126.122.121:443?security=reality&encryption=none&pbk=6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4&sni=game.worldoftanks.com&sid=&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://080df59d-ad6f-4379-b7c5-426ae88621a4@109.66.98.75:443?security=reality&encryption=none&pbk=_5_edCHpQg5_0uVUkQwSvEPz5RRqTKh1qfGbrdwIjkA&sni=8e6c45t.us12.kettlemoor.icu&sid=4aaba043927be2b1&fp=firefox&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
