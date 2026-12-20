@@ -12,6 +12,15 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
+<summary><b>🎯 Релиз v072 (20.12.2026) — Quality-Only Multi-Key Failover (whisper-large-v3 Only)</b></summary>
+
+- **Переключение только между качественной моделью `whisper-large-v3` по ключам `1 ➔ 2 ➔ 3`:**
+  - Убран fallback на `whisper-large-v3-turbo`: при исчерпании квоты (`HTTP 429`) на одном ключе `GIN-Voice` ставит его на 1-часовой cooldown и переключается на следующий ключ с той же качественной моделью `whisper-large-v3`.
+  - Через 1 час автоматически возвращается на ключ `#1`.
+
+</details>
+
+<details>
 <summary><b>🔑 Релиз v071 (20.12.2026) — Support for 3 Groq API Keys with Smart 1-Hour Failover</b></summary>
 
 - **Поддержка 3-х независимых Groq API-ключей в Настройках:**
