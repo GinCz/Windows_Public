@@ -1,0 +1,53 @@
+name: Build GIN-PDF-RW Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build GIN-PDF-RW via build.cmd
+        shell: cmd
+        run: |
+          cd GIN-PDF-RW\src
+          call build.cmd
+
+      - name: Package release and update version.json
+        shell: pwsh
+        run: |
+          $verJson = Get-Content "GIN-PDF-RW\src\version.json" -Raw | ConvertFrom-Json
+          $setup = Get-ChildItem "GIN-PDF-RW\GIN-PDF-RW_v*_Setup.exe" | Select-Object -First 1
+          if (-not $setup) { throw "Setup.exe was not produced!" }
+          if ($setup.Name -match '(v\d{3})') { $ver = $Matches[1] } else { throw "Cannot parse version from $($setup.Name)" }
+          $num = $ver.Substring(1)
+
+          New-Item -ItemType Directory -Force -Path "GIN-PDF-RW\releases" | Out-Null
+          Move-Item -Force $setup.FullName "GIN-PDF-RW\releases\$($setup.Name)"
+
+          # Retain strictly 2 latest installers in releases/
+          $old = Get-ChildItem "GIN-PDF-RW\releases\GIN-PDF-RW_v*_Setup.exe" | Sort-Object Name -Descending | Select-Object -Skip 2
+          foreach ($f in $old) { Remove-Item -Force $f.FullName }
+
+          $verJson.current_version = $ver
+          $verJson.release_name = "GIN-PDF-RW $ver - Clean Word Copy & TJ Kerning Fix"
+          $verJson.version_number = "0.$num.0.0"
+          $verJson.release_date = (Get-Date -Format "yyyy-MM-dd")
+          $verJson.download_url = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/$($setup.Name)"
+          $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+          [System.IO.File]::WriteAllText((Resolve-Path "GIN-PDF-RW\src\version.json"), ($verJson | ConvertTo-Json -Depth 5), $utf8NoBom)
+
+      - name: Commit and push release
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add GIN-PDF-RW/releases/ GIN-PDF-RW/src/version.json
+          git commit -m "release(GIN-PDF-RW): build and publish Setup.exe"
+          git push

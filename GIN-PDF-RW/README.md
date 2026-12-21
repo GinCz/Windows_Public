@@ -1,8 +1,8 @@
-# 📄 GIN-PDF-RW — High-Performance Zen PDF Reader & Editor (`v034`)
+# 📄 GIN-PDF-RW — High-Performance Zen PDF Reader & Editor (`v035`)
 
 <div align="center">
 
-[![Latest Version](https://img.shields.io/badge/Version-v034%20(Latest)-89B4FA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW)
+[![Latest Version](https://img.shields.io/badge/Version-v035%20(Latest)-89B4FA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%20%7C%20x86%20%7C%20ARM64)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW)
 [![License](https://img.shields.io/badge/License-MIT-F9E2AF?style=for-the-badge)](docs/LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-CBA6F7?style=for-the-badge&logo=github)](https://github.com/GinCz)
@@ -13,7 +13,7 @@
 
 <br/>
 
-[![Download GIN-PDF-RW v034](https://img.shields.io/badge/📥%20Download%20Latest-GIN--PDF--RW%20v034%20Setup.exe-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v034_Setup.exe)
+[![Download GIN-PDF-RW v035](https://img.shields.io/badge/📥%20Download%20Latest-GIN--PDF--RW%20v035%20Setup.exe-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v035_Setup.exe)
 
 </div>
 
@@ -23,20 +23,20 @@
 
 | Release Package | Type | Target Architecture | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **`GIN-PDF-RW_v034_Setup.exe`** | Standalone Native GUI Installer | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download `v034` Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v034_Setup.exe) |
+| **`GIN-PDF-RW_v035_Setup.exe`** | Standalone Native GUI Installer | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download `v035` Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v035_Setup.exe) |
 
 ---
 
 ## 📸 Interface Preview
 
 <div align="center">
-  <img src="assets/preview.png" alt="GIN-PDF-RW v034 Interface" width="760" />
+  <img src="assets/preview.png" alt="GIN-PDF-RW v035 Interface" width="760" />
   <p><em>Clean, high-legibility Reader &amp; Editor interface with 4-language UI (EN / RU / UK / CS), larger welcome screen with recent changes, instant fullscreen toggle, and built-in silent auto-updater.</em></p>
 </div>
 
 ---
 
-## 🎯 Key Capabilities & Highlights (`v034`)
+## 🎯 Key Capabilities & Highlights (`v035`)
 
 ### 🔍 Dynamic Hi-DPI Vector Re-Rendering on Zoom
 Unlike conventional viewers that stretch static pre-rendered raster images, **GIN-PDF-RW** dynamically interfaces with the native Windows WinRT hardware rendering engine (`Windows.Data.Pdf.PdfDocument`).
@@ -70,7 +70,7 @@ Right-click anywhere on the document viewport to trigger a responsive, high-cont
 - Zero cloud uploads: complete on-device cryptographic security.
 
 ### 🔄 Silent Auto-Update & On-Demand Check
-- Automatically checks for updates **2 seconds after launch** in the background and provides the `v034 (Update)` toolbar button for 1-click silent self-updating directly from `GinCz/Windows_Public`.
+- Automatically checks for updates **2 seconds after launch** in the background and provides the `v035 (Update)` toolbar button for 1-click silent self-updating directly from `GinCz/Windows_Public`.
 
 ---
 
@@ -78,7 +78,7 @@ Right-click anywhere on the document viewport to trigger a responsive, high-cont
 
 - **Supported OS:** Windows 10 / Windows 11 (x64, x86, ARM64).
 - **Prerequisites:** .NET Framework 4.8 (pre-installed by default on Windows 10 and 11).
-- **Zero Dependencies:** Pure standalone installer — download and run **`GIN-PDF-RW_v034_Setup.exe`**.
+- **Zero Dependencies:** Pure standalone installer — download and run **`GIN-PDF-RW_v035_Setup.exe`**.
 
 ---
 
@@ -102,7 +102,7 @@ Right-click anywhere on the document viewport to trigger a responsive, high-cont
 
 | Version | Highlights |
 | :--- | :--- |
-| **`v034`** | Fixed spurious spaces inside copied words (e.g. when pasting into Stormware POHODA): continuous `TJ` kerning assembly, indirect `/W` CIDFont width lookup, wider fragment merging, and gap-aware clipboard joining. |
+| **`v035`** | Fixed spurious spaces inside copied words (e.g. when pasting into Stormware POHODA): continuous `TJ` kerning assembly, indirect `/W` CIDFont width lookup, wider fragment merging, and gap-aware clipboard joining. |
 | **`v033`** | Larger, high-legibility welcome screen displaying the last 5 versions changelog; automatic update check 2s after launch; CMap/WinRT hang protection; emoji & full Czech diacritics support; updated encoding & self-update reliability. |
 | **`v031`** | Double-click selects whole words and long numbers instead of a single character. |
 | **`v030`** | Fixed infinite loop and freeze in PDF content tokenizer (`TextExtract.cs`) when opening Excel-generated Tagged PDFs. |

@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-echo [GIN-PDF-RW] Compiling v034 binaries via Microsoft .NET csc.exe...
+echo [GIN-PDF-RW] Compiling v035 binaries via Microsoft .NET csc.exe...
 
 set "CSC="
 set "WPFDIR="
@@ -40,10 +40,10 @@ echo [3/3] Compiling Setup.exe with embedded resources...
     /resource:Uninstall.exe,Uninstall.exe ^
     /resource:app.ico,app.ico ^
     /r:PresentationFramework.dll,PresentationCore.dll,WindowsBase.dll,System.Xaml.dll,System.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Core.dll,Microsoft.CSharp.dll ^
-    /out:..\GIN-PDF-RW_v034_Setup.exe Setup.cs
+    /out:..\GIN-PDF-RW_v035_Setup.exe Setup.cs
 
 if %ERRORLEVEL% equ 0 (
-    echo [SUCCESS] Build completed successfully! GIN-PDF-RW_v034_Setup.exe created.
+    echo [SUCCESS] Build completed successfully! GIN-PDF-RW_v035_Setup.exe created.
 ) else (
     echo [ERROR] Build failed!
     exit /b %ERRORLEVEL%

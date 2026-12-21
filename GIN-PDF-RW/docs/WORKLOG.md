@@ -1,6 +1,6 @@
 # Worklog - GIN-PDF-RW
 
-## 2026-12-21 - v034 Fix Spurious Spaces Inside Copied Words (TJ Kerning & Clipboard Joining)
+## 2026-12-21 - v035 Fix Spurious Spaces Inside Copied Words (TJ Kerning & Clipboard Joining) + Automated Windows Build
 
 - **Target (reported by Vladimir):**
   - Selecting and copying text from PDF invoices in `GIN-PDF-RW` and pasting into Stormware POHODA (or Notepad) inserted spurious spaces inside words and numbers (e.g. `FO NE4 BUSI NESS LI M I T E D`, `A - 0 2 06 / 202 6`), whereas Foxit Reader copied them as whole words.
