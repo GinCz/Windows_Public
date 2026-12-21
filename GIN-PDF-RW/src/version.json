@@ -1,13 +1,13 @@
 {
   "name": "GIN-PDF-RW",
-  "current_version": "v034",
-  "release_name": "GIN-PDF-RW v034 - Clean Word Copy & TJ Kerning Fix",
-  "version_number": "0.034.0.0",
-  "release_date": "2026-12-21",
+  "current_version": "v033",
+  "release_name": "GIN-PDF-RW v033 - Larger Welcome Screen Font & Last 5 Versions Changelog",
+  "version_number": "0.033.0.0",
+  "release_date": "2026-12-18",
   "author": "Vladimir Bulantsev (@GinCz)",
   "copyright": "VladiMIR+AI",
   "license": "MIT",
   "encoding": "UTF-8",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v034_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v033_Setup.exe",
   "repository": "https://github.com/GinCz/GIN-PDF-RW"
 }
