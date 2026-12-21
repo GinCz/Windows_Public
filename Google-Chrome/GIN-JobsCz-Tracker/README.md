@@ -1,19 +1,19 @@
 <div align="center">
 
-# GIN Job Tracker (`v010`)
+# GIN Job Tracker (`v011`)
 
 **Language:** 🇬🇧 **English** | [🇷🇺 Русский](README.ru.md) | [🇨🇿 Čeština](README.cs.md)
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Extension-v010-brightgreen)
+![Version](https://img.shields.io/badge/Extension-v011-brightgreen)
 ![Installer](https://img.shields.io/badge/Installer-v012.cmd-blue)
 ![Portals](https://img.shields.io/badge/Portals-24%20Supported-blue)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A zero-clutter, privacy-first Chromium extension that tracks which job vacancies you have already applied to across **24 Czech & international job portals** — using only the toolbar icon.
 
-**[⬇️ Download GIN-JobsCz-Tracker_v010.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v010.zip)** • **[🚀 1-Click Installer (`v012.cmd`)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v012.cmd)**
+**[⬇️ Download GIN-JobsCz-Tracker_v011.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v011.zip)** • **[🚀 1-Click Installer (`v012.cmd`)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v012.cmd)**
 
 </div>
 
@@ -31,7 +31,7 @@ No popups, no banners, no overlays on the webpage — only the toolbar icon in t
 ## 🚀 1-Click Installation (Windows — Cent Browser / Chrome)
 Run **[GIN-JobsCz-Tracker_Install_v012.cmd](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v012.cmd)**:
 1. Self-elevates in an **Administrator PowerShell** window (single UAC prompt).
-2. Downloads the latest release (`v010`) directly from GitHub over TLS 1.2/1.3 (`curl.exe`).
+2. Downloads the latest release (`v011`) directly from GitHub over TLS 1.2/1.3 (`curl.exe`).
 3. Extracts files to `%LOCALAPPDATA%\GIN-JobsCz-Tracker` and verifies all required assets.
 4. Registers the `gin-jobtracker-update://` protocol in `HKCU\Software\Classes` for future 1-click updates.
 5. Copies `%LOCALAPPDATA%\GIN-JobsCz-Tracker` to your clipboard (`Ctrl+V`).

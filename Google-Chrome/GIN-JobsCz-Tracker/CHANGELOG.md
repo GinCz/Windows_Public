@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v011 (2026-12-21)
+- **Fixed Self-Lock in `Update-Silent.cmd`:** `Update-Silent.cmd` now copies itself to `%TEMP%\gin_jt_update_runner.cmd` before running PowerShell `Expand-Archive -Force`, preventing `tar.exe` from aborting when overwriting `Update-Silent.cmd` inside `%LOCALAPPDATA%\GIN-JobsCz-Tracker`. Also logs to `%TEMP%\gin_jt_update.log`.
+
 ## v010 (2026-12-21)
 - **Right-Click Backup & Restore:** Added `Backup History (Export JSON)` (saves all tracked applications into a single `GIN-JobTracker-Backup_YYYY-MM-DD.json` file via `chrome.downloads`) and `Restore History (Import JSON)` (`restore.html` / `restore.js` to merge/restore from JSON after a clean browser reinstall).
 

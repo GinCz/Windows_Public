@@ -2,50 +2,39 @@
 chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
 
+:: Re-launch from %TEMP% so %INSTALL_DIR%\Update-Silent.cmd is never locked during extraction
+if /I not "%~dp0"=="%TEMP%\" (
+    copy /Y "%~f0" "%TEMP%\gin_jt_update_runner.cmd" >nul
+    start "" /B cmd.exe /c ""%TEMP%\gin_jt_update_runner.cmd""
+    exit /b 0
+)
+
 set "INSTALL_DIR=%LOCALAPPDATA%\GIN-JobsCz-Tracker"
 set "RAW_ROOT=https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker"
-set "MANIFEST_URL=%RAW_ROOT%/manifest.json?t=%RANDOM%%RANDOM%"
-set "TMP_MANIFEST=%TEMP%\gin_jt_manifest_upd.json"
-set "VER=v009"
+set "LOG_FILE=%TEMP%\gin_jt_update.log"
+echo [%DATE% %TIME%] Starting update > "%LOG_FILE%"
 
-echo [GIN Job Tracker] Checking latest version on GitHub...
-curl.exe -fsSL --retry 2 "%MANIFEST_URL%" -o "%TMP_MANIFEST%"
-if errorlevel 1 exit /b 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
+  "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls13; " ^
+  "$InstallDir = Join-Path $env:LOCALAPPDATA 'GIN-JobsCz-Tracker'; " ^
+  "$RawRoot = 'https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker'; " ^
+  "$TmpMan = Join-Path $env:TEMP 'gin_jt_manifest_upd.json'; " ^
+  "& curl.exe -fsSL --retry 3 \"$RawRoot/manifest.json?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())\" -o $TmpMan; " ^
+  "if ($LASTEXITCODE -ne 0) { throw 'Failed to download manifest.json' }; " ^
+  "$Ver = (Get-Content $TmpMan -Raw -Encoding UTF8 | ConvertFrom-Json).version_name; " ^
+  "Remove-Item $TmpMan -Force -ErrorAction SilentlyContinue; " ^
+  "Write-Host \"[GIN Job Tracker] Updating to $Ver...\" -ForegroundColor Yellow; " ^
+  "$TmpZip = Join-Path $env:TEMP \"GIN-JobsCz-Tracker_$Ver.zip\"; " ^
+  "& curl.exe -fsSL --retry 3 \"$RawRoot/GIN-JobsCz-Tracker_$Ver.zip?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())\" -o $TmpZip; " ^
+  "if ($LASTEXITCODE -ne 0) { throw \"Failed to download ZIP for $Ver\" }; " ^
+  "Write-Host '[GIN Job Tracker] Closing Cent Browser...' -ForegroundColor Yellow; " ^
+  "Get-Process chrome -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; " ^
+  "Start-Sleep -Seconds 2; " ^
+  "Expand-Archive -Path $TmpZip -DestinationPath $InstallDir -Force; " ^
+  "Remove-Item $TmpZip -Force -ErrorAction SilentlyContinue; " ^
+  "$CentExe = @((Join-Path $env:LOCALAPPDATA 'CentBrowser\Application\chrome.exe'),(Join-Path $env:ProgramFiles 'CentBrowser\Application\chrome.exe'),(Join-Path ${env:ProgramFiles(x86)} 'CentBrowser\Application\chrome.exe')) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1; " ^
+  "$Ud = Join-Path $env:LOCALAPPDATA 'CentBrowser\User Data'; $Prof = 'Default'; " ^
+  "if (Test-Path $Ud) { $p = Get-ChildItem -Path $Ud -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' } | ForEach-Object { Get-Item (Join-Path $_.FullName 'Preferences') -ErrorAction SilentlyContinue } | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($p) { $Prof = $p.Directory.Name } }; " ^
+  "if ($CentExe) { Start-Process -FilePath $CentExe -ArgumentList \"--profile-directory=`\"$Prof`\"\",'--restore-last-session' }" >> "%LOG_FILE%" 2>&1
 
-for /f "tokens=2 delims=:," %%A in ('findstr /C:"version_name" "%TMP_MANIFEST%"') do (
-    set "RAW_VER=%%~A"
-    set "RAW_VER=!RAW_VER: =!"
-    set "RAW_VER=!RAW_VER:"=!"
-    if not "!RAW_VER!"=="" set "VER=!RAW_VER!"
-)
-del /f /q "%TMP_MANIFEST%" >nul 2>&1
-
-set "ZIP_URL=%RAW_ROOT%/GIN-JobsCz-Tracker_%VER%.zip?t=%RANDOM%%RANDOM%"
-set "TMP_ZIP=%TEMP%\GIN-JobsCz-Tracker_%VER%_upd.zip"
-
-echo [GIN Job Tracker] Downloading %VER%...
-curl.exe -fsSL --retry 3 --retry-delay 1 "%ZIP_URL%" -o "%TMP_ZIP%"
-if errorlevel 1 exit /b 1
-
-echo [GIN Job Tracker] Closing Cent Browser...
-taskkill /F /IM chrome.exe /T >nul 2>&1
-timeout /t 2 /nobreak >nul
-
-if not exist "%INSTALL_DIR%" mkdir "%INSTALL_DIR%"
-tar.exe -xf "%TMP_ZIP%" -C "%INSTALL_DIR%"
-del /f /q "%TMP_ZIP%" >nul 2>&1
-
-set "CENT_EXE=%LOCALAPPDATA%\CentBrowser\Application\chrome.exe"
-if not exist "%CENT_EXE%" set "CENT_EXE=%ProgramFiles%\CentBrowser\Application\chrome.exe"
-if not exist "%CENT_EXE%" set "CENT_EXE=%ProgramFiles(x86)%\CentBrowser\Application\chrome.exe"
-
-set "ACTIVE_PROFILE=Default"
-for /f "usebackq delims=" %%P in (`powershell.exe -NoProfile -Command "$ud = Join-Path $env:LOCALAPPDATA 'CentBrowser\User Data'; if (Test-Path $ud) { $p = Get-ChildItem -Path $ud -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' } | ForEach-Object { Get-Item (Join-Path $_.FullName 'Preferences') -ErrorAction SilentlyContinue } | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if ($p) { $p.Directory.Name } }"`) do (
-    if not "%%P"=="" set "ACTIVE_PROFILE=%%P"
-)
-
-if exist "%CENT_EXE%" (
-    echo [GIN Job Tracker] Relaunching Cent Browser in profile "%ACTIVE_PROFILE%"...
-    start "" "%CENT_EXE%" --profile-directory="%ACTIVE_PROFILE%" --restore-last-session
-)
 exit /b 0

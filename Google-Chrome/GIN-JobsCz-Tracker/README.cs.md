@@ -1,18 +1,18 @@
 <div align="center">
 
-# GIN Job Tracker (`v010`)
+# GIN Job Tracker (`v011`)
 
 **Jazyk:** [🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | 🇨🇿 **Čeština**
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Version-v010-brightgreen)
+![Version](https://img.shields.io/badge/Version-v011-brightgreen)
 ![Portals](https://img.shields.io/badge/Portals-24%20Supported-blue)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 Minimalistické rozšíření pro Chrome / Cent Browser, které sleduje vaše odpovědi na **24 českých a mezinárodních pracovních portálech** pouze pomocí barvy ikony v horní liště.
 
-**[⬇️ Stáhnout GIN-JobsCz-Tracker_v010.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v010.zip)** • **[🚀 Instalátor na 1 klik (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v012.cmd)**
+**[⬇️ Stáhnout GIN-JobsCz-Tracker_v011.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v011.zip)** • **[🚀 Instalátor na 1 klik (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v012.cmd)**
 
 </div>
 
@@ -29,5 +29,5 @@ Minimalistické rozšíření pro Chrome / Cent Browser, které sleduje vaše od
 - **Mezinárodní:** LinkedIn Jobs, Indeed, Glassdoor, Arc.dev, Jobeka, No Fluff Jobs, Welcome to the Jungle, Jooble, RemoteOK, We Work Remotely, Monster.
 
 ## 📦 Instalace
-1. Rozbalte **[GIN-JobsCz-Tracker_v010.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v010.zip)** do trvalé složky.
+1. Rozbalte **[GIN-JobsCz-Tracker_v011.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v011.zip)** do trvalé složky.
 2. Otevřete `chrome://extensions/`, zapněte **Režim pro vývojáře** a klikněte na **Načíst rozbalené** (nebo **Aktualizovat ↻**).
