@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v006 (2026-12-21)
+- **Right-Click "Update from GitHub":** Added `contextMenus` item on the toolbar icon. Right-clicking the icon and selecting **Update from GitHub** checks `manifest.json` in `GinCz/Windows_Public`; if a newer version is available, it displays a `NEW` badge and downloads the latest ZIP archive automatically (or shows `OK` for 4s if already up to date).
+
 ## v005 (2026-12-21)
 - **Multi-Portal Expansion (24 Czech & International Portals):** Added `portals.js` supporting:
   - **Czech Republic:** Jobs.cz, Práce.cz, Profesia.cz, StartupJobs.cz, VolnáMísta.cz, HitPráce.cz, JenPráce.cz, DobráPráce.cz, NaBrigádu (.cz / .info), Bazoš.cz (`prace.bazos.cz`), Cocuma.cz, Fajn-Brigády.cz, ÚřadPráce.cz, Atmoskop.cz.

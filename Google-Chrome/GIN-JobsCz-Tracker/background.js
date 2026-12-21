@@ -3,6 +3,9 @@
 importScripts("portals.js");
 
 const STORAGE_KEY = "gin_jobs_cz_history_v1";
+const REMOTE_MANIFEST_URL = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json";
+const REPO_RAW_BASE = "https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker";
+const MENU_UPDATE_ID = "gin-check-github-update";
 
 const ICONS = {
   green: {
@@ -25,6 +28,79 @@ function formatDateTime(isoStr) {
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
+function compareSemver(a, b) {
+  const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+function ensureContextMenu() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_UPDATE_ID,
+      title: "Update from GitHub",
+      contexts: ["action"]
+    });
+  });
+}
+
+chrome.runtime.onInstalled.addListener(ensureContextMenu);
+chrome.runtime.onStartup.addListener(ensureContextMenu);
+
+async function checkForUpdates(tabId) {
+  try {
+    await chrome.action.setBadgeBackgroundColor({ color: "#3b82f6" });
+    await chrome.action.setBadgeText({ text: "..." });
+
+    const resp = await fetch(`${REMOTE_MANIFEST_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const remote = await resp.json();
+    const local = chrome.runtime.getManifest();
+
+    if (compareSemver(remote.version, local.version) > 0) {
+      const verTag = remote.version_name || `v${remote.version}`;
+      const zipUrl = `${REPO_RAW_BASE}/GIN-JobsCz-Tracker_${verTag}.zip`;
+      await chrome.action.setBadgeBackgroundColor({ color: "#10b981" });
+      await chrome.action.setBadgeText({ text: "NEW" });
+      if (tabId && tabId > 0) {
+        await chrome.action.setTitle({
+          tabId,
+          title: `Update available: ${verTag} (current: ${local.version_name || local.version})`
+        });
+      }
+      await chrome.tabs.create({ url: zipUrl });
+    } else {
+      await chrome.action.setBadgeBackgroundColor({ color: "#10b981" });
+      await chrome.action.setBadgeText({ text: "OK" });
+      if (tabId && tabId > 0) {
+        await chrome.action.setTitle({
+          tabId,
+          title: `Up to date (${local.version_name || local.version}) — checked ${formatDateTime(new Date().toISOString())}`
+        });
+      }
+      setTimeout(() => {
+        chrome.action.setBadgeText({ text: "" }).catch(() => {});
+      }, 4000);
+    }
+  } catch (err) {
+    await chrome.action.setBadgeBackgroundColor({ color: "#ef4444" });
+    await chrome.action.setBadgeText({ text: "ERR" });
+    setTimeout(() => {
+      chrome.action.setBadgeText({ text: "" }).catch(() => {});
+    }, 4000);
+  }
+}
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === MENU_UPDATE_ID) {
+    checkForUpdates(tab && tab.id);
+  }
+});
+
 async function getHistory() {
   const res = await chrome.storage.local.get([STORAGE_KEY]);
   return res && res[STORAGE_KEY] ? res[STORAGE_KEY] : {};
@@ -46,7 +122,7 @@ async function updateTabIcon(tabId, urlStr) {
 
   if (!info) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v005 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v006 (not a vacancy page)" });
     return;
   }
 

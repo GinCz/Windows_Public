@@ -1,18 +1,18 @@
 <div align="center">
 
-# GIN Job Tracker (`v005`)
+# GIN Job Tracker (`v006`)
 
 **Язык:** [🇬🇧 English](README.md) | 🇷🇺 **Русский** | [🇨🇿 Čeština](README.cs.md)
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Version-v005-brightgreen)
+![Version](https://img.shields.io/badge/Version-v006-brightgreen)
 ![Portals](https://img.shields.io/badge/Portals-24%20Supported-blue)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 Минималистичное расширение для Cent Browser / Chrome, которое отмечает ваши отклики на **24 чешских и международных порталах работы** прямо цветом иконки справа сверху — без всплывающих окон и баннеров на странице.
 
-**[⬇️ Скачать GIN-JobsCz-Tracker_v005.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v005.zip)**
+**[⬇️ Скачать GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)**
 
 </div>
 
@@ -23,6 +23,7 @@
 - **Серая иконка (`⚪`)** — вы на этой вакансии впервые (отклик ещё не отправлялся) или это обычная страница.
 - **Зелёная галочка (`✅`)** — отклик уже отправлен (`Odeslat odpověď`, `Submit application` и т.п.). При наведении мыши на иконку показываются портал, точная дата/время (`DD.MM.YYYY HH:MM`) и ID вакансии.
 - **Ручное переключение в 1 клик** — нажатие на иконку на странице любой поддерживаемой вакансии вручную переключает статус `Серый ↔ Зелёная галочка`.
+- **Обновление с GitHub по правому клику** — правый клик по иконке → **Update from GitHub** проверяет новую версию в `GinCz/Windows_Public` и сразу скачивает свежий архив (или показывает `OK`).
 - **Бессрочное хранение:** данные лежат в `chrome.storage.local` (~50 000+ вакансий) и не стираются при перезапуске браузера или ClearCache.
 
 ---
@@ -38,7 +39,7 @@
 ---
 
 ## 📦 Установка в Cent Browser / Google Chrome
-1. Скачайте **[GIN-JobsCz-Tracker_v005.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v005.zip)** и распакуйте в постоянную папку (например, `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
+1. Скачайте **[GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** и распакуйте в постоянную папку (например, `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
 2. Откройте `chrome://extensions/`.
 3. Включите **Режим разработчика** → **Загрузить распакованное расширение** (или нажмите **Обновить ↻**, если обновляете).
 4. Закрепите иконку на панели инструментов справа сверху.
