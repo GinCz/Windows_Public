@@ -49,8 +49,8 @@ async function getHistory() {
 
 /**
  * Update toolbar icon and tooltip for the given tab.
- * - Grey icon: first visit / not applied yet (or non-vacancy page)
- * - Green checkmark icon: already applied (Odpovědět / Odeslat odpověď clicked)
+ * - Grey icon: not applied yet (or non-vacancy page)
+ * - Green checkmark icon: ONLY when status === "sent" (Odeslat odpověď clicked or manually marked)
  */
 async function updateTabIcon(tabId, urlStr) {
   if (!tabId || tabId < 0) return;
@@ -58,20 +58,19 @@ async function updateTabIcon(tabId, urlStr) {
 
   if (!jobId) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Jobs.cz Tracker v003 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Jobs.cz Tracker v004 (not a vacancy page)" });
     return;
   }
 
   const history = await getHistory();
   const rec = history[jobId];
 
-  if (rec) {
+  if (rec && rec.status === "sent") {
     const dt = formatDateTime(rec.sentAt || rec.clickedAt);
-    const label = rec.status === "sent" ? "Application sent (Odeslat odpověď)" : "Reply opened (Odpovědět)";
     await chrome.action.setIcon({ tabId, path: ICONS.green });
     await chrome.action.setTitle({
       tabId,
-      title: `Applied: ${label}\nDate: ${dt}\nVacancy #${jobId}\n(Click icon to reset)`
+      title: `Applied (Odeslat odpověď)\nDate: ${dt}\nVacancy #${jobId}\n(Click icon to reset)`
     });
   } else {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
@@ -91,28 +90,17 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
     return;
   }
 
-  if (msg.type === "JOB_APPLIED" && msg.jobId) {
+  if (msg.type === "JOB_APPLIED" && msg.jobId && msg.eventType === "sent") {
     (async () => {
       const history = await getHistory();
-      const existing = history[msg.jobId] || {};
       const nowIso = new Date().toISOString();
 
-      const updated = {
+      history[msg.jobId] = {
         jobId: msg.jobId,
-        status: existing.status === "sent" ? "sent" : msg.eventType,
-        clickedAt: existing.clickedAt || nowIso,
-        sentAt: existing.sentAt || (msg.eventType === "sent" ? nowIso : null),
-        title: msg.title || existing.title || ""
+        status: "sent",
+        sentAt: nowIso,
+        title: msg.title || ""
       };
-
-      if (msg.eventType === "sent") {
-        updated.status = "sent";
-        updated.sentAt = nowIso;
-      } else if (msg.eventType === "clicked_reply") {
-        updated.clickedAt = nowIso;
-      }
-
-      history[msg.jobId] = updated;
       await chrome.storage.local.set({ [STORAGE_KEY]: history });
 
       if (tabId) {
@@ -141,13 +129,12 @@ chrome.action.onClicked.addListener(async (tab) => {
   if (!jobId) return;
 
   const history = await getHistory();
-  if (history[jobId]) {
+  if (history[jobId] && history[jobId].status === "sent") {
     delete history[jobId];
   } else {
     history[jobId] = {
       jobId,
       status: "sent",
-      clickedAt: new Date().toISOString(),
       sentAt: new Date().toISOString(),
       title: tab.title || ""
     };

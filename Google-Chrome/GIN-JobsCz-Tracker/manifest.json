@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "GIN Jobs.cz Tracker",
-  "version": "0.3.0",
-  "version_name": "v003",
-  "description": "Minimalist toolbar indicator for Jobs.cz: grey icon on fresh vacancies, green checkmark when you have already applied.",
+  "version": "0.4.0",
+  "version_name": "v004",
+  "description": "Minimalist toolbar indicator for Jobs.cz: grey icon on fresh vacancies, green checkmark only after clicking Odeslat odpověď.",
   "permissions": [
     "storage",
     "tabs"
@@ -21,7 +21,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "GIN Jobs.cz Tracker v003",
+    "default_title": "GIN Jobs.cz Tracker v004",
     "default_icon": {
       "16": "icons/grey_16.png",
       "48": "icons/grey_48.png",

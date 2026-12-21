@@ -30,17 +30,17 @@
     }).catch(() => {});
   }
 
-  function sendApplied(jobId, eventType) {
+  function sendApplied(jobId) {
     chrome.runtime.sendMessage({
       type: "JOB_APPLIED",
       jobId,
-      eventType,
+      eventType: "sent",
       url: window.location.href,
       title: document.title || ""
     }).catch(() => {});
   }
 
-  // Capture clicks on "Odpovědět" and "Odeslat odpověď"
+  // Capture ONLY clicks on "Odeslat odpověď" (actual application submission)
   document.addEventListener("click", (e) => {
     const target = e.target && e.target.closest ? e.target.closest("button, a, [role='button'], input[type='submit']") : null;
     if (!target) return;
@@ -50,18 +50,7 @@
 
     if (txt.includes("odeslat odpověď") || txt.includes("odeslat odpoved")) {
       const jobId = extractJobId(window.location.href) || extractJobId(href);
-      if (jobId) sendApplied(jobId, "sent");
-      return;
-    }
-
-    if (
-      txt === "odpovědět" ||
-      txt.startsWith("odpovědět ") ||
-      txt === "mám zájem" ||
-      /\/jof\/\d+/i.test(href)
-    ) {
-      const jobId = extractJobId(href) || extractJobId(window.location.href);
-      if (jobId) sendApplied(jobId, "clicked_reply");
+      if (jobId) sendApplied(jobId);
     }
   }, true);
 
@@ -69,7 +58,7 @@
   document.addEventListener("submit", () => {
     const jobId = extractJobId(window.location.href);
     if (jobId && /\/jof\//i.test(window.location.pathname)) {
-      sendApplied(jobId, "sent");
+      sendApplied(jobId);
     }
   }, true);
 

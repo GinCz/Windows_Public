@@ -1,17 +1,17 @@
 <div align="center">
 
-# GIN Jobs.cz Tracker (`v003`)
+# GIN Jobs.cz Tracker (`v004`)
 
 **Language:** 🇬🇧 **English** | [🇷🇺 Русский](README.ru.md) | [🇨🇿 Čeština](README.cs.md)
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Version-v003-brightgreen)
+![Version](https://img.shields.io/badge/Version-v004-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A zero-clutter, privacy-first Chromium extension that tracks which **Jobs.cz** vacancies you have already applied to — using only the toolbar icon.
 
-**[⬇️ Download GIN-JobsCz-Tracker_v003.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v003.zip)**
+**[⬇️ Download GIN-JobsCz-Tracker_v004.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v004.zip)**
 
 </div>
 
@@ -36,7 +36,7 @@ When browsing job listings on **Jobs.cz** (`/rpd/<ID>/` or `/jof/<ID>/`), the we
 ---
 
 ## 📦 Installation (Cent Browser / Google Chrome)
-1. Download **[GIN-JobsCz-Tracker_v003.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v003.zip)** and extract it to a permanent folder (e.g., `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
+1. Download **[GIN-JobsCz-Tracker_v004.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v004.zip)** and extract it to a permanent folder (e.g., `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
 2. Open `chrome://extensions/` in your browser.
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the extracted folder.
@@ -44,7 +44,7 @@ When browsing job listings on **Jobs.cz** (`/rpd/<ID>/` or `/jof/<ID>/`), the we
 
 ---
 
-## 🔄 Changelog (`v003`)
+## 🔄 Changelog (`v004`)
 - Switched all UI tooltips, manifest metadata, and code comments to **English**.
 - Simplified indicator states strictly to **Grey** (not applied) and **Green Checkmark** (applied); removed the red icon.
 - Added multilingual documentation (`README.md`, `README.ru.md`, `README.cs.md`) and direct ZIP archive release in `GinCz/Windows_Public`.

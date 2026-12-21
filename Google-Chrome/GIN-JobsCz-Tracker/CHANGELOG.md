@@ -1,5 +1,9 @@
 # Changelog — GIN Jobs.cz Tracker
 
+## v004 (2026-12-21)
+- **Bugfix:** Removed `Odpovědět` (`clicked_reply`) auto-marking so merely opening an ad or inspecting the reply form no longer marks a vacancy as applied. Only clicking **Odeslat odpověď** (or submitting the `/jof/<ID>/` form) marks the vacancy with the green checkmark.
+- **Cleanup:** Legacy `clicked_reply` entries in `chrome.storage.local` are ignored so previously unsubmitted vacancies remain grey.
+
 ## v003 (2026-12-21)
 - Translated entire extension (`manifest.json`, `background.js`, `content.js`, tooltips) to **English**.
 - Simplified toolbar indicator to **Grey** (first visit / not applied yet) and **Green Checkmark** (already applied); removed the red icon completely.
