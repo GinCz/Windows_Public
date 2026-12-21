@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v009 (2026-12-21)
+- **Silent Updater (`Update-Silent.cmd`) Fix:** Now force-closes Cent Browser (`taskkill /F /IM chrome.exe /T`), detects the most recently active profile (`Default` / `Profile *`), and relaunches Cent Browser directly into that profile with `--profile-directory` + `--restore-last-session` (no manual closing and no Profile Picker). Also uses `raw.githubusercontent.com` with cache-buster.
+
 ## v008 (2026-12-21)
 - **Jobs.cz Company Subdomains & Teamio ATS:** Added full support for company-branded `*.jobs.cz` career subdomains (e.g. `vzp.jobs.cz`, `cnb.jobs.cz`, etc.) and `*.teamio.com` application forms in `manifest.json` and `portals.js`.
 
