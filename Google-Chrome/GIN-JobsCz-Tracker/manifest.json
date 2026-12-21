@@ -1,16 +1,43 @@
 {
   "manifest_version": 3,
-  "name": "GIN Jobs.cz Tracker",
-  "version": "0.4.0",
-  "version_name": "v004",
-  "description": "Minimalist toolbar indicator for Jobs.cz: grey icon on fresh vacancies, green checkmark only after clicking Odeslat odpověď.",
+  "name": "GIN Job Tracker (Jobs.cz + 20 Portals)",
+  "version": "0.5.0",
+  "version_name": "v005",
+  "description": "Minimalist toolbar indicator for 20+ Czech and international job portals: grey icon on fresh vacancies, green checkmark when applied.",
   "permissions": [
     "storage",
     "tabs"
   ],
   "host_permissions": [
-    "https://www.jobs.cz/*",
-    "https://jobs.cz/*"
+    "https://*.jobs.cz/*",
+    "https://*.prace.cz/*",
+    "https://*.profesia.cz/*",
+    "https://*.startupjobs.cz/*",
+    "https://*.volnamista.cz/*",
+    "https://*.hitprace.cz/*",
+    "https://*.jenprace.cz/*",
+    "https://*.dobraprace.cz/*",
+    "https://*.nabrigadu.cz/*",
+    "https://*.nabrigadu.info/*",
+    "https://*.bazos.cz/*",
+    "https://*.cocuma.cz/*",
+    "https://*.fajn-brigady.cz/*",
+    "https://*.uradprace.cz/*",
+    "https://*.atmoskop.cz/*",
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.glassdoor.com/*",
+    "https://*.glassdoor.co.uk/*",
+    "https://*.arc.dev/*",
+    "https://*.jobeka.com/*",
+    "https://*.jobeka.cz/*",
+    "https://*.nofluffjobs.com/*",
+    "https://*.welcometothejungle.com/*",
+    "https://*.jooble.org/*",
+    "https://*.remoteok.com/*",
+    "https://*.weworkremotely.com/*",
+    "https://*.monster.com/*",
+    "https://*.monster.cz/*"
   ],
   "icons": {
     "16": "icons/green_16.png",
@@ -21,7 +48,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "GIN Jobs.cz Tracker v004",
+    "default_title": "GIN Job Tracker v005",
     "default_icon": {
       "16": "icons/grey_16.png",
       "48": "icons/grey_48.png",
@@ -31,10 +58,38 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.jobs.cz/*",
-        "https://jobs.cz/*"
+        "https://*.jobs.cz/*",
+        "https://*.prace.cz/*",
+        "https://*.profesia.cz/*",
+        "https://*.startupjobs.cz/*",
+        "https://*.volnamista.cz/*",
+        "https://*.hitprace.cz/*",
+        "https://*.jenprace.cz/*",
+        "https://*.dobraprace.cz/*",
+        "https://*.nabrigadu.cz/*",
+        "https://*.nabrigadu.info/*",
+        "https://*.bazos.cz/*",
+        "https://*.cocuma.cz/*",
+        "https://*.fajn-brigady.cz/*",
+        "https://*.uradprace.cz/*",
+        "https://*.atmoskop.cz/*",
+        "https://*.linkedin.com/*",
+        "https://*.indeed.com/*",
+        "https://*.glassdoor.com/*",
+        "https://*.glassdoor.co.uk/*",
+        "https://*.arc.dev/*",
+        "https://*.jobeka.com/*",
+        "https://*.jobeka.cz/*",
+        "https://*.nofluffjobs.com/*",
+        "https://*.welcometothejungle.com/*",
+        "https://*.jooble.org/*",
+        "https://*.remoteok.com/*",
+        "https://*.weworkremotely.com/*",
+        "https://*.monster.com/*",
+        "https://*.monster.cz/*"
       ],
       "js": [
+        "portals.js",
         "content.js"
       ],
       "run_at": "document_idle"

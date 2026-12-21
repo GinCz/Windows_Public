@@ -1,26 +1,59 @@
 (() => {
   "use strict";
 
-  /**
-   * Extract canonical numeric Jobs.cz vacancy ID from URL.
-   */
-  function extractJobId(urlStr) {
-    if (!urlStr) return null;
-    try {
-      const u = new URL(urlStr, window.location.origin);
-      const match = u.pathname.match(/\/(?:rpd|jof|fp)\/(\d+)/i);
-      if (match) return match[1];
-      const qId = u.searchParams.get("jobId") || u.searchParams.get("id");
-      if (qId && /^\d+$/.test(qId)) return qId;
-    } catch (_) {
-      const fallback = String(urlStr).match(/\/(?:rpd|jof|fp)\/(\d+)/i);
-      if (fallback) return fallback[1];
-    }
-    return null;
-  }
+  const SUBMIT_PHRASES = [
+    // Czech & Slovak
+    "odeslat odpověď",
+    "odeslat odpoved",
+    "odeslat žádost",
+    "odeslat zadost",
+    "odeslat životopis",
+    "odeslat zivotopis",
+    "odeslat přihlášku",
+    "odeslat prihlasku",
+    "poslat odpověď",
+    "poslat odpoved",
+    "odoslať odpoveď",
+    "odoslat odpoved",
+    "odoslať žiadosť",
+    // English (LinkedIn, Indeed, Glassdoor, Arc, NoFluffJobs, etc.)
+    "submit application",
+    "send application",
+    "confirm application",
+    "complete application",
+    "apply for this job",
+    "submit your application"
+  ];
 
   function normText(el) {
-    return (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    return (el.innerText || el.textContent || el.value || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function isSubmitButton(el) {
+    const txt = normText(el);
+    if (!txt) return false;
+    for (const phrase of SUBMIT_PHRASES) {
+      if (txt.includes(phrase)) return true;
+    }
+    // Generic "submit" or "apply now" ONLY when inside an application modal or application form
+    if ((txt === "submit" || txt === "odeslat" || txt === "apply now") && el.closest("form, [role='dialog']")) {
+      const form = el.closest("form");
+      if (form && isSearchOrAuthForm(form)) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function isSearchOrAuthForm(form) {
+    if (!form) return false;
+    const role = (form.getAttribute("role") || "").toLowerCase();
+    const action = (form.getAttribute("action") || "").toLowerCase();
+    const cls = (form.className || "").toLowerCase();
+    return (
+      role === "search" ||
+      /search|login|signin|auth|filter|newsletter/.test(action) ||
+      /search|login|auth|filter/.test(cls)
+    );
   }
 
   function notifyTabUrl() {
@@ -30,39 +63,37 @@
     }).catch(() => {});
   }
 
-  function sendApplied(jobId) {
+  function sendApplied(info) {
+    if (!info) return;
     chrome.runtime.sendMessage({
       type: "JOB_APPLIED",
-      jobId,
+      jobKey: info.key,
+      portal: info.portal,
       eventType: "sent",
       url: window.location.href,
       title: document.title || ""
     }).catch(() => {});
   }
 
-  // Capture ONLY clicks on "Odeslat odpověď" (actual application submission)
+  // Capture explicit application submission clicks
   document.addEventListener("click", (e) => {
     const target = e.target && e.target.closest ? e.target.closest("button, a, [role='button'], input[type='submit']") : null;
     if (!target) return;
 
-    const txt = normText(target);
-    const href = target.getAttribute("href") || "";
-
-    if (txt.includes("odeslat odpověď") || txt.includes("odeslat odpoved")) {
-      const jobId = extractJobId(window.location.href) || extractJobId(href);
-      if (jobId) sendApplied(jobId);
+    if (isSubmitButton(target)) {
+      const info = window.GIN_PORTALS.extractJobInfo(window.location.href);
+      if (info) sendApplied(info);
     }
   }, true);
 
-  // Capture form submission on /jof/<id> application pages
-  document.addEventListener("submit", () => {
-    const jobId = extractJobId(window.location.href);
-    if (jobId && /\/jof\//i.test(window.location.pathname)) {
-      sendApplied(jobId);
-    }
+  // Capture form submission on a valid vacancy page (excluding search/login forms)
+  document.addEventListener("submit", (e) => {
+    if (isSearchOrAuthForm(e.target)) return;
+    const info = window.GIN_PORTALS.extractJobInfo(window.location.href);
+    if (info) sendApplied(info);
   }, true);
 
-  // Watch Next.js App Router SPA route transitions
+  // Watch SPA route transitions (Jobs.cz Next.js, LinkedIn, StartupJobs, etc.)
   let lastUrl = window.location.href;
   setInterval(() => {
     if (window.location.href !== lastUrl) {

@@ -1,5 +1,7 @@
 "use strict";
 
+importScripts("portals.js");
+
 const STORAGE_KEY = "gin_jobs_cz_history_v1";
 
 const ICONS = {
@@ -15,25 +17,6 @@ const ICONS = {
   }
 };
 
-/**
- * Extract canonical numeric Jobs.cz vacancy ID from URL.
- */
-function extractJobId(urlStr) {
-  if (!urlStr) return null;
-  try {
-    const u = new URL(urlStr);
-    if (!/(^|\.)jobs\.cz$/i.test(u.hostname)) return null;
-    const match = u.pathname.match(/\/(?:rpd|jof|fp)\/(\d+)/i);
-    if (match) return match[1];
-    const qId = u.searchParams.get("jobId") || u.searchParams.get("id");
-    if (qId && /^\d+$/.test(qId)) return qId;
-  } catch (_) {}
-  return null;
-}
-
-/**
- * Format ISO timestamp into DD.MM.YYYY HH:MM.
- */
 function formatDateTime(isoStr) {
   if (!isoStr) return "";
   const d = new Date(isoStr);
@@ -47,36 +30,41 @@ async function getHistory() {
   return res && res[STORAGE_KEY] ? res[STORAGE_KEY] : {};
 }
 
-/**
- * Update toolbar icon and tooltip for the given tab.
- * - Grey icon: not applied yet (or non-vacancy page)
- * - Green checkmark icon: ONLY when status === "sent" (Odeslat odpověď clicked or manually marked)
- */
+function findRecord(history, info) {
+  if (!info) return null;
+  const direct = history[info.key];
+  if (direct && direct.status === "sent") return direct;
+  if (info.legacyId && history[info.legacyId] && history[info.legacyId].status === "sent") {
+    return history[info.legacyId];
+  }
+  return null;
+}
+
 async function updateTabIcon(tabId, urlStr) {
   if (!tabId || tabId < 0) return;
-  const jobId = extractJobId(urlStr);
+  const info = self.GIN_PORTALS.extractJobInfo(urlStr);
 
-  if (!jobId) {
+  if (!info) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Jobs.cz Tracker v004 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v005 (not a vacancy page)" });
     return;
   }
 
   const history = await getHistory();
-  const rec = history[jobId];
+  const rec = findRecord(history, info);
 
-  if (rec && rec.status === "sent") {
+  if (rec) {
     const dt = formatDateTime(rec.sentAt || rec.clickedAt);
     await chrome.action.setIcon({ tabId, path: ICONS.green });
     await chrome.action.setTitle({
       tabId,
-      title: `Applied (Odeslat odpověď)\nDate: ${dt}\nVacancy #${jobId}\n(Click icon to reset)`
+      title: `Applied on ${info.portal}\nDate: ${dt}\nID: ${info.id}\n(Click icon to reset)`
     });
   } else {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
     await chrome.action.setTitle({
       tabId,
-      title: `Not applied yet (Vacancy #${jobId})\n(Click icon to mark as applied)`
+      title: `${info.portal}: Not applied yet (#${info.id})\n(Click icon to mark as applied)`
     });
   }
 }
@@ -90,15 +78,14 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
     return;
   }
 
-  if (msg.type === "JOB_APPLIED" && msg.jobId && msg.eventType === "sent") {
+  if (msg.type === "JOB_APPLIED" && msg.jobKey && msg.eventType === "sent") {
     (async () => {
       const history = await getHistory();
-      const nowIso = new Date().toISOString();
-
-      history[msg.jobId] = {
-        jobId: msg.jobId,
+      history[msg.jobKey] = {
+        jobKey: msg.jobKey,
+        portal: msg.portal || "",
         status: "sent",
-        sentAt: nowIso,
+        sentAt: new Date().toISOString(),
         title: msg.title || ""
       };
       await chrome.storage.local.set({ [STORAGE_KEY]: history });
@@ -125,15 +112,18 @@ chrome.tabs.onActivated.addListener(async (activeInfo) => {
 
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab || !tab.id || !tab.url) return;
-  const jobId = extractJobId(tab.url);
-  if (!jobId) return;
+  const info = self.GIN_PORTALS.extractJobInfo(tab.url);
+  if (!info) return;
 
   const history = await getHistory();
-  if (history[jobId] && history[jobId].status === "sent") {
-    delete history[jobId];
+  const existing = findRecord(history, info);
+  if (existing) {
+    delete history[info.key];
+    if (info.legacyId) delete history[info.legacyId];
   } else {
-    history[jobId] = {
-      jobId,
+    history[info.key] = {
+      jobKey: info.key,
+      portal: info.portal,
       status: "sent",
       sentAt: new Date().toISOString(),
       title: tab.title || ""
