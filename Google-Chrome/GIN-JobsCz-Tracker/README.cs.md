@@ -12,7 +12,7 @@
 
 Minimalistické rozšíření pro Chrome / Cent Browser, které sleduje vaše odpovědi na **24 českých a mezinárodních pracovních portálech** pouze pomocí barvy ikony v horní liště.
 
-**[⬇️ Stáhnout GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 Instalátor na 1 klik (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v008.cmd)**
+**[⬇️ Stáhnout GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 Instalátor na 1 klik (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v009.cmd)**
 
 </div>
 

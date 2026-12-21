@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v009 Installer (2026-12-21)
+- **Active Profile Detection (`GIN-JobsCz-Tracker_Install_v009.cmd`):** Automatically detects the most recently used browser profile (`Default` / `Profile *`) and passes `--profile-directory` so `chrome://extensions/` opens directly inside the active profile instead of stopping at the Profile Picker.
+
 ## v008 Installer (2026-12-21)
 - **Bugfix (`GIN-JobsCz-Tracker_Install_v008.cmd`):** Fixed `Invoke-Expression` regex matching (`(?ms)^#PS_BEGIN\r?\n(.*)^#PS_STOP`) so the embedded PowerShell block no longer captures `<#` from the wrapper line, and added `try/catch` error pause so the window never closes silently.
 

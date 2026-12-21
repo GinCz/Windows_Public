@@ -86,10 +86,21 @@ $CentPaths = @(
 )
 $CentExe = $CentPaths | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 
+$UserDataDir = Join-Path $env:LOCALAPPDATA "CentBrowser\User Data"
+$ActiveProfile = "Default"
+if (Test-Path $UserDataDir) {
+    $LatestPref = Get-ChildItem -Path $UserDataDir -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -eq "Default" -or $_.Name -like "Profile *" } |
+        ForEach-Object { Get-Item (Join-Path $_.FullName "Preferences") -ErrorAction SilentlyContinue } |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -First 1
+    if ($LatestPref) { $ActiveProfile = $LatestPref.Directory.Name }
+}
+
 function Test-CentInstalled {
     $PrefFiles = @(
-        (Join-Path $env:LOCALAPPDATA "CentBrowser\User Data\Default\Preferences"),
-        (Join-Path $env:LOCALAPPDATA "CentBrowser\User Data\Default\Secure Preferences")
+        (Join-Path $UserDataDir "$ActiveProfile\Preferences"),
+        (Join-Path $UserDataDir "$ActiveProfile\Secure Preferences")
     )
     foreach ($pf in $PrefFiles) {
         if (Test-Path $pf) {
@@ -106,10 +117,10 @@ $AlreadyLoaded = Test-CentInstalled
 Write-Host ""
 Write-Host "============================================================================" -ForegroundColor Cyan
 if ($AlreadyLoaded) {
-    Write-Host "  [OK] Расширение уже подключено в Cent Browser!" -ForegroundColor Green
+    Write-Host "  [OK] Расширение уже подключено в профиле '$ActiveProfile'!" -ForegroundColor Green
     Write-Host "  В chrome://extensions/ просто нажмите значок обновления (Обновить)." -ForegroundColor White
 } else {
-    Write-Host "  Пошаговая инструкция (остался 1 раз):" -ForegroundColor White
+    Write-Host "  Пошаговая инструкция (профиль: $ActiveProfile):" -ForegroundColor White
     Write-Host "  1. Сейчас откроется страница chrome://extensions/" -ForegroundColor Gray
     Write-Host "  2. Включите 'Режим разработчика' (переключатель справа сверху)" -ForegroundColor Gray
     Write-Host "  3. Нажмите 'Загрузить распакованное' -> Ctrl+V -> Enter" -ForegroundColor Gray
@@ -119,14 +130,14 @@ Write-Host "====================================================================
 Write-Host ""
 
 if ($CentExe) {
-    Start-Process -FilePath $CentExe -ArgumentList "chrome://extensions/"
+    Start-Process -FilePath $CentExe -ArgumentList "--profile-directory=`"$ActiveProfile`"","chrome://extensions/"
 }
 
 if (-not $AlreadyLoaded) {
     Write-Host "После загрузки расширения в браузере нажмите любую клавишу для проверки..." -ForegroundColor Yellow
     $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
     if (Test-CentInstalled) {
-        Write-Host "`n[OK] Проверка пройдена: расширение установлено в Cent Browser!" -ForegroundColor Green
+        Write-Host "`n[OK] Проверка пройдена: расширение установлено в профиле '$ActiveProfile'!" -ForegroundColor Green
     } else {
         Write-Host "`n[INFO] Файлы на месте ($InstallDir). Если вы загрузили расширение, оно сохранится при обновлении профиля браузера." -ForegroundColor Cyan
     }

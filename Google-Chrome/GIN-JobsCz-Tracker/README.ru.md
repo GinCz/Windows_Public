@@ -12,7 +12,7 @@
 
 Минималистичное расширение для Cent Browser / Chrome, которое отмечает ваши отклики на **24 чешских и международных порталах работы** прямо цветом иконки справа сверху — без всплывающих окон и баннеров на странице.
 
-**[⬇️ Скачать GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 Установщик в 1 клик (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v008.cmd)**
+**[⬇️ Скачать GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 Установщик в 1 клик (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v009.cmd)**
 
 </div>
 
