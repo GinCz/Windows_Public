@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "GIN Jobs.cz Tracker",
+  "version": "0.3.0",
+  "version_name": "v003",
+  "description": "Minimalist toolbar indicator for Jobs.cz: grey icon on fresh vacancies, green checkmark when you have already applied.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.jobs.cz/*",
+    "https://jobs.cz/*"
+  ],
+  "icons": {
+    "16": "icons/green_16.png",
+    "48": "icons/green_48.png",
+    "128": "icons/green_128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "GIN Jobs.cz Tracker v003",
+    "default_icon": {
+      "16": "icons/grey_16.png",
+      "48": "icons/grey_48.png",
+      "128": "icons/grey_128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.jobs.cz/*",
+        "https://jobs.cz/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
