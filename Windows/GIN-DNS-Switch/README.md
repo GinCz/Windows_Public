@@ -4,7 +4,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011%20(x64%20%7C%20x86)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Engine](https://img.shields.io/badge/Triple--Engine-WMI%20%7C%20NetTCPIP%20%7C%20Netsh-00C853?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/GinCz/Windows_Public)
-[![Latest Release](https://img.shields.io/badge/Release-v014%20(Latest)-00E676?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe)
+[![Latest Release](https://img.shields.io/badge/Release-v014%20(Latest)-00E676?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
 [![RAM Footprint](https://img.shields.io/badge/Idle%20RAM-0%20MB%20(Zero%20Background)-0284C7?style=for-the-badge&logo=speedtest&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![Dual-Stack](https://img.shields.io/badge/Stack-IPv4%20%2B%20IPv6%20Ready-7C3AED?style=for-the-badge&logo=internet-explorer&logoColor=white)](https://github.com/GinCz/Windows_Public)
 [![License](https://img.shields.io/badge/License-Freeware-FF6D00?style=for-the-badge)](https://github.com/GinCz/Windows_Public)
@@ -12,13 +12,11 @@
 <br/>
 
 ### ⚡ Smart High-Performance DNS Profile Manager for Windows
-**1-Click Switching • Physical Adapter Auto-Detection • VirtualBox Exclusion • Trilingual UI • Zero Memory**
+**1-Click Switching • Multi-Adapter Checkboxes • Physical Adapter Auto-Detection • Trilingual UI • Zero Idle RAM**
 
 <br/>
 
-[![Download Installer](https://img.shields.io/badge/🚀%20Download-GIN--DNS--Switch%20v014%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe)
-[![Mirror Download](https://img.shields.io/badge/📥%20Mirror-Direct%20Download%20(Raw)-0284C7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/raw/main/projects/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe)
-[![GitHub Repository](https://img.shields.io/badge/💻%20GitHub-Windows__Public%2FGIN--DNS--Switch-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
+[![Download GIN-DNS-Switch v014](https://img.shields.io/badge/📥%20Download%20Latest-GIN--DNS--Switch%20v014%20Setup.exe-00E676?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe)
 
 </div>
 
@@ -35,8 +33,8 @@
 ## 📸 Application Screenshot & Interface
 
 <div align="center">
-  <img src="assets/preview.png" alt="GIN-DNS-Switch v012 Interface" width="540" style="border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.55);" />
-  <p><em>Modern, dark-themed WPF control panel with real-time active DNS detection, vibrant neon card status, trilingual localization (EN / RU / CS), and instant 1-click apply.</em></p>
+  <img src="assets/preview.png" alt="GIN-DNS-Switch v014 Interface" width="520" />
+  <p><em>Modern, dark-themed WPF control panel with multi-adapter checkboxes (WiFi / Ethernet / NET), real-time active DNS detection, vibrant neon card status, trilingual localization (EN / RU / CS), and direct Network Connections access.</em></p>
 </div>
 
 ---
@@ -49,8 +47,8 @@ Changing DNS manually in Windows usually requires navigating through 5 layers of
 `Settings / Control Panel ➔ Network Connections ➔ Adapter Properties ➔ Internet Protocol Version 4 (TCP/IPv4) ➔ Properties ➔ Use the following DNS server addresses`.
 
 **GIN-DNS-Switch eliminates this friction permanently.** With a single click from your Desktop or Start Menu:
-- Automatically detects your primary active physical network adapter (Realtek USB GbE, Intel PCIe LAN, Wi-Fi 6/6E/7).
-- Applies your selected DNS profile across **IPv4 and IPv6** simultaneously using a **Triple-Engine architecture (WMI + NetTCPIP + Netsh)**.
+- Automatically detects all physical network adapters (Wi-Fi, wired Ethernet, USB GbE) and excludes virtual interfaces.
+- Applies your selected DNS profile across **IPv4 and IPv6** simultaneously on all checked adapters using a **Triple-Engine architecture (WMI + NetTCPIP + Netsh)**.
 - Flushes the Windows DNS resolver cache (`ipconfig /flushdns`) and refreshes dynamic registrations (`ipconfig /registerdns`).
 - Shuts down cleanly with **0 MB residual RAM footprint** — zero background daemons, zero telemetry, zero bloat.
 
@@ -69,36 +67,30 @@ Changing DNS manually in Windows usually requires navigating through 5 layers of
 
 ---
 
-## ✨ Key Features & Technical Innovations in `v012`
+## ✨ Key Features & Technical Innovations (`v014`)
 
-### 1. 🎯 Smart Physical Adapter Auto-Detection (`Get-PrimaryActiveAdapter`)
-Many multi-adapter setups suffer from DNS switchers applying settings to inactive virtual interfaces (e.g. *VirtualBox Host-Only Ethernet Adapter*, *VMware Virtual Ethernet*, *Hyper-V vEthernet*, *WSL*, *ZeroTier*, or *WireGuard*).
-- **v012 Solution:** Intelligently discovers the true physical network adapter routing outbound internet traffic (`0.0.0.0/0` default route) with `Virtual = $false`.
-- The «⚙ Adapter Settings» button opens properties directly for your physical interface (e.g. *Realtek USB GbE Family Controller* or *Intel Ethernet Connection*) in Shell Namespace 49, bypassing all virtual noise.
+### 1. ☑️ Multi-Adapter Checkbox Selector (`WiFi` / `Ethernet` / `NET`)
+- Discovers all physical network adapters (Wi-Fi and wired Ethernet) and displays them in the **Target adapters** bar, checked by default.
+- Applies DNS changes strictly to checked adapters across NetTCPIP, `netsh` (IPv4 + IPv6), and WMI while ignoring virtual interfaces (*VirtualBox Host-Only*, *VMware*, *Hyper-V vEthernet*, *WSL*, *ZeroTier*, *WireGuard*).
 
-### 2. ⚡ Triple-Engine DNS Application Pipeline
-Traditional DNS scripts that rely solely on `netsh` or `Set-DnsClientServerAddress` frequently fail when executed under non-elevated threads or on external USB Ethernet adapters. **GIN-DNS-Switch** employs a 3-tier cascade:
+### 2. 🔗 Direct Network Connections Control Panel (`ncpa.cpl`)
+- After applying settings, the **«Network Connections»** button opens the classic Windows Network Connections Control Panel (`ncpa.cpl`) so you can inspect or configure every adapter directly in one click.
+
+### 3. ⚡ Triple-Engine DNS Application Pipeline
+Traditional DNS scripts that rely solely on `netsh` or `Set-DnsClientServerAddress` frequently fail on external USB Ethernet adapters or mixed IPv4/IPv6 stacks. **GIN-DNS-Switch** employs a 3-tier cascade:
 1. **WMI (`Win32_NetworkAdapterConfiguration.SetDNSServerSearchOrder`)** — Hardware-level adapter configuration standard.
 2. **NetTCPIP (`Set-DnsClientServerAddress`)** — Modern Windows networking profile stack for IPv4 and IPv6.
 3. **Netsh Command Fallback (`netsh interface ipv4/ipv6 set dnsservers`)** — Direct low-level winsock binding.
 
-### 3. 🔄 Continuous Profile Switching (No App Restarts)
-In `v012`, opening adapter settings or switching between profile cards immediately cancels any pending auto-close countdown and keeps the **«APPLY SETTINGS»** button active. You can compare profiles, toggle AdGuard vs Cloudflare, and test different DNS providers in rapid succession without reopening the program.
+### 4. 🔄 Continuous Profile Switching (No App Restarts)
+Opening Network Connections or switching between profile cards immediately cancels any pending auto-close countdown and keeps **«APPLY SETTINGS»** active so you can compare and test profiles without reopening the app.
 
-### 4. 🌐 Trilingual Dynamic GUI (EN / RU / CS)
-- One-click language switching between **English (`EN`, default)**, **Russian (`RU`)**, and **Czech (`CS`)**.
-- User language preference is stored in the Windows Registry (`HKCU:\Software\GIN-DNS-Switch\Language`) and automatically restored upon next launch.
-- All headers, card titles, badges, descriptions, tooltips, and status messages adapt instantaneously in memory without window flickering.
+### 5. 🌐 Trilingual Dynamic GUI (EN / RU / CS)
+- Instant one-click language switching between **English (`EN`, default)**, **Russian (`RU`)**, and **Czech (`CS`)**.
+- Language preference is persisted in `HKCU:\Software\GIN-DNS-Switch\Language`.
 
-### 5. 🔍 Real-Time Active DNS State Detection
-Upon launch, **GIN-DNS-Switch** queries the active adapter's DNS configuration, detects whether your current servers match any of the 6 profiles, and dynamically updates the top status bar:
-- `Active: Google + Cloudflare (Speed & TV)`
-- `Active: AdGuard DNS (No Ads)`
-- `Active: Provider DNS (Pure DHCP / Router)`
-- `Active: Custom DNS (X.X.X.X)`
-
-### 6. 📉 Zero Background Process & Zero Idle RAM
-Unlike competing tools that run permanent background tray services, **GIN-DNS-Switch** runs purely on demand. Once settings are applied and confirmed, the window closes cleanly and unloads all resources from memory (**0 MB residual RAM**).
+### 6. 🔍 Real-Time Active DNS State Detection & Zero Idle RAM
+Upon launch, **GIN-DNS-Switch** queries the active adapter's DNS configuration, detects which profile is active, and updates the status bar. Once applied, the window closes cleanly with **0 MB residual RAM**.
 
 ---
 
@@ -106,13 +98,11 @@ Unlike competing tools that run permanent background tray services, **GIN-DNS-Sw
 
 ### Option 1: Standalone 1-Click Installer (Recommended)
 
-1. Download [`GIN-DNS-Switch_v014_Setup.exe`](https://github.com/GinCz/Windows_Public/raw/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe).
+1. Download [`GIN-DNS-Switch_v014_Setup.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-DNS-Switch/GIN-DNS-Switch_v014_Setup.exe).
 2. Run the installer. It silently unpacks the application files to `C:\Program Files\GIN-DNS-Switch\`, creates Desktop and Start Menu shortcuts, registers the uninstaller in *Windows Programs & Features*, and launches the utility immediately.
 3. Select your preferred DNS profile and click **«APPLY SETTINGS»**.
 
 ### Option 2: Portable Script Execution
-
-Run directly from source without installing:
 
 ```cmd
 :: Run with Administrator privileges
@@ -124,11 +114,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "src\GIN-DNS-Switch.cmd"
 Requirements: Go 1.22+ and MinGW-w64 (`x86_64-w64-mingw32-windres`).
 
 ```bash
-# Clone the repository
 git clone https://github.com/GinCz/Windows_Public.git
 cd Windows_Public/Windows/GIN-DNS-Switch/src
-
-# Build native uninstaller, compile PE resource, and generate GIN-DNS-Switch_v012_Setup.exe
 ./build_release.sh
 ```
 
@@ -138,7 +125,7 @@ cd Windows_Public/Windows/GIN-DNS-Switch/src
 
 **GIN-DNS-Switch** includes a standalone native Go uninstaller (`Uninstall.exe`):
 - Accessible via **Windows Settings ➔ Installed apps ➔ GIN-DNS-Switch ➔ Uninstall**.
-- Copies itself to `%TEMP%`, cleanly unlinks all application files from `C:\Program Files\GIN-DNS-Switch\`, deletes registry keys (`HKLM` and `HKCU`), removes Desktop and Start Menu shortcuts, and self-deletes. Zero residue left behind.
+- Cleanly removes all application files from `C:\Program Files\GIN-DNS-Switch\`, deletes registry keys (`HKLM` and `HKCU`), removes Desktop and Start Menu shortcuts, and self-deletes with zero residue.
 
 ---
 
@@ -147,26 +134,23 @@ cd Windows_Public/Windows/GIN-DNS-Switch/src
 | Version | Date | Highlights |
 |---|---|---|
 | **`v014`** | **2026-12-07** | Post-apply button now opens Windows Network Connections Control Panel (`ncpa.cpl`) showing all network adapters so you can inspect or configure any adapter directly. |
-| **`v013`** | **2026-12-07** | Multi-adapter checkbox selector (Wi-Fi + wired Ethernet, all physical adapters checked by default); targeted DNS application strictly to checked adapters across NetTCPIP, netsh, and WMI. |
+| **`v013`** | **2026-12-07** | Multi-adapter checkbox selector (`WiFi`, `Ethernet`, `NET`, all physical adapters checked by default); targeted DNS application strictly to checked adapters across NetTCPIP, `netsh`, and WMI. |
 | **`v012`** | **2026-11-08** | Physical adapter auto-detection (`Get-PrimaryActiveAdapter`); strict VirtualBox Host-Only exclusion; Shell Namespace 49 physical adapter properties launcher. |
-| **`v011`** | **2026-11-08** | Fixed BtnApply re-enabling bug allowing unlimited consecutive profile switching; strictly single versioned installer layout. |
+| **`v011`** | **2026-11-08** | Fixed `BtnApply` re-enabling bug allowing unlimited consecutive profile switching; strictly single versioned installer layout. |
 | **`v010`** | **2026-11-08** | English default installer with silent zero-popup install; neon card illumination; language persistence; 10s countdown with Adapter Settings button. |
-| **`v008`** | **2026-11-08** | Embedded red uninstaller icon; compact single-line header; UI-thread sync updater; strict 6-card profile ordering. |
-| **`v004`** | **2026-11-07** | Critical reliability release: Triple-Engine DNS pipeline (WMI + NetTCPIP + Netsh); native compiled Go uninstaller; in-process UAC check. |
+| **`v009`** | **2026-11-08** | Fixed `BtnApply` template namescope bug via `ContentPresenter`, eliminating `RuntimeException`. |
+| **`v008`** | **2026-11-08** | Single file in Program Files; embedded red uninstaller icon; compact single-line header; UI-thread sync updater; strict 6-card profile ordering. |
+| **`v007`** | **2026-11-08** | Restored stable Triple-Engine DNS pipeline (`WMI + NetTCPIP + Netsh`) with clean UI-thread execution and UTF-8 CRLF integrity. |
+| **`v006`** | **2026-11-08** | Root-cause fix moving DNS apply and Update actions from ThreadPool to UI thread with read-back verification and `%TEMP%\GIN-DNS-Switch.log`. |
+| **`v005`** | **2026-11-08** | Compact single-line header, auto-height (`SizeToContent`) window without scrollbars, and updated 6-card ordering. |
+| **`v004`** | **2026-11-07** | Triple-Engine DNS pipeline (`WMI + NetTCPIP + Netsh`); native compiled Go uninstaller; in-process UAC elevation check. |
 
 ---
 
 ## 👤 Author & Credits
 
-- **Author:** Vladimir Bulantsev ([@GinCz ↗](https://github.com/GinCz)) & AI (`VladiMIR + AI`)
-- **Main Author Page:** [https://github.com/GinCz/ ↗](https://github.com/GinCz/)
-- **Repository:** [GitHub: Windows_Public ↗](https://github.com/GinCz/Windows_Public)
-- **Direct Project Link:** [GIN-DNS-Switch ↗](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
+- **Author:** Vladimir Bulantsev ([@GinCz](https://github.com/GinCz)) & AI (`VladiMIR + AI`)
+- **Main Author Page:** [https://github.com/GinCz/](https://github.com/GinCz/)
+- **Repository:** [GitHub: Windows_Public](https://github.com/GinCz/Windows_Public)
+- **Direct Project Link:** [GIN-DNS-Switch](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-DNS-Switch)
 - **License:** Freeware (Free for personal and commercial use)
-
-
----
-
-## 🛠️ Build Server & Toolchain (Built-in Windows OS Compiler Only)
-- **Build Environment:** Local Windows PC (`D:\AI\`) using **only** the built-in Windows compiler `C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe` (or existing pre-installed `.NET SDK` / `Inno Setup` if applicable).
-- **Policy:** Do **NOT** install Visual Studio or extra third-party compilers/SDKs locally on Vladimir's Windows PC.

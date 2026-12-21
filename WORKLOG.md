@@ -63,3 +63,12 @@
 - Store new successful dictations locally in UTF-8 in dictation.txt, grouped by local date and timestamped per line. Expired days are pruned on startup and at midnight, and when retention changes. Turning logging off stops new entries; the existing short tray history stays independent.
 - Verification: Windows regression tests passed for UTF-8, grouping, disabling, calendar cutoffs, pruning, migration, and existing Groq fallback. The installed v068 Settings window was inspected and verified checked, with 30 days selected and all five options present.
 - Built on DE-222 via safe_build; SHA-256: 064c94b31bdc04f7259f45296a7ba54edf10392f5ec6f5f45686037dbf1a08c7. Delivered to both MEGA mirrors. Rollback: reinstall retained v067; local v067 binary and configuration backed up before updating.
+
+
+## [2026-12-21] GIN-PDF-RW (v033) & GIN-DNS-Switch (v014) README Screenshots & Changelog Update
+- **Screenshots Added:**
+  - `GIN-PDF-RW/assets/preview.png` (from `D:\MEGA\DOCS\desktop\PDF.png`, `v033` interface)
+  - `Windows/GIN-DNS-Switch/assets/preview.png` & `projects/GIN-DNS-Switch/assets/preview.png` (from `D:\MEGA\DOCS\desktop\DNS.png`, `v014` interface)
+- **Documentation Updates (English):**
+  - `GIN-PDF-RW/README.md`: Updated to `v033`, embedded `assets/preview.png`, consolidated to a single 1-click download (`GIN-PDF-RW_v033_Setup.exe`), and added full `v020`–`v033` Version History table.
+  - `Windows/GIN-DNS-Switch/README.md` & `projects/GIN-DNS-Switch/README.md`: Updated all feature highlights and screenshot references to `v014`, consolidated to a single 1-click download (`GIN-DNS-Switch_v014_Setup.exe`), and included complete `v004`–`v014` Version History table.
