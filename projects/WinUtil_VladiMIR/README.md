@@ -6,7 +6,9 @@
 
 A curated compilation of Windows system tasks streamline **installs**, debloat with **tweaks**, troubleshoot with **config**, and configure **Windows updates**. Run it fresh on every new Windows install.
 
-![Title Screen](docs/src/assets/branding/title-screen.png)
+<div align="center">
+  <img src="assets/preview.jpg" alt="WinUtil VladiMIR Edition" width="800" />
+</div>
 
 
 ---
@@ -87,3 +89,8 @@ These are the sponsors that help keep this project alive with monthly contributi
 [![Contributors](https://contrib.rocks/image?repo=ChrisTitusTech/winutil)](https://github.com/ChrisTitusTech/winutil/graphs/contributors)
 
 Thanks to everyone who has contributed time and effort to this project. Keep rocking 🍻
+
+---
+
+## 🏷️ Tags & Topics
+`#winutil` `#windows11` `#windows10` `#powershell` `#debloater` `#sysadmin` `#system-optimization` `#tweaks` `#automation` `#open-source`

@@ -83,3 +83,6 @@
   - Updated `README.md` and `Windows/README.md` links for `GIN-Voice` to `v072` (`GIN-Voice_Setup_v072.exe`).
 - **Public Repos Tagging:**
   - Added `#Tags & Topics` sections to `Windows/GIN-VPN/README.md` and `GIN-Desktop/README.md` (and `Android/README.md`).
+
+## [2026-12-21] WinUtil_VladiMIR Preview Image & Tags
+- Added `projects/WinUtil_VladiMIR/assets/preview.jpg` (from `D:\MEGA\DOCS\desktop\LinkedIn_WinUtil.jpg`) and embedded it in `projects/WinUtil_VladiMIR/README.md` along with `#Tags & Topics`.
