@@ -1,116 +1,97 @@
-# 🎙️ GIN-Voice: Автономный голосовой ввод и AI-распознавание речи (v069)
+# 🎙️ GIN-Voice — Instant Multilingual Voice Typing & AI Dictation (`v072`)
 
-**Dictation log:** In Settings, enable or disable the local UTF-8 log and choose a retention period of 7 days, 30 days, 3 months, 6 months, or 12 months. New and upgraded installations start with logging enabled for 30 days. Use **Open dictation log** to view the file.
+<div align="center">
 
-> **Владелец:** Владимир Буланцев ([GinCz ↗](https://github.com/GinCz))  
-> **Репозиторий исходников (Приватный):** [Secret_Privat / Windows / GIN-Voice ↗](https://github.com/GinCz/Secret_Privat/tree/main/Windows/GIN-Voice)  
-> **Публичный релизный каталог:** [Windows_scripts / GIN-Voice ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice)  
-> **Платформа:** Windows 10 / 11 (64-bit)  
-> **Язык разработки:** Go 1.22+ (Нативный Win32 GDI, zero Electron, 0% CPU)  
-> **Движок распознавания:** Groq Whisper Large v3 + AI-нормализатор мультиязычной речи (Qwen 27B LPU)  
+[![Latest Version](https://img.shields.io/badge/Version-v072%20(Latest)-89B4FA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
+[![Engine](https://img.shields.io/badge/Engine-Go%20Win32%20%2B%20Groq%20Whisper%20v3-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
+[![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-CBA6F7?style=for-the-badge&logo=github)](https://github.com/GinCz)
 
----
+<br/>
 
-## 🎯 1. Описание и назначение проекта
+> **Ultra-fast, zero-bloat native Win32 voice-to-text assistant for Windows 10/11. Press `F4` anywhere to dictate in 18 languages with Groq `whisper-large-v3`, 3-key automatic failover, multilingual code-switching repair, custom HUD typography, and instant cursor-level text insertion.**
 
-**GIN-Voice** — это сверхбыстрый, нативный инструмент фонового голосового ввода для Windows, созданный для системных администраторов, DevOps-инженеров, программистов и переводчиков. 
+<br/>
 
-Приложение работает поверх Win32 API и перехватывает глобальную горячую клавишу **`[ F4 ]`** на аппаратном уровне. Нажатие `F4` активирует запись микрофона с отображением компактной стильной плашки HUD вверху экрана. Повторное нажатие `F4` мгновенно транскрибирует речь через облачный чип Groq LPU (скорость обработки ~0.2-0.3 секунды) и **вставляет распознанный текст прямо в то место, где установлен текстовый курсор** (в терминал PowerShell/Bash, браузеры Cent/Brave/Chrome, редакторы кода VS Code / JetBrains, IDE Antigravity, Telegram, WhatsApp и т.д.).
+[![Download GIN-Voice v072](https://img.shields.io/badge/📥%20Download%20Latest-GIN--Voice%20v072%20Setup.exe-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe)
 
----
-
-## ⚡ 2. Ключевые возможности и архитектура
-
-1. **Мгновенная диктовка (0.15–0.30 сек):**
-   - Прямой событийный захват звука через Win32 Multimedia API (`waveInOpen`, `CALLBACK_EVENT`).
-   - Буферизация 16 кГц PCM в оперативной памяти без записи промежуточных WAV-файлов на диск (Zero Disk I/O).
-2. **Интеллектуальная мультиязычность и Code-Switching (CS / EN / RU):**
-   - Устранена фундаментальная проблема Whisper: когда пользователь говорит на нескольких языках подряд в одном предложении, стандартный Whisper жестко фиксируется на первом языке (например, русском) и фонетически транслитерирует чешские слова кириллицей (*«Ахой, як се маш?»*).
-   - Внедрен AI-нормализатор на базе сверхбыстрой модели `qwen/qwen3.8-27b` (Groq LPU, задержка ~150 мс), который автоматически восстанавливает оригинальную чешскую латиницу и диакритику (*«Ahoj, jak se máš? Dobře, mám se dobře»*), не искажая русский текст.
-   - Динамический кондиционирующий промпт (`prompt`) в API Whisper при мультиязычном режиме запрещает автоперевод английских и чешских фраз на русский.
-3. **Абсолютная надежность и защита от зависаний (Anti-Deadlock Lock-Free Engine v032 & Safety Limits v046):**
-   - Привязка главного потока через `runtime.LockOSThread()` исключает сбои очереди оконных сообщений Win32 при переключениях планировщика Go.
-   - Состояние записи переведено на атомарный флаг `isRecording atomic.Bool`. Чтение состояния в контекстном меню трея (`showContextMenu()`) выполняется на 100% без мьютексов (Lock-Free), гарантируя мгновенный отклик правой кнопки мыши даже при тяжелой нагрузке.
-   - Корректный сброс аудиодрайвера через `procSetEvent` и канал завершения `captureDoneChan`.
-   - **Сторожевой таймер непрерывной записи (60 сек):** при непрерывной надиктовке запись автоматически мягко останавливается по достижении лимита, исключая переполнение буферов памяти.
-   - **Жесткий таймаут распознавания речи (30 сек):** процесс транскрипции ограничен жестким контекстом 30 секунд; параллельная обработка чанков через воркер-пул исключает зависание системы при любых сетевых задержках Groq.
-   - **Предкомпиляция словаря:** 3,911 регулярных выражений компилируются однократно в память, а пре-фильтр `strings.Contains` снижает время обработки до < 1 мс.
-4. **Защита длинной речи (Speech Chunking VAD v033):**
-   - Автоматическая разбивка длинных надиктовок на смысловые фрагменты по естественным паузам тишины.
-5. **Фильтр хвостовых галлюцинаций (Extended Channel Outro Guard v034):**
-   - Полное отсечение паразитных фраз Whisper датасета YouTube/соцсетей («Добро пожаловать в наш канал!», «Подписывайтесь на наш канал», «Ставьте лайки»).
-6. **Кастомизируемый интерфейс HUD (WYSIWYG Fonts):**
-   - Плавающий стильный киберпанк-оверлей Slate Gray (`#22272E`) с живой индикацией статуса (Запись, Обработка, Вставка).
-   - Выбор любого установленного шрифта Windows (Comfortaa, Segoe UI, Bahnschrift, Consolas, Georgia, Arial и др.) с живым интерактивным предпросмотром.
-7. **Персональный обучаемый словарь (`dictionary.json`):**
-   - Мгновенная замена разговорных терминов и жаргона на точные идентификаторы, имена серверов и репозиториев (например, *«джин войс»* ➔ `GIN-Voice`, *«секрет приват»* ➔ `Secret_Privat`).
-   - Автоматическое сканирование папки базы знаний (`D:\AI\GitHub`).
-8. **Автономность и саморазвертывание:**
-   - Единственный бинарник `GIN-Voice.exe` сам определяет свое местоположение, копируется в `%LOCALAPPDATA%\GIN-Voice\`, создает ярлыки на Рабочем столе и регистрируется в реестре программ Windows.
+</div>
 
 ---
 
-## 🏗️ 3. Структура файлов проекта
+## ⚡ Direct 1-Click Download
 
-```text
-Secret_Privat/Windows/GIN-Voice/
-├── build.sh                  # Скрипт сборки на сервере
-├── main.go                   # Основной исходный код приложения (Win32 GUI + Groq API)
-├── go.mod                    # Манифест Go-модуля
-├── rsrc_windows_amd64.syso   # Скомпилированные Windows PE-ресурсы (иконка, манифест)
-├── app.ico                   # Основная иконка приложения (микрофон в синем круге)
-├── app_rec.ico               # Иконка активной записи (микрофон в красном круге)
-├── app.manifest              # Windows DPI-Awareness манифест
-├── app.rc                    # Файл описания ресурсов RC
-├── cmd/
-│   └── uninstall/
-│       └── main.go           # Исходный код фирменного деинсталлятора Uninstall.exe
-├── config.json               # Шаблон конфигурации (хоткей F4, шрифты, языки)
-├── dictionary.json           # Пользовательский словарь терминов
-├── version.json              # Метаданные версии проекта для автообновления
-├── version.txt               # Номер текущей версии (v042)
-├── setup_guide.html          # Встроенное иллюстрированное руководство пользователя
-├── icons_showcase.html       # Витрина вариантов иконок
-├── uninstall.bat             # Скрипт удаления CMD
-├── uninstall.ps1             # Скрипт удаления PowerShell
-├── Uninstall.exe             # Скомпилированный бинарник деинсталлятора
-├── CHANGELOG.md              # Полный журнал изменений всех версий (v001 - v042)
-├── README.md                 # Документация проекта (этот файл)
-├── GIN-Voice.exe             # Скомпилированный исполняемый файл последней версии
-└── GIN-Voice_Setup.exe       # Установщик программы (без версии в имени файла; версия в свойствах PE)
-```
+| Release Package | Type | Target Architecture | Direct Link |
+| :--- | :--- | :--- | :--- |
+| **`GIN-Voice_Setup_v072.exe`** | Standalone Self-Installing Executable | Windows 10 / 11 (x64) | [📥 Download `v072` Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe) |
+| **`GIN-Voice.exe`** | Portable Single-File Binary | Windows 10 / 11 (x64) | [📥 Download `v072` Portable](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice.exe) |
 
 ---
 
-## 🛠️ 4. Сборка проекта
+## 📸 Interface Preview
 
-Сборка бинарников под Windows выполняется командой:
-```bash
-./build.sh
-# Или вручную:
-x86_64-w64-mingw32-windres -O coff -o rsrc_windows_amd64.syso app.rc
-GOOS=windows GOARCH=amd64 go build -ldflags="-H windowsgui -s -w" -o GIN-Voice.exe .
-cp GIN-Voice.exe GIN-Voice_Setup.exe
-```
+<div align="center">
+  <img src="assets/preview.png" alt="GIN-Voice v072 Settings & Control Center" width="893" />
+  <p><em>GIN-Voice v072 Settings &amp; Control Center: 3 Groq Whisper API keys with individual Test Key checks, customizable F4 hotkey, live HUD font selector, Linked Knowledge Auto-Dictionary, 18 recognition languages, local UTF-8 dictation log, and built-in updater.</em></p>
+</div>
 
 ---
 
-## 🔄 5. Регламент публикации релизов в публичный репозиторий
+## 🎯 Key Capabilities & Highlights (`v072`)
 
-В публичном репозитории [Windows_scripts ↗](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Voice) поддерживается строгий порядок:
-- В папке `Windows/GIN-Voice/` публичного репозитория хранятся:
-  1. `README.md` — подробное красивое описание на **английском языке** с прямой ссылкой на скачивание вверху страницы.
-  2. `CHANGELOG.md` — история изменений и релизов.
-  3. `version.json` — метаданные версии для встроенного модуля автообновления.
-  4. `GIN-Voice.exe` — готовый исполняемый файл последней версии.
-  5. `GIN-Voice_Setup.exe` — установщик программы без номера версии в имени файла.
-- На Рабочий стол Владимира (`D:\MEGA\DOCS\desktop` / `/MEGA/DOCS/desktop/`) автоматически выгружается актуальный `GIN-Voice_Setup.exe`.
+### 🔑 3-Key Quality-Only Smart Failover (`v071`–`v072`)
+- Configure up to **3 independent Groq API keys** (`1:`, `2:`, `3:`) in Settings, each with its own **Test Key** button.
+- Strictly uses the highest-quality **`whisper-large-v3`** model across keys `1 ➔ 2 ➔ 3`.
+- When a key hits `HTTP 429` rate limits, `GIN-Voice` places that key on a **1-hour cooldown**, seamlessly fails over to the next key, and automatically returns to Key `#1` after 1 hour.
 
+### ⚡ Instant Hardware-Level `F4` Dictation (`0.15–0.30s`)
+- Captures 16 kHz PCM audio directly in RAM via Win32 Multimedia API (`waveInOpen`, `CALLBACK_EVENT`) with **zero temporary disk writes**.
+- Press **`F4`** (or your custom hotkey) to start recording, press again to transcribe via Groq LPU and paste directly at the active text cursor in any app (terminals, IDEs, browsers, messengers).
+
+### 🌍 18 Languages & Multilingual Code-Switching
+- Supports **18 Whisper AI languages** (`EN`, `CS`, `RU`, `DE`, `UK`, `ES`, `FR`, `IT`, `PL`, `ZH`, `JA`, `KO`, `AR`, `HE`, `TR`, `PT`, `NL`, `SV`) with bilingual EN/RU UI.
+- Built-in AI post-processor repairs mixed-language sentences (e.g. Czech/English/Russian code-switching) without phonetic transliteration errors.
+
+### 📝 Local UTF-8 Dictation Log (`v068`)
+- Optional local `dictation.txt` log with configurable retention (**7 days**, **30 days**, **3 months**, **6 months**, **12 months**) and a 1-click **Open dictation log** button in Settings.
+
+### 🧠 Linked Knowledge Auto-Dictionary & Customizable HUD
+- Point **Linked Knowledge / Project Folder** (e.g. `D:\AI\GitHub`) to automatically learn project names, server aliases, and technical terms into `dictionary.json`.
+- Floating Slate Gray HUD overlay with selectable Windows fonts (`Comfortaa`, `Segoe UI`, `Consolas`, etc.) and live status indicator.
+- Lock-free Win32 tray engine (`atomic.Bool`, `runtime.LockOSThread()`), 60s continuous recording watchdog, VAD speech chunking, and YouTube/social outro hallucination filtering.
 
 ---
 
-## 🛠️ Build Server & Toolchain (`DE-222`)
-- **Build Server:** `DE-222` (`152.53.182.222`, Ubuntu 24.04 x64).
-- **Pre-installed Tools on `DE-222`:** `go 1.22.2` (`GOOS=windows GOARCH=amd64`), `x86_64-w64-mingw32-windres`, `mega-put`.
-- **Build Command:** `bash build.sh` (compiles `app.rc` + `GIN-Voice_Setup_vXXX.exe` on `DE-222` and syncs to `Windows_scripts`).
-- **Policy:** Do **NOT** install Go or MinGW locally on Vladimir's Windows PC.
+## 🚀 Quick Start
+
+1. **Download & Run** [`GIN-Voice_Setup_v072.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe) (self-installs to `%LOCALAPPDATA%\GIN-Voice\` with desktop shortcut).
+2. **Add 1–3 Free Groq Keys** via the **Get Free Key at Groq.com** button and click **Test Key**.
+3. **Select Languages & Hotkey** (default `F4`), then click **Save Apply**.
+4. **Dictate Anywhere:** Press `F4` to speak, press `F4` again to insert transcribed text at your cursor.
+
+---
+
+## 📋 Version History
+
+| Version | Highlights |
+| :--- | :--- |
+| **`v072`** | Quality-only 3-key failover (`1 ➔ 2 ➔ 3`) strictly using `whisper-large-v3` with 1-hour per-key cooldown and automatic recovery to Key `#1`. |
+| **`v071`** | Added 3 independent Groq API key fields in Settings (`groq_api_key`, `groq_api_key_2`, `groq_api_key_3`), individual **Test Key** buttons, and `/openai/v1/models` quota vs invalid-key check. |
+| **`v070`** | Sticky 1-hour Groq model failover on `HTTP 429` with status display in **Test Key** and unit-tested recovery. |
+| **`v069`** | Fixed tray **Exit** menu ID collision (`IDM_OPEN_APP_DIR` moved to `1015`), removed segment-drop threshold when speech is confirmed, and hardened `OpenClipboard` retry logic. |
+| **`v068`** | Added local UTF-8 `dictation.txt` log with configurable retention (7d / 30d / 3m / 6m / 12m) and **Open dictation log** button. |
+| **`v067`** | Automatic Groq `HTTP 429` fallback and explicit rate-limit reporting for split recordings and Settings connection test. |
+| **`v066`** | Fixed silent `F4` dictation drops, improved clipboard paste retries, and added version display in tray menu. |
+| **`v065`** | Improved multi-chunk VAD assembly, hallucination filtering, and Settings UI responsiveness. |
+
+Full historical changelog: [CHANGELOG.md](CHANGELOG.md)
+
+---
+
+## 🏷️ Tags & Topics
+`#voice-to-text` `#speech-to-text` `#whisper-ai` `#groq` `#windows11` `#windows10` `#golang` `#win32` `#dictation` `#multilingual` `#code-switching` `#productivity` `#sysadmin` `#open-source`
+
+---
+
+## 📄 Author & License
+Copyright © 2026 **Vladimir Bulantsev** ([@GinCz](https://github.com/GinCz)). All rights reserved.

@@ -72,3 +72,14 @@
 - **Documentation Updates (English):**
   - `GIN-PDF-RW/README.md`: Updated to `v033`, embedded `assets/preview.png`, consolidated to a single 1-click download (`GIN-PDF-RW_v033_Setup.exe`), and added full `v020`–`v033` Version History table.
   - `Windows/GIN-DNS-Switch/README.md` & `projects/GIN-DNS-Switch/README.md`: Updated all feature highlights and screenshot references to `v014`, consolidated to a single 1-click download (`GIN-DNS-Switch_v014_Setup.exe`), and included complete `v004`–`v014` Version History table.
+
+
+## [2026-12-21] GIN-Voice (v072) Screenshot, Download Link, Changelog & Public Repos Audit
+- **Screenshot Added:**
+  - `Windows/GIN-Voice/assets/preview.png` (from `D:\MEGA\DOCS\desktop\Voice.png`, `v072` Settings & Control Center; Groq API key fields masked for public repo safety while preserving full `893x778` PNG quality).
+- **GIN-Voice Updates (`v072`):**
+  - Added `Windows/GIN-Voice/GIN-Voice_Setup_v072.exe` and updated `Windows/GIN-Voice/GIN-Voice_Setup.exe` from `v072` `GIN-Voice.exe`; removed outdated `GIN-Voice_Setup_v052.exe`.
+  - Rewrote `Windows/GIN-Voice/README.md` in English with `v072` 1-click download badge/table, embedded `assets/preview.png`, key capabilities (`v071`–`v072` 3-key quality-only failover, `v068` dictation log, 18 languages, HUD, auto-dictionary), `v065`–`v072` Version History table, and hashtags.
+  - Updated `README.md` and `Windows/README.md` links for `GIN-Voice` to `v072` (`GIN-Voice_Setup_v072.exe`).
+- **Public Repos Tagging:**
+  - Added `#Tags & Topics` sections to `Windows/GIN-VPN/README.md` and `GIN-Desktop/README.md` (and `Android/README.md`).
