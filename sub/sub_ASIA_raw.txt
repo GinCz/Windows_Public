@@ -1,1 +1,1 @@
-vless://8d351be1-e2af-4d0d-84d2-0238b5c3382b@jp10.mtf.llc:443?security=reality&encryption=none&pbk=xQ7dFzeZdkQcWLK9OOB-ukBxAyC188NknK2-V2aM0Ag&sni=www.softbank.jp&sid=0d05a12379880183&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
+vless://ecf94f91-d273-44d6-aa61-b57b67668141@172.81.96.16:443?security=reality&encryption=none&pbk=L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw&sni=www.17173.com&sid=6fe1b8edbe2e29e7&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
