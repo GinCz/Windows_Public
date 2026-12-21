@@ -4,7 +4,7 @@ importScripts("portals.js");
 
 const STORAGE_KEY = "gin_jobs_cz_history_v1";
 const REMOTE_MANIFEST_URL = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json";
-const REPO_RAW_BASE = "https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker";
+const UPDATE_PROTOCOL_URL = "gin-jobtracker-update://run";
 const MENU_UPDATE_ID = "gin-check-github-update";
 
 const ICONS = {
@@ -63,16 +63,15 @@ async function checkForUpdates(tabId) {
 
     if (compareSemver(remote.version, local.version) > 0) {
       const verTag = remote.version_name || `v${remote.version}`;
-      const zipUrl = `${REPO_RAW_BASE}/GIN-JobsCz-Tracker_${verTag}.zip`;
       await chrome.action.setBadgeBackgroundColor({ color: "#10b981" });
-      await chrome.action.setBadgeText({ text: "NEW" });
+      await chrome.action.setBadgeText({ text: "UPD" });
       if (tabId && tabId > 0) {
         await chrome.action.setTitle({
           tabId,
-          title: `Update available: ${verTag} (current: ${local.version_name || local.version})`
+          title: `Updating to ${verTag} (current: ${local.version_name || local.version})...`
         });
       }
-      await chrome.tabs.create({ url: zipUrl });
+      await chrome.tabs.create({ url: UPDATE_PROTOCOL_URL });
     } else {
       await chrome.action.setBadgeBackgroundColor({ color: "#10b981" });
       await chrome.action.setBadgeText({ text: "OK" });
@@ -122,7 +121,7 @@ async function updateTabIcon(tabId, urlStr) {
 
   if (!info) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v006 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v007 (not a vacancy page)" });
     return;
   }
 

@@ -1,18 +1,18 @@
 <div align="center">
 
-# GIN Job Tracker (`v006`)
+# GIN Job Tracker (`v007`)
 
 **Язык:** [🇬🇧 English](README.md) | 🇷🇺 **Русский** | [🇨🇿 Čeština](README.cs.md)
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Version-v006-brightgreen)
+![Version](https://img.shields.io/badge/Version-v007-brightgreen)
 ![Portals](https://img.shields.io/badge/Portals-24%20Supported-blue)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 Минималистичное расширение для Cent Browser / Chrome, которое отмечает ваши отклики на **24 чешских и международных порталах работы** прямо цветом иконки справа сверху — без всплывающих окон и баннеров на странице.
 
-**[⬇️ Скачать GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 Установщик в 1 клик (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v009.cmd)**
+**[⬇️ Скачать GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** • **[🚀 Установщик в 1 клик (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v010.cmd)**
 
 </div>
 
@@ -39,7 +39,7 @@
 ---
 
 ## 📦 Установка в Cent Browser / Google Chrome
-1. Скачайте **[GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** и распакуйте в постоянную папку (например, `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
+1. Скачайте **[GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** и распакуйте в постоянную папку (например, `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
 2. Откройте `chrome://extensions/`.
 3. Включите **Режим разработчика** → **Загрузить распакованное расширение** (или нажмите **Обновить ↻**, если обновляете).
 4. Закрепите иконку на панели инструментов справа сверху.

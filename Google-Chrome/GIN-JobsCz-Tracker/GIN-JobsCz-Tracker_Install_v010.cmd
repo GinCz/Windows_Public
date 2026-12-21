@@ -10,11 +10,11 @@ exit /b 0
 
 #PS_BEGIN
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer (Administrator)"
+$Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer v010 (Administrator)"
 Clear-Host
 
 Write-Host "============================================================================" -ForegroundColor Cyan
-Write-Host "  GIN Job Tracker - 1-Click Installer (Administrator PowerShell)" -ForegroundColor White
+Write-Host "  GIN Job Tracker - 1-Click Installer + Auto-Update Protocol (Admin)" -ForegroundColor White
 Write-Host "  GitHub: https://github.com/GinCz/Windows_Public" -ForegroundColor Gray
 Write-Host "============================================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -22,9 +22,9 @@ Write-Host ""
 $InstallDir = Join-Path $env:LOCALAPPDATA "GIN-JobsCz-Tracker"
 $ManifestUrl = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json"
 $RawBase = "https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker"
-$Ver = "v006"
+$Ver = "v007"
 
-Write-Host "[1/5] Проверка последней версии на GitHub..." -ForegroundColor Yellow
+Write-Host "[1/6] Проверка последней версии на GitHub..." -ForegroundColor Yellow
 try {
     $RemoteManifest = Invoke-RestMethod -Uri "$ManifestUrl`?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 15
     if ($RemoteManifest.version_name) { $Ver = $RemoteManifest.version_name }
@@ -36,7 +36,7 @@ try {
 $ZipUrl = "$RawBase/GIN-JobsCz-Tracker_$Ver.zip"
 $TmpZip = Join-Path $env:TEMP "GIN-JobsCz-Tracker_$Ver.zip"
 
-Write-Host "[2/5] Скачивание архива $Ver с GitHub..." -ForegroundColor Yellow
+Write-Host "[2/6] Скачивание архива $Ver с GitHub..." -ForegroundColor Yellow
 try {
     Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing -TimeoutSec 30
     Write-Host "      Архив скачан: $TmpZip" -ForegroundColor Green
@@ -47,7 +47,7 @@ try {
     exit 1
 }
 
-Write-Host "[3/5] Распаковка в $InstallDir..." -ForegroundColor Yellow
+Write-Host "[3/6] Распаковка в $InstallDir..." -ForegroundColor Yellow
 try {
     if (-not (Test-Path $InstallDir)) { New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null }
     Expand-Archive -Path $TmpZip -DestinationPath $InstallDir -Force
@@ -60,8 +60,8 @@ try {
     exit 1
 }
 
-Write-Host "[4/5] Проверка целостности файлов расширения..." -ForegroundColor Yellow
-$Required = @("manifest.json", "background.js", "content.js", "portals.js", "icons\green_16.png", "icons\grey_16.png")
+Write-Host "[4/6] Проверка целостности файлов расширения..." -ForegroundColor Yellow
+$Required = @("manifest.json", "background.js", "content.js", "portals.js", "Update-Silent.cmd", "icons\green_16.png", "icons\grey_16.png")
 $Missing = @()
 foreach ($f in $Required) {
     if (-not (Test-Path (Join-Path $InstallDir $f))) { $Missing += $f }
@@ -75,7 +75,18 @@ if ($Missing.Count -gt 0) {
 $LocalManifest = Get-Content (Join-Path $InstallDir "manifest.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 Write-Host "      OK: $($LocalManifest.name) ($($LocalManifest.version_name))" -ForegroundColor Green
 
-Write-Host "[5/5] Подготовка браузера и буфера обмена..." -ForegroundColor Yellow
+Write-Host "[5/6] Регистрация протокола gin-jobtracker-update:// в Windows..." -ForegroundColor Yellow
+$UpdaterCmd = Join-Path $InstallDir "Update-Silent.cmd"
+$RegRoot = "HKCU:\Software\Classes\gin-jobtracker-update"
+New-Item -Path $RegRoot -Force | Out-Null
+Set-ItemProperty -Path $RegRoot -Name "(Default)" -Value "URL:GIN Job Tracker Updater"
+New-ItemProperty -Path $RegRoot -Name "URL Protocol" -Value "" -PropertyType String -Force | Out-Null
+$CmdKey = "$RegRoot\shell\open\command"
+New-Item -Path $CmdKey -Force | Out-Null
+Set-ItemProperty -Path $CmdKey -Name "(Default)" -Value "`"$UpdaterCmd`""
+Write-Host "      Протокол зарегистрирован -> $UpdaterCmd" -ForegroundColor Green
+
+Write-Host "[6/6] Подготовка браузера и буфера обмена..." -ForegroundColor Yellow
 Set-Clipboard -Value $InstallDir
 Write-Host "      Путь скопирован в буфер обмена: $InstallDir" -ForegroundColor Green
 
@@ -118,13 +129,13 @@ Write-Host ""
 Write-Host "============================================================================" -ForegroundColor Cyan
 if ($AlreadyLoaded) {
     Write-Host "  [OK] Расширение уже подключено в профиле '$ActiveProfile'!" -ForegroundColor Green
-    Write-Host "  В chrome://extensions/ просто нажмите значок обновления (Обновить)." -ForegroundColor White
+    Write-Host "  В дальнейшем обновляйте прямо из браузера: ПКМ по иконке -> Update from GitHub." -ForegroundColor White
 } else {
     Write-Host "  Пошаговая инструкция (профиль: $ActiveProfile):" -ForegroundColor White
     Write-Host "  1. Сейчас откроется страница chrome://extensions/" -ForegroundColor Gray
     Write-Host "  2. Включите 'Режим разработчика' (переключатель справа сверху)" -ForegroundColor Gray
     Write-Host "  3. Нажмите 'Загрузить распакованное' -> Ctrl+V -> Enter" -ForegroundColor Gray
-    Write-Host "  4. Закрепите иконку на панели инструментов справа сверху" -ForegroundColor Gray
+    Write-Host "  4. Закрепите иконку. Дальше обновление в 1 клик: ПКМ -> Update from GitHub" -ForegroundColor Gray
 }
 Write-Host "============================================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -139,7 +150,7 @@ if (-not $AlreadyLoaded) {
     if (Test-CentInstalled) {
         Write-Host "`n[OK] Проверка пройдена: расширение установлено в профиле '$ActiveProfile'!" -ForegroundColor Green
     } else {
-        Write-Host "`n[INFO] Файлы на месте ($InstallDir). Если вы загрузили расширение, оно сохранится при обновлении профиля браузера." -ForegroundColor Cyan
+        Write-Host "`n[INFO] Файлы на месте ($InstallDir). Протокол автообновления готов." -ForegroundColor Cyan
     }
 }
 

@@ -1,5 +1,9 @@
 # Changelog — GIN Job Tracker
 
+## v007 + v010 Installer (2026-12-21)
+- **Zero-Click Local Auto-Update (`Update from GitHub`):** Right-clicking the icon → **Update from GitHub** now triggers `gin-jobtracker-update://run` when a newer version exists on GitHub.
+- **`Update-Silent.cmd` + `GIN-JobsCz-Tracker_Install_v010.cmd`:** Installer registers `HKCU\Software\Classes\gin-jobtracker-update` pointing to `Update-Silent.cmd`, which silently downloads the latest ZIP, extracts over `%LOCALAPPDATA%\GIN-JobsCz-Tracker`, and restarts Cent Browser with `--restore-last-session` (preserving all tabs and history).
+
 ## v009 Installer (2026-12-21)
 - **Active Profile Detection (`GIN-JobsCz-Tracker_Install_v009.cmd`):** Automatically detects the most recently used browser profile (`Default` / `Profile *`) and passes `--profile-directory` so `chrome://extensions/` opens directly inside the active profile instead of stopping at the Profile Picker.
 

@@ -1,18 +1,18 @@
 <div align="center">
 
-# GIN Job Tracker (`v006`)
+# GIN Job Tracker (`v007`)
 
 **Language:** 🇬🇧 **English** | [🇷🇺 Русский](README.ru.md) | [🇨🇿 Čeština](README.cs.md)
 
 ![Platform](https://img.shields.io/badge/Browser-Chrome%20%7C%20Cent%20Browser%20%7C%20Edge-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-10B981)
-![Version](https://img.shields.io/badge/Version-v006-brightgreen)
+![Version](https://img.shields.io/badge/Version-v007-brightgreen)
 ![Portals](https://img.shields.io/badge/Portals-24%20Supported-blue)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
 A zero-clutter, privacy-first Chromium extension that tracks which job vacancies you have already applied to across **24 Czech & international job portals** — using only the toolbar icon.
 
-**[⬇️ Download GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** • **[🚀 1-Click Installer (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v009.cmd)**
+**[⬇️ Download GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** • **[🚀 1-Click Installer (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v010.cmd)**
 
 </div>
 
@@ -62,7 +62,7 @@ No popups, no banners, no overlays on the page — only the toolbar icon in the 
 ---
 
 ## 📦 Installation (Cent Browser / Google Chrome)
-1. Download **[GIN-JobsCz-Tracker_v006.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v006.zip)** and extract it to a permanent folder (e.g., `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
+1. Download **[GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** and extract it to a permanent folder (e.g., `D:\AI\Extensions\GIN-JobsCz-Tracker\`).
 2. Open `chrome://extensions/` in your browser.
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the extracted folder (or click **Reload (↻)** if updating).
