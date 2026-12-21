@@ -1,5 +1,9 @@
 # Changelog — GIN Job Tracker
 
+## v012 Installer (2026-12-21)
+- **Full English Translation (`GIN-JobsCz-Tracker_Install_v012.cmd`):** Translated all installer console messages, prompts, and instructions to English for the public repository (`GinCz/Windows_Public`).
+- **Documentation:** Updated `README.md` with full details on 1-click installation, `gin-jobtracker-update://` right-click updates, and Chromium's one-time `chrome://extensions/` security behavior.
+
 ## v011 Installer (2026-12-21)
 - **TLS 1.2/1.3 & `curl.exe` Fix (`GIN-JobsCz-Tracker_Install_v011.cmd`):** Fixed PowerShell 5.1 SSL/TLS connection closed error on GitHub by forcing `Tls12 | Tls13` and using `curl.exe` with retries against `raw.githubusercontent.com` directly.
 
