@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GIN Job Tracker — Restore Backup</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 28px 32px;
+      max-width: 440px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 0 0 20px; font-size: 13.5px; color: #cbd5e1; line-height: 1.45; }
+    .btn {
+      display: inline-block;
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #34d399; }
+    #status {
+      margin-top: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Restore GIN Job Tracker History</h1>
+    <p>Select your exported <code>GIN-JobTracker-Backup_*.json</code> file. Existing records will be preserved and merged.</p>
+    <button class="btn" id="pick-btn">Choose Backup JSON File</button>
+    <input type="file" id="file-input" accept=".json,application/json" style="display:none">
+    <div id="status"></div>
+  </div>
+  <script src="restore.js"></script>
+</body>
+</html>

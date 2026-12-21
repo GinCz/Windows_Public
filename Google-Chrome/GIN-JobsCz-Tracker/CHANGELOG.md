@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v010 (2026-12-21)
+- **Right-Click Backup & Restore:** Added `Backup History (Export JSON)` (saves all tracked applications into a single `GIN-JobTracker-Backup_YYYY-MM-DD.json` file via `chrome.downloads`) and `Restore History (Import JSON)` (`restore.html` / `restore.js` to merge/restore from JSON after a clean browser reinstall).
+
 ## v009 (2026-12-21)
 - **Silent Updater (`Update-Silent.cmd`) Fix:** Now force-closes Cent Browser (`taskkill /F /IM chrome.exe /T`), detects the most recently active profile (`Default` / `Profile *`), and relaunches Cent Browser directly into that profile with `--profile-directory` + `--restore-last-session` (no manual closing and no Profile Picker). Also uses `raw.githubusercontent.com` with cache-buster.
 

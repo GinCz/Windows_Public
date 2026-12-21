@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "GIN Job Tracker (Jobs.cz + 20 Portals)",
-  "version": "0.9.0",
-  "version_name": "v009",
+  "version": "0.10.0",
+  "version_name": "v010",
   "description": "Minimalist toolbar indicator for 24 Czech and international job portals: grey icon on fresh vacancies, green checkmark when applied.",
   "permissions": [
     "storage",
     "tabs",
-    "contextMenus"
+    "contextMenus",
+    "downloads"
   ],
   "host_permissions": [
     "https://raw.githubusercontent.com/*",
@@ -51,7 +52,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "GIN Job Tracker v009",
+    "default_title": "GIN Job Tracker v010",
     "default_icon": {
       "16": "icons/grey_16.png",
       "48": "icons/grey_48.png",

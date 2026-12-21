@@ -6,6 +6,8 @@ const STORAGE_KEY = "gin_jobs_cz_history_v1";
 const REMOTE_MANIFEST_URL = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json";
 const UPDATE_PROTOCOL_URL = "gin-jobtracker-update://run";
 const MENU_UPDATE_ID = "gin-check-github-update";
+const MENU_BACKUP_ID = "gin-backup-history";
+const MENU_RESTORE_ID = "gin-restore-history";
 
 const ICONS = {
   green: {
@@ -40,6 +42,16 @@ function compareSemver(a, b) {
 
 function ensureContextMenu() {
   chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({
+      id: MENU_BACKUP_ID,
+      title: "Backup History (Export JSON)",
+      contexts: ["action"]
+    });
+    chrome.contextMenus.create({
+      id: MENU_RESTORE_ID,
+      title: "Restore History (Import JSON)",
+      contexts: ["action"]
+    });
     chrome.contextMenus.create({
       id: MENU_UPDATE_ID,
       title: "Update from GitHub",
@@ -94,9 +106,35 @@ async function checkForUpdates(tabId) {
   }
 }
 
+async function backupHistory() {
+  try {
+    const history = await getHistory();
+    const local = chrome.runtime.getManifest();
+    const payload = JSON.stringify({
+      app: "GIN Job Tracker",
+      version: local.version_name || local.version,
+      exportedAt: new Date().toISOString(),
+      count: Object.keys(history).length,
+      history
+    }, null, 2);
+
+    const b64 = btoa(unescape(encodeURIComponent(payload)));
+    const dateTag = new Date().toISOString().slice(0, 10);
+    await chrome.downloads.download({
+      url: `data:application/json;base64,${b64}`,
+      filename: `GIN-JobTracker-Backup_${dateTag}.json`,
+      saveAs: true
+    });
+  } catch (_) {}
+}
+
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId === MENU_UPDATE_ID) {
     checkForUpdates(tab && tab.id);
+  } else if (info.menuItemId === MENU_BACKUP_ID) {
+    backupHistory();
+  } else if (info.menuItemId === MENU_RESTORE_ID) {
+    chrome.tabs.create({ url: chrome.runtime.getURL("restore.html") });
   }
 });
 
@@ -121,7 +159,7 @@ async function updateTabIcon(tabId, urlStr) {
 
   if (!info) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v009 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v010 (not a vacancy page)" });
     return;
   }
 
