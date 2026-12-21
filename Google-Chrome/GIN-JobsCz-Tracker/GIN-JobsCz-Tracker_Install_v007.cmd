@@ -1,0 +1,139 @@
+@echo off
+chcp 65001 >nul
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    powershell.exe -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b 0
+)
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$raw = Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8; if ($raw -match '(?s)#PS_START(.*)#PS_END') { Invoke-Expression $Matches[1] }"
+exit /b 0
+
+<#
+#PS_START
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer (Administrator)"
+Clear-Host
+
+Write-Host "============================================================================" -ForegroundColor Cyan
+Write-Host "  GIN Job Tracker - 1-Click Installer (Administrator PowerShell)" -ForegroundColor White
+Write-Host "  GitHub: https://github.com/GinCz/Windows_Public" -ForegroundColor Gray
+Write-Host "============================================================================" -ForegroundColor Cyan
+Write-Host ""
+
+$InstallDir = Join-Path $env:LOCALAPPDATA "GIN-JobsCz-Tracker"
+$ManifestUrl = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json"
+$RawBase = "https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker"
+$Ver = "v006"
+
+Write-Host "[1/5] Проверка последней версии на GitHub..." -ForegroundColor Yellow
+try {
+    $RemoteManifest = Invoke-RestMethod -Uri "$ManifestUrl`?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 15
+    if ($RemoteManifest.version_name) { $Ver = $RemoteManifest.version_name }
+    Write-Host "      Найдена версия: $Ver ($($RemoteManifest.version))" -ForegroundColor Green
+} catch {
+    Write-Host "      [WARN] Не удалось получить manifest.json, используем $Ver" -ForegroundColor DarkYellow
+}
+
+$ZipUrl = "$RawBase/GIN-JobsCz-Tracker_$Ver.zip"
+$TmpZip = Join-Path $env:TEMP "GIN-JobsCz-Tracker_$Ver.zip"
+
+Write-Host "[2/5] Скачивание архива $Ver с GitHub..." -ForegroundColor Yellow
+try {
+    Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing -TimeoutSec 30
+    Write-Host "      Архив скачан: $TmpZip" -ForegroundColor Green
+} catch {
+    Write-Host "      [ERROR] Ошибка скачивания: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "`nНажмите любую клавишу для закрытия окна..."
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    exit 1
+}
+
+Write-Host "[3/5] Распаковка в $InstallDir..." -ForegroundColor Yellow
+try {
+    if (-not (Test-Path $InstallDir)) { New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null }
+    Expand-Archive -Path $TmpZip -DestinationPath $InstallDir -Force
+    Remove-Item -Path $TmpZip -Force -ErrorAction SilentlyContinue
+    Write-Host "      Файлы успешно распакованы." -ForegroundColor Green
+} catch {
+    Write-Host "      [ERROR] Ошибка распаковки: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "`nНажмите любую клавишу для закрытия окна..."
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    exit 1
+}
+
+Write-Host "[4/5] Проверка целостности файлов расширения..." -ForegroundColor Yellow
+$Required = @("manifest.json", "background.js", "content.js", "portals.js", "icons\green_16.png", "icons\grey_16.png")
+$Missing = @()
+foreach ($f in $Required) {
+    if (-not (Test-Path (Join-Path $InstallDir $f))) { $Missing += $f }
+}
+if ($Missing.Count -gt 0) {
+    Write-Host "      [ERROR] Отсутствуют файлы: $($Missing -join ', ')" -ForegroundColor Red
+    Write-Host "`nНажмите любую клавишу для закрытия окна..."
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    exit 1
+}
+$LocalManifest = Get-Content (Join-Path $InstallDir "manifest.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+Write-Host "      OK: $($LocalManifest.name) ($($LocalManifest.version_name))" -ForegroundColor Green
+
+Write-Host "[5/5] Подготовка браузера и буфера обмена..." -ForegroundColor Yellow
+Set-Clipboard -Value $InstallDir
+Write-Host "      Путь скопирован в буфер обмена: $InstallDir" -ForegroundColor Green
+
+$CentPaths = @(
+    (Join-Path $env:LOCALAPPDATA "CentBrowser\Application\chrome.exe"),
+    (Join-Path $env:ProgramFiles "CentBrowser\Application\chrome.exe"),
+    (Join-Path ${env:ProgramFiles(x86)} "CentBrowser\Application\chrome.exe")
+)
+$CentExe = $CentPaths | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+
+function Test-CentInstalled {
+    $PrefFiles = @(
+        (Join-Path $env:LOCALAPPDATA "CentBrowser\User Data\Default\Preferences"),
+        (Join-Path $env:LOCALAPPDATA "CentBrowser\User Data\Default\Secure Preferences")
+    )
+    foreach ($pf in $PrefFiles) {
+        if (Test-Path $pf) {
+            $raw = Get-Content $pf -Raw -ErrorAction SilentlyContinue
+            if ($raw -and ($raw -match "GIN-JobsCz-Tracker" -or $raw -match "GIN Job Tracker")) {
+                return $true
+            }
+        }
+    }
+    return $false
+}
+
+$AlreadyLoaded = Test-CentInstalled
+Write-Host ""
+Write-Host "============================================================================" -ForegroundColor Cyan
+if ($AlreadyLoaded) {
+    Write-Host "  [OK] Расширение уже подключено в Cent Browser!" -ForegroundColor Green
+    Write-Host "  В chrome://extensions/ просто нажмите значок обновления (Обновить)." -ForegroundColor White
+} else {
+    Write-Host "  Пошаговая инструкция (остался 1 раз):" -ForegroundColor White
+    Write-Host "  1. Сейчас откроется страница chrome://extensions/" -ForegroundColor Gray
+    Write-Host "  2. Включите 'Режим разработчика' (переключатель справа сверху)" -ForegroundColor Gray
+    Write-Host "  3. Нажмите 'Загрузить распакованное' -> Ctrl+V -> Enter" -ForegroundColor Gray
+    Write-Host "  4. Закрепите иконку на панели инструментов справа сверху" -ForegroundColor Gray
+}
+Write-Host "============================================================================" -ForegroundColor Cyan
+Write-Host ""
+
+if ($CentExe) {
+    Start-Process -FilePath $CentExe -ArgumentList "chrome://extensions/"
+}
+
+if (-not $AlreadyLoaded) {
+    Write-Host "После загрузки расширения в браузере нажмите любую клавишу для проверки..." -ForegroundColor Yellow
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    if (Test-CentInstalled) {
+        Write-Host "`n[OK] Проверка пройдена: расширение установлено в Cent Browser!" -ForegroundColor Green
+    } else {
+        Write-Host "`n[INFO] Файлы на месте ($InstallDir). Если вы загрузили расширение, оно сохранится при обновлении профиля браузера." -ForegroundColor Cyan
+    }
+}
+
+Write-Host "`nНажмите любую клавишу для закрытия окна..." -ForegroundColor Gray
+$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+#PS_END
+#>

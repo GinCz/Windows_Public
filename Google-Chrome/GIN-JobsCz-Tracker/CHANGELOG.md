@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v007 Installer (2026-12-21)
+- **Admin PowerShell 1-Click Installer (`GIN-JobsCz-Tracker_Install_v007.cmd`):** Self-elevates as Administrator, runs embedded PowerShell (zero `.ps1` files), downloads the latest extension ZIP from GitHub, verifies file integrity and Cent Browser profile registration, copies path to clipboard, and pauses for key press before closing.
+
 ## v006 (2026-12-21)
 - **Right-Click "Update from GitHub":** Added `contextMenus` item on the toolbar icon. Right-clicking the icon and selecting **Update from GitHub** checks `manifest.json` in `GinCz/Windows_Public`; if a newer version is available, it displays a `NEW` badge and downloads the latest ZIP archive automatically (or shows `OK` for 4s if already up to date).
 - **1-Click Pure CMD Installer:** Added `GIN-JobsCz-Tracker_Install_v006.cmd` (CRLF, zero `.ps1` dependencies, uses built-in `curl.exe` + `tar.exe` + `clip.exe`) for first-time installation from GitHub.
