@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v011 Installer (2026-12-21)
+- **TLS 1.2/1.3 & `curl.exe` Fix (`GIN-JobsCz-Tracker_Install_v011.cmd`):** Fixed PowerShell 5.1 SSL/TLS connection closed error on GitHub by forcing `Tls12 | Tls13` and using `curl.exe` with retries against `raw.githubusercontent.com` directly.
+
 ## v007 + v010 Installer (2026-12-21)
 - **Zero-Click Local Auto-Update (`Update from GitHub`):** Right-clicking the icon → **Update from GitHub** now triggers `gin-jobtracker-update://run` when a newer version exists on GitHub.
 - **`Update-Silent.cmd` + `GIN-JobsCz-Tracker_Install_v010.cmd`:** Installer registers `HKCU\Software\Classes\gin-jobtracker-update` pointing to `Update-Silent.cmd`, which silently downloads the latest ZIP, extracts over `%LOCALAPPDATA%\GIN-JobsCz-Tracker`, and restarts Cent Browser with `--restore-last-session` (preserving all tabs and history).

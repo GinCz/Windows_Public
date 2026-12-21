@@ -10,7 +10,8 @@ exit /b 0
 
 #PS_BEGIN
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer v010 (Administrator)"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 -bor [Net.SecurityProtocolType]::Tls13
+$Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer v011 (Administrator)"
 Clear-Host
 
 Write-Host "============================================================================" -ForegroundColor Cyan
@@ -20,25 +21,35 @@ Write-Host "====================================================================
 Write-Host ""
 
 $InstallDir = Join-Path $env:LOCALAPPDATA "GIN-JobsCz-Tracker"
-$ManifestUrl = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker/manifest.json"
-$RawBase = "https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker"
+$RawRoot = "https://raw.githubusercontent.com/GinCz/Windows_Public/main/Google-Chrome/GIN-JobsCz-Tracker"
+$ManifestUrl = "$RawRoot/manifest.json"
 $Ver = "v007"
 
 Write-Host "[1/6] Проверка последней версии на GitHub..." -ForegroundColor Yellow
 try {
-    $RemoteManifest = Invoke-RestMethod -Uri "$ManifestUrl`?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 15
-    if ($RemoteManifest.version_name) { $Ver = $RemoteManifest.version_name }
-    Write-Host "      Найдена версия: $Ver ($($RemoteManifest.version))" -ForegroundColor Green
+    $TmpMan = Join-Path $env:TEMP "gin_jt_manifest.json"
+    & curl.exe -fsSL --retry 2 "$ManifestUrl`?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -o $TmpMan
+    if ($LASTEXITCODE -eq 0 -and (Test-Path $TmpMan)) {
+        $RemoteManifest = Get-Content $TmpMan -Raw -Encoding UTF8 | ConvertFrom-Json
+        Remove-Item $TmpMan -Force -ErrorAction SilentlyContinue
+        if ($RemoteManifest.version_name) { $Ver = $RemoteManifest.version_name }
+        Write-Host "      Найдена версия: $Ver ($($RemoteManifest.version))" -ForegroundColor Green
+    } else {
+        throw "curl exit $LASTEXITCODE"
+    }
 } catch {
     Write-Host "      [WARN] Не удалось получить manifest.json, используем $Ver" -ForegroundColor DarkYellow
 }
 
-$ZipUrl = "$RawBase/GIN-JobsCz-Tracker_$Ver.zip"
+$ZipUrl = "$RawRoot/GIN-JobsCz-Tracker_$Ver.zip"
 $TmpZip = Join-Path $env:TEMP "GIN-JobsCz-Tracker_$Ver.zip"
 
 Write-Host "[2/6] Скачивание архива $Ver с GitHub..." -ForegroundColor Yellow
 try {
-    Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing -TimeoutSec 30
+    & curl.exe -fsSL --retry 3 --retry-delay 1 "$ZipUrl`?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -o $TmpZip
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $TmpZip)) {
+        Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip -UseBasicParsing -TimeoutSec 30
+    }
     Write-Host "      Архив скачан: $TmpZip" -ForegroundColor Green
 } catch {
     Write-Host "      [ERROR] Ошибка скачивания: $($_.Exception.Message)" -ForegroundColor Red

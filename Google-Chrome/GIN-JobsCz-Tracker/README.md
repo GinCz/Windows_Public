@@ -12,7 +12,7 @@
 
 A zero-clutter, privacy-first Chromium extension that tracks which job vacancies you have already applied to across **24 Czech & international job portals** — using only the toolbar icon.
 
-**[⬇️ Download GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** • **[🚀 1-Click Installer (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v010.cmd)**
+**[⬇️ Download GIN-JobsCz-Tracker_v007.zip](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_v007.zip)** • **[🚀 1-Click Installer (.cmd)](https://github.com/GinCz/Windows_Public/raw/main/Google-Chrome/GIN-JobsCz-Tracker/GIN-JobsCz-Tracker_Install_v011.cmd)**
 
 </div>
 
