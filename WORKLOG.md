@@ -86,3 +86,7 @@
 
 ## [2026-12-21] WinUtil_VladiMIR Preview Image & Tags
 - Added `projects/WinUtil_VladiMIR/assets/preview.jpg` (from `D:\MEGA\DOCS\desktop\LinkedIn_WinUtil.jpg`) and embedded it in `projects/WinUtil_VladiMIR/README.md` along with `#Tags & Topics`.
+
+## [2026-12-21] GIN-IT (WinUtil_VladiMIR) Real UI Screenshot
+- Replaced generic `projects/WinUtil_VladiMIR/assets/preview.jpg` with the actual `GIN-IT` (`v2026-08-30`) UI screenshot as lossless `projects/WinUtil_VladiMIR/assets/preview.png` (`1245x861`) and updated `projects/WinUtil_VladiMIR/README.md` (`alt="GIN-IT (WinUtil VladiMIR Edition)"`).
+- Verified all 5 project screenshots across public repositories (`Windows_Public` and `Android`): `GIN-DNS-Switch`, `GIN-Cinema`, `GIN-PDF-RW`, `GIN-Voice` (with masked Groq API keys), and `GIN-IT` (`WinUtil_VladiMIR`).

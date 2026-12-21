@@ -7,7 +7,7 @@
 A curated compilation of Windows system tasks streamline **installs**, debloat with **tweaks**, troubleshoot with **config**, and configure **Windows updates**. Run it fresh on every new Windows install.
 
 <div align="center">
-  <img src="assets/preview.jpg" alt="WinUtil VladiMIR Edition" width="800" />
+  <img src="assets/preview.png" alt="GIN-IT (WinUtil VladiMIR Edition)" width="800" />
 </div>
 
 
