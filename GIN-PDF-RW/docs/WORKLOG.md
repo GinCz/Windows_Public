@@ -1,5 +1,18 @@
 # Worklog - GIN-PDF-RW
 
+## 2026-12-21 - v034 Fix Spurious Spaces Inside Copied Words (TJ Kerning & Clipboard Joining)
+
+- **Target (reported by Vladimir):**
+  - Selecting and copying text from PDF invoices in `GIN-PDF-RW` and pasting into Stormware POHODA (or Notepad) inserted spurious spaces inside words and numbers (e.g. `FO NE4 BUSI NESS LI M I T E D`, `A - 0 2 06 / 202 6`), whereas Foxit Reader copied them as whole words.
+- **Root Cause:**
+  1. `src/TextExtract.cs` (`TJ` operator): called `EmitTextRun()` separately for each `TokKind.Bytes` chunk inside a `TJ` array, splitting single words across kerning adjustments into separate `PdfTextWord` objects.
+  2. `src/TextExtract.cs` (`ParseCidWidths`): matched `/W` via `IndexOf("/W")` without PDF key boundary checks or indirect reference (`/W N M R`) resolution, causing `DefaultWidth` fallback to miscalculate narrow/wide glyph widths and break `MergeAdjacentWordFragments()` (`gap >= -0.5*pt && gap <= 0.22*pt`).
+  3. `src/App.cs` (`SelectLineAt`, `SelectAllText`, `UpdateTextSelectionVisual`): unconditionally appended `" "` between every two `PdfTextWord` objects on the same line without checking the horizontal gap.
+- **Actions:**
+  - `src/TextExtract.cs`: Replaced per-chunk `TJ` loop with continuous `EmitTjRun()` (only breaking words on real space-sized visual shifts `>= 0.25 * pt`), fixed `/W` key-boundary and indirect reference parsing in `ParseCidWidths()`, and widened `MergeAdjacentWordFragments()` tolerance (`-0.90*pt` to `+0.26*pt`).
+  - `src/App.cs`: Added `ShouldInsertSpace(prev, cur)` (`gap > pt * 0.20`) and applied it across `SelectLineAt()`, `SelectAllText()`, and `UpdateTextSelectionVisual()`.
+  - Incremented version `v033` -> `v034` (`0.034.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`. Verified `TextExtract.cs` compilation via `mcs -target:library`.
+
 ## 2026-12-17 - v030 Fix Infinite Loop & Freeze in PDF Content Tokenizer
 
 - **Target (reported by Vladimir):**

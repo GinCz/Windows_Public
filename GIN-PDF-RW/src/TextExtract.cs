@@ -314,7 +314,9 @@ namespace GinPdfRw
                     double gap = next.X - (cur.X + cur.W);
                     bool sameLine = Math.Abs(cy1 - cy2) <= maxH * 0.45;
                     bool sameSize = Math.Abs(cur.FontPt - next.FontPt) <= maxPt * 0.35 + 1.0;
-                    bool noSpaceGap = gap >= -maxPt * 0.5 && gap <= maxPt * 0.22;
+                    // Allow negative overlap up to -0.90*pt for narrow glyphs when /W or /Widths uses DefaultWidth,
+                    // and positive kerning/tracking up to 0.26*pt without inserting a false space.
+                    bool noSpaceGap = gap >= -maxPt * 0.90 && gap <= maxPt * 0.26;
 
                     if (sameLine && sameSize && noSpaceGap)
                     {
@@ -556,19 +558,7 @@ namespace GinPdfRw
                     }
                     else if (op == "TJ" && operands.Count >= 1 && operands[operands.Count - 1].Arr != null)
                     {
-                        foreach (var item in operands[operands.Count - 1].Arr)
-                        {
-                            if (item.Kind == TokKind.Bytes)
-                            {
-                                EmitTextRun(item.Bytes, curFont, fontSize, tc, tw, tz, tm, ctm, bx0, by0, pageH, words);
-                            }
-                            else if (item.Kind == TokKind.Num)
-                            {
-                                double dx = -item.Num / 1000.0 * fontSize * (tz / 100.0);
-                                tm[4] += dx * tm[0];
-                                tm[5] += dx * tm[1];
-                            }
-                        }
+                        EmitTjRun(operands[operands.Count - 1].Arr, curFont, fontSize, tc, tw, tz, tm, ctm, bx0, by0, pageH, words);
                     }
                     else if (op == "Do" && operands.Count >= 1)
                     {
@@ -594,6 +584,86 @@ namespace GinPdfRw
                     }
 
                     operands.Clear();
+                }
+            }
+
+            private static void EmitTjRun(List<ContentTok> arr, PdfFontInfo font, double fontSize, double tc, double tw, double tz,
+                double[] tm, double[] ctm, double bx0, double by0, double pageH, List<PdfTextWord> words)
+            {
+                if (arr == null || arr.Count == 0) return;
+                bool isTwoByte = font != null && font.IsType0;
+                int step = isTwoByte ? 2 : 1;
+
+                double effScale = Math.Sqrt(tm[0] * tm[0] + tm[1] * tm[1]) * Math.Sqrt(ctm[0] * ctm[0] + ctm[1] * ctm[1]);
+                if (effScale <= 0.01) effScale = 1.0;
+                double pt = Math.Abs(fontSize) * effScale;
+                if (pt <= 0.5) pt = 10;
+
+                var curWord = new StringBuilder();
+                double wordStartX = 0, wordStartY = 0, wordW = 0;
+                bool inWord = false;
+
+                foreach (var item in arr)
+                {
+                    if (item.Kind == TokKind.Num)
+                    {
+                        double dx = -item.Num / 1000.0 * fontSize * (tz / 100.0);
+                        tm[4] += dx * tm[0];
+                        tm[5] += dx * tm[1];
+                        double visualShift = dx * (tz != 0 ? effScale : 1.0);
+                        if (inWord && curWord.Length > 0 && visualShift >= pt * 0.25)
+                        {
+                            words.Add(new PdfTextWord { Text = curWord.ToString(), X = wordStartX, Y = wordStartY, W = Math.Max(2, wordW), H = pt * 1.15, FontPt = pt });
+                            curWord.Clear();
+                            inWord = false;
+                        }
+                    }
+                    else if (item.Kind == TokKind.Bytes && item.Bytes != null)
+                    {
+                        byte[] raw = item.Bytes;
+                        for (int i = 0; i < raw.Length; i += step)
+                        {
+                            int code = isTwoByte ? ((i + 1 < raw.Length) ? ((raw[i] << 8) | raw[i + 1]) : raw[i]) : raw[i];
+                            string ch = DecodeChar(code, font);
+                            double gw = GetGlyphWidth(code, font);
+                            double adv = ((gw / 1000.0) * fontSize + tc + (code == 32 ? tw : 0)) * (tz / 100.0);
+
+                            double[] p = ApplyMat(tm[4], tm[5], ctm);
+                            double px = p[0] - bx0;
+                            double py = pageH - (p[1] - by0) - pt * 0.85;
+                            double cw = Math.Abs((gw / 1000.0) * pt * (tz / 100.0));
+
+                            if (string.IsNullOrWhiteSpace(ch))
+                            {
+                                if (inWord && curWord.Length > 0)
+                                {
+                                    words.Add(new PdfTextWord { Text = curWord.ToString(), X = wordStartX, Y = wordStartY, W = Math.Max(2, wordW), H = pt * 1.15, FontPt = pt });
+                                    curWord.Clear();
+                                    inWord = false;
+                                }
+                            }
+                            else
+                            {
+                                if (!inWord)
+                                {
+                                    inWord = true;
+                                    wordStartX = px;
+                                    wordStartY = py;
+                                    wordW = 0;
+                                }
+                                curWord.Append(ch);
+                                wordW = Math.Max(wordW, (px + cw) - wordStartX);
+                            }
+
+                            tm[4] += adv * tm[0];
+                            tm[5] += adv * tm[1];
+                        }
+                    }
+                }
+
+                if (inWord && curWord.Length > 0)
+                {
+                    words.Add(new PdfTextWord { Text = curWord.ToString(), X = wordStartX, Y = wordStartY, W = Math.Max(2, wordW), H = pt * 1.15, FontPt = pt });
                 }
             }
 
@@ -934,18 +1004,45 @@ namespace GinPdfRw
 
             private void ParseCidWidths(string ddict, Dictionary<int, double> map)
             {
-                int idx = ddict.IndexOf("/W", StringComparison.Ordinal);
+                int idx = -1;
+                int searchFrom = 0;
+                while (searchFrom < ddict.Length)
+                {
+                    int pos = ddict.IndexOf("/W", searchFrom, StringComparison.Ordinal);
+                    if (pos < 0) break;
+                    int after = pos + 2;
+                    if (after >= ddict.Length || IsDelimOrWhite((byte)ddict[after]))
+                    {
+                        idx = pos;
+                        break;
+                    }
+                    searchFrom = after;
+                }
                 if (idx < 0) return;
-                int lb = ddict.IndexOf('[', idx);
+
+                string wSource = ddict;
+                int pStart = idx + 2;
+                while (pStart < ddict.Length && char.IsWhiteSpace(ddict[pStart])) pStart++;
+                if (pStart < ddict.Length && char.IsDigit(ddict[pStart]))
+                {
+                    int refNum = GetRefValue(ddict.Substring(idx), "/W");
+                    if (refNum > 0)
+                    {
+                        string refText = GetObjectText(refNum);
+                        if (!string.IsNullOrEmpty(refText)) { wSource = refText; pStart = 0; }
+                    }
+                }
+
+                int lb = wSource.IndexOf('[', pStart);
                 if (lb < 0) return;
                 int p = lb + 1, depth = 1;
-                while (p < ddict.Length && depth > 0)
+                while (p < wSource.Length && depth > 0)
                 {
-                    if (ddict[p] == '[') depth++;
-                    else if (ddict[p] == ']') depth--;
+                    if (wSource[p] == '[') depth++;
+                    else if (wSource[p] == ']') depth--;
                     p++;
                 }
-                string inner = ddict.Substring(lb + 1, Math.Max(0, p - lb - 2));
+                string inner = wSource.Substring(lb + 1, Math.Max(0, p - lb - 2));
                 var toks = inner.Replace("[", " [ ").Replace("]", " ] ").Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
                 int i = 0;
                 while (i < toks.Length)

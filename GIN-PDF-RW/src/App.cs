@@ -14,13 +14,13 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v033")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v033")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v033")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v034")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v034")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v034")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.033.0.0")]
-[assembly: AssemblyVersion("0.033.0.0")]
+[assembly: AssemblyFileVersion("0.034.0.0")]
+[assembly: AssemblyVersion("0.034.0.0")]
 
 namespace GinPdfRw
 {
@@ -356,7 +356,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v033 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v034 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -364,9 +364,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v033 (Update)");
+            en.Add("UpdateBtn", "v034 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v033)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v034)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -403,7 +403,7 @@ namespace GinPdfRw
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v033 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v034 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -411,9 +411,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v033 (обновить)");
+            ru.Add("UpdateBtn", "v034 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v033)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v034)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -450,7 +450,7 @@ namespace GinPdfRw
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v033 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v034 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -458,9 +458,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v033 (оновити)");
+            uk.Add("UpdateBtn", "v034 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v033)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v034)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -497,7 +497,7 @@ namespace GinPdfRw
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v033 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v034 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -505,9 +505,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v033 (aktualizovat)");
+            cs.Add("UpdateBtn", "v034 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v033)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v034)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -742,7 +742,7 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v033";
+            Title = "GIN-PDF-RW v034";
             Width = 1240;
             Height = 880;
             MinWidth = 360;
@@ -971,7 +971,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v033 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v034 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -1211,7 +1211,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v033 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v034 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1885,12 +1885,12 @@ namespace GinPdfRw
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
                         secHeader = "Добро пожаловать в GIN-PDF-RW!";
                         welcome =
-                            "Последние изменения (v029 – v033):\n\n" +
+                            "Последние изменения (v030 – v034):\n\n" +
+                            "• v034: Исправлены лишние пробелы внутри слов при копировании (в т.ч. в POHODA)\n" +
                             "• v033: Крупный читаемый стартовый экран и история последних 5 версий\n" +
                             "• v033: Автопроверка обновлений через 2 с, защита от зависаний CMap/WinRT, эмоджи и все чешские символы\n" +
                             "• v031: Двойной клик выделяет целое слово или длинное число вместо одного символа\n" +
-                            "• v030: Исправлено зависание парсера на Tagged PDF документах\n" +
-                            "• v029: Выделение текста мышью, тройной клик по строке, Ctrl+C и Ctrl+A\n\n" +
+                            "• v030: Исправлено зависание парсера на Tagged PDF документах\n\n" +
                             "Управление:\n\n" +
                             "• Колесо мыши: прокрутка и смена страниц  |  Ctrl + колесо / + / -: масштаб\n" +
                             "• Левая кнопка мыши: выделение текста или перетаскивание при увеличении\n" +
@@ -1902,12 +1902,12 @@ namespace GinPdfRw
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
                         secHeader = "Ласкаво просимо до GIN-PDF-RW!";
                         welcome =
-                            "Останні зміни (v029 – v033):\n\n" +
+                            "Останні зміни (v030 – v034):\n\n" +
+                            "• v034: Виправлено зайві пробіли всередині слів під час копіювання (у т.ч. в POHODA)\n" +
                             "• v033: Великий читабельний стартовий екран та історія останніх 5 версій\n" +
                             "• v033: Автоперевірка оновлень через 2 с, захист від зависань CMap/WinRT, емоджі та чеські символи\n" +
                             "• v031: Подвійний клік виділяє ціле слово або довге число замість одного символу\n" +
-                            "• v030: Виправлено зависання парсера на Tagged PDF документах\n" +
-                            "• v029: Виділення тексту мишею, потрійний клік по рядку, Ctrl+C і Ctrl+A\n\n" +
+                            "• v030: Виправлено зависання парсера на Tagged PDF документах\n\n" +
                             "Керування:\n\n" +
                             "• Коліщатко миші: прокрутка і сторінки  |  Ctrl + коліщатко / + / -: масштаб\n" +
                             "• Ліва кнопка миші: виділення тексту або перетягування при збільшенні\n" +
@@ -1919,12 +1919,12 @@ namespace GinPdfRw
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
                         secHeader = "Vítejte v GIN-PDF-RW!";
                         welcome =
-                            "Poslední změny (v029 – v033):\n\n" +
+                            "Poslední změny (v030 – v034):\n\n" +
+                            "• v034: Opraveny nadbytečné mezery uvnitř slov při kopírování (včetně programu POHODA)\n" +
                             "• v033: Větší čitelná úvodní obrazovka a přehled posledních 5 verzí\n" +
                             "• v033: Automatická kontrola aktualizací po 2 s, ochrana proti zamrznutí, emoji a všechny české znaky\n" +
                             "• v031: Dvojklik označí celé slovo nebo dlouhé číslo místo jednoho znaku\n" +
-                            "• v030: Opraveno zamrznutí parseru u Tagged PDF dokumentů\n" +
-                            "• v029: Výběr textu myší, trojklik pro celý řádek, Ctrl+C a Ctrl+A\n\n" +
+                            "• v030: Opraveno zamrznutí parseru u Tagged PDF dokumentů\n\n" +
                             "Ovládání:\n\n" +
                             "• Kolečko myši: posun a stránky  |  Ctrl + kolečko / + / -: přiblížení\n" +
                             "• Levé tlačítko: výběr textu nebo posouvání při přiblížení\n" +
@@ -1936,12 +1936,12 @@ namespace GinPdfRw
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
                         secHeader = "Welcome to GIN-PDF-RW!";
                         welcome =
-                            "Recent Changes (v029 – v033):\n\n" +
+                            "Recent Changes (v030 – v034):\n\n" +
+                            "• v034: Fixed spurious spaces inside copied words (e.g. when pasting into POHODA)\n" +
                             "• v033: Larger, high-legibility welcome screen and last 5 versions changelog\n" +
                             "• v033: Auto-update check 2s after launch, CMap/WinRT hang protection, emoji & full Czech support\n" +
                             "• v031: Double-click selects whole words and long numbers instead of a single character\n" +
-                            "• v030: Fixed PDF content tokenizer hang on Tagged PDFs\n" +
-                            "• v029: Full mouse text selection, triple-click line select, Ctrl+C and Ctrl+A\n\n" +
+                            "• v030: Fixed PDF content tokenizer hang on Tagged PDFs\n\n" +
                             "Controls:\n\n" +
                             "• Mouse Wheel: scroll & turn pages  |  Ctrl + Wheel / + / -: zoom\n" +
                             "• Left Mouse Button: select text or drag-pan when zoomed in\n" +
@@ -2604,6 +2604,14 @@ namespace GinPdfRw
             return false;
         }
 
+        private static bool ShouldInsertSpace(PdfTextWord prev, PdfTextWord cur)
+        {
+            if (prev == null || cur == null) return false;
+            double gap = cur.X - (prev.X + prev.W);
+            double pt = Math.Max(Math.Max(prev.FontPt, cur.FontPt), 4.0);
+            return gap > pt * 0.20;
+        }
+
         private bool SelectLineAt(System.Windows.Point docPt)
         {
             PdfPageText pt = GetPageTextSilent();
@@ -2620,14 +2628,16 @@ namespace GinPdfRw
             double hitCy = hit.Y + hit.H / 2.0;
             selectionCanvas.Children.Clear();
             var sb = new StringBuilder();
+            PdfTextWord prevWord = null;
             foreach (PdfTextWord w in pt.Words)
             {
                 double cy = w.Y + w.H / 2.0;
                 if (Math.Abs(cy - hitCy) <= Math.Max(hit.H, w.H) * 0.5)
                 {
                     AddSelHighlight(w.X * sx, w.Y * sy, w.W * sx, w.H * sy);
-                    if (sb.Length > 0) sb.Append(" ");
+                    if (sb.Length > 0 && ShouldInsertSpace(prevWord, w)) sb.Append(" ");
                     sb.Append(w.Text);
+                    prevWord = w;
                 }
             }
             selectedText = sb.ToString();
@@ -2643,6 +2653,7 @@ namespace GinPdfRw
             var sb = new StringBuilder();
             double prevCy = double.NaN;
             double prevH = 0;
+            PdfTextWord prevWord = null;
             foreach (PdfTextWord w in pt.Words)
             {
                 AddSelHighlight(w.X * sx, w.Y * sy, w.W * sx, w.H * sy);
@@ -2651,12 +2662,13 @@ namespace GinPdfRw
                 {
                     if (!double.IsNaN(prevCy) && Math.Abs(cy - prevCy) > Math.Max(prevH, w.H) * 0.55)
                         sb.Append(Environment.NewLine);
-                    else
+                    else if (ShouldInsertSpace(prevWord, w))
                         sb.Append(" ");
                 }
                 sb.Append(w.Text);
                 prevCy = cy;
                 prevH = w.H;
+                prevWord = w;
             }
             selectedText = sb.ToString();
         }
@@ -2730,6 +2742,7 @@ namespace GinPdfRw
             var sb = new StringBuilder();
             double prevCy = double.NaN;
             double prevH = 0;
+            PdfTextWord prevWord = null;
 
             for (int i = wStart; i <= wEnd; i++)
             {
@@ -2751,12 +2764,13 @@ namespace GinPdfRw
                 {
                     if (!double.IsNaN(prevCy) && Math.Abs(cy - prevCy) > Math.Max(prevH, w.H) * 0.55)
                         sb.Append(Environment.NewLine);
-                    else
+                    else if (ShouldInsertSpace(prevWord, w))
                         sb.Append(" ");
                 }
                 sb.Append(sub);
                 prevCy = cy;
                 prevH = w.H;
+                prevWord = w;
             }
 
             selectedText = sb.ToString();
