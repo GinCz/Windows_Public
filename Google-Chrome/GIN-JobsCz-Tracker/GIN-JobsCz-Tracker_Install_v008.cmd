@@ -5,11 +5,10 @@ if %errorlevel% neq 0 (
     powershell.exe -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
     exit /b 0
 )
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$raw = Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8; if ($raw -match '(?s)#PS_START(.*)#PS_END') { Invoke-Expression $Matches[1] }"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "try { $raw = Get-Content -LiteralPath '%~f0' -Raw -Encoding UTF8; if ($raw -match '(?ms)^#PS_BEGIN\r?\n(.*)^#PS_STOP') { Invoke-Expression $Matches[1] } else { throw 'Embedded script block not found.' } } catch { Write-Host $_ -ForegroundColor Red; Read-Host 'Press Enter to exit' }"
 exit /b 0
 
-<#
-#PS_START
+#PS_BEGIN
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Host.UI.RawUI.WindowTitle = "GIN Job Tracker - Installer (Administrator)"
 Clear-Host
@@ -135,5 +134,4 @@ if (-not $AlreadyLoaded) {
 
 Write-Host "`nНажмите любую клавишу для закрытия окна..." -ForegroundColor Gray
 $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-#PS_END
-#>
+#PS_STOP

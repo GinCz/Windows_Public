@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v008 Installer (2026-12-21)
+- **Bugfix (`GIN-JobsCz-Tracker_Install_v008.cmd`):** Fixed `Invoke-Expression` regex matching (`(?ms)^#PS_BEGIN\r?\n(.*)^#PS_STOP`) so the embedded PowerShell block no longer captures `<#` from the wrapper line, and added `try/catch` error pause so the window never closes silently.
+
 ## v007 Installer (2026-12-21)
 - **Admin PowerShell 1-Click Installer (`GIN-JobsCz-Tracker_Install_v007.cmd`):** Self-elevates as Administrator, runs embedded PowerShell (zero `.ps1` files), downloads the latest extension ZIP from GitHub, verifies file integrity and Cent Browser profile registration, copies path to clipboard, and pauses for key press before closing.
 
