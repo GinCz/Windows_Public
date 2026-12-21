@@ -2,6 +2,7 @@
 
 ## v006 (2026-12-21)
 - **Right-Click "Update from GitHub":** Added `contextMenus` item on the toolbar icon. Right-clicking the icon and selecting **Update from GitHub** checks `manifest.json` in `GinCz/Windows_Public`; if a newer version is available, it displays a `NEW` badge and downloads the latest ZIP archive automatically (or shows `OK` for 4s if already up to date).
+- **1-Click Pure CMD Installer:** Added `GIN-JobsCz-Tracker_Install_v006.cmd` (CRLF, zero `.ps1` dependencies, uses built-in `curl.exe` + `tar.exe` + `clip.exe`) for first-time installation from GitHub.
 
 ## v005 (2026-12-21)
 - **Multi-Portal Expansion (24 Czech & International Portals):** Added `portals.js` supporting:
