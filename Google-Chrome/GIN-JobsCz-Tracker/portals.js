@@ -18,13 +18,30 @@
     const path = u.pathname;
     const params = u.searchParams;
 
-    // 1. Jobs.cz & Prace.cz (Alma Career)
+    // 1. Jobs.cz (including company subdomains like vzp.jobs.cz) & Teamio & Prace.cz
     if (host === "jobs.cz" || host.endsWith(".jobs.cz")) {
       const m = path.match(/\/(?:rpd|jof|fp)\/(\d+)/i);
-      const id = m ? m[1] : (params.get("jobId") || params.get("id"));
+      const id = m ? m[1] : (params.get("jobId") || params.get("id") || params.get("adId"));
       if (id && /^\d+$/.test(id)) {
         return { key: `jobs.cz:${id}`, portal: "Jobs.cz", id, legacyId: id };
       }
+      // Company career subdomains (e.g. vzp.jobs.cz/detail/..., vzp.jobs.cz/pozice/...)
+      if (host !== "jobs.cz") {
+        const numInPath = path.match(/\/(\d{6,})(?:\/|$)/);
+        if (numInPath) {
+          return { key: `jobs.cz:${numInPath[1]}`, portal: host, id: numInPath[1], legacyId: numInPath[1] };
+        }
+        const cleanPath = path.replace(/\/+$/, "");
+        if (cleanPath && !/^\/(?:o-nas|kontakt|gdpr|cookies|ochrana-osobnich-udaju|kariera|volne-pozice)$/i.test(cleanPath)) {
+          return { key: `${host}:${cleanPath}`, portal: host, id: cleanPath.split("/").pop() };
+        }
+      }
+      return null;
+    }
+
+    if (host === "teamio.com" || host.endsWith(".teamio.com")) {
+      const m = path.match(/\/(?:ad|vacancy|response|form)\/([^/?]+)/i) || path.match(/\/(\d{6,})(?:\/|$)/);
+      if (m && m[1]) return { key: `teamio:${m[1]}`, portal: "Teamio", id: m[1] };
       return null;
     }
 

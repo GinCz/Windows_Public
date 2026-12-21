@@ -1,5 +1,8 @@
 # Changelog — GIN Job Tracker
 
+## v008 (2026-12-21)
+- **Jobs.cz Company Subdomains & Teamio ATS:** Added full support for company-branded `*.jobs.cz` career subdomains (e.g. `vzp.jobs.cz`, `cnb.jobs.cz`, etc.) and `*.teamio.com` application forms in `manifest.json` and `portals.js`.
+
 ## v012 Installer (2026-12-21)
 - **Full English Translation (`GIN-JobsCz-Tracker_Install_v012.cmd`):** Translated all installer console messages, prompts, and instructions to English for the public repository (`GinCz/Windows_Public`).
 - **Documentation:** Updated `README.md` with full details on 1-click installation, `gin-jobtracker-update://` right-click updates, and Chromium's one-time `chrome://extensions/` security behavior.

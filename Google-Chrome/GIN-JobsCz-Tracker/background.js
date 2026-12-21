@@ -121,7 +121,7 @@ async function updateTabIcon(tabId, urlStr) {
 
   if (!info) {
     await chrome.action.setIcon({ tabId, path: ICONS.grey });
-    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v007 (not a vacancy page)" });
+    await chrome.action.setTitle({ tabId, title: "GIN Job Tracker v008 (not a vacancy page)" });
     return;
   }
 
