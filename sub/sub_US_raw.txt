@@ -1,1 +1,1 @@
-vless://9c4a26fc-cacb-4beb-a13a-9d4df0916277@82.24.154.9:443?security=reality&encryption=none&pbk=QA_2LDWtGKLDo-gVwXiUfzr909RAhlamLgjI6522gBk&sni=519dc3t.us11.lindqvist.icu&sid=6ac48eef2539ac8e&fp=firefox&type=tcp&spx=%2F#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://9c4a26fc-cacb-4beb-a13a-9d4df0916277@82.41.162.25:443?security=reality&encryption=none&pbk=QA_2LDWtGKLDo-gVwXiUfzr909RAhlamLgjI6522gBk&sni=519dc3t.us3.velloran.shop&sid=6ac48eef2539ac8e&fp=firefox&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
