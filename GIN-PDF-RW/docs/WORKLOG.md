@@ -1,89 +1,18 @@
 # Worklog - GIN-PDF-RW
 
-## 2026-12-21 - v035 Fix Spurious Spaces Inside Copied Words (TJ Kerning & Clipboard Joining) + Automated Windows Build
+## 2026-12-22 - v024 Immediate Text Selection, Double-Click Word/Number Selection & Quick Copy
 
-- **Target (reported by Vladimir):**
-  - Selecting and copying text from PDF invoices in `GIN-PDF-RW` and pasting into Stormware POHODA (or Notepad) inserted spurious spaces inside words and numbers (e.g. `FO NE4 BUSI NESS LI M I T E D`, `A - 0 2 06 / 202 6`), whereas Foxit Reader copied them as whole words.
-- **Root Cause:**
-  1. `src/TextExtract.cs` (`TJ` operator): called `EmitTextRun()` separately for each `TokKind.Bytes` chunk inside a `TJ` array, splitting single words across kerning adjustments into separate `PdfTextWord` objects.
-  2. `src/TextExtract.cs` (`ParseCidWidths`): matched `/W` via `IndexOf("/W")` without PDF key boundary checks or indirect reference (`/W N M R`) resolution, causing `DefaultWidth` fallback to miscalculate narrow/wide glyph widths and break `MergeAdjacentWordFragments()` (`gap >= -0.5*pt && gap <= 0.22*pt`).
-  3. `src/App.cs` (`SelectLineAt`, `SelectAllText`, `UpdateTextSelectionVisual`): unconditionally appended `" "` between every two `PdfTextWord` objects on the same line without checking the horizontal gap.
-- **Actions:**
-  - `src/TextExtract.cs`: Replaced per-chunk `TJ` loop with continuous `EmitTjRun()` (only breaking words on real space-sized visual shifts `>= 0.25 * pt`), fixed `/W` key-boundary and indirect reference parsing in `ParseCidWidths()`, and widened `MergeAdjacentWordFragments()` tolerance (`-0.90*pt` to `+0.26*pt`).
-  - `src/App.cs`: Added `ShouldInsertSpace(prev, cur)` (`gap > pt * 0.20`) and applied it across `SelectLineAt()`, `SelectAllText()`, and `UpdateTextSelectionVisual()`.
-  - Incremented version `v033` -> `v034` (`0.034.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`. Verified `TextExtract.cs` compilation via `mcs -target:library`.
-
-## 2026-12-17 - v030 Fix Infinite Loop & Freeze in PDF Content Tokenizer
-
-- **Target (reported by Vladimir):**
-  - Opening Excel-generated tagged PDFs (e.g. `PROFORMA_INV_COIN 075-26_04.11.2026_147.000.pdf`) caused `GIN-PDF-RW v029` to hang completely (UI unresponsive to mouse/Escape, 100% CPU, 2.58+ GB RAM).
-- **Root Cause:**
-  - In `src/TextExtract.cs` (`PdfDocParser.TokenizeContent`), PDF delimiters `>`, `>>`, `{`, `}`, and stray `)` were classified as delimiters by `IsDelimOrWhite`, but not handled in the `if/else if` chain. When encountering `<< /MCID 0 >>` (emitted by Excel 2016 tagged PDFs), the fallback `else` branch read 0 bytes (`p == st`) without advancing `p`, spinning in an infinite loop allocating `ContentTok` objects.
-- **Actions:**
-  - `src/TextExtract.cs`: Handled `>` / `>>`, `{`, `}`, and `)` delimiters in `TokenizeContent`, and added a mandatory `if (p == st) { p++; continue; }` progress guard in the fallback branch.
-  - Bumped version to `v030` (`0.030.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`.
-  - Compiled `GIN-PDF-RW_v030_Setup.exe`, installed locally, and delivered to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
-
-## 2026-12-17 - v029 Fullscreen Text Selection (Ctrl+C) & Tight Sheet-Wrapping Window Mode
-
-- **Target (requested by Vladimir & Svetlana Pogoda):**
-  1. Allow selecting and copying text (`Ctrl+C` / `Ctrl+A` / double-click word / triple-click line / right-click Copy) directly in fullscreen and Reader mode without activating text editing.
-  2. When toggling out of fullscreen via middle mouse click (scroll wheel click), size the normal window to tightly wrap only the PDF sheet instead of maximizing with wide empty sidebars.
-- **Actions:**
-  - `src/TextExtract.cs`: Replaced external `UglyToad.PdfPig` dependency with a self-contained zero-dependency pure C# PDF text & word-box extractor (`DeflateStream`, `/ObjStm` + PNG predictor, `/ToUnicode` CMap, `/Differences`, `/Widths`/`/W`, `BT..ET` operators, Form `Do` XObjects).
-  - `src/App.cs`:
-    - Added `selectionCanvas` + `selectionHost` (`Viewbox`) in `pageGrid` for zoom- and rotation-accurate linear text selection highlights.
-    - Added `Cursors.IBeam` hover detection over text, drag-selection, double-click word selection, triple-click line selection, `Ctrl+A`, `Ctrl+C`, and right-click `Copy (Ctrl+C)` in Reader/Fullscreen mode (while preserving panning on empty margins when zoomed in).
-    - Updated `ExitFullscreenToWindow()` to use `WindowState.Normal` sized and centered tightly around the rendered PDF sheet (`effW` x `effH` + toolbar/statusBar/chrome), lowered `MinWidth`/`MinHeight` to `360x320`, and switched `toolbar` layout from 4-column `Grid` to `WrapPanel`.
-    - Bumped version to `v029` (`0.029.0.0`, `localNum = 29`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`.
-  - `src/build.cmd`: Added `/lib:"%WPFDIR%"` and `TextExtract.cs` to `csc.exe` build.
-- **Build & Delivery:**
-  - Compiled `GIN-PDF-RW_v029_Setup.exe` (`208,896` bytes, PE `VladiMIR+AI` / `0.029.0.0`) on `AWS-32---WIN-10` via .NET 4.8 `csc.exe`.
-  - Delivered to MEGA (`/MEGA/DOCS/desktop/GIN-PDF-RW_v029_Setup.exe` rotating out `v028`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/` retaining `v028` and `v029`).
-  - Pushed to `GinCz/GIN-PDF-RW` and `GinCz/Windows_Public`.
-
-## 2026-12-15 - v028 100% Silent Self-Update (Matching GIN-VPN / GIN-Desktop)
-
-- **Root cause:** `Setup.cs` still displayed the Setup window and a final `MessageBox` even when invoked with `--auto`, and `App.cs` still had browser fallback links to GitHub.
-- **Fix:**
-  - `src/App.cs`: Replaced `CheckForManualUpdate()` with multi-mirror version + binary resolution (`<commitSha>` + `main?t=<ticks>`), `NoCacheNoStore`, >50 KB payload verification, and zero browser redirects.
-  - `src/Setup.cs`: When `autoInstall` (`--auto`) is set, hides the Setup window (`Opacity = 0`, `ShowInTaskbar = false`) and skips the completion `MessageBox`, silently replacing binaries, cleaning up any duplicate `CommonDesktopDirectory` shortcut, and relaunching `GIN-PDF-RW.exe`.
-- **Build & Delivery:** Compiled `GIN-PDF-RW_v028_Setup.exe` (`182,272` bytes) on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v027`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), pushed to `GinCz/Windows_Public`, and verified `HTTP/2 200`.
-
-## 2026-12-15 - v027 Fix 404 on Self-Update Binary Download (.gitignore)
-
-- **Root cause:** `.gitignore` contained `*.exe` without `!releases/*.exe`, so `releases/GIN-PDF-RW_vXXX_Setup.exe` was never committed or pushed to `GinCz/Windows_Public`. When `CheckForManualUpdate()` downloaded `GIN-PDF-RW_v026_Setup.exe` from `raw.githubusercontent.com`, GitHub returned `HTTP 404` and the `catch` block opened the browser fallback.
-- **Fix:**
-  - `.gitignore`: Added `!releases/*.exe` so `GIN-PDF-RW_vXXX_Setup.exe` installers are tracked and pushed to `GinCz/Windows_Public`.
-  - `src/App.cs`: Added `RequestCacheLevel.NoCacheNoStore` + `?t=<ticks>` cache-buster on `api.github.com/repos/GinCz/Windows_Public/commits/main` and `WebClient` download, and surfaced download error messages instead of failing silently.
-- **Build & Delivery:** Bumped `v026` -> `v027` (`0.027.0.0`, `localNum = 27`), compiled `GIN-PDF-RW_v027_Setup.exe` on `AWS-32---WIN-10`, pushed to `GinCz/Windows_Public`, verified `HTTP/2 200` on `raw.githubusercontent.com`, and uploaded to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`).
-
-## 2026-12-15 - v026 Single User Desktop Shortcut Only
-
-- **Root cause:** `CreateShortcuts()` in `src/Setup.cs` created `GIN-PDF-RW.lnk` in `D:\MEGA\DOCS\desktop`, `SpecialFolder.DesktopDirectory`, AND `SpecialFolder.CommonDesktopDirectory` (`C:\Users\Public\Desktop`), resulting in two identical shortcuts on Vladimir's desktop (one personal, one All-Users).
-- **Fix in `src/Setup.cs`:**
-  - Removed `CommonDesktopDirectory` and hardcoded `D:\MEGA\DOCS\desktop` from `CreateShortcuts()`, creating only a single `GIN-PDF-RW.lnk` in `Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)`.
-  - Added cleanup to delete any existing `GIN-PDF-RW.lnk` in `CommonDesktopDirectory` from earlier installations.
-- **Build & Delivery:** Bumped `v025` -> `v026` (`0.026.0.0`, `localNum = 26`), compiled `GIN-PDF-RW_v026_Setup.exe` (`180,736` bytes) on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v025`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), and pushed to `GinCz/Windows_Public`.
-
-## 2026-12-15 - v025 1-Click Silent Self-Update via GinCz/Windows_Public
-
-- **Root cause:** Clicking Update in `v021` opened the retired private `GinCz/GIN-PDF-RW/releases` page; additionally, `v023`–`v024` launched the downloaded Setup without `--auto`, requiring manual wizard clicks, and `Setup.cs` did not close running `GIN-PDF-RW` instances before overwriting `GIN-PDF-RW.exe`.
-- **Fix:**
-  - `src/App.cs`: `CheckForManualUpdate()` now launches the downloaded `GIN-PDF-RW_<ver>_Setup.exe` with `--auto --lang <currentLang>` and `UseShellExecute = true`, matching `GIN-VPN` / `GIN-Desktop` 1-click updates.
-  - `src/Setup.cs`: Terminates any running `GIN-PDF-RW` process before extracting `GIN-PDF-RW.exe`.
-- **Build & Delivery:** Bumped `v024` -> `v025` (`0.025.0.0`, `localNum = 25`), compiled `GIN-PDF-RW_v025_Setup.exe` (`180,736` bytes) via .NET 4.8 `csc.exe` on `AWS-32---WIN-10`, uploaded to MEGA (`/MEGA/DOCS/desktop/` rotating out `v024`, and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`), pushed to `GinCz/Windows_Public`, and deployed to `VLAD-E14-HOME` (`175-800-661`).
-
-## 2026-12-15 - v024 4-Corner Resize Handles for Inserted Images & Signatures
-
-- **Root cause:** `ImageBox` in `src/App.cs` previously created only a single bottom-right `Thumb` handle, so inserted signature/stamp images could only be resized from the bottom-right corner.
+- **Root cause:** In Reader mode (`activeTool == "None"`), `docScroll.PreviewMouseLeftButtonDown` unconditionally started document panning, leaving no text selection capability unless the user switched to `Edit Text`. Additionally, `v022`/`v023` builds omitted `TextExtract.cs` and `libs.zip` (PdfPig runtime DLLs) from `Setup.exe`.
+- **Fix in `src/TextExtract.cs`:**
+  - Added `PdfTextChar` and `PdfTextWord` models with character-level bounding boxes (`Letter.BoundingBox`) and reading-order separators (`" "` between words, `\r\n` between lines).
+  - Fixed bidirectional word-to-line merging (checking both left and right gaps) so words with slashes/descenders (e.g. `1732435004/2700`) never break line reading order.
 - **Fix in `src/App.cs`:**
-  - Replaced single `handle` with a 4-corner `Thumb[] handles` array (`Top-Left`, `Top-Right`, `Bottom-Left`, `Bottom-Right`) via `CreateHandle(ha, va, cursor, signX, signY)`.
-  - Preserved original aspect ratio (`nw / aspect`) using the dominant drag axis (`Math.Abs(dx) >= Math.Abs(dy) * aspect`), clamping minimum width to `16`.
-  - Anchored the opposite corner by shifting `Canvas.Left` when dragging left handles (`signX < 0`) and `Canvas.Top` when dragging top handles (`signY < 0`) by `actualDW` / `actualDH` so minimum-size clamping never drifts the image.
-  - Updated `UpdateHandle(zoom)` and `SetSelected(bool)` across all 4 handles.
-- **Version & Build:** Bumped `v023` -> `v024` (`0.024.0.0`) across `App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`, `version.json`, and `README.md`. Compiled `Uninstall.exe`, `GIN-PDF-RW.exe` (with `TextExtract.cs` and PdfPig DLLs), and `releases/GIN-PDF-RW_v024_Setup.exe` (`180,736` bytes) via .NET 4.8 `csc.exe` on `AWS-32---WIN-10`.
-- **Delivery:** Uploaded `GIN-PDF-RW_v024_Setup.exe` to MEGA (`/MEGA/DOCS/desktop/` and `/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/PDF/`) and pushed to `GinCz/Windows_Public`.
+  - Added `selectionCanvas` / `selectionHost` (`Viewbox`) between `pdfView` and `overlayHost` so selection highlights never pollute `overlayCanvas.Children` (preserving clean Save/Undo/Redo).
+  - Updated `docScroll` mouse handlers in `activeTool == "None"`: hovering over text shows `Cursors.IBeam`, left-click drag selects characters/words across lines, double-click selects the entire word/number token, triple-click selects the entire line, and dragging on empty whitespace pans the document.
+  - Added `Ctrl+C` (copy selection), `Ctrl+A` (select all page text), and `📋 Copy (Ctrl+C)` in the right-click context menu (shown automatically when text is selected).
+- **Fix in `src/Setup.cs` & `src/build.cmd`:**
+  - Embedded `libs.zip` (`PdfPig 0.1.16`, `PdfPig.Core`, `PdfPig.Fonts`, `PdfPig.Tokens`, `PdfPig.Tokenization`, `System.Memory`, `System.Buffers`, `System.Numerics.Vectors`, `System.Runtime.CompilerServices.Unsafe`, `Microsoft.Bcl.HashCode`) and extracted it to `C:\Program Files\GIN-PDF-RW\` during installation.
+- **Verification:** Compiled `Uninstall.exe`, `GIN-PDF-RW.exe`, and `GIN-PDF-RW_v024_Setup.exe` cleanly via `mcs` against `.NET 4.8` reference assemblies (0 errors); verified `TextExtract.Extract` under `mono` on a sample PDF (`FAKTURA 20262482 1732435004/2700`, `Lines=1 Words=3 Chars=30`).
 
 ## 2026-12-12 - v023 Public Zero-Cache Auto-Update via GinCz/Windows_Public
 
