@@ -1,1 +1,2 @@
-vless://ecf94f91-d273-44d6-aa61-b57b67668141@172.81.96.16:443?security=reality&encryption=none&pbk=L2PXlm7SPJfrbtRYr_AFKBurqhnI3K8HCRa9udBgcxw&sni=www.17173.com&sid=6fe1b8edbe2e29e7&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
+vless://ecf94f91-d273-44d6-aa61-b57b67668141@104.233.251.173:443?security=reality&encryption=none&pbk=v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4&sni=www.17173.com&sid=8bf0455972fa9141&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B2%F0%9F%87%BE%20GIN-MY-01
+vless://c3333bde-6e81-4326-ac69-88e465187590@jpaws.5560721.xyz:60001?security=reality&encryption=none&pbk=XdnSk8OuHCooEGaL0hCBs6BF3g022t_WFNPGfYGXOmU&sni=tv.apple.com&sid=6f18&fp=firefox&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-02
