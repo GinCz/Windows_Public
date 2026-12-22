@@ -1,6 +1,6 @@
 # Worklog - GIN-PDF-RW
 
-## 2026-12-22 - v024 Immediate Text Selection, Double-Click Word/Number Selection & Quick Copy
+## 2026-12-22 - v036 Immediate Text Selection, Double-Click Word/Number Selection & Quick Copy
 
 - **Root cause:** In Reader mode (`activeTool == "None"`), `docScroll.PreviewMouseLeftButtonDown` unconditionally started document panning, leaving no text selection capability unless the user switched to `Edit Text`. Additionally, `v022`/`v023` builds omitted `TextExtract.cs` and `libs.zip` (PdfPig runtime DLLs) from `Setup.exe`.
 - **Fix in `src/TextExtract.cs`:**
@@ -12,7 +12,7 @@
   - Added `Ctrl+C` (copy selection), `Ctrl+A` (select all page text), and `📋 Copy (Ctrl+C)` in the right-click context menu (shown automatically when text is selected).
 - **Fix in `src/Setup.cs` & `src/build.cmd`:**
   - Embedded `libs.zip` (`PdfPig 0.1.16`, `PdfPig.Core`, `PdfPig.Fonts`, `PdfPig.Tokens`, `PdfPig.Tokenization`, `System.Memory`, `System.Buffers`, `System.Numerics.Vectors`, `System.Runtime.CompilerServices.Unsafe`, `Microsoft.Bcl.HashCode`) and extracted it to `C:\Program Files\GIN-PDF-RW\` during installation.
-- **Verification:** Compiled `Uninstall.exe`, `GIN-PDF-RW.exe`, and `GIN-PDF-RW_v024_Setup.exe` cleanly via `mcs` against `.NET 4.8` reference assemblies (0 errors); verified `TextExtract.Extract` under `mono` on a sample PDF (`FAKTURA 20262482 1732435004/2700`, `Lines=1 Words=3 Chars=30`).
+- **Verification:** Compiled `Uninstall.exe`, `GIN-PDF-RW.exe`, and `GIN-PDF-RW_v036_Setup.exe` cleanly via `mcs` against `.NET 4.8` reference assemblies (0 errors); verified `TextExtract.Extract` under `mono` on a sample PDF (`FAKTURA 20262482 1732435004/2700`, `Lines=1 Words=3 Chars=30`).
 
 ## 2026-12-12 - v023 Public Zero-Cache Auto-Update via GinCz/Windows_Public
 

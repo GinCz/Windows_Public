@@ -1,7 +1,7 @@
 # GIN-PDF-RW — High-Performance Zen PDF Reader & Editor
 
 [![Latest Release](https://img.shields.io/github/v/release/GinCz/GIN-PDF-RW?color=89B4FA&label=Latest%20Version&logo=github&style=for-the-badge)](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases/latest)
-[![Direct Download](https://img.shields.io/badge/Download-Latest%20Installer%20(1--Click)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v024_Setup.exe)
+[![Direct Download](https://img.shields.io/badge/Download-Latest%20Installer%20(1--Click)-a6e3a1?style=for-the-badge&logo=windows&logoColor=1e1e2e)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v036_Setup.exe)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%2Farm64)-89b4fa?style=for-the-badge&logo=windows)](https://github.com/GinCz/GIN-PDF-RW)
 [![License](https://img.shields.io/badge/License-MIT-f9e2af?style=for-the-badge)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-cba6f7?style=for-the-badge&logo=github)](https://github.com/GinCz)
@@ -16,7 +16,7 @@ Get the official latest release directly without complicated package managers or
 
 | Release Package | Type | Target Architecture | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **`GIN-PDF-RW_v024_Setup.exe`** | Standalone Native GUI Installer with Icon | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download Now (1-Click)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v024_Setup.exe) |
+| **`GIN-PDF-RW_v036_Setup.exe`** | Standalone Native GUI Installer with Icon | Windows 10 / 11 (x64, x86, ARM64) | [📥 Download Now (1-Click)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v036_Setup.exe) |
 | **All Releases & History** | GitHub Release Archive | All versions & changelogs | [📦 View All Releases](https://github.com/GinCz/Windows_Public/tree/main/GIN-PDF-RW/releases) |
 
 ---
@@ -60,7 +60,7 @@ All transforms execute via hardware GPU acceleration across all pages simultaneo
 - Undo / Redo (`Ctrl+Z` / `Ctrl+Y`), Save, Save As (`Ctrl+Shift+S`), Save & Exit, Cancel. Powered by [PdfPig](https://github.com/UglyToad/PdfPig) (Apache-2.0) for text positions.
 
 ### 🔄 On-Demand GitHub Version Checker
-- Integrated non-intrusive `v024 (Update)` toolbar button to verify new releases on GitHub without unsolicited background network polls.
+- Integrated non-intrusive `v036 (Update)` toolbar button to verify new releases on GitHub without unsolicited background network polls.
 
 ---
 
@@ -70,7 +70,7 @@ All transforms execute via hardware GPU acceleration across all pages simultaneo
 - **Prerequisites:** .NET Framework 4.8 (pre-installed by default on Windows 10 and 11).
 - **Zero Dependencies:** Pure standalone portable architecture. No external runtimes or heavy bloated frameworks needed.
 
-Simply download and launch **`GIN-PDF-RW_v024_Setup.exe`**.
+Simply download and launch **`GIN-PDF-RW_v036_Setup.exe`**.
 
 ---
 
@@ -96,7 +96,7 @@ Simply download and launch **`GIN-PDF-RW_v024_Setup.exe`**.
 <details>
 <summary><b>Click to expand full changelog</b></summary>
 
-### v024 (Latest)
+### v036 (Latest)
 * **Immediate Text Selection & Double-Click Copy in Reader Mode:** Opening any PDF now immediately enables left-mouse drag text selection (`IBeam` cursor over text, pan when dragging on empty space), double-click to select an entire word or number (e.g. invoice IDs, account numbers, emails), triple-click to select a full line, `Ctrl+A` to select all page text, and `Ctrl+C` / right-click `📋 Copy` to copy to clipboard.
 * **Bidirectional Line Grouping (`TextExtract.cs`):** Fixed word-to-line grouping for words with descenders/slashes and added character-level bounding boxes via `PdfPig 0.1.16`.
 * **Bundled `libs.zip` in Setup:** Embedded `PdfPig 0.1.16` and runtime dependencies in `Setup.exe` (`System.IO.Compression.ZipArchive`) so text selection and `Edit Text` work out of the box after installation.
