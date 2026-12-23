@@ -9,18 +9,19 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-[assembly: AssemblyTitle("GIN-PDF-RW_v035")]
-[assembly: AssemblyProduct("GIN-PDF-RW_v035")]
-[assembly: AssemblyDescription("GIN-PDF-RW_v035")]
+[assembly: AssemblyTitle("GIN-PDF-RW_v037")]
+[assembly: AssemblyProduct("GIN-PDF-RW_v037")]
+[assembly: AssemblyDescription("GIN-PDF-RW_v037")]
 [assembly: AssemblyCompany("VladiMIR+AI")]
 [assembly: AssemblyCopyright("VladiMIR+AI")]
-[assembly: AssemblyFileVersion("0.035.0.0")]
-[assembly: AssemblyVersion("0.035.0.0")]
+[assembly: AssemblyFileVersion("0.037.0.0")]
+[assembly: AssemblyVersion("0.037.0.0")]
 
 namespace GinPdfRw
 {
@@ -356,7 +357,7 @@ namespace GinPdfRw
         private void InitLocalization()
         {
             var en = new Dictionary<string, string>();
-            en.Add("Title", "GIN-PDF-RW v035 — Zen PDF Reader & Editor");
+            en.Add("Title", "GIN-PDF-RW v037 — Zen PDF Reader & Editor");
             en.Add("Open", "📂 Open (Ctrl+O)");
             en.Add("Save", "💾 Save (Ctrl+S)");
             en.Add("Print", "🖨️ Print (Ctrl+P)");
@@ -364,9 +365,9 @@ namespace GinPdfRw
             en.Add("ModeEditor", "✏️ Editor");
             en.Add("Fullscreen", "⛶ Fullscreen (F11)");
             en.Add("Restore", "⛶ Window (Esc)");
-            en.Add("UpdateBtn", "v035 (Update)");
+            en.Add("UpdateBtn", "v037 (Update)");
             en.Add("CheckingUpdate", "Checking GitHub...");
-            en.Add("UpdateUpToDate", "You are using the latest version (v035)!");
+            en.Add("UpdateUpToDate", "You are using the latest version (v037)!");
             en.Add("UpdateAvailable", "New version {0} available on GitHub! Open download page?");
             en.Add("UpdateTitle", "GIN-PDF-RW Update");
             en.Add("FitWidth", "Fit Page");
@@ -403,7 +404,7 @@ namespace GinPdfRw
             loc.Add("en", en);
 
             var ru = new Dictionary<string, string>();
-            ru.Add("Title", "GIN-PDF-RW v035 — Просмотр и редактор PDF");
+            ru.Add("Title", "GIN-PDF-RW v037 — Просмотр и редактор PDF");
             ru.Add("Open", "📂 Открыть (Ctrl+O)");
             ru.Add("Save", "💾 Сохранить (Ctrl+S)");
             ru.Add("Print", "🖨️ Печать (Ctrl+P)");
@@ -411,9 +412,9 @@ namespace GinPdfRw
             ru.Add("ModeEditor", "✏️ Редактировать");
             ru.Add("Fullscreen", "⛶ Во весь экран (F11)");
             ru.Add("Restore", "⛶ В окно (Esc)");
-            ru.Add("UpdateBtn", "v035 (обновить)");
+            ru.Add("UpdateBtn", "v037 (обновить)");
             ru.Add("CheckingUpdate", "Проверка GitHub...");
-            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v035)!");
+            ru.Add("UpdateUpToDate", "У вас установлена самая актуальная версия (v037)!");
             ru.Add("UpdateAvailable", "Доступна новая версия {0} на GitHub! Открыть страницу загрузки?");
             ru.Add("UpdateTitle", "Обновление GIN-PDF-RW");
             ru.Add("FitWidth", "По размеру");
@@ -450,7 +451,7 @@ namespace GinPdfRw
             loc.Add("ru", ru);
 
             var uk = new Dictionary<string, string>();
-            uk.Add("Title", "GIN-PDF-RW v035 — Перегляд і редактор PDF");
+            uk.Add("Title", "GIN-PDF-RW v037 — Перегляд і редактор PDF");
             uk.Add("Open", "📂 Відкрити (Ctrl+O)");
             uk.Add("Save", "💾 Зберегти (Ctrl+S)");
             uk.Add("Print", "🖨️ Друк (Ctrl+P)");
@@ -458,9 +459,9 @@ namespace GinPdfRw
             uk.Add("ModeEditor", "✏️ Редагувати");
             uk.Add("Fullscreen", "⛶ На весь екран (F11)");
             uk.Add("Restore", "⛶ У вікно (Esc)");
-            uk.Add("UpdateBtn", "v035 (оновити)");
+            uk.Add("UpdateBtn", "v037 (оновити)");
             uk.Add("CheckingUpdate", "Перевірка GitHub...");
-            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v035)!");
+            uk.Add("UpdateUpToDate", "У вас встановлена найновіша версія (v037)!");
             uk.Add("UpdateAvailable", "Доступна нова версія {0} на GitHub! Відкрити сторінку завантаження?");
             uk.Add("UpdateTitle", "Оновлення GIN-PDF-RW");
             uk.Add("FitWidth", "За розміром");
@@ -497,7 +498,7 @@ namespace GinPdfRw
             loc.Add("uk", uk);
 
             var cs = new Dictionary<string, string>();
-            cs.Add("Title", "GIN-PDF-RW v035 — Prohlížeč a editor PDF");
+            cs.Add("Title", "GIN-PDF-RW v037 — Prohlížeč a editor PDF");
             cs.Add("Open", "📂 Otevřít (Ctrl+O)");
             cs.Add("Save", "💾 Uložit (Ctrl+S)");
             cs.Add("Print", "🖨️ Tisk (Ctrl+P)");
@@ -505,9 +506,9 @@ namespace GinPdfRw
             cs.Add("ModeEditor", "✏️ Upravit");
             cs.Add("Fullscreen", "⛶ Celá obrazovka (F11)");
             cs.Add("Restore", "⛶ Do okna (Esc)");
-            cs.Add("UpdateBtn", "v035 (aktualizovat)");
+            cs.Add("UpdateBtn", "v037 (aktualizovat)");
             cs.Add("CheckingUpdate", "Kontrola GitHubu...");
-            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v035)!");
+            cs.Add("UpdateUpToDate", "Používáte nejnovější verzi (v037)!");
             cs.Add("UpdateAvailable", "Na GitHubu je k dispozici nová verze {0}! Otevřít stránku stahování?");
             cs.Add("UpdateTitle", "Aktualizace GIN-PDF-RW");
             cs.Add("FitWidth", "Na stránku");
@@ -742,9 +743,9 @@ namespace GinPdfRw
 
         private void BuildUi()
         {
-            Title = "GIN-PDF-RW v035";
-            Width = 1240;
-            Height = 880;
+            Title = "GIN-PDF-RW v037";
+            Width = 720;
+            Height = 920;
             MinWidth = 360;
             MinHeight = 320;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -971,7 +972,7 @@ namespace GinPdfRw
                 }
             };
 
-            btnUpdate = CreateBtn("v035 (обновить)", delegate { CheckForManualUpdate(); });
+            btnUpdate = CreateBtn("v037 (обновить)", delegate { CheckForManualUpdate(); });
             btnUpdate.Margin = new Thickness(6, 0, 0, 0);
             btnUpdate.FontWeight = FontWeights.SemiBold;
             btnUpdate.ToolTip = "GitHub Update Checker";
@@ -1211,7 +1212,7 @@ namespace GinPdfRw
             sbGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
 
             statusText = new TextBlock { Text = "Ready", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            verText = new TextBlock { Text = "GIN-PDF-RW v035 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
+            verText = new TextBlock { Text = "GIN-PDF-RW v037 [VladiMIR+AI] | UTF-8", FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
 
             Grid.SetColumn(statusText, 0);
             Grid.SetColumn(verText, 1);
@@ -1417,6 +1418,7 @@ namespace GinPdfRw
         private void EnterFullscreen()
         {
             isFullscreen = true;
+            WindowState = WindowState.Normal;
             WindowStyle = WindowStyle.None;
             WindowState = WindowState.Maximized;
             btnFullscreen.Content = T("Restore");
@@ -1432,8 +1434,8 @@ namespace GinPdfRw
         {
             hasSwitchedToWindowMode = true;
             isFullscreen = false;
-            WindowStyle = WindowStyle.SingleBorderWindow;
             WindowState = WindowState.Normal;
+            WindowStyle = WindowStyle.SingleBorderWindow;
             btnFullscreen.Content = T("Fullscreen");
             toolbar.Visibility = Visibility.Visible;
             statusBar.Visibility = Visibility.Visible;
@@ -1459,21 +1461,36 @@ namespace GinPdfRw
             double pageW = effW * fitScale;
             double pageH = effH * fitScale;
 
-            Width = Math.Max(MinWidth, Math.Min(maxWinW, Math.Ceiling(pageW + chromeW)));
-            Height = Math.Max(MinHeight, Math.Min(maxWinH, Math.Ceiling(pageH + chromeH)));
+            double targetW = Math.Max(MinWidth, Math.Min(maxWinW, Math.Ceiling(pageW + chromeW)));
+            double targetH = Math.Max(MinHeight, Math.Min(maxWinH, Math.Ceiling(pageH + chromeH)));
 
+            Width = targetW;
+            Height = targetH;
             UpdateLayout();
             double tbH2 = toolbar.ActualHeight > 0 ? toolbar.ActualHeight : tbH;
             if (Math.Abs(tbH2 - tbH) > 2)
             {
-                Height = Math.Min(maxWinH, Height + (tbH2 - tbH));
+                targetH = Math.Min(maxWinH, targetH + (tbH2 - tbH));
+                Height = targetH;
             }
 
-            Left = wa.Left + (wa.Width - Width) / 2.0;
-            Top = wa.Top + (wa.Height - Height) / 2.0;
+            double targetLeft = wa.Left + (wa.Width - targetW) / 2.0;
+            double targetTop = wa.Top + (wa.Height - targetH) / 2.0;
+            Left = targetLeft;
+            Top = targetTop;
 
             isFitMode = true;
-            Dispatcher.BeginInvoke(new Action(DoFitPage), System.Windows.Threading.DispatcherPriority.Background);
+            Dispatcher.BeginInvoke(new Action(delegate {
+                if (!isFullscreen)
+                {
+                    if (WindowState != WindowState.Normal) WindowState = WindowState.Normal;
+                    Width = targetW;
+                    Height = targetH;
+                    Left = targetLeft;
+                    Top = targetTop;
+                    DoFitPage();
+                }
+            }), System.Windows.Threading.DispatcherPriority.Background);
         }
 
         private void ToggleFullscreen()
@@ -1885,12 +1902,12 @@ namespace GinPdfRw
                         subTitle = "Быстрый просмотр и редактор PDF с открытым исходным кодом";
                         secHeader = "Добро пожаловать в GIN-PDF-RW!";
                         welcome =
-                            "Последние изменения (v030 – v035):\n\n" +
+                            "Последние изменения (v031 – v037):\n\n" +
+                            "• v037: Компактное окно по размеру PDF при выходе из полного экрана и печать выбранных страниц / диапазона\n" +
                             "• v035: Исправлены лишние пробелы внутри слов при копировании (в т.ч. в POHODA)\n" +
                             "• v033: Крупный читаемый стартовый экран и история последних 5 версий\n" +
                             "• v033: Автопроверка обновлений через 2 с, защита от зависаний CMap/WinRT, эмоджи и все чешские символы\n" +
-                            "• v031: Двойной клик выделяет целое слово или длинное число вместо одного символа\n" +
-                            "• v030: Исправлено зависание парсера на Tagged PDF документах\n\n" +
+                            "• v031: Двойной клик выделяет целое слово или длинное число вместо одного символа\n\n" +
                             "Управление:\n\n" +
                             "• Колесо мыши: прокрутка и смена страниц  |  Ctrl + колесо / + / -: масштаб\n" +
                             "• Левая кнопка мыши: выделение текста или перетаскивание при увеличении\n" +
@@ -1902,12 +1919,12 @@ namespace GinPdfRw
                         subTitle = "Швидкий перегляд та редактор PDF з відкритим кодом";
                         secHeader = "Ласкаво просимо до GIN-PDF-RW!";
                         welcome =
-                            "Останні зміни (v030 – v035):\n\n" +
+                            "Останні зміни (v031 – v037):\n\n" +
+                            "• v037: Компактне вікно за розміром PDF при виході з повного екрана та друк вибраних сторінок / діапазону\n" +
                             "• v035: Виправлено зайві пробіли всередині слів під час копіювання (у т.ч. в POHODA)\n" +
                             "• v033: Великий читабельний стартовий екран та історія останніх 5 версій\n" +
                             "• v033: Автоперевірка оновлень через 2 с, захист від зависань CMap/WinRT, емоджі та чеські символи\n" +
-                            "• v031: Подвійний клік виділяє ціле слово або довге число замість одного символу\n" +
-                            "• v030: Виправлено зависання парсера на Tagged PDF документах\n\n" +
+                            "• v031: Подвійний клік виділяє ціле слово або довге число замість одного символу\n\n" +
                             "Керування:\n\n" +
                             "• Коліщатко миші: прокрутка і сторінки  |  Ctrl + коліщатко / + / -: масштаб\n" +
                             "• Ліва кнопка миші: виділення тексту або перетягування при збільшенні\n" +
@@ -1919,12 +1936,12 @@ namespace GinPdfRw
                         subTitle = "Rychlý prohlížeč a editor PDF s otevřeným zdrojovým kódem";
                         secHeader = "Vítejte v GIN-PDF-RW!";
                         welcome =
-                            "Poslední změny (v030 – v035):\n\n" +
+                            "Poslední změny (v031 – v037):\n\n" +
+                            "• v037: Kompaktní okno podle velikosti PDF po opuštění celé obrazovky a tisk vybraných stran / rozsahu\n" +
                             "• v035: Opraveny nadbytečné mezery uvnitř slov při kopírování (včetně programu POHODA)\n" +
                             "• v033: Větší čitelná úvodní obrazovka a přehled posledních 5 verzí\n" +
                             "• v033: Automatická kontrola aktualizací po 2 s, ochrana proti zamrznutí, emoji a všechny české znaky\n" +
-                            "• v031: Dvojklik označí celé slovo nebo dlouhé číslo místo jednoho znaku\n" +
-                            "• v030: Opraveno zamrznutí parseru u Tagged PDF dokumentů\n\n" +
+                            "• v031: Dvojklik označí celé slovo nebo dlouhé číslo místo jednoho znaku\n\n" +
                             "Ovládání:\n\n" +
                             "• Kolečko myši: posun a stránky  |  Ctrl + kolečko / + / -: přiblížení\n" +
                             "• Levé tlačítko: výběr textu nebo posouvání při přiblížení\n" +
@@ -1936,12 +1953,12 @@ namespace GinPdfRw
                         subTitle = "High-Performance Open Source PDF Reader & Editor";
                         secHeader = "Welcome to GIN-PDF-RW!";
                         welcome =
-                            "Recent Changes (v030 – v035):\n\n" +
+                            "Recent Changes (v031 – v037):\n\n" +
+                            "• v037: Tight PDF-sized window on middle-click and page-range / current-page printing\n" +
                             "• v035: Fixed spurious spaces inside copied words (e.g. when pasting into POHODA)\n" +
                             "• v033: Larger, high-legibility welcome screen and last 5 versions changelog\n" +
                             "• v033: Auto-update check 2s after launch, CMap/WinRT hang protection, emoji & full Czech support\n" +
-                            "• v031: Double-click selects whole words and long numbers instead of a single character\n" +
-                            "• v030: Fixed PDF content tokenizer hang on Tagged PDFs\n\n" +
+                            "• v031: Double-click selects whole words and long numbers instead of a single character\n\n" +
                             "Controls:\n\n" +
                             "• Mouse Wheel: scroll & turn pages  |  Ctrl + Wheel / + / -: zoom\n" +
                             "• Left Mouse Button: select text or drag-pan when zoomed in\n" +
@@ -2022,16 +2039,134 @@ namespace GinPdfRw
             try
             {
                 var printDialog = new PrintDialog();
+                printDialog.UserPageRangeEnabled = true;
+                printDialog.CurrentPageEnabled = true;
+                printDialog.MinPage = 1;
+                printDialog.MaxPage = (uint)Math.Max(1, totalPages);
+                printDialog.PageRangeSelection = PageRangeSelection.AllPages;
+                printDialog.PageRange = new PageRange(currentPage, currentPage);
+
                 if (printDialog.ShowDialog() == true)
                 {
-                    statusText.Text = "Printing document...";
-                    printDialog.PrintVisual(pageBorder, "GIN-PDF-RW Document Print");
+                    if (string.IsNullOrEmpty(docPath) || !File.Exists(docPath))
+                    {
+                        statusText.Text = "Printing document...";
+                        printDialog.PrintVisual(pageBorder, "GIN-PDF-RW Document Print");
+                        statusText.Text = "Print job dispatched successfully.";
+                        return;
+                    }
+
+                    int startPage = 1;
+                    int endPage = Math.Max(1, totalPages);
+                    if (printDialog.PageRangeSelection == PageRangeSelection.CurrentPage)
+                    {
+                        startPage = currentPage;
+                        endPage = currentPage;
+                    }
+                    else if (printDialog.PageRangeSelection == PageRangeSelection.UserPages)
+                    {
+                        startPage = Math.Max(1, Math.Min(totalPages, printDialog.PageRange.PageFrom));
+                        endPage = Math.Max(startPage, Math.Min(totalPages, printDialog.PageRange.PageTo));
+                    }
+
+                    statusText.Text = string.Format("Printing pages {0}-{1}...", startPage, endPage);
+                    var pageSize = new System.Windows.Size(printDialog.PrintableAreaWidth, printDialog.PrintableAreaHeight);
+                    var paginator = new PdfPageRangePaginator(docPath, startPage, endPage, pageSize, rotationAngle, flipX, flipY);
+                    printDialog.PrintDocument(paginator, Path.GetFileName(docPath) + " - GIN-PDF-RW");
                     statusText.Text = "Print job dispatched successfully.";
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Print Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private sealed class PdfPageRangePaginator : DocumentPaginator
+        {
+            private readonly string _pdfPath;
+            private readonly int _startPage;
+            private readonly int _endPage;
+            private System.Windows.Size _pageSize;
+            private readonly double _rotationAngle;
+            private readonly int _flipX;
+            private readonly int _flipY;
+
+            public PdfPageRangePaginator(string pdfPath, int startPage, int endPage, System.Windows.Size pageSize, double rotationAngle, int flipX, int flipY)
+            {
+                _pdfPath = pdfPath;
+                _startPage = startPage;
+                _endPage = endPage;
+                _pageSize = pageSize;
+                _rotationAngle = rotationAngle;
+                _flipX = flipX;
+                _flipY = flipY;
+            }
+
+            public override bool IsPageCountValid { get { return true; } }
+            public override int PageCount { get { return Math.Max(0, _endPage - _startPage + 1); } }
+            public override System.Windows.Size PageSize { get { return _pageSize; } set { _pageSize = value; } }
+            public override IDocumentPaginatorSource Source { get { return null; } }
+
+            public override DocumentPage GetPage(int pageNumber)
+            {
+                int pdfPage = _startPage + pageNumber;
+                byte[] probe = NativePdfRenderer.RenderPage(_pdfPath, pdfPage - 1, 0, 0);
+                byte[] bytes = probe;
+                if (probe != null && probe.Length > 0)
+                {
+                    using (var pms = new MemoryStream(probe))
+                    {
+                        var pbi = new BitmapImage();
+                        pbi.BeginInit();
+                        pbi.StreamSource = pms;
+                        pbi.CacheOption = BitmapCacheOption.OnLoad;
+                        pbi.EndInit();
+                        uint tw = (uint)Math.Max(1600, Math.Min(2550, pbi.PixelWidth * 3));
+                        uint th = (uint)Math.Max(1600, Math.Min(3600, (int)Math.Round(tw * ((double)pbi.PixelHeight / Math.Max(1, pbi.PixelWidth)))));
+                        byte[] hiRes = NativePdfRenderer.RenderPage(_pdfPath, pdfPage - 1, tw, th);
+                        if (hiRes != null && hiRes.Length > 0) bytes = hiRes;
+                    }
+                }
+
+                var container = new Grid {
+                    Width = _pageSize.Width,
+                    Height = _pageSize.Height,
+                    Background = System.Windows.Media.Brushes.White
+                };
+
+                if (bytes != null && bytes.Length > 0)
+                {
+                    var ms = new MemoryStream(bytes);
+                    var bi = new BitmapImage();
+                    bi.BeginInit();
+                    bi.StreamSource = ms;
+                    bi.CacheOption = BitmapCacheOption.OnLoad;
+                    bi.EndInit();
+                    bi.Freeze();
+
+                    var img = new System.Windows.Controls.Image {
+                        Source = bi,
+                        Stretch = Stretch.Uniform,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center
+                    };
+                    RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+
+                    if (_rotationAngle != 0 || _flipX != 1 || _flipY != 1)
+                    {
+                        var tg = new TransformGroup();
+                        tg.Children.Add(new ScaleTransform(_flipX, _flipY));
+                        tg.Children.Add(new RotateTransform(_rotationAngle));
+                        img.LayoutTransform = tg;
+                    }
+                    container.Children.Add(img);
+                }
+
+                container.Measure(_pageSize);
+                container.Arrange(new Rect(_pageSize));
+                container.UpdateLayout();
+                return new DocumentPage(container, _pageSize, new Rect(_pageSize), new Rect(_pageSize));
             }
         }
 
