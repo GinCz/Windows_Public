@@ -90,3 +90,13 @@
 ## [2026-12-21] GIN-IT (WinUtil_VladiMIR) Real UI Screenshot
 - Replaced generic `projects/WinUtil_VladiMIR/assets/preview.jpg` with the actual `GIN-IT` (`v2026-08-30`) UI screenshot as lossless `projects/WinUtil_VladiMIR/assets/preview.png` (`1245x861`) and updated `projects/WinUtil_VladiMIR/README.md` (`alt="GIN-IT (WinUtil VladiMIR Edition)"`).
 - Verified all 5 project screenshots across public repositories (`Windows_Public` and `Android`): `GIN-DNS-Switch`, `GIN-Cinema`, `GIN-PDF-RW`, `GIN-Voice` (with masked Groq API keys), and `GIN-IT` (`WinUtil_VladiMIR`).
+
+
+## [2026-12-23] GIN-PDF-RW v037 — Tight Window Mode Fix & Page-Range Printing
+- **Root Causes:**
+  1. `ExitFullscreenToWindow()` changed `WindowStyle` to `SingleBorderWindow` before `WindowState = WindowState.Normal` while the window had started maximized borderless (`WindowStyle.None`), causing Win32 `SW_RESTORE`/`SetWindowPlacement` to snap the restored window to full work-area width (`1920x1040`) instead of tightly wrapping the PDF sheet.
+  2. `ExecutePrint()` did not set `UserPageRangeEnabled = true`, `CurrentPageEnabled = true`, or `MinPage`/`MaxPage` on `PrintDialog`, and always called `printDialog.PrintVisual(pageBorder, ...)` (printing only the currently displayed page).
+- **Fixes (`GIN-PDF-RW/src/App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`):**
+  1. Reordered `ExitFullscreenToWindow()` to restore `WindowState.Normal` before `WindowStyle.SingleBorderWindow`, reduced initial `BuildUi()` size to `720x920`, and re-applied the calculated tight PDF bounds (`Width`, `Height`, `Left`, `Top`) + `DoFitPage()` via `DispatcherPriority.Background`.
+  2. Enabled `UserPageRangeEnabled`, `CurrentPageEnabled`, `MinPage = 1`, `MaxPage = totalPages` in `ExecutePrint()` and added `PdfPageRangePaginator : DocumentPaginator` to render and print `AllPages`, `CurrentPage`, or `UserPages` (e.g. page `3` or `2-5`) at high resolution via `NativePdfRenderer.RenderPage`.
+- **Build & Delivery:** Built `GIN-PDF-RW_v037_Setup.exe` via GitHub Actions (`windows-latest`, run `51335349500`), updated `GIN-PDF-RW/releases/` and `src/version.json`, and uploaded `GIN-PDF-RW_v037_Setup.exe` to `/MEGA/DOCS/desktop/`.
