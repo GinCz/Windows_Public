@@ -2071,7 +2071,7 @@ namespace GinPdfRw
 
                     statusText.Text = string.Format("Printing pages {0}-{1}...", startPage, endPage);
                     var pageSize = new System.Windows.Size(printDialog.PrintableAreaWidth, printDialog.PrintableAreaHeight);
-                    var paginator = new PdfPageRangePaginator(docPath, startPage, endPage, pageSize, rotationAngle, flipX, flipY);
+                    var paginator = new PdfPageRangePaginator(docPath, startPage, endPage, pageSize, rotationAngle, isFlipH ? -1 : 1, isFlipV ? -1 : 1);
                     printDialog.PrintDocument(paginator, Path.GetFileName(docPath) + " - GIN-PDF-RW");
                     statusText.Text = "Print job dispatched successfully.";
                 }
