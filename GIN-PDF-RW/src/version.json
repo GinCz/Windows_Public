@@ -1,13 +1,13 @@
 {
   "name": "GIN-PDF-RW",
-  "current_version": "v036",
-  "release_name": "GIN-PDF-RW v036 - Edit Existing Text, Insert Move Resize Images",
-  "version_number": "0.036.0.0",
-  "release_date": "2026-11-23",
+  "current_version": "v037",
+  "release_name": "GIN-PDF-RW v037 - Clean Word Copy & TJ Kerning Fix",
+  "version_number": "0.037.0.0",
+  "release_date": "2026-12-23",
   "author": "Vladimir Bulantsev (@GinCz)",
   "copyright": "VladiMIR+AI",
   "license": "MIT",
   "encoding": "UTF-8",
-  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v036_Setup.exe",
+  "download_url": "https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-PDF-RW/releases/GIN-PDF-RW_v037_Setup.exe",
   "repository": "https://github.com/GinCz/GIN-PDF-RW"
 }
