@@ -1,8 +1,8 @@
 {
-  "version": "v062",
+  "version": "v063",
   "filename": "GIN-Agent_Windows.cmd",
-  "size": 128466,
-  "sha256": "b531ea2d4098ce4d8c91980dae928a74f7b896b9fbd60d5571f1ab2ae4dcb0ea",
-  "release_date": "2026-12-13",
-  "notes": "Lightweight Auto-Update: removed redundant GIN-Agent-Update-Logon task (single autostart GIN-Agent-Service only), first update check 5 min after start, then every 6 hours."
+  "size": 137492,
+  "sha256": "8f45f677c47b92640a3d1aa90836cf1399c0df7379dc6dcc112a34610789c988",
+  "release_date": "2026-12-24",
+  "notes": "Windows 7 SP1 (32-bit & 64-bit) + PowerShell 2.0 compatibility layer alongside Windows 10/11 (zero regression): HttpWebRequest, JavaScriptSerializer JSON, Get-WmiObject, PSIsContainer, and .NET 2.0/3.5 Mutex.Close/HashAlgorithm.Clear fallbacks."
 }

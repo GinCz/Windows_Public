@@ -1,7 +1,7 @@
 <# :
 @echo off
 setlocal DisableDelayedExpansion
-title GIN-Agent v062
+title GIN-Agent v063
 
 :: Parse all arguments robustly across %1, %2, %3, %4
 set "GIN_ARG1=%~1"
@@ -113,15 +113,15 @@ if "%GIN_AGENT_MODE%"=="INSTALL" (
 exit /b %PS_ERR%
 #>
 # ==============================================================================
-# GIN-Agent Windows Service v062 (Reliability Release) (Single File CMD Hybrid)
+# GIN-Agent Windows Service v063 (Reliability Release) (Single File CMD Hybrid)
 # Author: Vladimir Bulantsev (GinCz) & Antigravity
 # Permanent Background Windows Service (Auto-Start, Watchdog v2, Transactional Self-Update)
 # Primary Identifier: 9-Digit Hardware GIN-PIN
-# Supported Platforms: Windows 10 (32-bit & 64-bit), Windows 11 (64-bit / ARM64)
+# Supported Platforms: Windows 7 SP1 (32-bit & 64-bit), Windows 10 (32-bit & 64-bit), Windows 11 (64-bit / ARM64)
 # Regional Gateways:
 #   - Europe: Server_222 (152.53.182.222:9876), Global (remote.gincz.com)
 #   - Russia: Server_109 (212.109.223.109), RU-FastNode (195.158.255.208)
-# Key v062 Reliability Fixes:
+# Key v063 Reliability Fixes:
 #   - Independent Watchdog v2 (60s): checks live PID, deduplicates processes, and verifies heartbeat.json age (180s hang threshold) with exponential backoff
 #   - Transactional Self-Update v2: global Mutex, manifest.json with mandatory SHA-256 verification, Download -> Verify -> Stage -> Install -> Restart -> Verify -> Commit/Rollback
 #   - Structured update.log and watchdog.log with full error diagnostics (no silent catch {})
@@ -174,11 +174,11 @@ try {
         $OutputEncoding = [System.Text.Encoding]::UTF8
     } catch {}
 
-    try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 } catch {}
+    try { [System.Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]3072 -bor [Net.SecurityProtocolType]768 -bor [Net.SecurityProtocolType]::Tls } catch { try { [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 } catch {} }
 
     $installDir = "$env:ProgramFiles\GIN-Agent"
     $targetCmd = "$installDir\GIN-Agent.cmd"
-    $targetCmdVer = "$installDir\GIN-Agent_Windows_v062.cmd"
+    $targetCmdVer = "$installDir\GIN-Agent_Windows_v063.cmd"
     $stateDir = "$installDir\state"
     $backupDir = "$installDir\backup"
     $watchdogScript = "$installDir\watchdog.ps1"
@@ -198,6 +198,156 @@ try {
         } else {
             $mode = "INSTALL"
         }
+    }
+
+    # ==========================================================================
+    # WINDOWS 7 / POWERSHELL 2.0 COMPATIBILITY HELPERS (Zero Win10 Regression)
+    # ==========================================================================
+    $script:GINHasWebReq = [bool](Get-Command Invoke-WebRequest -ErrorAction SilentlyContinue)
+    $script:GINHasRest   = [bool](Get-Command Invoke-RestMethod -ErrorAction SilentlyContinue)
+    $script:GINHasJson   = [bool](Get-Command ConvertTo-Json -ErrorAction SilentlyContinue)
+    $script:GINHasCim    = [bool](Get-Command Get-CimInstance -ErrorAction SilentlyContinue)
+
+    function Read-GINFileRaw {
+        param([string]$Path)
+        if (-not $Path -or -not (Test-Path $Path)) { return "" }
+        try { return [System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8) } catch { return "" }
+    }
+
+    function Get-GINWmi {
+        param([string]$ClassName)
+        if ($script:GINHasCim) {
+            try { return @(Get-CimInstance $ClassName -ErrorAction SilentlyContinue) } catch {}
+        }
+        try { return @(Get-WmiObject $ClassName -ErrorAction SilentlyContinue) } catch { return @() }
+    }
+
+    function ConvertTo-GINJson {
+        param($InputObject, [switch]$Compress)
+        if ($script:GINHasJson) {
+            if ($Compress) { return ($InputObject | ConvertTo-Json -Compress) }
+            return ($InputObject | ConvertTo-Json)
+        }
+        try {
+            Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+            $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+            return $ser.Serialize($InputObject)
+        } catch {
+            # Minimal flat hashtable JSON fallback
+            if ($InputObject -is [hashtable]) {
+                $pairs = @()
+                foreach ($k in $InputObject.Keys) {
+                    $v = $InputObject[$k]
+                    if ($null -eq $v) { $jv = "null" }
+                    elseif ($v -is [bool]) { $jv = if ($v) { "true" } else { "false" } }
+                    elseif ($v -is [int] -or $v -is [long] -or $v -is [double]) { $jv = "$v" }
+                    else {
+                        $s = ([string]$v).Replace('\', '\\').Replace('"', '\"').Replace("`r", '\r').Replace("`n", '\n').Replace("`t", '\t')
+                        $jv = '"' + $s + '"'
+                    }
+                    $pairs += ('"' + ([string]$k) + '":' + $jv)
+                }
+                return ('{' + ($pairs -join ',') + '}')
+            }
+            return "{}"
+        }
+    }
+
+    function ConvertFrom-GINJson {
+        param([string]$JsonText)
+        if (-not $JsonText) { return $null }
+        if ($script:GINHasJson) {
+            return ($JsonText | ConvertFrom-Json)
+        }
+        Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+        $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+        $obj = $ser.DeserializeObject($JsonText)
+        if ($obj -is [System.Collections.IDictionary]) {
+            $ht = @{}
+            foreach ($k in $obj.Keys) { $ht[$k] = $obj[$k] }
+            return (New-Object PSObject -Property $ht)
+        }
+        return $obj
+    }
+
+    function Invoke-GINWeb {
+        param(
+            [string]$Uri,
+            [string]$Method = "Get",
+            [hashtable]$Headers = $null,
+            [string]$ContentType = "",
+            [string]$Body = "",
+            [int]$TimeoutSec = 10,
+            [string]$OutFile = ""
+        )
+        if ($script:GINHasWebReq) {
+            $p = @{ Uri = $Uri; Method = $Method; TimeoutSec = $TimeoutSec; UseBasicParsing = $true; ErrorAction = "Stop" }
+            if ($Headers) { $p.Headers = $Headers }
+            if ($ContentType) { $p.ContentType = $ContentType }
+            if ($Body) { $p.Body = $Body }
+            if ($OutFile) { $p.OutFile = $OutFile; $p.PassThru = $true }
+            return (Invoke-WebRequest @p)
+        }
+        $req = [System.Net.HttpWebRequest]::Create($Uri)
+        $req.Method = $Method.ToUpperInvariant()
+        $req.Timeout = $TimeoutSec * 1000
+        $req.ReadWriteTimeout = $TimeoutSec * 1000
+        if ($Headers) {
+            foreach ($k in $Headers.Keys) {
+                if ($k -ieq "User-Agent") { $req.UserAgent = [string]$Headers[$k] }
+                else { $req.Headers.Add([string]$k, [string]$Headers[$k]) }
+            }
+        }
+        if ($ContentType) { $req.ContentType = $ContentType }
+        if ($Body) {
+            $bytes = [System.Text.Encoding]::UTF8.GetBytes($Body)
+            $req.ContentLength = $bytes.Length
+            $reqStream = $req.GetRequestStream()
+            try { $reqStream.Write($bytes, 0, $bytes.Length) } finally { $reqStream.Close() }
+        }
+        $resp = $req.GetResponse()
+        try {
+            $code = [int]$resp.StatusCode
+            $stream = $resp.GetResponseStream()
+            if ($OutFile) {
+                $fsOut = [System.IO.File]::Create($OutFile)
+                try {
+                    $buf = New-Object byte[] 8192
+                    while (($read = $stream.Read($buf, 0, $buf.Length)) -gt 0) {
+                        $fsOut.Write($buf, 0, $read)
+                    }
+                } finally { $fsOut.Close() }
+                return (New-Object PSObject -Property @{ StatusCode = $code; Content = "" })
+            } else {
+                $sr = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::UTF8)
+                try { $content = $sr.ReadToEnd() } finally { $sr.Close() }
+                return (New-Object PSObject -Property @{ StatusCode = $code; Content = $content })
+            }
+        } finally { $resp.Close() }
+    }
+
+    function Invoke-GINRest {
+        param(
+            [string]$Uri,
+            [string]$Method = "Get",
+            [hashtable]$Headers = $null,
+            [string]$ContentType = "",
+            [string]$Body = "",
+            [int]$TimeoutSec = 10
+        )
+        if ($script:GINHasRest) {
+            $p = @{ Uri = $Uri; Method = $Method; TimeoutSec = $TimeoutSec; ErrorAction = "Stop" }
+            if ($Headers) { $p.Headers = $Headers }
+            if ($ContentType) { $p.ContentType = $ContentType }
+            if ($Body) { $p.Body = $Body }
+            return (Invoke-RestMethod @p)
+        }
+        $r = Invoke-GINWeb -Uri $Uri -Method $Method -Headers $Headers -ContentType $ContentType -Body $Body -TimeoutSec $TimeoutSec
+        $c = if ($r.Content) { $r.Content.Trim() } else { "" }
+        if ($c -and ($c.StartsWith("{") -or $c.StartsWith("["))) {
+            try { return (ConvertFrom-GINJson $c) } catch {}
+        }
+        return $c
     }
 
     # ==========================================================================
@@ -230,7 +380,7 @@ try {
 
             # Rotate if larger than 5 MB
             if ($fi.Length -gt 5MB) {
-                $lines = Get-Content -Path $logFile -Tail 5000 -ErrorAction SilentlyContinue
+                $lines = Get-Content -Path $logFile -ErrorAction SilentlyContinue | Select-Object -Last 5000
                 if ($lines) {
                     [System.IO.File]::WriteAllLines($logFile, $lines, [System.Text.Encoding]::UTF8)
                 }
@@ -239,7 +389,7 @@ try {
             # Prune entries older than 90 days (3 months)
             $cutoff = (Get-Date).AddDays(-90)
             $rawLines = [System.IO.File]::ReadAllLines($logFile, [System.Text.Encoding]::UTF8)
-            $kept = [System.Collections.Generic.List[string]]::new()
+            $kept = New-Object 'System.Collections.Generic.List[string]'
             $pruned = $false
             foreach ($line in $rawLines) {
                 if ($line -match '^\[(\d{4}-\d{2}-\d{2})') {
@@ -260,7 +410,7 @@ try {
 
     function Write-GINUpdateLog {
         param(
-            [string]$LocalVer = "v062",
+            [string]$LocalVer = "v063",
             [string]$RemoteVer = "-",
             [string]$Mirror = "-",
             [string]$HttpCode = "-",
@@ -288,16 +438,16 @@ try {
                 $hashBytes = $sha.ComputeHash($fs)
                 return ([BitConverter]::ToString($hashBytes) -replace '-', '').ToLowerInvariant()
             } finally {
-                $fs.Dispose()
+                try { $fs.Close() } catch {}
             }
         } finally {
-            $sha.Dispose()
+            try { $sha.Clear() } catch { try { $sha.Dispose() } catch {} }
         }
     }
 
     function Update-GINHeartbeatState {
         param(
-            [string]$Version = "v062",
+            [string]$Version = "v063",
             [string]$Gateway = "",
             [string]$Region = "EU",
             [string]$LastPollOkUtc = "",
@@ -307,7 +457,7 @@ try {
             $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
             [System.IO.File]::WriteAllText($pidFile, "$PID", $utf8NoBom)
             $nowUtc = (Get-Date).ToUniversalTime().ToString("o")
-            $stateObj = [ordered]@{
+            $stateObj = @{
                 pid              = $PID
                 version          = $Version
                 ts_utc           = $nowUtc
@@ -315,9 +465,10 @@ try {
                 last_hb_ok_utc   = $LastHbOkUtc
                 gateway          = $Gateway
                 region           = $Region
-            } | ConvertTo-Json -Compress
+            }
+            $stateJson = ConvertTo-GINJson -InputObject $stateObj -Compress
             $tmpFile = "$heartbeatFile.tmp"
-            [System.IO.File]::WriteAllText($tmpFile, $stateObj, $utf8NoBom)
+            [System.IO.File]::WriteAllText($tmpFile, $stateJson, $utf8NoBom)
             Move-Item -Path $tmpFile -Destination $heartbeatFile -Force -ErrorAction Stop
         } catch {}
     }
@@ -414,7 +565,7 @@ try {
                     [void][int]::TryParse($parts[4].Trim(), [ref]$pId)
                     [void][int]::TryParse($parts[3].Trim(), [ref]$ppId)
                     if ($pId -gt 0) {
-                        $procs += [PSCustomObject]@{
+                        $procs += New-Object PSObject -Property @{
                             CommandLine = $parts[1]
                             Name = $parts[2].Trim()
                             ParentProcessId = $ppId
@@ -431,8 +582,8 @@ try {
     function Get-HardwarePin {
         $pin = "100-000-001"
         try {
-            $uuid = (Get-CimInstance Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID
-            $board = (Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber
+            $uuid = (Get-GINWmi Win32_ComputerSystemProduct | Select-Object -First 1).UUID
+            $board = (Get-GINWmi Win32_BaseBoard | Select-Object -First 1).SerialNumber
             if (-not $uuid) { try { $uuid = (Get-WmiObject Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID } catch {} }
             if (-not $board) { try { $board = (Get-WmiObject Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber } catch {} }
             if (-not $uuid) { try { $uuid = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Cryptography" -ErrorAction SilentlyContinue).MachineGuid } catch {} }
@@ -505,9 +656,9 @@ try {
         } catch {}
         try { Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power" -Name HiberbootEnabled -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue } catch {}
         try {
-            Get-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object {
+            if (Get-Command Get-NetAdapter -ErrorAction SilentlyContinue) { Get-NetAdapter -Physical -ErrorAction SilentlyContinue | ForEach-Object {
                 try { Disable-NetAdapterPowerManagement -Name $_.Name -NoRestart -ErrorAction SilentlyContinue } catch {}
-            }
+            } }
         } catch {}
     }
 
@@ -565,7 +716,7 @@ try {
             try { & sc.exe delete $s 2>&1 | Out-Null } catch {}
         }
         try {
-            Get-CimInstance Win32_Service -ErrorAction SilentlyContinue | Where-Object {
+            Get-GINWmi Win32_Service | Where-Object {
                 $_.Name -like "*GIN*Agent*" -or $_.DisplayName -like "*GIN*Agent*"
             } | ForEach-Object {
                 try { & sc.exe stop $_.Name 2>&1 | Out-Null } catch {}
@@ -693,7 +844,7 @@ try {
             "$([Environment]::GetFolderPath('Startup'))"
         )
         try {
-            Get-ChildItem -Path "$env:SystemDrive\Users" -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+            Get-ChildItem -Path "$env:SystemDrive\Users" -ErrorAction SilentlyContinue | Where-Object { $_.PSIsContainer } | ForEach-Object {
                 $uStartup = "$($_.FullName)\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"
                 if (Test-Path $uStartup) { $startupFolders += $uStartup }
             }
@@ -704,7 +855,7 @@ try {
 
         foreach ($sf in ($startupFolders | Select-Object -Unique)) {
             try {
-                if (-not [string]::IsNullOrWhiteSpace($sf) -and (Test-Path $sf)) {
+                if ((-not [string]::IsNullOrEmpty($sf)) -and ($sf.Trim().Length -gt 0) -and (Test-Path $sf)) {
                     Get-ChildItem -Path $sf -Force -ErrorAction SilentlyContinue | ForEach-Object {
                         $f = $_
                         $shouldDelete = $false
@@ -730,7 +881,7 @@ try {
                             } catch {}
                         } elseif ($f.Extension -in @(".cmd", ".bat", ".vbs")) {
                             try {
-                                $content = Get-Content -Path $f.FullName -Raw -ErrorAction SilentlyContinue
+                                $content = Read-GINFileRaw $f.FullName
                                 if ($content -match '(?i)(GIN-Agent|GIN_Agent|agent-api|NeverCombineTaskbar)') {
                                     $shouldDelete = $true
                                 }
@@ -751,7 +902,7 @@ try {
         $legacyDir = "$env:ProgramData\GIN-Agent"
         if (Test-Path $legacyDir) {
             try {
-                Get-ChildItem -Path $legacyDir -File -ErrorAction SilentlyContinue | ForEach-Object {
+                Get-ChildItem -Path $legacyDir -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer } | ForEach-Object {
                     try { $_.IsReadOnly = $false; Remove-Item -Path $_.FullName -Force -ErrorAction SilentlyContinue } catch {}
                 }
                 Remove-Item -Path $legacyDir -Recurse -Force -ErrorAction SilentlyContinue
@@ -762,7 +913,7 @@ try {
         $instDir = "$env:ProgramFiles\GIN-Agent"
         if (Test-Path $instDir) {
             try {
-                Get-ChildItem -Path $instDir -File -ErrorAction SilentlyContinue | ForEach-Object {
+                Get-ChildItem -Path $instDir -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer } | ForEach-Object {
                     $fname = $_.Name
                     if ($FullUninstall) {
                         try { $_.IsReadOnly = $false; Remove-Item -Path $_.FullName -Force -ErrorAction SilentlyContinue } catch {}
@@ -828,7 +979,7 @@ try {
                 $p = Start-Process -FilePath $rdBin -ArgumentList "--get-id" -RedirectStandardOutput $tempIdFile -WindowStyle Hidden -PassThru -ErrorAction SilentlyContinue
                 if ($p) { [void]$p.WaitForExit(3000) }
                 if (Test-Path $tempIdFile) {
-                    $probeId = (Get-Content -Path $tempIdFile -Raw -ErrorAction SilentlyContinue).Trim()
+                    $probeId = (Read-GINFileRaw $tempIdFile).Trim()
                     if ($probeId -match '(\d{6,12})') { $foundId = $matches[1] }
                     Remove-Item -Path $tempIdFile -Force -ErrorAction SilentlyContinue
                 }
@@ -844,14 +995,14 @@ try {
                 "$env:SystemDrive\Windows\System32\config\systemprofile\AppData\Roaming\RustDesk\config\RustDesk2.toml"
             )
             if (Test-Path "C:\Users") {
-                Get-ChildItem "C:\Users" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch "^(Public|Default|Default User|All Users)$" } | ForEach-Object {
+                Get-ChildItem "C:\Users" -ErrorAction SilentlyContinue | Where-Object { $_.PSIsContainer } | Where-Object { $_.Name -notmatch "^(Public|Default|Default User|All Users)$" } | ForEach-Object {
                     $rdPaths += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk.toml"
                     $rdPaths += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk2.toml"
                 }
             }
             foreach ($cp in $rdPaths) {
                 if (Test-Path $cp) {
-                    $c = Get-Content -Path $cp -Raw -ErrorAction SilentlyContinue
+                    $c = Read-GINFileRaw $cp
                     if ($c -match '(?m)^\s*id\s*=\s*["\x27]?(\d{6,12})["\x27]?') {
                         $foundId = $matches[1]
                         break
@@ -864,7 +1015,7 @@ try {
 
     function Ensure-RustDeskInstalled {
         param([string]$activeRegion = "EU")
-        # Regional RustDesk Server Standard (v062):
+        # Regional RustDesk Server Standard (v063):
         # - RU region: enforces RU-109 (212.109.223.109) rendezvous/relay + Ed25519 key in RustDesk2.toml (anti-TSPU/RKN).
         # - EU region: preserves official RustDesk servers and cleans legacy 212.109.223.109 overrides.
         # - Zero-Drop Session Architecture: never restarts the rustdesk service during routine agent checks.
@@ -878,7 +1029,7 @@ try {
                 "C:\Windows\System32\config\systemprofile\AppData\Roaming\RustDesk\config\RustDesk.toml"
             )
             if (Test-Path "C:\Users") {
-                Get-ChildItem "C:\Users" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(Public|Default|Default User|All Users)$' } | ForEach-Object {
+                Get-ChildItem "C:\Users" -ErrorAction SilentlyContinue | Where-Object { $_.PSIsContainer } | Where-Object { $_.Name -notmatch '^(Public|Default|Default User|All Users)$' } | ForEach-Object {
                     $cfgTargets2 += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk2.toml"
                     $cfgTargets1 += "$($_.FullName)\AppData\Roaming\RustDesk\config\RustDesk.toml"
                 }
@@ -890,7 +1041,7 @@ try {
                 foreach ($cp in $cfgTargets2) {
                     if (Test-Path $cp) {
                         try {
-                            $raw = Get-Content -Path $cp -Raw -ErrorAction SilentlyContinue
+                            $raw = Read-GINFileRaw $cp
                             $lines = @()
                             if ($raw) {
                                 $lines = $raw -split "`r?`n" | Where-Object {
@@ -925,7 +1076,7 @@ try {
                 foreach ($cp in ($cfgTargets2 + $cfgTargets1)) {
                     if (Test-Path $cp) {
                         try {
-                            $raw = Get-Content -Path $cp -Raw -ErrorAction SilentlyContinue
+                            $raw = Read-GINFileRaw $cp
                             if ($raw -match '(?m)^\s*(custom-rendezvous-server|relay-server|rendezvous_server|key)\s*=' -or $raw -match '212\.109\.223\.109') {
                                 $cleaned = ($raw -split "`r?`n" | Where-Object { 
                                     $_ -notmatch '^\s*(custom-rendezvous-server|relay-server|rendezvous_server|api[-_]server|key)\s*=' -and
@@ -941,7 +1092,7 @@ try {
     }
 
     function Check-GINAgentUpdate {
-        param([string]$currentVer = "v062", [string]$activeRegion = "EU")
+        param([string]$currentVer = "v063", [string]$activeRegion = "EU")
         try {
             $srcGh = @{
                 Name = "GitHub (Cloud Primary)"
@@ -984,9 +1135,9 @@ try {
             foreach ($src in $updateSources) {
                 foreach ($mu in $src.ManifestUrls) {
                     try {
-                        $resp = Invoke-WebRequest -Uri $mu -TimeoutSec 10 -UseBasicParsing -ErrorAction Stop
+                        $resp = Invoke-GINWeb -Uri $mu -TimeoutSec 10
                         $httpCode = [string]$resp.StatusCode
-                        $m = $resp.Content | ConvertFrom-Json
+                        $m = ConvertFrom-GINJson $resp.Content
                         $mVer = if ($m.version) { $m.version.ToString().Trim() } else { "" }
                         $mSha = if ($m.sha256) { $m.sha256.ToString().Trim().ToLowerInvariant() } else { "" }
                         $mSize = if ($m.size) { [int64]$m.size } else { 0 }
@@ -1038,7 +1189,7 @@ try {
             foreach ($du in $downloadQueue) {
                 try {
                     if (Test-Path $stageFile) { Remove-Item -Path $stageFile -Force -ErrorAction SilentlyContinue }
-                    $dlResp = Invoke-WebRequest -Uri $du -OutFile $stageFile -TimeoutSec 15 -UseBasicParsing -PassThru -ErrorAction Stop
+                    $dlResp = Invoke-GINWeb -Uri $du -OutFile $stageFile -TimeoutSec 15
                     $dlCode = if ($dlResp -and $dlResp.StatusCode) { [string]$dlResp.StatusCode } else { "200" }
 
                     if (-not (Test-Path $stageFile)) {
@@ -1117,14 +1268,14 @@ try {
         if (-not $reg) {
             $regFile = "$installDir\region.txt"
             if (Test-Path $regFile) {
-                try { $reg = (Get-Content $regFile -Raw).Trim() } catch {}
+                try { $reg = (Read-GINFileRaw $regFile).Trim() } catch {}
             }
         }
         if (-not $reg -or ($reg -ne "RU" -and $reg -ne "EU")) { $reg = "EU" }
         # Retry up to 15 times (1 min apart) while no update server is reachable
         for ($try = 1; $try -le 15; $try++) {
             $global:GINProbeOk = $false
-            Check-GINAgentUpdate -currentVer "v062" -activeRegion $reg
+            Check-GINAgentUpdate -currentVer "v063" -activeRegion $reg
             if ($global:GINProbeOk) { break }
             Start-Sleep -Seconds 60
         }
@@ -1163,8 +1314,8 @@ try {
     function Get-HardwarePin {
         $pin = "100-000-001"
         try {
-            $uuid = (Get-CimInstance Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID
-            $board = (Get-CimInstance Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber
+            $uuid = (Get-GINWmi Win32_ComputerSystemProduct | Select-Object -First 1).UUID
+            $board = (Get-GINWmi Win32_BaseBoard | Select-Object -First 1).SerialNumber
             if (-not $uuid) { try { $uuid = (Get-WmiObject Win32_ComputerSystemProduct -ErrorAction SilentlyContinue).UUID } catch {} }
             if (-not $board) { try { $board = (Get-WmiObject Win32_BaseBoard -ErrorAction SilentlyContinue).SerialNumber } catch {} }
             if (-not $uuid) { try { $uuid = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Cryptography" -ErrorAction SilentlyContinue).MachineGuid } catch {} }
@@ -1240,7 +1391,7 @@ try {
         foreach ($gw in $testList) {
             try {
                 $sw = [System.Diagnostics.Stopwatch]::StartNew()
-                $resp = Invoke-RestMethod -Uri "$($gw.Url)/status" -Headers $probeHdr -TimeoutSec 2 -ErrorAction Stop
+                $resp = Invoke-GINRest -Uri "$($gw.Url)/status" -Headers $probeHdr -TimeoutSec 2
                 $sw.Stop()
                 if ($resp) {
                     $lat = [int]$sw.ElapsedMilliseconds
@@ -1269,7 +1420,7 @@ try {
         if ($false) {
             Write-Host ""
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v062 - REGION / GATEWAY SELECTION               " -ForegroundColor Cyan
+            Write-Host "         GIN-AGENT v063 - REGION / GATEWAY SELECTION               " -ForegroundColor Cyan
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "  [1] Europe (Server_222 / Global)   [Default in 5 sec]" -ForegroundColor Green
             Write-Host "  [2] Russia  (Server 109 FirstVDS)" -ForegroundColor Yellow
@@ -1281,9 +1432,9 @@ try {
             $regFilePrev = "$installDir\region.txt"
             $oldRegFile = "$env:ProgramData\GIN-Agent\region.txt"
             if (Test-Path $regFilePrev) {
-                try { $selectedRegion = (Get-Content -Path $regFilePrev -Raw -ErrorAction SilentlyContinue).Trim() } catch {}
+                try { $selectedRegion = (Read-GINFileRaw $regFilePrev).Trim() } catch {}
             } elseif (Test-Path $oldRegFile) {
-                try { $selectedRegion = (Get-Content -Path $oldRegFile -Raw -ErrorAction SilentlyContinue).Trim() } catch {}
+                try { $selectedRegion = (Read-GINFileRaw $oldRegFile).Trim() } catch {}
             }
         }
 
@@ -1330,7 +1481,7 @@ try {
             Write-Host ""
 
             Write-Host "====================================================================" -ForegroundColor Cyan
-            Write-Host "         GIN-AGENT v062 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
+            Write-Host "         GIN-AGENT v063 - SYSTEM SERVICE DEPLOYMENT                " -ForegroundColor Green
             Write-Host "====================================================================" -ForegroundColor Cyan
             Write-Host "[*] Stopping and updating all previous agent versions..." -ForegroundColor Yellow
         }
@@ -1341,7 +1492,7 @@ try {
             if (-not (Test-Path "$installDir\logs")) { New-Item -Path "$installDir\logs" -ItemType Directory -Force | Out-Null }
             if (Test-Path "$env:ProgramData\GIN-Agent") {
                 New-Item -Path "$installDir\logs\legacy_programdata" -ItemType Directory -Force | Out-Null
-                Get-ChildItem "$env:ProgramData\GIN-Agent" -Filter *.log -File -Recurse -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName "$installDir\logs\legacy_programdata\$($_.Name)" -Force -ErrorAction SilentlyContinue }
+                Get-ChildItem "$env:ProgramData\GIN-Agent" -Filter *.log -Recurse -ErrorAction SilentlyContinue | Where-Object { -not $_.PSIsContainer } | ForEach-Object { Copy-Item $_.FullName "$installDir\logs\legacy_programdata\$($_.Name)" -Force -ErrorAction SilentlyContinue }
             }
         } catch {}
         Invoke-GINAgentDeepCleanup -FullUninstall
@@ -1391,8 +1542,8 @@ try {
         # 8. Deploy uninstaller script and 1-Click updater using clean Base64
         $uninstallerCmd = "$installDir\uninstall.cmd"
         $updaterCmd = "$installDir\update.cmd"
-        $uninstallerB64 = "PCMgOgpAZWNobyBvZmYKc2V0bG9jYWwgRGlzYWJsZURlbGF5ZWRFeHBhbnNpb24KdGl0bGUgR0lOLUFnZW50IFVuaW5zdGFsbGVyCgo6OiBFbGV2YXRpb24gY2hlY2sKbmV0IHNlc3Npb24gPm51bCAyPiYxCmlmICVlcnJvcmxldmVsJSBlcXUgMCBnb3RvIDpSVU5fVU5JTlNUQUxMCgpwb3dlcnNoZWxsLmV4ZSAtTm9Qcm9maWxlIC1FeGVjdXRpb25Qb2xpY3kgQnlwYXNzIC1Db21tYW5kICJ0cnkgeyBTdGFydC1Qcm9jZXNzIC1GaWxlUGF0aCAnJX5mMCcgLVZlcmIgUnVuQXMgLUVycm9yQWN0aW9uIFN0b3A7IGV4aXQgMCB9IGNhdGNoIHsgZXhpdCAxIH0iID5udWwgMj4mMQpleGl0IC9iICVlcnJvcmxldmVsJQoKOlJVTl9VTklOU1RBTEwKc2V0ICJQU19FWEU9cG93ZXJzaGVsbC5leGUiCmlmIGV4aXN0ICIlU3lzdGVtUm9vdCVcU3lzbmF0aXZlXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiICgKICAgIHNldCAiUFNfRVhFPSVTeXN0ZW1Sb290JVxTeXNuYXRpdmVcV2luZG93c1Bvd2VyU2hlbGxcdjEuMFxwb3dlcnNoZWxsLmV4ZSIKKSBlbHNlIGlmIGV4aXN0ICIlU3lzdGVtUm9vdCVcU3lzdGVtMzJcV2luZG93c1Bvd2VyU2hlbGxcdjEuMFxwb3dlcnNoZWxsLmV4ZSIgKAogICAgc2V0ICJQU19FWEU9JVN5c3RlbVJvb3QlXFN5c3RlbTMyXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiCikKCiIlUFNfRVhFJSIgLU5vUHJvZmlsZSAtRXhlY3V0aW9uUG9saWN5IEJ5cGFzcyAtQ29tbWFuZCAiJHJhdyA9IFtTeXN0ZW0uSU8uRmlsZV06OlJlYWRBbGxUZXh0KCclfmYwJywgW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOCk7ICYgKFtTY3JpcHRCbG9ja106OkNyZWF0ZSgkcmF3KSkiCnNldCAiUFNfRVJSPSVlcnJvcmxldmVsJSIKZXhpdCAvYiAlUFNfRVJSJQojPgp0cnkgewogICAgW0NvbnNvbGVdOjpPdXRwdXRFbmNvZGluZyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgKICAgICRPdXRwdXRFbmNvZGluZyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgKfSBjYXRjaCB7fQoKV3JpdGUtSG9zdCAiIgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBSZWQKV3JpdGUtSG9zdCAiICAgICAgICAgICBHSU4tQUdFTlQgLSBDT01QTEVURSBTWVNURU0gVU5JTlNUQUxMQVRJT04gICAgICAgICAgICAgICAiIC1Gb3JlZ3JvdW5kQ29sb3IgWWVsbG93CldyaXRlLUhvc3QgIj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IiAtRm9yZWdyb3VuZENvbG9yIFJlZApXcml0ZS1Ib3N0ICJbKl0gU3RvcHBpbmcgYW5kIHJlbW92aW5nIEdJTi1BZ2VudCBzZXJ2aWNlcywgdGFza3MsIHByb2Nlc3Nlcy4uLiIgLUZvcmVncm91bmRDb2xvciBDeWFuCgojIDEuIFN0b3AgYW5kIHJlbW92ZSBzY2hlZHVsZWQgdGFza3MKJHRhc2tzID0gQCgiR0lOLUFnZW50LVNlcnZpY2UiLCAiR0lOLUFnZW50IiwgIkdJTi1BZ2VudC1XYXRjaGRvZyIsICJHSU4tQWdlbnQtVXBkYXRlciIsICJHSU4tQWdlbnQtVXBkYXRlLUxvZ29uIiwgIkdJTi1SZW1vdGUiKQpmb3JlYWNoICgkdCBpbiAkdGFza3MpIHsKICAgIHRyeSB7IHNjaHRhc2tzLmV4ZSAvZW5kIC90biAiJHQiIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2RlbGV0ZSAvdG4gIiR0IiAvZiAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CnRyeSB7CiAgICBHZXQtU2NoZWR1bGVkVGFzayAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAgICAgJF8uVGFza05hbWUgLWxpa2UgIipHSU4qQWdlbnQqIiAtb3IgJF8uVGFza1BhdGggLWxpa2UgIipHSU4qQWdlbnQqIgogICAgfSB8IEZvckVhY2gtT2JqZWN0IHsKICAgICAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2VuZCAvdG4gIiQoJF8uVGFza05hbWUpIiAyPiYxIHwgT3V0LU51bGw7IHNjaHRhc2tzLmV4ZSAvZGVsZXRlIC90biAiJCgkXy5UYXNrTmFtZSkiIC9mIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB9Cn0gY2F0Y2gge30KCiMgMi4gU3RvcCBhbmQgcmVtb3ZlIFdpbmRvd3MgU2VydmljZXMgaWYgYW55CiRzZXJ2aWNlcyA9IEAoIkdJTi1BZ2VudCIsICJHSU4tQWdlbnQtU2VydmljZSIsICJHSU5fQWdlbnQiKQpmb3JlYWNoICgkcyBpbiAkc2VydmljZXMpIHsKICAgIHRyeSB7ICYgc2MuZXhlIHN0b3AgJHMgMj4mMSB8IE91dC1OdWxsIH0gY2F0Y2gge30KICAgIHRyeSB7ICYgc2MuZXhlIGRlbGV0ZSAkcyAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CgojIDMuIFRlcm1pbmF0ZSBydW5uaW5nIGFnZW50IHByb2Nlc3NlcyBzYWZlbHkKJGN1cnJlbnRQaWQgPSAkUElECnRyeSB7CiAgICBHZXQtQ2ltSW5zdGFuY2UgV2luMzJfUHJvY2VzcyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAgICAgJF8uUHJvY2Vzc0lkIC1uZSAkY3VycmVudFBpZCAtYW5kICgKICAgICAgICAgICAgJF8uQ29tbWFuZExpbmUgLWxpa2UgIipHSU4tQWdlbnQqIiAtb3IKICAgICAgICAgICAgJF8uQ29tbWFuZExpbmUgLWxpa2UgIiphZ2VudC1hcGkqIgogICAgICAgICkKICAgIH0gfCBGb3JFYWNoLU9iamVjdCB7CiAgICAgICAgdHJ5IHsgU3RvcC1Qcm9jZXNzIC1JZCAkXy5Qcm9jZXNzSWQgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0gY2F0Y2gge30KICAgIH0KfSBjYXRjaCB7fQoKIyA0LiBSZW1vdmUgU3RhcnR1cCBzaG9ydGN1dHMgKHNoZWxsOnN0YXJ0dXAgJiBzaGVsbDpjb21tb24gc3RhcnR1cCkKJHN0YXJ0dXBQYXRocyA9IEAoCiAgICAiJGVudjpBUFBEQVRBXE1pY3Jvc29mdFxXaW5kb3dzXFN0YXJ0IE1lbnVcUHJvZ3JhbXNcU3RhcnR1cCIsCiAgICAiJGVudjpQcm9ncmFtRGF0YVxNaWNyb3NvZnRcV2luZG93c1xTdGFydCBNZW51XFByb2dyYW1zXFN0YXJ0dXAiCikKZm9yZWFjaCAoJHNwIGluICRzdGFydHVwUGF0aHMpIHsKICAgIGlmIChUZXN0LVBhdGggJHNwKSB7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgR2V0LUNoaWxkSXRlbSAtUGF0aCAkc3AgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBXaGVyZS1PYmplY3QgewogICAgICAgICAgICAgICAgJF8uTmFtZSAtbGlrZSAiKkdJTipBZ2VudCoiIC1vciAkXy5OYW1lIC1saWtlICIqR0lOLVJlbW90ZSoiCiAgICAgICAgICAgIH0gfCBGb3JFYWNoLU9iamVjdCB7CiAgICAgICAgICAgICAgICB0cnkgeyBSZW1vdmUtSXRlbSAtUGF0aCAkXy5GdWxsTmFtZSAtRm9yY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfSBjYXRjaCB7fQogICAgICAgICAgICB9CiAgICAgICAgfSBjYXRjaCB7fQogICAgfQp9CgojIDUuIFJlbW92ZSBXaW5kb3dzIFJlZ2lzdHJ5IGVudHJpZXMKJHJlZ1BhdGhzID0gQCgKICAgICJIS0xNOlxTT0ZUV0FSRVxNaWNyb3NvZnRcV2luZG93c1xDdXJyZW50VmVyc2lvblxVbmluc3RhbGxcR0lOLUFnZW50IiwKICAgICJIS0NVOlxTb2Z0d2FyZVxNaWNyb3NvZnRcV2luZG93c1xDdXJyZW50VmVyc2lvblxVbmluc3RhbGxcR0lOLUFnZW50IiwKICAgICJIS0xNOlxTT0ZUV0FSRVxHSU4tQWdlbnQiLAogICAgIkhLQ1U6XFNvZnR3YXJlXEdJTi1BZ2VudCIsCiAgICAiSEtMTTpcU09GVFdBUkVcV09XNjQzMk5vZGVcR0lOLUFnZW50IiwKICAgICJIS0xNOlxTT0ZUV0FSRVxXT1c2NDMyTm9kZVxNaWNyb3NvZnRcV2luZG93c1xDdXJyZW50VmVyc2lvblxVbmluc3RhbGxcR0lOLUFnZW50IiwKICAgICJIS0xNOlxTT0ZUV0FSRVxNaWNyb3NvZnRcV2luZG93c1xDdXJyZW50VmVyc2lvblxSdW5cR0lOLUFnZW50IiwKICAgICJIS0NVOlxTb2Z0d2FyZVxNaWNyb3NvZnRcV2luZG93c1xDdXJyZW50VmVyc2lvblxSdW5cR0lOLUFnZW50IgopCmZvcmVhY2ggKCRycCBpbiAkcmVnUGF0aHMpIHsKICAgIGlmIChUZXN0LVBhdGggJHJwKSB7CiAgICAgICAgdHJ5IHsgUmVtb3ZlLUl0ZW0gLVBhdGggJHJwIC1SZWN1cnNlIC1Gb3JjZSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB9IGNhdGNoIHt9CiAgICB9Cn0KCiMgNi4gRGVyZWdpc3RlciBmcm9tIFJ1c3REZXNrIHJlZ2lzdHJ5IChyZC5naW5jei5jb20pCnRyeSB7CiAgICAkdXVpZCA9IChHZXQtQ2ltSW5zdGFuY2UgV2luMzJfQ29tcHV0ZXJTeXN0ZW1Qcm9kdWN0IC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlKS5VVUlECiAgICAkYm9hcmQgPSAoR2V0LUNpbUluc3RhbmNlIFdpbjMyX0Jhc2VCb2FyZCAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSkuU2VyaWFsTnVtYmVyCiAgICBpZiAoLW5vdCAkdXVpZCkgeyAkdXVpZCA9ICRlbnY6Q09NUFVURVJOQU1FIH0KICAgIGlmICgtbm90ICRib2FyZCkgeyAkYm9hcmQgPSAiRGVmYXVsdEJvYXJkIiB9CiAgICAkcmF3UGluID0gImh3X3dpbl8ke3V1aWR9XyR7Ym9hcmR9IgogICAgJHNoYSA9IFtTeXN0ZW0uU2VjdXJpdHkuQ3J5cHRvZ3JhcGh5LlNIQTI1Nl06OkNyZWF0ZSgpCiAgICAkYnl0ZXMgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4LkdldEJ5dGVzKCRyYXdQaW4pCiAgICAkZGlnZXN0ID0gJHNoYS5Db21wdXRlSGFzaCgkYnl0ZXMpCiAgICBpZiAoW0JpdENvbnZlcnRlcl06OklzTGl0dGxlRW5kaWFuKSB7IFtBcnJheV06OlJldmVyc2UoJGRpZ2VzdCwgMCwgOCkgfQogICAgJG51bSA9IFtNYXRoXTo6QWJzKFtCaXRDb252ZXJ0ZXJdOjpUb0ludDY0KCRkaWdlc3QsIDApKQogICAgJGNvZGUgPSAoJG51bSAlIDkwMDAwMDAwMCkgKyAxMDAwMDAwMDAKICAgICRkU3RyID0gJGNvZGUuVG9TdHJpbmcoIkQ5IikKICAgICRwaW4gPSAiJCgkZFN0ci5TdWJzdHJpbmcoMCwzKSktJCgkZFN0ci5TdWJzdHJpbmcoMywzKSktJCgkZFN0ci5TdWJzdHJpbmcoNiwzKSkiCiAgICAkcmVzcFJkID0gSW52b2tlLVJlc3RNZXRob2QgLVVyaSAiaHR0cHM6Ly9yZC5naW5jei5jb20vYXBpL3VucmVnaXN0ZXI/cGluPSRwaW4maG9zdD0kZW52OkNPTVBVVEVSTkFNRSIgLU1ldGhvZCBHZXQgLVRpbWVvdXRTZWMgMyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZQp9IGNhdGNoIHt9CgojIDcuIENsZWFuIHVwIGRpcmVjdG9yaWVzIChpbmNsdWRpbmcgbG9ncywgY29uZmlncywgYmluYXJpZXMpCiRkaXJzVG9QdXJnZSA9IEAoCiAgICAiJGVudjpQcm9ncmFtRGF0YVxHSU4tQWdlbnQiLAogICAgIiRlbnY6UHJvZ3JhbUZpbGVzXEdJTi1BZ2VudCIsCiAgICAiJHtlbnY6UHJvZ3JhbUZpbGVzKHg4Nil9XEdJTi1BZ2VudCIKKQpmb3JlYWNoICgkZCBpbiAkZGlyc1RvUHVyZ2UpIHsKICAgIGlmIChUZXN0LVBhdGggJGQpIHsKICAgICAgICB0cnkgewogICAgICAgICAgICBHZXQtQ2hpbGRJdGVtIC1QYXRoICRkIC1SZWN1cnNlIC1GaWxlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIHwgRm9yRWFjaC1PYmplY3QgewogICAgICAgICAgICAgICAgaWYgKCRfLkZ1bGxOYW1lIC1uZSAkTXlJbnZvY2F0aW9uLk15Q29tbWFuZC5QYXRoKSB7CiAgICAgICAgICAgICAgICAgICAgdHJ5IHsgJF8uSXNSZWFkT25seSA9ICRmYWxzZTsgUmVtb3ZlLUl0ZW0gLVBhdGggJF8uRnVsbE5hbWUgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0gY2F0Y2gge30KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgIH0gY2F0Y2gge30KICAgIH0KfQoKIyA4LiBEZXRhY2hlZCBzZWxmLWNsZWFudXAgZm9yIHJlbWFpbmluZyBmb2xkZXIKJHNjcmlwdFBhdGggPSAkTXlJbnZvY2F0aW9uLk15Q29tbWFuZC5QYXRoCmlmICgtbm90ICRzY3JpcHRQYXRoKSB7ICRzY3JpcHRQYXRoID0gIiRlbnY6UHJvZ3JhbUZpbGVzXEdJTi1BZ2VudFx1bmluc3RhbGwuY21kIiB9CiRwYXJlbnRGb2xkZXIgPSBTcGxpdC1QYXRoIC1QYXJlbnQgJHNjcmlwdFBhdGgKCldyaXRlLUhvc3QgIiIKV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iIC1Gb3JlZ3JvdW5kQ29sb3IgR3JlZW4KV3JpdGUtSG9zdCAiICBbT0tdIEdJTi1BR0VOVCBIQVMgQkVFTiBDT01QTEVURUxZIEFORCBDTEVBTkxZIFJFTU9WRUQhICAgICAgICAgICAiIC1Gb3JlZ3JvdW5kQ29sb3IgR3JlZW4KV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iIC1Gb3JlZ3JvdW5kQ29sb3IgR3JlZW4KV3JpdGUtSG9zdCAiIgoKaWYgKCRwYXJlbnRGb2xkZXIgLWFuZCAoVGVzdC1QYXRoICRwYXJlbnRGb2xkZXIpKSB7CiAgICBTdGFydC1Qcm9jZXNzIC1GaWxlUGF0aCAiY21kLmV4ZSIgLUFyZ3VtZW50TGlzdCAiL2MgcGluZyAxMjcuMC4wLjEgLW4gMyA+bnVsICYgcmQgL3MgL3EgYCJgIiRwYXJlbnRGb2xkZXJgImAiIiAtV2luZG93U3R5bGUgSGlkZGVuCn0KClN0YXJ0LVNsZWVwIC1TZWNvbmRzIDIKZXhpdCAwCg=="
-        $updaterB64 = "PCMgOgpAZWNobyBvZmYKc2V0bG9jYWwgRGlzYWJsZURlbGF5ZWRFeHBhbnNpb24KdGl0bGUgR0lOLUFnZW50IDEtQ2xpY2sgVXBkYXRlcgoKOjogMS4gVUFDIEVsZXZhdGlvbiBDaGVjayAoY2FuIGJlIGRvdWJsZS1jbGlja2VkIHdpdGhvdXQgYWRtaW4pCm5ldCBzZXNzaW9uID5udWwgMj4mMQppZiAlZXJyb3JsZXZlbCUgZXF1IDAgZ290byA6UlVOX1VQREFURQoKcG93ZXJzaGVsbC5leGUgLU5vUHJvZmlsZSAtRXhlY3V0aW9uUG9saWN5IEJ5cGFzcyAtQ29tbWFuZCAidHJ5IHsgU3RhcnQtUHJvY2VzcyAtRmlsZVBhdGggJyV+ZjAnIC1WZXJiIFJ1bkFzIC1FcnJvckFjdGlvbiBTdG9wOyBleGl0IDAgfSBjYXRjaCB7IGV4aXQgMSB9IiA+bnVsIDI+JjEKZXhpdCAvYiAlZXJyb3JsZXZlbCUKCjpSVU5fVVBEQVRFCnNldCAiUFNfRVhFPXBvd2Vyc2hlbGwuZXhlIgppZiBleGlzdCAiJVN5c3RlbVJvb3QlXFN5c25hdGl2ZVxXaW5kb3dzUG93ZXJTaGVsbFx2MS4wXHBvd2Vyc2hlbGwuZXhlIiAoCiAgICBzZXQgIlBTX0VYRT0lU3lzdGVtUm9vdCVcU3lzbmF0aXZlXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiCikgZWxzZSBpZiBleGlzdCAiJVN5c3RlbVJvb3QlXFN5c3RlbTMyXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiICgKICAgIHNldCAiUFNfRVhFPSVTeXN0ZW1Sb290JVxTeXN0ZW0zMlxXaW5kb3dzUG93ZXJTaGVsbFx2MS4wXHBvd2Vyc2hlbGwuZXhlIgopCgoiJVBTX0VYRSUiIC1Ob1Byb2ZpbGUgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLUNvbW1hbmQgIiRyYXcgPSBbU3lzdGVtLklPLkZpbGVdOjpSZWFkQWxsVGV4dCgnJX5mMCcsIFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgpOyAmIChbU2NyaXB0QmxvY2tdOjpDcmVhdGUoJHJhdykpIgpzZXQgIlBTX0VSUj0lZXJyb3JsZXZlbCUiCmlmICVQU19FUlIlIG5lcSAwICgKICAgIGVjaG8uCiAgICBlY2hvID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICBlY2hvIFtFUlJPUl0gVXBkYXRlIGZhaWxlZCB3aXRoIGVycm9yIGNvZGU6ICVQU19FUlIlCiAgICBlY2hvID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICBwYXVzZQopCmV4aXQgL2IgJVBTX0VSUiUKIz4KdHJ5IHsKICAgIFtDb25zb2xlXTo6T3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4CiAgICAkT3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4Cn0gY2F0Y2gge30KCldyaXRlLUhvc3QgIiIKV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbgpXcml0ZS1Ib3N0ICIgICAgICAgICBHSU4tQUdFTlQgLSAxLUNMSUNLIENMRUFOIFVQREFURSBVVElMSVRZICAgICAgICAgICAgICAgICAgIiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdwpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBDeWFuCldyaXRlLUhvc3QgIlsqXSBFbGV2YXRpb246IEFkbWluaXN0cmF0b3IgY29uZmlybWVkLiIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICJbKl0gVGVybWluYXRpbmcgZXhpc3RpbmcgdGFza3MsIGRhZW1vbnMsIGFuZCBwcm9jZXNzZXMuLi4iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbgoKIyBUZXJtaW5hdGUgYWxsIHJ1bm5pbmcgdGFza3MgJiBwcm9jZXNzZXMKJHRhc2tzID0gQCgiR0lOLUFnZW50LVNlcnZpY2UiLCAiR0lOLUFnZW50LVdhdGNoZG9nIiwgIkdJTi1BZ2VudC1VcGRhdGUtTG9nb24iLCAiR0lOLUFnZW50IiwgIkdJTi1SZW1vdGUiKQpmb3JlYWNoICgkdCBpbiAkdGFza3MpIHsKICAgIHRyeSB7IHNjaHRhc2tzLmV4ZSAvZW5kIC90biAiJHQiIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2RlbGV0ZSAvdG4gIiR0IiAvZiAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CkdldC1DaW1JbnN0YW5jZSBXaW4zMl9Qcm9jZXNzIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIHwgV2hlcmUtT2JqZWN0IHsKICAgICRfLkNvbW1hbmRMaW5lIC1saWtlICIqR0lOLUFnZW50KiIgLW9yICRfLkNvbW1hbmRMaW5lIC1saWtlICIqYWdlbnQtYXBpKiIKfSB8IEZvckVhY2gtT2JqZWN0IHsKICAgIHRyeSB7IFN0b3AtUHJvY2VzcyAtSWQgJF8uUHJvY2Vzc0lkIC1Gb3JjZSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB9IGNhdGNoIHt9Cn0KCiMgRGV0ZXJtaW5lIHJlZ2lvbgokaW5zdGFsbERpciA9ICIkZW52OlByb2dyYW1GaWxlc1xHSU4tQWdlbnQiCiRyZWdpb24gPSAiRVUiCiRyZWdGaWxlID0gIiRpbnN0YWxsRGlyXHJlZ2lvbi50eHQiCmlmIChUZXN0LVBhdGggJHJlZ0ZpbGUpIHsKICAgIHRyeSB7CiAgICAgICAgJHIgPSAoR2V0LUNvbnRlbnQgLVBhdGggJHJlZ0ZpbGUgLVJhdyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSkuVHJpbSgpCiAgICAgICAgaWYgKCRyIC1lcSAiUlUiIC1vciAkciAtZXEgIkVVIikgeyAkcmVnaW9uID0gJHIgfQogICAgfSBjYXRjaCB7fQp9CgpXcml0ZS1Ib3N0ICJbKl0gUXVlcnlpbmcgbXVsdGktdGllciBtaXJyb3JzIChHaXRIdWIgLT4gU2VydmVyIDIyMiAtPiBTZXJ2ZXIgMTA5KS4uLiIgLUZvcmVncm91bmRDb2xvciBDeWFuCiRkb3dubG9hZFVybHMgPSBAKAogICAgImh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9HaW5Dei9XaW5kb3dzX3NjcmlwdHMvbWFpbi9HSU4tQWdlbnRfV2luZG93cy5jbWQiLAogICAgImh0dHA6Ly8xNTIuNTMuMTgyLjIyMjo5ODc2L0dJTi1BZ2VudF9XaW5kb3dzLmNtZCIsCiAgICAiaHR0cDovLzIxMi4xMDkuMjIzLjEwOS9hZ2VudC9HSU4tQWdlbnRfV2luZG93cy5jbWQiCikKCiR0YXJnZXRGaWxlID0gIiRlbnY6VEVNUFxHSU4tQWdlbnRfTGF0ZXN0X0luc3RhbGxlci5jbWQiCiRkb3dubG9hZGVkID0gJGZhbHNlCgpmb3JlYWNoICgkdSBpbiAkZG93bmxvYWRVcmxzKSB7CiAgICB0cnkgewogICAgICAgIFdyaXRlLUhvc3QgIiAgLT4gVHJ5aW5nIG1pcnJvcjogJHUgKDEwcyB0aW1lb3V0KS4uLiIgLUZvcmVncm91bmRDb2xvciBEYXJrR3JheQogICAgICAgIEludm9rZS1XZWJSZXF1ZXN0IC1VcmkgJHUgLU91dEZpbGUgJHRhcmdldEZpbGUgLVRpbWVvdXRTZWMgMTAgLUVycm9yQWN0aW9uIFN0b3AKICAgICAgICBpZiAoKFRlc3QtUGF0aCAkdGFyZ2V0RmlsZSkgLWFuZCAoKEdldC1JdGVtICR0YXJnZXRGaWxlKS5MZW5ndGggLWd0IDE1MDAwKSkgewogICAgICAgICAgICAkc2FtcGxlID0gR2V0LUNvbnRlbnQgLVBhdGggJHRhcmdldEZpbGUgLVRvdGFsQ291bnQgMzAgLVJhdwogICAgICAgICAgICBpZiAoJHNhbXBsZSAtbGlrZSAiKkdJTi1BZ2VudCoiKSB7CiAgICAgICAgICAgICAgICAkZG93bmxvYWRlZCA9ICR0cnVlCiAgICAgICAgICAgICAgICBXcml0ZS1Ib3N0ICJbT0tdIFN1Y2Nlc3NmdWxseSBkb3dubG9hZGVkIGxhdGVzdCByZWxlYXNlIGZyb20gbWlycm9yISIgLUZvcmVncm91bmRDb2xvciBHcmVlbgogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0gY2F0Y2ggewogICAgICAgIFdyaXRlLUhvc3QgIiAgWyFdIE1pcnJvciBmYWlsZWQsIHRyeWluZyBuZXh0Li4uIiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdwogICAgfQp9CgppZiAoLW5vdCAkZG93bmxvYWRlZCkgewogICAgV3JpdGUtSG9zdCAiW0VSUk9SXSBBbGwgdXBkYXRlIG1pcnJvcnMgdW5yZWFjaGFibGUuIENoZWNrIGludGVybmV0IGNvbm5lY3Rpb24hIiAtRm9yZWdyb3VuZENvbG9yIFJlZAogICAgU3RhcnQtU2xlZXAgLVNlY29uZHMgMwogICAgZXhpdCAxCn0KCldyaXRlLUhvc3QgIlsqXSBFeGVjdXRpbmcgY2xlYW4gZGVwbG95bWVudCBpbiBTZXNzaW9uIDAgKCRyZWdpb24pLi4uIiAtRm9yZWdyb3VuZENvbG9yIEN5YW4KU3RhcnQtUHJvY2VzcyAtRmlsZVBhdGggImNtZC5leGUiIC1Bcmd1bWVudExpc3QgIi9jIGAiYCIkdGFyZ2V0RmlsZWAiIC9zaWxlbnQgJHJlZ2lvbmAiIiAtV2FpdApTdGFydC1TbGVlcCAtU2Vjb25kcyAyCgpXcml0ZS1Ib3N0ICIiCldyaXRlLUhvc3QgIj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IiAtRm9yZWdyb3VuZENvbG9yIEdyZWVuCldyaXRlLUhvc3QgIiAgW09LXSBHSU4tQUdFTlQgVVBEQVRFICYgQ0xFQU4gUkVJTlNUQUxMIENPTVBMRVRFRCEgICAgICAgICAgICAgICAgICIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICIiClN0YXJ0LVNsZWVwIC1TZWNvbmRzIDMKZXhpdCAwCg=="
+        $uninstallerB64 = "PCMgOgpAZWNobyBvZmYKc2V0bG9jYWwgRGlzYWJsZURlbGF5ZWRFeHBhbnNpb24KdGl0bGUgR0lOLUFnZW50IFVuaW5zdGFsbGVyCgo6OiBFbGV2YXRpb24gY2hlY2sKbmV0IHNlc3Npb24gPm51bCAyPiYxCmlmICVlcnJvcmxldmVsJSBlcXUgMCBnb3RvIDpSVU5fVU5JTlNUQUxMCgpwb3dlcnNoZWxsLmV4ZSAtTm9Qcm9maWxlIC1FeGVjdXRpb25Qb2xpY3kgQnlwYXNzIC1Db21tYW5kICJ0cnkgeyBTdGFydC1Qcm9jZXNzIC1GaWxlUGF0aCAnJX5mMCcgLVZlcmIgUnVuQXMgLUVycm9yQWN0aW9uIFN0b3A7IGV4aXQgMCB9IGNhdGNoIHsgZXhpdCAxIH0iID5udWwgMj4mMQpleGl0IC9iICVlcnJvcmxldmVsJQoKOlJVTl9VTklOU1RBTEwKc2V0ICJQU19FWEU9cG93ZXJzaGVsbC5leGUiCmlmIGV4aXN0ICIlU3lzdGVtUm9vdCVcU3lzbmF0aXZlXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiICgKICAgIHNldCAiUFNfRVhFPSVTeXN0ZW1Sb290JVxTeXNuYXRpdmVcV2luZG93c1Bvd2VyU2hlbGxcdjEuMFxwb3dlcnNoZWxsLmV4ZSIKKSBlbHNlIGlmIGV4aXN0ICIlU3lzdGVtUm9vdCVcU3lzdGVtMzJcV2luZG93c1Bvd2VyU2hlbGxcdjEuMFxwb3dlcnNoZWxsLmV4ZSIgKAogICAgc2V0ICJQU19FWEU9JVN5c3RlbVJvb3QlXFN5c3RlbTMyXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiCikKCiIlUFNfRVhFJSIgLU5vUHJvZmlsZSAtRXhlY3V0aW9uUG9saWN5IEJ5cGFzcyAtQ29tbWFuZCAiJHJhdyA9IFtTeXN0ZW0uSU8uRmlsZV06OlJlYWRBbGxUZXh0KCclfmYwJywgW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOCk7ICYgKFtTY3JpcHRCbG9ja106OkNyZWF0ZSgkcmF3KSkiCnNldCAiUFNfRVJSPSVlcnJvcmxldmVsJSIKZXhpdCAvYiAlUFNfRVJSJQojPgp0cnkgewogICAgW0NvbnNvbGVdOjpPdXRwdXRFbmNvZGluZyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgKICAgICRPdXRwdXRFbmNvZGluZyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgKfSBjYXRjaCB7fQoKV3JpdGUtSG9zdCAiIgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBSZWQKV3JpdGUtSG9zdCAiICAgICAgICAgICBHSU4tQUdFTlQgLSBDT01QTEVURSBTWVNURU0gVU5JTlNUQUxMQVRJT04gICAgICAgICAgICAgICAiIC1Gb3JlZ3JvdW5kQ29sb3IgWWVsbG93CldyaXRlLUhvc3QgIj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IiAtRm9yZWdyb3VuZENvbG9yIFJlZApXcml0ZS1Ib3N0ICJbKl0gU3RvcHBpbmcgYW5kIHJlbW92aW5nIEdJTi1BZ2VudCBzZXJ2aWNlcywgdGFza3MsIHByb2Nlc3Nlcy4uLiIgLUZvcmVncm91bmRDb2xvciBDeWFuCgojIDEuIFN0b3AgYW5kIHJlbW92ZSBzY2hlZHVsZWQgdGFza3MKJHRhc2tzID0gQCgiR0lOLUFnZW50LVNlcnZpY2UiLCAiR0lOLUFnZW50IiwgIkdJTi1BZ2VudC1XYXRjaGRvZyIsICJHSU4tQWdlbnQtVXBkYXRlciIsICJHSU4tQWdlbnQtVXBkYXRlLUxvZ29uIiwgIkdJTi1SZW1vdGUiKQpmb3JlYWNoICgkdCBpbiAkdGFza3MpIHsKICAgIHRyeSB7IHNjaHRhc2tzLmV4ZSAvZW5kIC90biAiJHQiIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2RlbGV0ZSAvdG4gIiR0IiAvZiAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CnRyeSB7CiAgICBHZXQtU2NoZWR1bGVkVGFzayAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAgICAgJF8uVGFza05hbWUgLWxpa2UgIipHSU4qQWdlbnQqIiAtb3IgJF8uVGFza1BhdGggLWxpa2UgIipHSU4qQWdlbnQqIgogICAgfSB8IEZvckVhY2gtT2JqZWN0IHsKICAgICAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2VuZCAvdG4gIiQoJF8uVGFza05hbWUpIiAyPiYxIHwgT3V0LU51bGw7IHNjaHRhc2tzLmV4ZSAvZGVsZXRlIC90biAiJCgkXy5UYXNrTmFtZSkiIC9mIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB9Cn0gY2F0Y2gge30KCiMgMi4gU3RvcCBhbmQgcmVtb3ZlIFdpbmRvd3MgU2VydmljZXMgaWYgYW55CiRzZXJ2aWNlcyA9IEAoIkdJTi1BZ2VudCIsICJHSU4tQWdlbnQtU2VydmljZSIsICJHSU5fQWdlbnQiKQpmb3JlYWNoICgkcyBpbiAkc2VydmljZXMpIHsKICAgIHRyeSB7ICYgc2MuZXhlIHN0b3AgJHMgMj4mMSB8IE91dC1OdWxsIH0gY2F0Y2gge30KICAgIHRyeSB7ICYgc2MuZXhlIGRlbGV0ZSAkcyAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CgojIDMuIFRlcm1pbmF0ZSBydW5uaW5nIGFnZW50IHByb2Nlc3NlcyBzYWZlbHkKJGN1cnJlbnRQaWQgPSAkUElECnRyeSB7CiAgICAkKGlmIChHZXQtQ29tbWFuZCBHZXQtQ2ltSW5zdGFuY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUpIHsgR2V0LUNpbUluc3RhbmNlIFdpbjMyX1Byb2Nlc3MgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfSBlbHNlIHsgR2V0LVdtaU9iamVjdCBXaW4zMl9Qcm9jZXNzIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0pIHwgV2hlcmUtT2JqZWN0IHsKICAgICAgICAkXy5Qcm9jZXNzSWQgLW5lICRjdXJyZW50UGlkIC1hbmQgKAogICAgICAgICAgICAkXy5Db21tYW5kTGluZSAtbGlrZSAiKkdJTi1BZ2VudCoiIC1vcgogICAgICAgICAgICAkXy5Db21tYW5kTGluZSAtbGlrZSAiKmFnZW50LWFwaSoiCiAgICAgICAgKQogICAgfSB8IEZvckVhY2gtT2JqZWN0IHsKICAgICAgICB0cnkgeyBTdG9wLVByb2Nlc3MgLUlkICRfLlByb2Nlc3NJZCAtRm9yY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfSBjYXRjaCB7fQogICAgfQp9IGNhdGNoIHt9CgojIDQuIFJlbW92ZSBTdGFydHVwIHNob3J0Y3V0cyAoc2hlbGw6c3RhcnR1cCAmIHNoZWxsOmNvbW1vbiBzdGFydHVwKQokc3RhcnR1cFBhdGhzID0gQCgKICAgICIkZW52OkFQUERBVEFcTWljcm9zb2Z0XFdpbmRvd3NcU3RhcnQgTWVudVxQcm9ncmFtc1xTdGFydHVwIiwKICAgICIkZW52OlByb2dyYW1EYXRhXE1pY3Jvc29mdFxXaW5kb3dzXFN0YXJ0IE1lbnVcUHJvZ3JhbXNcU3RhcnR1cCIKKQpmb3JlYWNoICgkc3AgaW4gJHN0YXJ0dXBQYXRocykgewogICAgaWYgKFRlc3QtUGF0aCAkc3ApIHsKICAgICAgICB0cnkgewogICAgICAgICAgICBHZXQtQ2hpbGRJdGVtIC1QYXRoICRzcCAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB8IFdoZXJlLU9iamVjdCB7CiAgICAgICAgICAgICAgICAkXy5OYW1lIC1saWtlICIqR0lOKkFnZW50KiIgLW9yICRfLk5hbWUgLWxpa2UgIipHSU4tUmVtb3RlKiIKICAgICAgICAgICAgfSB8IEZvckVhY2gtT2JqZWN0IHsKICAgICAgICAgICAgICAgIHRyeSB7IFJlbW92ZS1JdGVtIC1QYXRoICRfLkZ1bGxOYW1lIC1Gb3JjZSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB9IGNhdGNoIHt9CiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIHt9CiAgICB9Cn0KCiMgNS4gUmVtb3ZlIFdpbmRvd3MgUmVnaXN0cnkgZW50cmllcwokcmVnUGF0aHMgPSBAKAogICAgIkhLTE06XFNPRlRXQVJFXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFVuaW5zdGFsbFxHSU4tQWdlbnQiLAogICAgIkhLQ1U6XFNvZnR3YXJlXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFVuaW5zdGFsbFxHSU4tQWdlbnQiLAogICAgIkhLTE06XFNPRlRXQVJFXEdJTi1BZ2VudCIsCiAgICAiSEtDVTpcU29mdHdhcmVcR0lOLUFnZW50IiwKICAgICJIS0xNOlxTT0ZUV0FSRVxXT1c2NDMyTm9kZVxHSU4tQWdlbnQiLAogICAgIkhLTE06XFNPRlRXQVJFXFdPVzY0MzJOb2RlXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFVuaW5zdGFsbFxHSU4tQWdlbnQiLAogICAgIkhLTE06XFNPRlRXQVJFXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFJ1blxHSU4tQWdlbnQiLAogICAgIkhLQ1U6XFNvZnR3YXJlXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFJ1blxHSU4tQWdlbnQiCikKZm9yZWFjaCAoJHJwIGluICRyZWdQYXRocykgewogICAgaWYgKFRlc3QtUGF0aCAkcnApIHsKICAgICAgICB0cnkgeyBSZW1vdmUtSXRlbSAtUGF0aCAkcnAgLVJlY3Vyc2UgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0gY2F0Y2gge30KICAgIH0KfQoKIyA2LiBEZXJlZ2lzdGVyIGZyb20gUnVzdERlc2sgcmVnaXN0cnkgKHJkLmdpbmN6LmNvbSkKdHJ5IHsKICAgICR1dWlkID0gKEdldC1DaW1JbnN0YW5jZSBXaW4zMl9Db21wdXRlclN5c3RlbVByb2R1Y3QgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUpLlVVSUQKICAgICRib2FyZCA9IChHZXQtQ2ltSW5zdGFuY2UgV2luMzJfQmFzZUJvYXJkIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlKS5TZXJpYWxOdW1iZXIKICAgIGlmICgtbm90ICR1dWlkKSB7ICR1dWlkID0gJGVudjpDT01QVVRFUk5BTUUgfQogICAgaWYgKC1ub3QgJGJvYXJkKSB7ICRib2FyZCA9ICJEZWZhdWx0Qm9hcmQiIH0KICAgICRyYXdQaW4gPSAiaHdfd2luXyR7dXVpZH1fJHtib2FyZH0iCiAgICAkc2hhID0gW1N5c3RlbS5TZWN1cml0eS5DcnlwdG9ncmFwaHkuU0hBMjU2XTo6Q3JlYXRlKCkKICAgICRieXRlcyA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjguR2V0Qnl0ZXMoJHJhd1BpbikKICAgICRkaWdlc3QgPSAkc2hhLkNvbXB1dGVIYXNoKCRieXRlcykKICAgIGlmIChbQml0Q29udmVydGVyXTo6SXNMaXR0bGVFbmRpYW4pIHsgW0FycmF5XTo6UmV2ZXJzZSgkZGlnZXN0LCAwLCA4KSB9CiAgICAkbnVtID0gW01hdGhdOjpBYnMoW0JpdENvbnZlcnRlcl06OlRvSW50NjQoJGRpZ2VzdCwgMCkpCiAgICAkY29kZSA9ICgkbnVtICUgOTAwMDAwMDAwKSArIDEwMDAwMDAwMAogICAgJGRTdHIgPSAkY29kZS5Ub1N0cmluZygiRDkiKQogICAgJHBpbiA9ICIkKCRkU3RyLlN1YnN0cmluZygwLDMpKS0kKCRkU3RyLlN1YnN0cmluZygzLDMpKS0kKCRkU3RyLlN1YnN0cmluZyg2LDMpKSIKICAgICRyZXNwUmQgPSBJbnZva2UtUmVzdE1ldGhvZCAtVXJpICJodHRwczovL3JkLmdpbmN6LmNvbS9hcGkvdW5yZWdpc3Rlcj9waW49JHBpbiZob3N0PSRlbnY6Q09NUFVURVJOQU1FIiAtTWV0aG9kIEdldCAtVGltZW91dFNlYyAzIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlCn0gY2F0Y2gge30KCiMgNy4gQ2xlYW4gdXAgZGlyZWN0b3JpZXMgKGluY2x1ZGluZyBsb2dzLCBjb25maWdzLCBiaW5hcmllcykKJGRpcnNUb1B1cmdlID0gQCgKICAgICIkZW52OlByb2dyYW1EYXRhXEdJTi1BZ2VudCIsCiAgICAiJGVudjpQcm9ncmFtRmlsZXNcR0lOLUFnZW50IiwKICAgICIke2VudjpQcm9ncmFtRmlsZXMoeDg2KX1cR0lOLUFnZW50IgopCmZvcmVhY2ggKCRkIGluICRkaXJzVG9QdXJnZSkgewogICAgaWYgKFRlc3QtUGF0aCAkZCkgewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIEdldC1DaGlsZEl0ZW0gLVBhdGggJGQgLVJlY3Vyc2UgLUZpbGUgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBGb3JFYWNoLU9iamVjdCB7CiAgICAgICAgICAgICAgICBpZiAoJF8uRnVsbE5hbWUgLW5lICRNeUludm9jYXRpb24uTXlDb21tYW5kLlBhdGgpIHsKICAgICAgICAgICAgICAgICAgICB0cnkgeyAkXy5Jc1JlYWRPbmx5ID0gJGZhbHNlOyBSZW1vdmUtSXRlbSAtUGF0aCAkXy5GdWxsTmFtZSAtRm9yY2UgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfSBjYXRjaCB7fQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfSBjYXRjaCB7fQogICAgfQp9CgojIDguIERldGFjaGVkIHNlbGYtY2xlYW51cCBmb3IgcmVtYWluaW5nIGZvbGRlcgokc2NyaXB0UGF0aCA9ICRNeUludm9jYXRpb24uTXlDb21tYW5kLlBhdGgKaWYgKC1ub3QgJHNjcmlwdFBhdGgpIHsgJHNjcmlwdFBhdGggPSAiJGVudjpQcm9ncmFtRmlsZXNcR0lOLUFnZW50XHVuaW5zdGFsbC5jbWQiIH0KJHBhcmVudEZvbGRlciA9IFNwbGl0LVBhdGggLVBhcmVudCAkc2NyaXB0UGF0aAoKV3JpdGUtSG9zdCAiIgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICIgIFtPS10gR0lOLUFHRU5UIEhBUyBCRUVOIENPTVBMRVRFTFkgQU5EIENMRUFOTFkgUkVNT1ZFRCEgICAgICAgICAgICIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICIiCgppZiAoJHBhcmVudEZvbGRlciAtYW5kIChUZXN0LVBhdGggJHBhcmVudEZvbGRlcikpIHsKICAgIFN0YXJ0LVByb2Nlc3MgLUZpbGVQYXRoICJjbWQuZXhlIiAtQXJndW1lbnRMaXN0ICIvYyBwaW5nIDEyNy4wLjAuMSAtbiAzID5udWwgJiByZCAvcyAvcSBgImAiJHBhcmVudEZvbGRlcmAiYCIiIC1XaW5kb3dTdHlsZSBIaWRkZW4KfQoKU3RhcnQtU2xlZXAgLVNlY29uZHMgMgpleGl0IDAK"
+        $updaterB64 = "PCMgOgpAZWNobyBvZmYKc2V0bG9jYWwgRGlzYWJsZURlbGF5ZWRFeHBhbnNpb24KdGl0bGUgR0lOLUFnZW50IDEtQ2xpY2sgVXBkYXRlcgoKOjogMS4gVUFDIEVsZXZhdGlvbiBDaGVjayAoY2FuIGJlIGRvdWJsZS1jbGlja2VkIHdpdGhvdXQgYWRtaW4pCm5ldCBzZXNzaW9uID5udWwgMj4mMQppZiAlZXJyb3JsZXZlbCUgZXF1IDAgZ290byA6UlVOX1VQREFURQoKcG93ZXJzaGVsbC5leGUgLU5vUHJvZmlsZSAtRXhlY3V0aW9uUG9saWN5IEJ5cGFzcyAtQ29tbWFuZCAidHJ5IHsgU3RhcnQtUHJvY2VzcyAtRmlsZVBhdGggJyV+ZjAnIC1WZXJiIFJ1bkFzIC1FcnJvckFjdGlvbiBTdG9wOyBleGl0IDAgfSBjYXRjaCB7IGV4aXQgMSB9IiA+bnVsIDI+JjEKZXhpdCAvYiAlZXJyb3JsZXZlbCUKCjpSVU5fVVBEQVRFCnNldCAiUFNfRVhFPXBvd2Vyc2hlbGwuZXhlIgppZiBleGlzdCAiJVN5c3RlbVJvb3QlXFN5c25hdGl2ZVxXaW5kb3dzUG93ZXJTaGVsbFx2MS4wXHBvd2Vyc2hlbGwuZXhlIiAoCiAgICBzZXQgIlBTX0VYRT0lU3lzdGVtUm9vdCVcU3lzbmF0aXZlXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiCikgZWxzZSBpZiBleGlzdCAiJVN5c3RlbVJvb3QlXFN5c3RlbTMyXFdpbmRvd3NQb3dlclNoZWxsXHYxLjBccG93ZXJzaGVsbC5leGUiICgKICAgIHNldCAiUFNfRVhFPSVTeXN0ZW1Sb290JVxTeXN0ZW0zMlxXaW5kb3dzUG93ZXJTaGVsbFx2MS4wXHBvd2Vyc2hlbGwuZXhlIgopCgoiJVBTX0VYRSUiIC1Ob1Byb2ZpbGUgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLUNvbW1hbmQgIiRyYXcgPSBbU3lzdGVtLklPLkZpbGVdOjpSZWFkQWxsVGV4dCgnJX5mMCcsIFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjgpOyAmIChbU2NyaXB0QmxvY2tdOjpDcmVhdGUoJHJhdykpIgpzZXQgIlBTX0VSUj0lZXJyb3JsZXZlbCUiCmlmICVQU19FUlIlIG5lcSAwICgKICAgIGVjaG8uCiAgICBlY2hvID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICBlY2hvIFtFUlJPUl0gVXBkYXRlIGZhaWxlZCB3aXRoIGVycm9yIGNvZGU6ICVQU19FUlIlCiAgICBlY2hvID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgICBwYXVzZQopCmV4aXQgL2IgJVBTX0VSUiUKIz4KdHJ5IHsKICAgIFtDb25zb2xlXTo6T3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4CiAgICAkT3V0cHV0RW5jb2RpbmcgPSBbU3lzdGVtLlRleHQuRW5jb2RpbmddOjpVVEY4Cn0gY2F0Y2gge30KCldyaXRlLUhvc3QgIiIKV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbgpXcml0ZS1Ib3N0ICIgICAgICAgICBHSU4tQUdFTlQgLSAxLUNMSUNLIENMRUFOIFVQREFURSBVVElMSVRZICAgICAgICAgICAgICAgICAgIiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdwpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBDeWFuCldyaXRlLUhvc3QgIlsqXSBFbGV2YXRpb246IEFkbWluaXN0cmF0b3IgY29uZmlybWVkLiIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICJbKl0gVGVybWluYXRpbmcgZXhpc3RpbmcgdGFza3MsIGRhZW1vbnMsIGFuZCBwcm9jZXNzZXMuLi4iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbgoKIyBUZXJtaW5hdGUgYWxsIHJ1bm5pbmcgdGFza3MgJiBwcm9jZXNzZXMKJHRhc2tzID0gQCgiR0lOLUFnZW50LVNlcnZpY2UiLCAiR0lOLUFnZW50LVdhdGNoZG9nIiwgIkdJTi1BZ2VudC1VcGRhdGUtTG9nb24iLCAiR0lOLUFnZW50IiwgIkdJTi1SZW1vdGUiKQpmb3JlYWNoICgkdCBpbiAkdGFza3MpIHsKICAgIHRyeSB7IHNjaHRhc2tzLmV4ZSAvZW5kIC90biAiJHQiIDI+JjEgfCBPdXQtTnVsbCB9IGNhdGNoIHt9CiAgICB0cnkgeyBzY2h0YXNrcy5leGUgL2RlbGV0ZSAvdG4gIiR0IiAvZiAyPiYxIHwgT3V0LU51bGwgfSBjYXRjaCB7fQp9CiQoaWYgKEdldC1Db21tYW5kIEdldC1DaW1JbnN0YW5jZSAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSkgeyBHZXQtQ2ltSW5zdGFuY2UgV2luMzJfUHJvY2VzcyAtRXJyb3JBY3Rpb24gU2lsZW50bHlDb250aW51ZSB9IGVsc2UgeyBHZXQtV21pT2JqZWN0IFdpbjMyX1Byb2Nlc3MgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfSkgfCBXaGVyZS1PYmplY3QgewogICAgJF8uQ29tbWFuZExpbmUgLWxpa2UgIipHSU4tQWdlbnQqIiAtb3IgJF8uQ29tbWFuZExpbmUgLWxpa2UgIiphZ2VudC1hcGkqIgp9IHwgRm9yRWFjaC1PYmplY3QgewogICAgdHJ5IHsgU3RvcC1Qcm9jZXNzIC1JZCAkXy5Qcm9jZXNzSWQgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0gY2F0Y2gge30KfQoKIyBEZXRlcm1pbmUgcmVnaW9uCiRpbnN0YWxsRGlyID0gIiRlbnY6UHJvZ3JhbUZpbGVzXEdJTi1BZ2VudCIKJHJlZ2lvbiA9ICJFVSIKJHJlZ0ZpbGUgPSAiJGluc3RhbGxEaXJccmVnaW9uLnR4dCIKaWYgKFRlc3QtUGF0aCAkcmVnRmlsZSkgewogICAgdHJ5IHsKICAgICAgICAkciA9IChbU3lzdGVtLklPLkZpbGVdOjpSZWFkQWxsVGV4dCgkcmVnRmlsZSwgW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOCkpLlRyaW0oKQogICAgICAgIGlmICgkciAtZXEgIlJVIiAtb3IgJHIgLWVxICJFVSIpIHsgJHJlZ2lvbiA9ICRyIH0KICAgIH0gY2F0Y2gge30KfQoKV3JpdGUtSG9zdCAiWypdIFF1ZXJ5aW5nIG11bHRpLXRpZXIgbWlycm9ycyAoR2l0SHViIC0+IFNlcnZlciAyMjIgLT4gU2VydmVyIDEwOSkuLi4iIC1Gb3JlZ3JvdW5kQ29sb3IgQ3lhbgokZG93bmxvYWRVcmxzID0gQCgKICAgICJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vR2luQ3ovV2luZG93c19zY3JpcHRzL21haW4vR0lOLUFnZW50X1dpbmRvd3MuY21kIiwKICAgICJodHRwOi8vMTUyLjUzLjE4Mi4yMjI6OTg3Ni9HSU4tQWdlbnRfV2luZG93cy5jbWQiLAogICAgImh0dHA6Ly8yMTIuMTA5LjIyMy4xMDkvYWdlbnQvR0lOLUFnZW50X1dpbmRvd3MuY21kIgopCgokdGFyZ2V0RmlsZSA9ICIkZW52OlRFTVBcR0lOLUFnZW50X0xhdGVzdF9JbnN0YWxsZXIuY21kIgokZG93bmxvYWRlZCA9ICRmYWxzZQoKZm9yZWFjaCAoJHUgaW4gJGRvd25sb2FkVXJscykgewogICAgdHJ5IHsKICAgICAgICBXcml0ZS1Ib3N0ICIgIC0+IFRyeWluZyBtaXJyb3I6ICR1ICgxMHMgdGltZW91dCkuLi4iIC1Gb3JlZ3JvdW5kQ29sb3IgRGFya0dyYXkKICAgICAgICBpZiAoR2V0LUNvbW1hbmQgSW52b2tlLVdlYlJlcXVlc3QgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUpIHsgSW52b2tlLVdlYlJlcXVlc3QgLVVyaSAkdSAtT3V0RmlsZSAkdGFyZ2V0RmlsZSAtVGltZW91dFNlYyAxMCAtVXNlQmFzaWNQYXJzaW5nIC1FcnJvckFjdGlvbiBTdG9wIH0gZWxzZSB7ICR3YyA9IE5ldy1PYmplY3QgU3lzdGVtLk5ldC5XZWJDbGllbnQ7ICR3Yy5Eb3dubG9hZEZpbGUoJHUsICR0YXJnZXRGaWxlKSB9CiAgICAgICAgaWYgKChUZXN0LVBhdGggJHRhcmdldEZpbGUpIC1hbmQgKChHZXQtSXRlbSAkdGFyZ2V0RmlsZSkuTGVuZ3RoIC1ndCAxNTAwMCkpIHsKICAgICAgICAgICAgJHNhbXBsZSA9IChHZXQtQ29udGVudCAtUGF0aCAkdGFyZ2V0RmlsZSAtVG90YWxDb3VudCAzMCkgLWpvaW4gImBuIgogICAgICAgICAgICBpZiAoJHNhbXBsZSAtbGlrZSAiKkdJTi1BZ2VudCoiKSB7CiAgICAgICAgICAgICAgICAkZG93bmxvYWRlZCA9ICR0cnVlCiAgICAgICAgICAgICAgICBXcml0ZS1Ib3N0ICJbT0tdIFN1Y2Nlc3NmdWxseSBkb3dubG9hZGVkIGxhdGVzdCByZWxlYXNlIGZyb20gbWlycm9yISIgLUZvcmVncm91bmRDb2xvciBHcmVlbgogICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0gY2F0Y2ggewogICAgICAgIFdyaXRlLUhvc3QgIiAgWyFdIE1pcnJvciBmYWlsZWQsIHRyeWluZyBuZXh0Li4uIiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdwogICAgfQp9CgppZiAoLW5vdCAkZG93bmxvYWRlZCkgewogICAgV3JpdGUtSG9zdCAiW0VSUk9SXSBBbGwgdXBkYXRlIG1pcnJvcnMgdW5yZWFjaGFibGUuIENoZWNrIGludGVybmV0IGNvbm5lY3Rpb24hIiAtRm9yZWdyb3VuZENvbG9yIFJlZAogICAgU3RhcnQtU2xlZXAgLVNlY29uZHMgMwogICAgZXhpdCAxCn0KCldyaXRlLUhvc3QgIlsqXSBFeGVjdXRpbmcgY2xlYW4gZGVwbG95bWVudCBpbiBTZXNzaW9uIDAgKCRyZWdpb24pLi4uIiAtRm9yZWdyb3VuZENvbG9yIEN5YW4KU3RhcnQtUHJvY2VzcyAtRmlsZVBhdGggImNtZC5leGUiIC1Bcmd1bWVudExpc3QgIi9jIGAiYCIkdGFyZ2V0RmlsZWAiIC9zaWxlbnQgJHJlZ2lvbmAiIiAtV2FpdApTdGFydC1TbGVlcCAtU2Vjb25kcyAyCgpXcml0ZS1Ib3N0ICIiCldyaXRlLUhvc3QgIj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IiAtRm9yZWdyb3VuZENvbG9yIEdyZWVuCldyaXRlLUhvc3QgIiAgW09LXSBHSU4tQUdFTlQgVVBEQVRFICYgQ0xFQU4gUkVJTlNUQUxMIENPTVBMRVRFRCEgICAgICAgICAgICAgICAgICIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBHcmVlbgpXcml0ZS1Ib3N0ICIiClN0YXJ0LVNsZWVwIC1TZWNvbmRzIDMKZXhpdCAwCg=="
         [System.IO.File]::WriteAllBytes($uninstallerCmd, [System.Convert]::FromBase64String($uninstallerB64))
         [System.IO.File]::WriteAllBytes($updaterCmd, [System.Convert]::FromBase64String($updaterB64))
 
@@ -1400,6 +1551,22 @@ try {
         $utf8NoBomInst = New-Object System.Text.UTF8Encoding($false)
         $watchdogPsContent = @'
 $ErrorActionPreference = "Continue"
+function Read-WDFileRaw([string]$P) { if (-not (Test-Path $P)) { return "" }; return [System.IO.File]::ReadAllText($P, [System.Text.Encoding]::UTF8) }
+function ConvertFrom-WDJson([string]$J) {
+    if (Get-Command ConvertFrom-Json -ErrorAction SilentlyContinue) { return ($J | ConvertFrom-Json) }
+    Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+    $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    $o = $ser.DeserializeObject($J)
+    if ($o -is [System.Collections.IDictionary]) { $h = @{}; foreach ($k in $o.Keys) { $h[$k] = $o[$k] }; return (New-Object PSObject -Property $h) }
+    return $o
+}
+function ConvertTo-WDJson($O) {
+    if (Get-Command ConvertTo-Json -ErrorAction SilentlyContinue) { return ($O | ConvertTo-Json -Compress) }
+    Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+    $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    return $ser.Serialize($O)
+}
+
 $installDir = "$env:ProgramFiles\GIN-Agent"
 $stateDir = "$installDir\state"
 $logDir = "$installDir\logs"
@@ -1439,7 +1606,7 @@ try {
     } catch {
         $updIdle = $true
     } finally {
-        if ($updMutex) { try { $updMutex.Dispose() } catch {} }
+        if ($updMutex) { try { $updMutex.Close() } catch {} }
     }
     if (-not $updIdle) {
         Write-WDLog "Update transaction in progress; watchdog skipping tick." "INFO"
@@ -1458,7 +1625,7 @@ try {
             foreach ($line in $csv) {
                 if ($line -match '^[^,]+,(?<CommandLine>.+),(?<ProcessId>[1-9]\d*)\s*$' -and
                     $Matches.CommandLine -like '*GIN-Agent*' -and $Matches.CommandLine -like '*/service*') {
-                    $p += [PSCustomObject]@{ ProcessId = [int]$Matches.ProcessId; CommandLine = $Matches.CommandLine; CreationDate = "" }
+                    $p += New-Object PSObject -Property @{ ProcessId = [int]$Matches.ProcessId; CommandLine = $Matches.CommandLine; CreationDate = "" }
                 }
             }
         } catch {}
@@ -1469,7 +1636,7 @@ try {
 
     $expectedPid = 0
     if (Test-Path $pidFile) {
-        try { $expectedPid = [int](Get-Content -Path $pidFile -Raw -ErrorAction SilentlyContinue).Trim() } catch { $expectedPid = 0 }
+        try { $expectedPid = [int](Read-WDFileRaw $pidFile).Trim() } catch { $expectedPid = 0 }
     }
 
     # Deduplicate if multiple service instances exist
@@ -1489,7 +1656,7 @@ try {
     $hbAgeSec = 999999
     if (Test-Path $hbFile) {
         try {
-            $hb = (Get-Content -Path $hbFile -Raw -ErrorAction Stop) | ConvertFrom-Json
+            $hb = ConvertFrom-WDJson (Read-WDFileRaw $hbFile)
             if ($hb -and $hb.ts_utc) {
                 $hbTime = [DateTime]::Parse($hb.ts_utc, $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
                 $hbAgeSec = ([DateTime]::UtcNow - $hbTime.ToUniversalTime()).TotalSeconds
@@ -1502,7 +1669,7 @@ try {
     $recState = @{ fail_count = 0; last_fail_utc = ""; next_allowed_utc = "" }
     if (Test-Path $recFile) {
         try {
-            $rs = (Get-Content -Path $recFile -Raw -ErrorAction Stop) | ConvertFrom-Json
+            $rs = ConvertFrom-WDJson (Read-WDFileRaw $recFile)
             if ($rs) {
                 $recState.fail_count = [int]$rs.fail_count
                 $recState.last_fail_utc = [string]$rs.last_fail_utc
@@ -1516,7 +1683,7 @@ try {
         if ($recState.fail_count -gt 0) {
             $recState.fail_count = 0
             $recState.next_allowed_utc = ""
-            [System.IO.File]::WriteAllText($recFile, ($recState | ConvertTo-Json -Compress), $u8)
+            [System.IO.File]::WriteAllText($recFile, (ConvertTo-WDJson $recState), $u8)
             Write-WDLog "Service healthy (PID=$livePid, hb_age=$([int]$hbAgeSec)s). Reset fail_count=0." "INFO"
         }
         exit 0
@@ -1569,10 +1736,10 @@ try {
         Write-WDLog "Recovery failed (fail_count=$($recState.fail_count)). Next attempt in ${backoffSec}s." "ERROR"
     }
     if (-not (Test-Path $stateDir)) { New-Item -Path $stateDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
-    [System.IO.File]::WriteAllText($recFile, ($recState | ConvertTo-Json -Compress), $u8)
+    [System.IO.File]::WriteAllText($recFile, (ConvertTo-WDJson $recState), $u8)
 } finally {
     try { $wdMutex.ReleaseMutex() } catch {}
-    try { $wdMutex.Dispose() } catch {}
+    try { $wdMutex.Close() } catch {}
 }
 '@
 
@@ -1584,6 +1751,22 @@ param(
 )
 
 $ErrorActionPreference = "Continue"
+function Read-UpdFileRaw([string]$P) { if (-not (Test-Path $P)) { return "" }; return [System.IO.File]::ReadAllText($P, [System.Text.Encoding]::UTF8) }
+function ConvertFrom-UpdJson([string]$J) {
+    if (Get-Command ConvertFrom-Json -ErrorAction SilentlyContinue) { return ($J | ConvertFrom-Json) }
+    Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+    $ser = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    $o = $ser.DeserializeObject($J)
+    if ($o -is [System.Collections.IDictionary]) { $h = @{}; foreach ($k in $o.Keys) { $h[$k] = $o[$k] }; return (New-Object PSObject -Property $h) }
+    return $o
+}
+function Get-UpdSvcProcs {
+    $flt = { $_.Name -match '^powershell' -and $_.CommandLine -like '*GIN-Agent*' -and $_.CommandLine -like '*/service*' }
+    if (Get-Command Get-CimInstance -ErrorAction SilentlyContinue) {
+        try { $r = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object $flt); if ($r.Count -gt 0) { return $r } } catch {}
+    }
+    try { return @(Get-WmiObject Win32_Process -ErrorAction SilentlyContinue | Where-Object $flt) } catch { return @() }
+}
 $installDir = "$env:ProgramFiles\GIN-Agent"
 $stateDir = "$installDir\state"
 $backupDir = "$installDir\backup"
@@ -1601,7 +1784,7 @@ function Write-UpdLog {
         $s = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
         $cleanErr = if ($Err) { ($Err -replace '[\r\n|]+', ' ').Trim() } else { "-" }
         $u8 = New-Object System.Text.UTF8Encoding($false)
-        $line = "[$s] | local=v062 | remote=$TargetVersion | mirror=local-stage | http=- | size=- | sha256=- | stage=$Stage | result=$Result | err=$cleanErr"
+        $line = "[$s] | local=v063 | remote=$TargetVersion | mirror=local-stage | http=- | size=- | sha256=- | stage=$Stage | result=$Result | err=$cleanErr"
         [System.IO.File]::AppendAllText($updateLogFile, "$line`r`n", $u8)
     } catch {}
 }
@@ -1629,9 +1812,7 @@ try {
 
     # 2. Stop running service cleanly before install
     try { & schtasks.exe /end /tn "GIN-Agent-Service" 2>&1 | Out-Null } catch {}
-    $updKills = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
-        $_.Name -match '^powershell' -and $_.CommandLine -like '*GIN-Agent*' -and $_.CommandLine -like '*/service*'
-    })
+    $updKills = @(Get-UpdSvcProcs)
     if ($updKills.Count -eq 0) {
         try {
             $csv = & wmic.exe process where "name like 'powershell%'" get ProcessId,CommandLine /FORMAT:CSV 2>$null | Where-Object { $_ -match ',' -and $_ -notmatch '^Node,' }
@@ -1640,7 +1821,7 @@ try {
                 if ($parts.Count -ge 3 -and $parts[1] -like '*GIN-Agent*' -and $parts[1] -like '*/service*') {
                     $pidVal = 0
                     if ([int]::TryParse($parts[2].Trim(), [ref]$pidVal) -and $pidVal -gt 0) {
-                        $updKills += [PSCustomObject]@{ ProcessId = $pidVal }
+                        $updKills += New-Object PSObject -Property @{ ProcessId = $pidVal }
                     }
                 }
             }
@@ -1653,7 +1834,7 @@ try {
     if (Test-Path $pidFileUpd) {
         try {
             $svcPid = 0
-            if ([int]::TryParse((Get-Content -Path $pidFileUpd -Raw -ErrorAction SilentlyContinue).Trim(), [ref]$svcPid) -and $svcPid -gt 0 -and $svcPid -ne $PID) {
+            if ([int]::TryParse((Read-UpdFileRaw $pidFileUpd).Trim(), [ref]$svcPid) -and $svcPid -gt 0 -and $svcPid -ne $PID) {
                 Stop-Process -Id $svcPid -Force -ErrorAction SilentlyContinue
             }
         } catch {}
@@ -1682,7 +1863,7 @@ try {
         Start-Sleep -Seconds 3
         if (Test-Path $hbFile) {
             try {
-                $hb = (Get-Content -Path $hbFile -Raw -ErrorAction Stop) | ConvertFrom-Json
+                $hb = ConvertFrom-WDJson (Read-WDFileRaw $hbFile)
                 if ($hb -and ($hb.version -eq $TargetVersion) -and $hb.ts_utc) {
                     $hbT = [DateTime]::Parse($hb.ts_utc, $null, [System.Globalization.DateTimeStyles]::RoundtripKind)
                     if (([DateTime]::UtcNow - $hbT.ToUniversalTime()).TotalSeconds -lt 30) {
@@ -1707,9 +1888,7 @@ try {
     if (Test-Path $backupCmd) {
         Write-UpdLog -Stage "ROLLBACK" -Result "START" -Err $_.Exception.Message
         try { & schtasks.exe /end /tn "GIN-Agent-Service" 2>&1 | Out-Null } catch {}
-        Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
-            $_.Name -match '^powershell' -and $_.CommandLine -like '*GIN-Agent*' -and $_.CommandLine -like '*/service*'
-        } | ForEach-Object {
+        Get-UpdSvcProcs | ForEach-Object {
             try { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } catch {}
         }
         Start-Sleep -Seconds 2
@@ -1722,7 +1901,7 @@ try {
     exit 1
 } finally {
     try { $updMutex.ReleaseMutex() } catch {}
-    try { $updMutex.Dispose() } catch {}
+    try { $updMutex.Close() } catch {}
 }
 '@
 
@@ -1734,7 +1913,7 @@ try {
             $uninstallKey = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\GIN-Agent"
             if (-not (Test-Path $uninstallKey)) { New-Item -Path $uninstallKey -Force -ErrorAction SilentlyContinue | Out-Null }
             $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayName" -Value "GIN-Agent Remote Support" -Force -ErrorAction SilentlyContinue
-            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v062" -Force -ErrorAction SilentlyContinue
+            $null = Set-ItemProperty -Path $uninstallKey -Name "DisplayVersion" -Value "v063" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "Publisher" -Value "VladiMIR+AI" -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "InstallLocation" -Value $installDir -Force -ErrorAction SilentlyContinue
             $null = Set-ItemProperty -Path $uninstallKey -Name "UninstallString" -Value "`"$uninstallerCmd`"" -Force -ErrorAction SilentlyContinue
@@ -1826,11 +2005,11 @@ try {
         try {
             $pin = Get-HardwarePin
             $initialRdId = ([string]$initialRdId -replace "[^0-9]","")
-            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v062&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
-            Invoke-RestMethod -Uri $regRdUrl -Method Get -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
+            $regRdUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v063&rd_id=$initialRdId&gw=$selectedRegion&region=$selectedRegion"
+            try { Invoke-GINRest -Uri $regRdUrl -Method Get -TimeoutSec 5 | Out-Null } catch {}
         } catch {}
 
-        # v062: Single autostart service (GIN-Agent-Service) + Watchdog v2; no separate Update-Logon task
+        # v063: Single autostart service (GIN-Agent-Service) + Watchdog v2; no separate Update-Logon task
         $nowStart = (Get-Date).AddMinutes(1).ToString("yyyy-MM-ddTHH:mm:ss")
         $wdArgs = "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$watchdogScript`""
         $wdOk = Register-GINTaskXml -Name "GIN-Agent-Watchdog" -Exe "powershell.exe" -Arguments $wdArgs -Limit "PT10M" -TriggersXml ("<TimeTrigger><Repetition><Interval>PT1M</Interval></Repetition><StartBoundary>$nowStart</StartBoundary><Enabled>true</Enabled></TimeTrigger>")
@@ -1847,7 +2026,7 @@ try {
             $regDesc = if ($selectedRegion -eq "RU") { "RUSSIA (Server 109: 212.109.223.109)" } else { "EUROPE (Server_222: 152.53.182.222)" }
             Write-Host ""
             Write-Host "--------------------------------------------------------------------" -ForegroundColor DarkGray
-            Write-Host "  [+] GIN-Agent v062 deployed in Program Files!" -ForegroundColor Green
+            Write-Host "  [+] GIN-Agent v063 deployed in Program Files!" -ForegroundColor Green
             Write-Host "  [+] Location: $installDir" -ForegroundColor White
             Write-Host "  [+] Uninstaller: $uninstallerCmd" -ForegroundColor White
             Write-Host "  [+] Active region: $regDesc" -ForegroundColor Cyan
@@ -1898,7 +2077,7 @@ try {
         $regFile = "$installDir\region.txt"
         if (Test-Path $regFile) {
             try {
-                $saved = (Get-Content -Path $regFile -Raw -ErrorAction SilentlyContinue).Trim()
+                $saved = (Read-GINFileRaw $regFile).Trim()
                 if ($saved -eq "RU" -or $saved -eq "EU") { $region = $saved }
             } catch {}
         }
@@ -1917,7 +2096,7 @@ try {
     
     # Initialize 90-Day Rolling Log
     Prune-GINLogs
-    Write-GINLog "GIN-Agent v062 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
+    Write-GINLog "GIN-Agent v063 Service started. PID: $PID, Session: $((Get-Process -Id $PID).SessionId), User: $env:USERNAME, Host: $env:COMPUTERNAME, Region: $region" "INFO"
     Write-GINLog "Active Gateway: $activeGatewayName ($serverUrl)" "INFO"
 
     # Hardware GIN-PIN calculation (Deterministic WMI)
@@ -1926,7 +2105,7 @@ try {
     try { Add-Type -Namespace GIN -Name Pwr -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);' -ErrorAction SilentlyContinue } catch {}
 
     $headers["X-Pin"] = $pin
-    $headers["X-Version"] = "v062"
+    $headers["X-Version"] = "v063"
 
     
     # Ensure RustDesk is permanently installed and running (Official server, zero session drops)
@@ -1942,13 +2121,13 @@ try {
     $ramStr = "N/A"
     $diskStr = "N/A"
     try {
-        $osInfo = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+        $osInfo = Get-GINWmi Win32_OperatingSystem | Select-Object -First 1
         if ($osInfo) { $osName = "$($osInfo.Caption) ($arch)" }
         else {
             $cv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion" -ErrorAction SilentlyContinue
             if ($cv -and $cv.ProductName) { $osName = "$($cv.ProductName) ($($cv.ReleaseId), $arch)" }
         }
-        $cpuObj = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1
+        $cpuObj = Get-GINWmi Win32_Processor | Select-Object -First 1
         if ($cpuObj) { $cpuName = $cpuObj.Name.Trim() }
         else {
             $cpuReg = Get-ItemProperty "HKLM:\HARDWARE\DESCRIPTION\System\CentralProcessor\0" -ErrorAction SilentlyContinue
@@ -1956,7 +2135,7 @@ try {
         }
         if ($osInfo) {
             $freeRam = [math]::Round($osInfo.FreePhysicalMemory / 1MB, 1)
-            $cs = Get-CimInstance Win32_ComputerSystem -ErrorAction SilentlyContinue
+            $cs = Get-GINWmi Win32_ComputerSystem | Select-Object -First 1
             $totRam = [math]::Round($cs.TotalPhysicalMemory / 1GB, 1)
             $ramStr = "$freeRam GB free / $totRam GB total"
         } else {
@@ -2001,10 +2180,11 @@ try {
             rdp_ready       = $true
             region          = $region
             gateway         = $activeGatewayName
-            version         = "v062"
+            version         = "v063"
             first_connect   = $isFirstRegistration
-        } | ConvertTo-Json
-        Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $regPayload -TimeoutSec 6 -ErrorAction SilentlyContinue | Out-Null
+        }
+        $regPayloadJson = ConvertTo-GINJson -InputObject $regPayload
+        try { Invoke-GINRest -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $regPayloadJson -TimeoutSec 6 | Out-Null } catch {}
         if ($isFirstRegistration) {
             [System.IO.File]::WriteAllText($tagFile, (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), [System.Text.Encoding]::UTF8)
         }
@@ -2026,15 +2206,15 @@ try {
             $rdOk = $false
             if ($pin) {
                 try {
-                    $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v062&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
-                    Invoke-RestMethod -Uri $rdPingUrl -Method Get -TimeoutSec 4 -ErrorAction Stop | Out-Null
+                    $rdPingUrl = "https://rd.gincz.com/api/agent_heartbeat?host=$($env:COMPUTERNAME)&user=$($env:USERNAME)&pin=$pin&v=v063&rd_id=$rustdeskId&gw=$([System.Uri]::EscapeDataString($activeGatewayName))&region=$region"
+                    Invoke-GINRest -Uri $rdPingUrl -Method Get -TimeoutSec 4 | Out-Null
                     $rdOk = $true
                 } catch {}
             }
             if ($serverUrl -and $pin) {
                 try {
-                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; rustdesk_id = $rustdeskId; region = $region; version = "v062" } | ConvertTo-Json
-                    Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 -ErrorAction Stop | Out-Null
+                    $reRegPayload = ConvertTo-GINJson -InputObject @{ pin = $pin; host = $env:COMPUTERNAME; rustdesk_id = $rustdeskId; region = $region; version = "v063" }
+                    Invoke-GINRest -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 4 | Out-Null
                     $rdOk = $true
                 } catch {}
             }
@@ -2046,7 +2226,7 @@ try {
         }
     }
 
-    Update-GINHeartbeatState -Version "v062" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
+    Update-GINHeartbeatState -Version "v063" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
 
     # Background Polling Loop (with deterministic KeepAlive & Watchdog heartbeat)
     $updateCheckCounter = 0
@@ -2055,10 +2235,10 @@ try {
     while ($true) {
         try {
             $pollUrl = "$serverUrl/poll?h=$([System.Uri]::EscapeDataString($env:COMPUTERNAME))&pin=$pin"
-            $resp = Invoke-RestMethod -Uri $pollUrl -Method Get -Headers $headers -TimeoutSec 15 -ErrorAction Stop
+            $resp = Invoke-GINRest -Uri $pollUrl -Method Get -Headers $headers -TimeoutSec 15
             $consecutiveErrors = 0
             $script:lastPollOkUtc = [DateTime]::UtcNow.ToString("o")
-            Update-GINHeartbeatState -Version "v062" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
+            Update-GINHeartbeatState -Version "v063" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
 
             if ($resp -and $resp.command) {
                 $cmdId = $resp.id
@@ -2074,7 +2254,7 @@ try {
                             break
                         }
                         Send-GINRemoteHeartbeat
-                        Update-GINHeartbeatState -Version "v062" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
+                        Update-GINHeartbeatState -Version "v063" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
                     }
                     if ($completed) {
                         $out = Receive-Job $job 2>&1 | Out-String
@@ -2087,8 +2267,8 @@ try {
                     $out = "EXEC ERROR: $($_.Exception.Message)"
                 }
                 if (-not $out -or $out.Trim() -eq "") { $out = "[OK: Command completed with no output]" }
-                $bodyObj = @{ id = $cmdId; host = $env:COMPUTERNAME; output = $out } | ConvertTo-Json
-                Invoke-RestMethod -Uri "$serverUrl/result" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $bodyObj -TimeoutSec 10 -ErrorAction SilentlyContinue | Out-Null
+                $bodyObj = ConvertTo-GINJson -InputObject @{ id = $cmdId; host = $env:COMPUTERNAME; output = $out }
+                try { Invoke-GINRest -Uri "$serverUrl/result" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $bodyObj -TimeoutSec 10 | Out-Null } catch {}
             }
         } catch {
             $consecutiveErrors++
@@ -2098,7 +2278,7 @@ try {
                 try {
                     foreach ($gw in $gateways) {
                         try {
-                            $resp2 = Invoke-RestMethod -Uri "$($gw.Url)/status" -Headers $headers -TimeoutSec 3 -ErrorAction Stop
+                            $resp2 = Invoke-GINRest -Uri "$($gw.Url)/status" -Headers $headers -TimeoutSec 3
                             if ($resp2) {
                                 $serverUrl = $gw.Url
                                 $activeGatewayName = $gw.Name
@@ -2106,8 +2286,8 @@ try {
                             }
                         } catch {}
                     }
-                    $reRegPayload = @{ pin = $pin; host = $env:COMPUTERNAME; rustdesk_id = $rustdeskId; region = $region; version = "v062" } | ConvertTo-Json
-                    Invoke-RestMethod -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
+                    $reRegPayload = ConvertTo-GINJson -InputObject @{ pin = $pin; host = $env:COMPUTERNAME; rustdesk_id = $rustdeskId; region = $region; version = "v063" }
+                    try { Invoke-GINRest -Uri "$serverUrl/register" -Method Post -Headers $headers -ContentType "application/json; charset=utf-8" -Body $reRegPayload -TimeoutSec 5 | Out-Null } catch {}
                 } catch {}
                 Start-Sleep -Seconds 10
             } else {
@@ -2117,7 +2297,7 @@ try {
 
         try { [void][GIN.Pwr]::SetThreadExecutionState([uint32]2147483649) } catch {}
         Send-GINRemoteHeartbeat
-        Update-GINHeartbeatState -Version "v062" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
+        Update-GINHeartbeatState -Version "v063" -Gateway $activeGatewayName -Region $region -LastPollOkUtc $script:lastPollOkUtc -LastHbOkUtc $script:lastHbOkUtc
 
         # Periodic RDP & Auto-Update Check: Initial update check after 5 min (60 loops), then every 6 hours (4320 loops)
         $updateCheckCounter++
@@ -2126,7 +2306,7 @@ try {
         }
         if ($updateCheckCounter -eq 60 -or $updateCheckCounter -ge 4320) {
             if ($updateCheckCounter -ge 4320) { $updateCheckCounter = 61 }
-            Check-GINAgentUpdate -currentVer "v062" -activeRegion $region
+            Check-GINAgentUpdate -currentVer "v063" -activeRegion $region
         }
 
         Start-Sleep -Seconds 5
@@ -2136,7 +2316,7 @@ try {
     try { Write-GINLog "CRITICAL ERROR: $($_.Exception.Message) at line $($_.InvocationInfo.ScriptLineNumber)" "ERROR" } catch {}
     Write-Host ""
     Write-Host "====================================================================" -ForegroundColor Red
-    Write-Host "  [!] CRITICAL ERROR GIN-AGENT v062:" -ForegroundColor Red
+    Write-Host "  [!] CRITICAL ERROR GIN-AGENT v063:" -ForegroundColor Red
     Write-Host "  Message: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host "  Line:    $($_.InvocationInfo.ScriptLineNumber)" -ForegroundColor Red
     Write-Host "====================================================================" -ForegroundColor Red
