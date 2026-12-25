@@ -1,2 +1,1 @@
 vless://713fa0ab-72af-4e50-b42e-474125c56795@34.3.99.122:40715?security=reality&encryption=none&pbk=yOR7lE6IaVPBWISiIYvTQf5wUx6HaQBb-KfgPTMaCVE&sni=amazon.com&sid=cf&fp=safari&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
-vless://43af3730-a906-4937-8c78-058dafe6260a@109.122.46.101:2107?security=reality&encryption=none&pbk=ulqvx_FnKfQ0iZoeMpzBbcgxvR39LLNtfY5zdO5Eayk&sni=us.song69.fun&sid=&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
