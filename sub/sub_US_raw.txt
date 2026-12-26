@@ -1,2 +1,1 @@
 vless://a7c5d30b-ce9b-4e34-b5cb-66f8308790ef@18.183.252.204:10105?security=reality&encryption=none&pbk=o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg&sni=makona.is&sid=c6c33208&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
-vless://a7c5d30b-ce9b-4e34-b5cb-66f8308790ef@18.166.29.225:3105?security=reality&encryption=none&pbk=o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg&sni=makona.is&sid=c6c33208&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
