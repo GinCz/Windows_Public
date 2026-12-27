@@ -1,1 +1,1 @@
-vless://38d9aa6b-3501-48d1-b9df-e5d69f8f77ca@185.231.245.143:12907?security=reality&encryption=none&pbk=j0jvQHmOBbDKYAAlFRB8qEmjzd3o_7ouFQXRmdrUSns&sni=github.com&sid=e85f6bef&fp=firefox&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20GIN-RU-01%20%5BRU-Access%5D
+vless://44d5a68b-3d8c-4a64-9429-aea3a66adc22@ru4.fghy27.top:443?security=reality&encryption=none&pbk=RsQUf6qNqpqXxRC_7UQOv-asm6YNbdTmeeXV0jedahE&sni=ru4.fghy27.top&sid=bda91e052efe830f&fp=firefox&type=tcp&flow=xtls-rprx-vision&spx=%2F#%F0%9F%87%B7%F0%9F%87%BA%20GIN-RU-01%20%5BRU-Access%5D
