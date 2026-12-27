@@ -596,3 +596,10 @@
 
 - With `CheckUpdatesOnStartup` enabled (the default, also confirmed on E14--HOME), GIN-Desktop checks once during a normal launch. It skips that check on the immediate post-update launch and has no periodic update timer while running.
 - A manual check is available from the tray and Settings. The check fetches the small `version.json` manifest on a background thread; setup is downloaded and run only when the manifest advertises a newer version.
+
+## 2026-12-27 — v074 Dock Context Menu Fix
+- Replaced `Open Program Folder` (`OpenAppFolder`) with `Open Dock Folder` (`OpenFolder`) in `ShowMainMenu` (the right-click context menu on dock icons/bar), opening `_config.RootFolder` directly in Windows Explorer so icons/shortcuts can be copied quickly into the dock folder.
+- Left `Open Program Folder` intact in the system tray context menu.
+- Bumped version from `v073` (`0.73.0.0`) to `v074` (`0.74.0.0`) in `GIN-Desktop.cs`, `Uninstall.cs`, `installer_setup.cs`, `build_release.py`, and `version.json`.
+- Built `GIN-Desktop_v074_Setup.exe` (919,552 bytes, SHA-256 `0ab37d772888b3796ed33d0cd3db22cefd8322dc907210d18b5574eab9c364e0`).
+- Deployed to MEGA Desktop (`/MEGA/DOCS/desktop/GIN-Desktop_v074_Setup.exe`) and MEGA Flash (`/MEGA/WIN-FLASH/Util-WINDOWS/Graphics/GIN-Desktop_v074_Setup.exe`), mirrored to `Windows_Public/GIN-Desktop/`, `Windows_scripts/GIN-Desktop/`, and `projects/GIN-Wallpaper/`, retaining `v073` and `v074`.

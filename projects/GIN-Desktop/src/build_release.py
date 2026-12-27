@@ -10,8 +10,8 @@ import subprocess
 
 SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
-VERSION = "v073"
-PREVIOUS_VERSION = "v072"
+VERSION = "v074"
+PREVIOUS_VERSION = "v073"
 IS_WINDOWS = (os.name == 'nt')
 
 if IS_WINDOWS:
@@ -150,10 +150,11 @@ v_data = {
     "description": "Unified Windows Desktop Companion: RocketDock Parity Dock Bar with 18 Signature Visual Skins, Always-Show / Auto-Hide Modes, Enchanting Hypnotic Magic Wheel Overlay (HypnoHUD), Animated Spinning Tray Vortex, 4K Wallpaper Engine, Calendar HUD, Hardware Monitor & Real-Time Weather",
     "author": "GinCz / Vladimir Bulantsev & Antigravity",
     "github": "https://github.com/GinCz/Windows_Public/tree/main/GIN-Desktop",
-    "date": "2026-12-14",
+    "date": "2026-12-27",
     "sha256": setup_sha256,
     "download_url": f"https://raw.githubusercontent.com/GinCz/Windows_Public/main/GIN-Desktop/GIN-Desktop_{VERSION}_Setup.exe",
     "features": [
+        "Replaced 'Open Program Folder' with 'Open Dock Folder' in the dock right-click context menu for fast direct access to copy icons/shortcuts into the dock directory (Open Program Folder remains available in the system tray menu)",
         "Disabled large floating HypnoHUD overlay during wallpaper transitions, keeping strictly the animated spinning hypnotic vortex directly inside the system tray icon",
         "Split Retro into 3 separate categories: Retro 80s (Synthwave), Retro 90s (Vaporwave), and Retro 2000s (Y2K / Нулевые) in a clean 3-column category grid",
         "Renamed 'Dark Horse' category to 'Horses' (🐎 Лошади), merged 'Ocean' and 'Underwater' into 'Ocean, Sea & Underwater', and added 'Aurora & Northern Lights' (🌌 Северное сияние)",
