@@ -1,1 +1,2 @@
-vless://317e2159-9b1e-40db-82b8-9e4b88c5b6e9@82.25.46.58:443?security=reality&encryption=none&pbk=R2oK5M6JR2c20rV4bWF7Xg7u0qMWkErDVWvLhtiG0k8&sni=img-29d73751.edgestore.info&sid=3381c0f722f16a6f&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AD%F0%9F%87%B0%20GIN-HK-01
+vless://094fc5a0-dfbd-4327-917e-3d0b50efb662@japan.447503467.xyz:20000?security=reality&encryption=none&pbk=IzT_axTKdLtbaqO-iOImSqw2y0TWb_fC-WaDCyzSVG8&sni=www.intel.com&sid=37a9409c&fp=chrome&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
+vless://094fc5a0-dfbd-4327-917e-3d0b50efb662@129.225.187.42:20000?security=reality&encryption=none&pbk=IzT_axTKdLtbaqO-iOImSqw2y0TWb_fC-WaDCyzSVG8&sni=www.intel.com&sid=37a9409c&fp=firefox&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-02
