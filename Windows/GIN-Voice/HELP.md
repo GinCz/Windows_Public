@@ -1,4 +1,4 @@
-# 🎙️ GIN-Voice [v068] — User Guide & Personalization Help
+# 🎙️ GIN-Voice [v073] — User Guide & Personalization Help
 
 ## Журнал диктовки
 

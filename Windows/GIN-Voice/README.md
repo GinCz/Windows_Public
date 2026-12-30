@@ -1,8 +1,8 @@
-# 🎙️ GIN-Voice — Instant Multilingual Voice Typing & AI Dictation (`v072`)
+# 🎙️ GIN-Voice — Instant Multilingual Voice Typing & AI Dictation (`v073`)
 
 <div align="center">
 
-[![Latest Version](https://img.shields.io/badge/Version-v072%20(Latest)-89B4FA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
+[![Latest Version](https://img.shields.io/badge/Version-v073%20(Latest)-89B4FA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64)-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
 [![Engine](https://img.shields.io/badge/Engine-Go%20Win32%20%2B%20Groq%20Whisper%20v3-00ADD8?style=for-the-badge&logo=go&logoColor=white)](https://github.com/GinCz/Windows_Public/tree/main/Windows/GIN-Voice)
 [![Author](https://img.shields.io/badge/Author-Vladimir%20Bulantsev%20(@GinCz)-CBA6F7?style=for-the-badge&logo=github)](https://github.com/GinCz)
@@ -13,7 +13,7 @@
 
 <br/>
 
-[![Download GIN-Voice v072](https://img.shields.io/badge/📥%20Download%20Latest-GIN--Voice%20v072%20Setup.exe-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe)
+[![Download GIN-Voice v073](https://img.shields.io/badge/📥%20Download%20Latest-GIN--Voice%20v073%20Setup.exe-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v073.exe)
 
 </div>
 
@@ -23,8 +23,8 @@
 
 | Release Package | Type | Target Architecture | Direct Link |
 | :--- | :--- | :--- | :--- |
-| **`GIN-Voice_Setup_v072.exe`** | Standalone Self-Installing Executable | Windows 10 / 11 (x64) | [📥 Download `v072` Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe) |
-| **`GIN-Voice.exe`** | Portable Single-File Binary | Windows 10 / 11 (x64) | [📥 Download `v072` Portable](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice.exe) |
+| **`GIN-Voice_Setup_v073.exe`** | Standalone Self-Installing Executable | Windows 10 / 11 (x64) | [📥 Download `v073` Installer](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v073.exe) |
+| **`GIN-Voice.exe`** | Portable Single-File Binary | Windows 10 / 11 (x64) | [📥 Download `v073` Portable](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice.exe) |
 
 ---
 
@@ -37,7 +37,7 @@
 
 ---
 
-## 🎯 Key Capabilities & Highlights (`v072`)
+## 🎯 Key Capabilities & Highlights (`v073`)
 
 ### 🔑 3-Key Quality-Only Smart Failover (`v071`–`v072`)
 - Configure up to **3 independent Groq API keys** (`1:`, `2:`, `3:`) in Settings, each with its own **Test Key** button.
@@ -64,7 +64,7 @@
 
 ## 🚀 Quick Start
 
-1. **Download & Run** [`GIN-Voice_Setup_v072.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v072.exe) (self-installs to `%LOCALAPPDATA%\GIN-Voice\` with desktop shortcut).
+1. **Download & Run** [`GIN-Voice_Setup_v073.exe`](https://raw.githubusercontent.com/GinCz/Windows_Public/main/Windows/GIN-Voice/GIN-Voice_Setup_v073.exe) (self-installs to `%LOCALAPPDATA%\GIN-Voice\` with desktop shortcut).
 2. **Add 1–3 Free Groq Keys** via the **Get Free Key at Groq.com** button and click **Test Key**.
 3. **Select Languages & Hotkey** (default `F4`), then click **Save Apply**.
 4. **Dictate Anywhere:** Press `F4` to speak, press `F4` again to insert transcribed text at your cursor.
@@ -75,6 +75,7 @@
 
 | Version | Highlights |
 | :--- | :--- |
+| **`v073`** | Bulletproof auto-paste: replaced `keybd_event` with atomic `SendInput` (`VK_LCONTROL` + `'V'`), added clipboard-lock wait (`cbdhsvc` / listeners), modifier cleanup (`Shift`/`Alt`/`Win`), and `AttachThreadInput` target window focus restoration. |
 | **`v072`** | Quality-only 3-key failover (`1 ➔ 2 ➔ 3`) strictly using `whisper-large-v3` with 1-hour per-key cooldown and automatic recovery to Key `#1`. |
 | **`v071`** | Added 3 independent Groq API key fields in Settings (`groq_api_key`, `groq_api_key_2`, `groq_api_key_3`), individual **Test Key** buttons, and `/openai/v1/models` quota vs invalid-key check. |
 | **`v070`** | Sticky 1-hour Groq model failover on `HTTP 429` with status display in **Test Key** and unit-tested recovery. |

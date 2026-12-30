@@ -12,6 +12,17 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
+<summary><b>🔧 Релиз v073 (30.12.2026) — Bulletproof Auto-Paste (SendInput + Clipboard Lock Guard + AttachThreadInput Focus)</b></summary>
+
+- **Устранена плавающая причина пропуска вставки после второго нажатия F4 (когда текст уже распознан и сохранён в истории/буфере, но не вставился в Anti-Gravity или адресную строку браузера):**
+  - **Защита от гонки блокировки буфера обмена (`waitClipboardFree`):** после `setClipboardText()` добавлена пауза 90 мс и проверка освобождения буфера (`OpenClipboard(0)` / `CloseClipboard()`, до 220 мс), чтобы служба истории буфера Windows (`cbdhsvc`) и буферные слушатели успели закрыть буфер до отправки `Ctrl+V`.
+  - **Атомарный `SendInput` (`sendCtrlV` + `VK_LCONTROL`):** устаревший 4-шаговый `keybd_event` заменён на структурированный `SendInput` (`[LControl↓, V↓]` ➔ 30 мс ➔ `[V↑, LControl↑]`) с резервным откатом на `keybd_event` при сбое.
+  - **Защита от залипших модификаторов (`waitAndReleaseInterferingModifiers`):** ожидание отпускания и сброс активных `Shift` / `Alt` / `Win` / `RControl`, чтобы `Ctrl+V` не превращался в `Ctrl+Shift+V` или `Ctrl+Alt+V`.
+  - **Надёжный возврат фокуса (`restoreTargetWindow` + `isOwnOrTaskbarWindow`):** добавлены `AttachThreadInput`, `BringWindowToTop`, `IsWindow`/`IsIconic` и фильтрация собственных окон и панели задач (`Shell_TrayWnd`), чтобы фокус не терялся и не перезаписывался при повторном нажатии `F4`.
+
+</details>
+
+<details>
 <summary><b>🎯 Релиз v072 (20.12.2026) — Quality-Only Multi-Key Failover (whisper-large-v3 Only)</b></summary>
 
 - **Переключение только между качественной моделью `whisper-large-v3` по ключам `1 ➔ 2 ➔ 3`:**
