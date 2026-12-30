@@ -1,1 +1,2 @@
 vless://7974d395-98c2-48a8-aed1-850d303a9c4c@38.107.237.75:8444?security=reality&encryption=none&pbk=LvK1EUHureBRdN8BO_OuJXwsJ2portu0l73IvszBYVI&sni=usa.crynet.top&sid=91b8649d&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://a5173bc9-af65-4f61-a534-54f752d954b7@146.103.48.151:443?security=reality&encryption=none&pbk=EFrNG0fJo82fl7fPUwIFe1cKTAjaIGAi3lV6KIoJDUI&sni=amberglen.hobbybroken.com&sid=21cb5f8856266625&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
