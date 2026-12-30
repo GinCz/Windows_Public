@@ -2,7 +2,7 @@
 @echo off
 chcp 65001 >nul 2>&1
 setlocal DisableDelayedExpansion
-title GIN-Win-Optimizer v075 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
+title GIN-Win-Optimizer v078 - Windows 7/8/10/11 Ultimate Optimizer [ VladiMIR ^& Antigravity ]
 
 :: Detect PowerShell location (supports x86, x64, Sysnative on 32-bit processes in 64-bit OS)
 set "PS_EXE=powershell.exe"
@@ -11,10 +11,10 @@ if exist "%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe" set "PS_
 :: Auto-Elevation: Ensure Full Administrator Privileges on Windows 7 / 8 / 10 / 11 (32-bit and 64-bit)
 net session >nul 2>&1
 if %errorlevel% neq 0 (
-    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v075...
-    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v075.cmd" >nul 2>&1
-    if exist "%TEMP%\GIN-Win-Optimizer_v075.cmd" (
-        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v075.cmd""' -Verb RunAs"
+    echo [*] Elevating to Administrator privileges for GIN-Win-Optimizer v078...
+    copy /y "%~f0" "%TEMP%\GIN-Win-Optimizer_v078.cmd" >nul 2>&1
+    if exist "%TEMP%\GIN-Win-Optimizer_v078.cmd" (
+        "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%TEMP%\GIN-Win-Optimizer_v078.cmd""' -Verb RunAs"
     ) else (
         "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -Command "Start-Process cmd.exe -ArgumentList '/c ""%~f0""' -Verb RunAs"
     )
@@ -124,7 +124,7 @@ start "" "%PS_EXE%" -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden 
 exit /b
 #>
 # ==============================================================================
-#  GIN-WIN-OPTIMIZER PLUS                                          v075
+#  GIN-WIN-OPTIMIZER PLUS                                          v078
 #  Windows 7/8/10/11 Ultimate Optimizer & Deep Cleaner
 #  Author: Vladimir Bulantsev (GinCz) & AI [VladiMIR + AI]
 #  License: Freeware (Lifetime Free for Personal & Business Use)
@@ -178,6 +178,104 @@ try {
                 }
             }
         }
+        # Explicit purge of AMD, Office Click-to-Run & WindowsUpdate Scheduled Start tasks (v077)
+        $exactPurgeTasks = @(
+            "\AMDInstallLauncher",
+            "\AMDLinkUpdate",
+            "\AMDScoSupportTypeUpdate",
+            "\ModifyLinkUpdate",
+            "\StartCN",
+            "\Microsoft\Office\Office Automatic Updates 2.0",
+            "\Microsoft\Office\Office ClickToRun Service Monitor",
+            "\Microsoft\Office\Office Feature Updates",
+            "\Microsoft\Office\Office Feature Updates Logon",
+            "\Microsoft\Windows\WindowsUpdate\Scheduled Start"
+        )
+        foreach ($et in $exactPurgeTasks) {
+            schtasks.exe /change /tn "$et" /disable 2>$null | Out-Null
+            schtasks.exe /delete /tn "$et" /f 2>$null | Out-Null
+        }
+        # Strip redundant AMD/Realtek autostart entries and background universal audio daemon (keep Audiosrv, FMAPOService, AMD Crash Defender, AMD External Events, bowser)
+        foreach ($rk in @("HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run")) {
+            Remove-ItemProperty -Path $rk -Name "AMDNoiseSuppression" -Force -ErrorAction SilentlyContinue
+            Remove-ItemProperty -Path $rk -Name "RtkAudUService" -Force -ErrorAction SilentlyContinue
+        }
+        if (Get-Service -Name "RtkAudioUniversalService" -ErrorAction SilentlyContinue) {
+            sc.exe config RtkAudioUniversalService start= disabled 2>$null | Out-Null
+        }
+
+        # [v077 #3] Purge duplicate PowerShell Run entries + OneDriveSetup from HKCU/HKLM/HKU
+        foreach ($rk in @("HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run")) {
+            foreach ($rv in @("GIN-NeverCombineTaskbar", "GIN-FolderViewListSortType", "OneDriveSetup")) {
+                Remove-ItemProperty -Path $rk -Name $rv -Force -ErrorAction SilentlyContinue
+            }
+        }
+        Get-ChildItem "Registry::HKEY_USERS" -ErrorAction SilentlyContinue | ForEach-Object {
+            $hp = "Registry::$($_.Name)\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+            if (Test-Path $hp) {
+                Remove-ItemProperty -Path $hp -Name "OneDriveSetup" -Force -ErrorAction SilentlyContinue
+            }
+        }
+
+        # [v077 #4] Disable browser background tasks & auto-updates (Cent, Brave, Firefox, Comet)
+        foreach ($bsvc in @("brave", "BraveElevationService", "bravem", "edgeupdate", "edgeupdatem")) {
+            if (Get-Service -Name $bsvc -ErrorAction SilentlyContinue) {
+                sc.exe config "$bsvc" start= disabled 2>$null | Out-Null
+                Stop-Service -Name $bsvc -Force -ErrorAction SilentlyContinue
+            }
+        }
+        New-Item -Path "HKLM:\SOFTWARE\Policies\BraveSoftware\Brave" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\BraveSoftware\Brave" -Name "BackgroundModeEnabled" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        New-Item -Path "HKLM:\SOFTWARE\Policies\BraveSoftware\Update" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\BraveSoftware\Update" -Name "AutoUpdateCheckPeriodMinutes" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\BraveSoftware\Update" -Name "UpdateDefault" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Mozilla\Firefox" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Mozilla\Firefox" -Name "DisableAppUpdate" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Google\Chrome" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Google\Chrome" -Name "BackgroundModeEnabled" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Google\Update" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Google\Update" -Name "AutoUpdateCheckPeriodMinutes" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Google\Update" -Name "UpdateDefault" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Perplexity\Comet" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Perplexity\Comet" -Name "BackgroundModeEnabled" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        foreach ($rk in @("HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run")) {
+            (Get-ItemProperty -Path $rk -ErrorAction SilentlyContinue).PSObject.Properties | Where-Object {
+                $_.Name -match "BraveUpdate|CentBrowser|Firefox|Mozilla|Comet|Perplexity|MicrosoftEdgeAutoLaunch|GoogleChromeAutoLaunch"
+            } | ForEach-Object { Remove-ItemProperty -Path $rk -Name $_.Name -Force -ErrorAction SilentlyContinue }
+        }
+
+        # [v077 #6] Enforce Office Click-to-Run auto-update disable + Manual service
+        New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate" -Force | Out-Null
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate" -Name "enableautomaticupdates" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+        if (Test-Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration") {
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration" -Name "UpdatesEnabled" -Value "False" -Type String -Force -ErrorAction SilentlyContinue
+        }
+        if (Get-Service -Name "ClickToRunSvc" -ErrorAction SilentlyContinue) {
+            sc.exe config ClickToRunSvc start= demand 2>$null | Out-Null
+        }
+
+        # [v077 #7] On AMD CPUs: disable Intel ghost services + phantom SessionSvc + broken AmneziaVPNSplitTunnel
+        $cpuName = (Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Name)
+        if ($cpuName -match "AMD") {
+            foreach ($isvc in @("AESMService", "LMS", "WMIRegistrationService", "esifsvc", "igccservice", "RstMwService", "SessionSvc")) {
+                if (Get-Service -Name $isvc -ErrorAction SilentlyContinue) {
+                    sc.exe config "$isvc" start= disabled 2>$null | Out-Null
+                    Stop-Service -Name $isvc -Force -ErrorAction SilentlyContinue
+                }
+            }
+        }
+        $amzSvc = Get-CimInstance Win32_Service -Filter "Name='AmneziaVPNSplitTunnel'" -ErrorAction SilentlyContinue
+        if ($amzSvc) {
+            $amzBin = ($amzSvc.PathName -replace '"','').Trim()
+            if (-not $amzBin -or -not (Test-Path ($amzBin -split '\s+')[0])) {
+                sc.exe config AmneziaVPNSplitTunnel start= disabled 2>$null | Out-Null
+            }
+        }
+
+        # [v077 #8] Disable USB Selective Suspend (AC + DC) for USB-C hub stability
+        powercfg.exe /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 2>$null | Out-Null
+        powercfg.exe /setdcvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 2>$null | Out-Null
+        powercfg.exe /setactive SCHEME_CURRENT 2>$null | Out-Null
     } catch {}
 
     # 2.1 Autonomous Purge of Legacy Start Menu Applets (Accessibility, Accessories, Speech, Math, Steps, Fax, Character Map)
@@ -276,6 +374,60 @@ try {
         'add "HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate" /v "DoNotCreateDesktopShortcut" /t REG_DWORD /d 1 /f /reg:64',
         'add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer" /v "DisableEdgeDesktopShortcutCreation" /t REG_DWORD /d 1 /f /reg:64'
     )
+    # [v078] Remove KB5001716 / Update Health Tools and hard-block Windows 10 -> Windows 11 upgrade
+    function Invoke-BlockWin11AndPurgeKB5001716 {
+        try {
+            $osBuild = [int][System.Environment]::OSVersion.Version.Build
+            if ($osBuild -lt 10240 -or $osBuild -ge 22000) {
+                return
+            }
+            $uninstallRoots = @(
+                'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+            )
+            Get-ItemProperty $uninstallRoots -ErrorAction SilentlyContinue | Where-Object {
+                $_.DisplayName -match 'KB5001716|Update Health Tools|Windows 10 Update Assistant|Windows 11 Installation Assistant'
+            } | ForEach-Object {
+                if ($_.PSChildName -match '^\{[0-9A-Fa-f\-]+\}$') {
+                    Start-Process "msiexec.exe" -ArgumentList "/x `"$($_.PSChildName)`" /qn /norestart" -Wait -WindowStyle Hidden -ErrorAction SilentlyContinue | Out-Null
+                }
+            }
+            $hf = Get-HotFix -Id KB5001716 -ErrorAction SilentlyContinue
+            if ($hf) {
+                Start-Process "wusa.exe" -ArgumentList "/uninstall /kb:5001716 /quiet /norestart" -Wait -WindowStyle Hidden -ErrorAction SilentlyContinue | Out-Null
+            }
+            $uhs = Get-Service -Name "uhssvc" -ErrorAction SilentlyContinue
+            if ($uhs) {
+                Stop-Service -Name "uhssvc" -Force -ErrorAction SilentlyContinue
+                Set-Service -Name "uhssvc" -StartupType Disabled -ErrorAction SilentlyContinue
+            }
+            foreach ($dir in @("C:\Windows10Upgrade", "C:\Program Files\Microsoft Update Health Tools", "C:\Program Files (x86)\Microsoft\Update Assistant")) {
+                if (Test-Path $dir) {
+                    Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+                }
+            }
+            $wuPath = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"
+            $osUpgPath = "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\OSUpgrade"
+            New-Item -Path $wuPath -Force -ErrorAction SilentlyContinue | Out-Null
+            New-Item -Path $osUpgPath -Force -ErrorAction SilentlyContinue | Out-Null
+            Set-ItemProperty -Path $wuPath -Name "ProductVersion" -Value "Windows 10" -Type String -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $wuPath -Name "TargetReleaseVersion" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $wuPath -Name "TargetReleaseVersionInfo" -Value "22H2" -Type String -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $wuPath -Name "DisableOSUpgrade" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $osUpgPath -Name "AllowOSUpgrade" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $osUpgPath -Name "ReservationsAllowed" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+            foreach ($t in @(
+                @{ Path = "\Microsoft\Windows\Application Experience\"; Name = "Microsoft Compatibility Appraiser" },
+                @{ Path = "\Microsoft\Windows\Setup\"; Name = "EOSNotify" },
+                @{ Path = "\Microsoft\Windows\Setup\"; Name = "EOSNotify2" }
+            )) {
+                if (Get-ScheduledTask -TaskPath $t.Path -TaskName $t.Name -ErrorAction SilentlyContinue) {
+                    Disable-ScheduledTask -TaskPath $t.Path -TaskName $t.Name -ErrorAction SilentlyContinue | Out-Null
+                }
+            }
+        } catch {}
+    }
+
     # Pre-enable UNC and LinkedConnections so launching from network shares never drops
     New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Force -ErrorAction SilentlyContinue | Out-Null
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name "EnableLinkedConnections" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
@@ -473,8 +625,8 @@ try {
 
             # 6. Persistent Logon Hook in Run: Keeps Never-Combine guaranteed at every user logon
             $runNeverCombine = 'powershell.exe -WindowStyle Hidden -NoProfile -Command "Set-ItemProperty -Path ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'' -Name ''TaskbarGlomLevel'' -Value 2 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'' -Name ''MMTaskbarGlomLevel'' -Value 2 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Policies\Microsoft\Windows\Explorer'' -Name ''NoTaskGrouping'' -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Policies\Microsoft\Windows\Explorer'' -Name ''TaskbarGlomLevel'' -Value 2 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Policies\Microsoft\Windows\Explorer'' -Name ''MMTaskbarGlomLevel'' -Value 2 -Type DWord -Force -ErrorAction SilentlyContinue"'
-            Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-NeverCombineTaskbar" -Value $runNeverCombine -Force -ErrorAction SilentlyContinue
-            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-NeverCombineTaskbar" -Value $runNeverCombine -Force -ErrorAction SilentlyContinue
+            # [v077] Disabled duplicate PS Run entry: Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-NeverCombineTaskbar" -Value $runNeverCombine -Force -ErrorAction SilentlyContinue
+            # [v077] Disabled duplicate PS Run entry: Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-NeverCombineTaskbar" -Value $runNeverCombine -Force -ErrorAction SilentlyContinue
         } catch {}
     }
     # Universal Helper: Detect Windows Server (to skip desktop-only personalization on Server without Desktop Experience)
@@ -486,11 +638,11 @@ try {
         return $false
     }
 
-    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v075 changes
+    # Universal Helper: Backup original Windows Update, Browser, Terminal & UI settings before applying v077 changes
     function global:Backup-GinOptimizerState {
         try {
             $ts = Get-Date -Format "yyyyMMdd_HHmmss"
-            $bDir = "C:\GIN-Win-Optimizer-Backup\v075_$ts"
+            $bDir = "C:\GIN-Win-Optimizer-Backup\v078_$ts"
             if (-not (Test-Path $bDir)) { New-Item -Path $bDir -ItemType Directory -Force -ErrorAction SilentlyContinue | Out-Null }
             cmd.exe /c "reg.exe export ""HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate"" ""$bDir\wu_policies.reg"" /y" 2>$null | Out-Null
 
@@ -516,7 +668,7 @@ try {
                 SoundScheme = (Get-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(default)" -ErrorAction SilentlyContinue)."(default)"
             }
 
-            $stateObj = @{ Timestamp = $ts; Version = "v075"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
+            $stateObj = @{ Timestamp = $ts; Version = "v078"; Services = $svcBackup; Tasks = $taskBackup; UI = $uiBackup }
             $stateJson = $stateObj | ConvertTo-Json -Depth 5
             [System.IO.File]::WriteAllText("$bDir\state_backup.json", $stateJson, (New-Object System.Text.UTF8Encoding($false)))
 
@@ -1064,8 +1216,8 @@ namespace GinNative {
 
             # D. Persistent Startup Hook in Run: Keeps Folder View List + Sort by Type guaranteed at every user logon
             $runFolderView = 'powershell.exe -WindowStyle Hidden -NoProfile -Command "Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell'' -Name ''FolderType'' -Value ''Generic'' -Type String -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell'' -Name ''LogicalViewMode'' -Value 4 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell'' -Name ''Mode'' -Value 3 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell'' -Name ''SortByList'' -Value ''prop:System.ItemTypeText;System.ItemNameDisplay;'' -Type String -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell\{5C4F28B5-F869-4E84-8E60-F11DB97C5CC7}'' -Name ''LogicalViewMode'' -Value 4 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell\{5C4F28B5-F869-4E84-8E60-F11DB97C5CC7}'' -Name ''Mode'' -Value 3 -Type DWord -Force -ErrorAction SilentlyContinue; Set-ItemProperty -Path ''HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell\{5C4F28B5-F869-4E84-8E60-F11DB97C5CC7}'' -Name ''SortByList'' -Value ''prop:System.ItemTypeText;System.ItemNameDisplay;'' -Type String -Force -ErrorAction SilentlyContinue"'
-            Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-FolderViewListSortType" -Value $runFolderView -Force -ErrorAction SilentlyContinue
-            Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-FolderViewListSortType" -Value $runFolderView -Force -ErrorAction SilentlyContinue
+            # [v077] Disabled duplicate PS Run entry: Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-FolderViewListSortType" -Value $runFolderView -Force -ErrorAction SilentlyContinue
+            # [v077] Disabled duplicate PS Run entry: Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "GIN-FolderViewListSortType" -Value $runFolderView -Force -ErrorAction SilentlyContinue
         } catch {}
     }
 
@@ -1085,9 +1237,9 @@ namespace GinNative {
 
 # ==============================================================================
 
-#  GIN-WIN-OPTIMIZER PLUS                                          v075
+#  GIN-WIN-OPTIMIZER PLUS                                          v078
 
-#  Rule: Strict Version Increment Mandate (v032 -> v075)
+#  Rule: Strict Version Increment Mandate (v032 -> v078)
 try {
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
@@ -1145,11 +1297,11 @@ $t = @{
 
     "en" = @{
 
-        "Title" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
 
         "HeaderTitle" = "Computer Information"
 
-        "HeaderSub" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
 
         "HostFormat" = "Device: {0}{3} | Windows: {1} | IP: {2}"
         "QuickSetupTitle" = "⚡ Quick PC Setup:"
@@ -1447,9 +1599,9 @@ $t = @{
 
     "cs" = @{
 
-        "Title" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
         "HeaderTitle" = "Údaje o počítači"
-        "HeaderSub" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
 
         "HostFormat" = "Zařízení: {0}{3} | Windows: {1} | IP: {2}"
         "QuickSetupTitle" = "⚡ Rychlé nastavení PC:"
@@ -1747,11 +1899,11 @@ $t = @{
 
     "ru" = @{
 
-        "Title" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "Title" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
 
         "HeaderTitle" = "Данные о компьютере"
 
-        "HeaderSub" = "GIN-Win-Optimizer v075 [VladiMIR + AI]"
+        "HeaderSub" = "GIN-Win-Optimizer v078 [VladiMIR + AI]"
 
         "HostFormat" = "Имя ПК: {0}{3} | Windows: {1} | IP: {2}"
         "QuickSetupTitle" = "⚡ Быстрая настройка ПК:"
@@ -3470,7 +3622,7 @@ $rebootAction = {
         "cs" { "Opravdu chcete nyní restartovat počítač?" }
         "ru" { "Вы действительно хотите перезагрузить компьютер прямо сейчас?" }
     }
-    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v075 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
+    $res = [System.Windows.MessageBox]::Show($confirmMsg, "GIN-Win-Optimizer v078 [VladiMIR + AI]", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
     if ($res -eq [System.Windows.MessageBoxResult]::Yes) {
         Log-Message "System restart initiated by user. Restarting in 2 seconds..." "WARN"
         Start-Process shutdown.exe -ArgumentList "/r /t 2 /c `"GIN-Win-Optimizer: Reboot requested by user`""
@@ -5591,6 +5743,8 @@ $executeOptimization = {
                     cmd.exe /c "reg.exe $cmd" 2>$null | Out-Null
                 }
             }
+            Invoke-BlockWin11AndPurgeKB5001716
+            Log-Message "Windows 10 -> 11 upgrade hard-blocked and KB5001716 / Update Health Tools purged (Win10 only)." "SUCCESS"
             Log-Message "Windows Update policies applied: automatic updates & notifications disabled (Level 2); manual Check for updates preserved." "SUCCESS"
         }}
     }
@@ -5647,6 +5801,37 @@ $executeOptimization = {
             # Set Software Protection service to Demand/Manual so it does not auto-wake
             sc.exe config sppsvc start= demand 2>$null | Out-Null
             Log-Message "Windows License validation and activation background tasks purged." "SUCCESS"
+        }}
+    }
+
+    if ($controls["chk_srv_office_tasks"] -and $controls["chk_srv_office_tasks"].IsChecked) {
+        $actions += @{ Name = "Purge Office, AMD & WU Scheduled Tasks (v077)"; Script = {
+            Log-Message "Purging Microsoft Office, AMD updater & WU Scheduled Start tasks..." "INFO"
+            $purgeList = @(
+                "\AMDInstallLauncher",
+                "\AMDLinkUpdate",
+                "\AMDScoSupportTypeUpdate",
+                "\ModifyLinkUpdate",
+                "\StartCN",
+                "\Microsoft\Office\Office Automatic Updates 2.0",
+                "\Microsoft\Office\Office ClickToRun Service Monitor",
+                "\Microsoft\Office\Office Feature Updates",
+                "\Microsoft\Office\Office Feature Updates Logon",
+                "\Microsoft\Windows\WindowsUpdate\Scheduled Start"
+            )
+            foreach ($pt in $purgeList) {
+                schtasks.exe /change /tn "$pt" /disable 2>$null | Out-Null
+                schtasks.exe /delete /tn "$pt" /f 2>$null | Out-Null
+            }
+            New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate" -Force | Out-Null
+            Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate" -Name "enableautomaticupdates" -Value 0 -Type DWord -Force -ErrorAction SilentlyContinue
+            if (Test-Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration") {
+                Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration" -Name "UpdatesEnabled" -Value "False" -Type String -Force -ErrorAction SilentlyContinue
+            }
+            if (Get-Service -Name "ClickToRunSvc" -ErrorAction SilentlyContinue) {
+                sc.exe config ClickToRunSvc start= demand 2>$null | Out-Null
+            }
+            Log-Message "Office, AMD & WU Scheduled Start tasks purged successfully." "SUCCESS"
         }}
     }
 
@@ -6880,7 +7065,7 @@ $executeOptimization = {
     if ($backupDir) {
         Log-Message "Backup saved before changes: $backupDir" "INFO"
     }
-    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v075. Total tasks selected: $total" "INFO" 
+    Log-Message "STARTING GIN-WIN-OPTIMIZER ENGINE v078. Total tasks selected: $total" "INFO" 
 
     Log-Message "====================================================================" "INFO"
 
@@ -6962,6 +7147,9 @@ $executeOptimization = {
             }
         }
     }
+
+    # [v078] Enforce KB5001716 purge & Windows 10 -> 11 hard block on all Windows 10 hosts
+    Invoke-BlockWin11AndPurgeKB5001716
 
     # Autonomous Taskbar Unpin verification right before Explorer restarts
     try {
@@ -7207,7 +7395,7 @@ $executeOptimization = {
     try {
         New-Item -Path "HKLM:\SOFTWARE\GIN-Win-Optimizer" -Force -ErrorAction SilentlyContinue | Out-Null
         Set-ItemProperty -Path "HKLM:\SOFTWARE\GIN-Win-Optimizer" -Name "FirstRunCompleted" -Value 1 -Type DWord -Force -ErrorAction SilentlyContinue
-        Set-ItemProperty -Path "HKLM:\SOFTWARE\GIN-Win-Optimizer" -Name "LastVersion" -Value "v075" -Type String -Force -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\GIN-Win-Optimizer" -Name "LastVersion" -Value "v078" -Type String -Force -ErrorAction SilentlyContinue
     } catch {}
 
     # Big clear completion banner in Terminal Log (NO popup MessageBox per Vladimir directive)
@@ -7275,7 +7463,7 @@ try {
 
 } catch {
 
-    [System.Windows.MessageBox]::Show("Unexpected Error: " + $_.Exception.ToString(), "GIN-Win-Optimizer v075 Error", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
+    [System.Windows.MessageBox]::Show("Unexpected Error: " + $_.Exception.ToString(), "GIN-Win-Optimizer v077 Error", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error)
 
 }
 

@@ -2,6 +2,15 @@
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 2026-12-13 — GIN-Win-Optimizer v075: Samba / Network Share Access Fix (DNS Default, SMB Signing & Non-Elevated Explorer)
 - **Root Causes Identified**:
   1. **Elevated `explorer.exe` Restart with Pending `EnableLUA = 0`**: `v074` killed `explorer.exe` and restarted it via `Start-Process explorer.exe` from the elevated PowerShell process while `EnableLUA = 0` / `EnableLinkedConnections = 1` still awaited reboot, isolating mapped drives and SMB sessions from the standard user logon token.
@@ -427,6 +436,15 @@
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## ⚡ Релиз v033 (02 ноября 2026): Автономная очистка апплетов меню «Пуск» и хуки анти-восстановления
 
 ### 📌 Решение проблемы появления ярлыков в «Пуске» (Accessibility / Accessories)
@@ -439,6 +457,15 @@
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 🚀 РЕЛИЗ v032 (02 ноября 2026): ПОВЫШЕНИЕ ВЕРСИИ И ИНЦИДЕНТ НАРУШЕНИЯ ВЕРСИОНИРОВАНИЯ
 
 ### 🚨 ПОСТМОРТЕМ: НАРУШЕНИЕ ПРАВИЛА ПОВЫШЕНИЯ ВЕРСИИ (RULE 16)
@@ -463,6 +490,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ### ❌ ПОЧЕМУ БЫЛИ СОВЕРШЕНЫ ОШИБКИ (АНАТОМИЯ СБОЕВ)
 
 #### 1. СЛЕПАЯ ВЕРА В POWERSHELL-ПРОВАЙДЕР РЕЕСТРА И `-ErrorAction SilentlyContinue`
@@ -483,6 +519,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ### 🛑 БОЛЬШИМИ БУКВАМИ: КАК ДЕЛАТЬ КАТЕГОРИЧЕСКИ НЕЛЬЗЯ!
 
 1. **КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО ИСПОЛЬЗОВАТЬ `Set-ItemProperty` И `New-Item` ДЛЯ КРИТИЧЕСКИХ ПОЛИТИК HKLM!**  
@@ -503,6 +548,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ### ✅ КАК ЭТО БЫЛО НАКОНЕЦ ИСПРАВЛЕНО В v030
 
 1. **Реестровый замок Dism++ «Не проверять обновления»:**
@@ -520,6 +574,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 🎨 РЕЛИЗ v031: ИНТЕГРАЦИЯ ПРЕСЕТА «ОБЕСПЕЧИТЬ НАИЛУЧШИЙ ВИД» (ADJUST FOR BEST APPEARANCE)
 
 > **ДАТА:** 01 ноября 2026  
@@ -544,6 +607,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 🚀 РЕЛИЗ v035: АВТОМАТИЧЕСКИЙ ЗАПУСК В РАЗВЕРНУТОМ НА ВЕСЬ ЭКРАН РЕЖИМЕ (FULLSCREEN MAXIMIZED WINDOW)
 
 > **ДАТА:** 03 ноября 2026  
@@ -564,6 +636,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 🚀 РЕЛИЗ v036: СОКРАЩЕНИЕ ВЕСА БИНАРНИКА НА 93% (С 2.45 МБ ДО 174 КБ) ЧЕРЕЗ НАЙТИВНЫЙ CSC.EXE И 100% TURNKEY БЕЗ ПОДТВЕРЖДЕНИЙ
 
 > **ДАТА:** 03 ноября 2026  
@@ -587,6 +668,15 @@ ules.ai, RULES.md, BASE/05_AI_RULES/)** как абсолютный запрет
 
 ---
 
+## 2026-12-30 — GIN-Win-Optimizer v079: Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Cache Purge
+- **Root Cause Identified**:
+  1. `GIN-Win-Optimizer_v078.cmd` in `chk_wu_disable_auto_updates` only checked `if ($curStart -eq 4)` (Disabled -> Manual), leaving `UsoSvc` at `Start = 2` (`Automatic`) and running.
+  2. `v078` only targeted `\Microsoft\Windows\WindowsUpdate\Scheduled Start`, leaving `\Microsoft\Windows\UpdateOrchestrator\*` tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, `Reboot_AC`, `Reboot_Battery`, `Report policies`, `MusUx_LogonUpdateResults`) enabled, which caused Windows to automatically re-enable `UsoSvc`, `wuauserv`, and `DoSvc` despite `NoAutoUpdate = 1`.
+- **Fixes Implemented in `v079`**:
+  - Updated `chk_wu_disable_auto_updates` and `FINAL LOCK` to stop `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, force `Start = 3` (`Manual`) whenever `Start != 3`, and disable all tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*`.
+  - Added `DODownloadMode = 99` and `UX\Settings` (`AllowAutoWindowsUpdateDownloadOverMeteredNetwork = 0`, `IsContinuousRestartScheduled = 0`, `RestartNotificationsAllowed2 = 0`).
+  - Expanded `chk_clean_soft_dist` to stop `UsoSvc`/`wuauserv`/`DoSvc`/`bits` and clean `SoftwareDistribution\Download`, `DataStore`, `PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+  - Verified PowerShell AST parser (0 errors), UTF-8 without BOM (0 BOM bytes), strict CRLF, generated `GIN-Win-Optimizer_v079.cmd` + `.zip`, rotated `v077` out, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## 🚀 РЕЛИЗ v038: УНИВЕРСАЛЬНЫЙ 32-BIT X86 / 64-BIT NATIVE EXE (172 КБ), АВТО-РАЗВЕРТЫВАНИЕ ВО ВЕСЬ ЭКРАН И ЗАЩИТА СЕТЕВЫХ СЛУЖБ (LAN/NEXUSDB/SPOOLER)
 
 > **ДАТА:** 04 ноября 2026  

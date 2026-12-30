@@ -6,6 +6,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v075] - 2026-12-13
 ### Samba / Network Share Access Fix: Keep ISP/Router DNS by Default, SMB Signing Compatibility & Non-Elevated Explorer Relaunch
 - **Preserve Local/ISP DNS by Default (`$cmbSetupDns`)**: Moved `(Current / ISP DHCP)` (`KEEP`) to `SelectedIndex = 0` so Quick Setup no longer silently overwrites adapter DNS to `8.8.8.8, 1.1.1.1` and breaks local/router DNS resolution for LAN Samba hostnames.
@@ -262,6 +269,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v049] - 2026-11-17
 ### Windows 11 Taskbar Search Box/Pill Complete Suppression (chk_ui_hide_search)
 - **Windows 11 Search Policy Enforcement (SearchOnTaskbarMode)**:
@@ -282,6 +296,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v048] - 2026-11-14
 ### Windows Defender High-Performance Exclusions (chk_sec_defender_exclusions)
 - **High-Impact Antivirus Performance Exclusions**:
@@ -297,6 +318,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v047] - 2026-11-14
 ### OEM & Driver Bloatware Purge (Lenovo, Intel Graphics, Conexant Audio)
 - **Lenovo System Interface Foundation & ImController Purge (chk_srv_oem_lenovo)**:
@@ -322,6 +350,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v046] - 2026-11-05
 ### Visual Highlight for Completion Banner & Status Bar
 - **Terminal Log Completion Banner Highlighting**:
@@ -339,6 +374,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v045] - 2026-11-05
 ### Comprehensive Total Zero-UAC Enforcement (EnableLUA=0, Slider to Zero)
 - **Hardcoded Launcher Elevation Policy**:
@@ -354,6 +396,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v044] - 2026-11-05
 ### Critical CMD Launcher Header Restoration
 - **Polyglot Hybrid Header Fix**:
@@ -365,6 +414,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v043] - 2026-11-05
 ### Critical Syntax Bug Fix (ParseException Line 1419 Char 16)
 - **PowerShell Script Engine Hardening**:
@@ -376,6 +432,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v042] - 2026-11-05
 ### Enforced UAC Slider to Absolute Minimum ("Never Notify") & Silent Elevation
 - **Universal UAC Silent Mode**:
@@ -393,6 +456,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v041] - 2026-11-05
 ### Critical Fix for Network Drives (LanmanWorkstation ServiceDll)
 - **SMB Workstation Service Integrity**:
@@ -404,6 +474,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v040] - 2026-11-05
 ### Single-Standard CMD Polyglot Architecture Standardized
 - **Binary EXE Deprecation**:
@@ -416,6 +493,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v039] - 2026-11-04
 ### Critical Operator Syntax Bug Fix
 - **Script Engine Execution Fix**:
@@ -426,6 +510,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v038] - 2026-11-04
 ### Lightweight CMD Architecture & Comprehensive LAN / Memory Optimization
 - **Portable Standalone Architecture**:
@@ -440,6 +531,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v036] - 2026-11-03
 ### 93% Executable Footprint Shrink via Native Win32 Launcher
 - **Binary Size Reduction**:
@@ -450,6 +548,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v035] - 2026-11-03
 ### Fullscreen Maximized Window Mode by Default & PE Metadata Alignment
 - **Maximized Window Presentation**:
@@ -459,6 +564,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v034] - 2026-11-03
 ### Standalone Native Win32 GUI Executable, Custom Icon & Mutex Protection
 - **Standalone GUI Executable (`GIN-Win-Optimizer.exe`)**:
@@ -468,6 +580,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v033] - 2026-11-02
 ### Autonomous Start Menu Legacy Applet Purge Engine & Post-Servicing Sweep
 - **Start Menu Decluttering**:
@@ -482,6 +601,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v032] - 2026-11-02
 ### Hardware-Adaptive Personalization, Custom Accent Styling & 110-Module Milestone
 - **Smart Elastic Pagefile Optimizer Engine (`chk_srv_pagefile_auto` — Module #107)**:
@@ -504,6 +630,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v031] - 2026-11-01
 ### Native Performance Options "Adjust for Best Appearance" Default Preset
 - **Visual Effects Best Appearance Standard (`chk_srv_visual_appearance`)**:
@@ -514,6 +647,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v030] - 2026-10-31
 ### Native reg.exe Dism++ Lockdown & LayoutModification Empty PinList Protection
 - **Root-Cause Resolution for Windows Update Setting Dropdown**:
@@ -527,6 +667,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v029] - 2026-10-31
 ### Permanent Taskbar Edge & IE Eradication, Absolute Windows Update Lock (Dism++ Standard)
 - **Native Win32 Shell COM Taskbar Unpinning for Edge & IE**:
@@ -538,6 +685,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v028] - 2026-10-31
 ### UI Streamlining, Live System Specs Header & Bulletproof Dism++ Windows Update Lockdown
 - **UI Header Streamlining & Language Pill Cleanup**:
@@ -553,6 +707,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v027] - 2026-10-30
 ### Polyglot Hybrid CRLF Encoding Fix & Built-In Self-Healing Cleanup
 - **CRLF Line Endings Enforcement**:
@@ -567,6 +728,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v025] - 2026-10-29
 ### Dism++ Exact Parity for Windows Update
 - **Windows Update 1-to-1 Dism++ Profile Alignment**:
@@ -578,6 +746,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v024] - 2026-10-27
 ### Smart Keyboard Hierarchy (EN > CS > RU), Regional Formats, Power Timeouts & Wi-Fi Privacy
 - **Smart Keyboard Layout Order**:
@@ -596,6 +771,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v023] - 2026-10-26
 ### Array Boundary Hardening on Shell Folders Redirection
 - **Exception Remediation**:
@@ -606,6 +788,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v022] - 2026-10-26
 ### Czech Region, Timezone & Auto-DST Standardization
 - **Localization Profile**:
@@ -616,6 +805,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v021] - 2026-10-26
 ### Autonomous Reboot Elimination, Safe Folder Migration & People/IE Purge
 - **Live Shell Restart Architecture**:
@@ -627,6 +823,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v020] - 2026-10-26
 ### Visual Highlighting for Shell Folders Relocation & Safe Finalization
 - **UI Highlight & Safety**:
@@ -635,6 +838,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v019] - 2026-10-26
 ### Smart Redundancy Elimination & Registry State Markers
 - **State Marker System**:
@@ -643,6 +853,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v018] - 2026-10-26
 ### UI & Performance Refinement, Heavy Task Warning Tags
 - **Task Ordering & Warning Tags**:
@@ -652,6 +869,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v017] - 2026-10-26
 ### Critical Fixes & Taskbar Hardening
 - **Taskbar Cleaner**:
@@ -665,6 +889,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v016] - 2026-10-26
 ### Global Explorer Folder View & Sort Standard, System Tray Promotion
 - **Global Explorer View Standardization**:
@@ -678,6 +909,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v015] - 2026-10-26
 ### Windows Update Silent Auto-Start Elimination & Full Disabler
 - **Cache Purge Hardening**:
@@ -689,6 +927,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v014] - 2026-10-25
 ### Changed & Rebranded to GIN-Win-Optimizer
 - **Official Rebranding**:
@@ -699,6 +944,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v013] - 2026-10-25
 ### Thread-Safe Dispatcher Polling & Windows 11 Taskbar Decluttering
 - **Thread-Safe Process Execution Overhaul**:
@@ -711,6 +963,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v012] - 2026-10-25
 ### Sequential Disk Cleanup Queue & Clean Desktop Guarantee
 - **Sequential Disk Cleanup Queue**:
@@ -722,6 +981,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v011] - 2026-10-24
 ### Modern WPF Hybrid GUI & Trilingual Engine
 - **Polyglot WPF Hybrid GUI**:
@@ -731,6 +997,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v009] - 2026-10-15
 ### Dism++ Tweak Integration & Privacy Hardening
 - **Dism++ Tweak Integration**:
@@ -741,6 +1014,13 @@ The project strictly follows semantic engineering discipline: every new feature,
 
 ---
 
+## [v079] - 2026-12-30
+### Manual-Only Windows Update Enforcement (`UsoSvc` + `UpdateOrchestrator`) & Full Cache Purge
+- **Root Cause Fix (`chk_wu_disable_auto_updates` & `FINAL LOCK`)**: Previous versions (`v059`-`v078`) only recovered Windows Update services from `Disabled (4)` to `Manual (3)` and left `UsoSvc` in `Automatic (2)` when already set by Windows, while `\Microsoft\Windows\UpdateOrchestrator\*` scheduled tasks (`Schedule Scan`, `Schedule Scan Static Task`, `UpdateModelTask`, `USO_UxBroker`, etc.) remained enabled and repeatedly woke `UsoSvc` and `wuauserv` in the background.
+- **Complete Service & Task Lockdown**: Explicitly stops `UsoSvc`, `wuauserv`, `WaaSMedicSvc`, `dosvc`, and `bits`, enforces `Start = 3` (`Manual / demand`) on all of them (from both `2` and `4`), and disables all scheduled tasks under `\Microsoft\Windows\WindowsUpdate\*` and `\Microsoft\Windows\UpdateOrchestrator\*` without deleting task definitions so manual "Check for updates" still works on demand.
+- **Delivery Optimization & UX Locks**: Enforces `DODownloadMode = 99` (`Policies\Microsoft\Windows\DeliveryOptimization`) and disables metered auto-downloads and restart notifications (`UX\Settings`).
+- **Full Cache Cleanup (`chk_clean_soft_dist`)**: Stops `UsoSvc`, `wuauserv`, `DoSvc`, and `bits` before cleaning `SoftwareDistribution\Download`, `SoftwareDistribution\DataStore`, `SoftwareDistribution\PostRebootEventCache.V2`, `DeliveryOptimization\Cache`, and `ProgramData\USOPrivate\UpdateStore`.
+- **Release & Delivery**: Built `GIN-Win-Optimizer_v079.cmd` + `GIN-Win-Optimizer_v079.zip` (0 BOM, 100% CRLF, 0 syntax errors), retained `v079` and `v078`, and deployed to `D:\MEGA\DOCS\desktop\` and `D:\MEGA\WIN-FLASH\Util-WINDOWS\`.
 ## [v008] - 2026-10-01
 ### Initial Genesis Release & Core Maintenance Framework
 - **Core Maintenance Engine**:

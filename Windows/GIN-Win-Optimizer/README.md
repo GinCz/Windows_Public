@@ -1,9 +1,9 @@
 # ⚡ GIN-Win-Optimizer — Windows 7 / 8 / 10 / 11 Ultimate Optimizer
 
-[![Download Latest Production Release](https://img.shields.io/badge/📥_DOWNLOAD-GIN--Win--Optimizer_v075.cmd_(LATEST)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v075.cmd)
-[![View Script on GitHub](https://img.shields.io/badge/💻_VIEW_ON_GITHUB-GIN--Win--Optimizer_v075.cmd-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v075.cmd)
+[![Download Latest Production Release](https://img.shields.io/badge/📥_DOWNLOAD-GIN--Win--Optimizer_v079.cmd_(LATEST)-00C853?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v079.cmd)
+[![View Script on GitHub](https://img.shields.io/badge/💻_VIEW_ON_GITHUB-GIN--Win--Optimizer_v079.cmd-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v079.cmd)
 
-[![Version](https://img.shields.io/badge/Version-v075_(Latest_Production)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)
+[![Version](https://img.shields.io/badge/Version-v079_(Latest_Production)-00E676.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)
 [![Platform](https://img.shields.io/badge/Platform-Windows_7_|_8.1_|_10_|_11_|_Server-0078D6.svg?style=flat-square&logo=windows&logoColor=white)](https://microsoft.com/windows)
 [![Architecture](https://img.shields.io/badge/Arch-Universal_x86_|_x64-0284C7.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
 [![Modules](https://img.shields.io/badge/Catalog-119_Active_Modules-FF6D00.svg?style=flat-square)](https://github.com/GinCz/Windows_scripts)
@@ -14,8 +14,8 @@
 > **Public Repository:** [Windows_scripts / Windows / GIN-Win-Optimizer](https://github.com/GinCz/Windows_scripts/tree/main/Windows/GIN-Win-Optimizer)  
 > **Private Master Repository:** [Secret_Privat / Windows / GIN-Win-Optimizer](https://github.com/GinCz/Secret_Privat/tree/main/Windows/GIN-Win-Optimizer)  
 > **Target Operating Systems:** Windows 7 / 8 / 8.1 / 10 / 11 / Windows Server (32-bit x86 & 64-bit x64, all editions)  
-> **Current Version:** `v075` (Active Production)  
-> **Active Retention Policy:** Strictly **2 latest production versions** (`GIN-Win-Optimizer_v075.cmd` and `GIN-Win-Optimizer_v074.cmd`)  
+> **Current Version:** `v079` (Active Production)  
+> **Active Retention Policy:** Strictly **2 latest production versions** (`GIN-Win-Optimizer_v079.cmd` and `GIN-Win-Optimizer_v078.cmd`)  
 > **Release History:** Complete technical changelog available in [CHANGELOG.md](https://github.com/GinCz/Windows_scripts/blob/main/Windows/GIN-Win-Optimizer/CHANGELOG.md)
 
 ---
@@ -28,8 +28,8 @@
 
 | Release | File | Safe ZIP Archive (Recommended) | Direct CMD | Web UI |
 | :--- | :--- | :---: | :---: | :---: |
-| 🟢 **Latest (v075)** | `GIN-Win-Optimizer_v075.cmd` | [**📦 GIN-Win-Optimizer_v075.zip**](versions/GIN-Win-Optimizer_v075.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v075.cmd) | [View Code](versions/GIN-Win-Optimizer_v075.cmd) |
-| ⚪ **Previous (v074)** | `GIN-Win-Optimizer_v074.cmd` | [**📦 GIN-Win-Optimizer_v074.zip**](versions/GIN-Win-Optimizer_v074.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v074.cmd) | [View Code](versions/GIN-Win-Optimizer_v074.cmd) |
+| 🟢 **Latest (v079)** | `GIN-Win-Optimizer_v079.cmd` | [**📦 GIN-Win-Optimizer_v079.zip**](versions/GIN-Win-Optimizer_v079.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v079.cmd) | [View Code](versions/GIN-Win-Optimizer_v079.cmd) |
+| ⚪ **Previous (v078)** | `GIN-Win-Optimizer_v078.cmd` | [**📦 GIN-Win-Optimizer_v078.zip**](versions/GIN-Win-Optimizer_v078.zip) | [Download .cmd](versions/GIN-Win-Optimizer_v078.cmd) | [View Code](versions/GIN-Win-Optimizer_v078.cmd) |
 
 ---
 
@@ -38,8 +38,8 @@
 #### Option A: PowerShell (Run as Administrator)
 Download directly to your Desktop and run immediately:
 ```powershell
-$path = "$([Environment]::GetFolderPath('Desktop'))\GIN-Win-Optimizer_v075.cmd"
-if (-not (Test-Path $path) -or (Get-Item $path).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v075.cmd" -OutFile $path }
+$path = "$([Environment]::GetFolderPath('Desktop'))\GIN-Win-Optimizer_v079.cmd"
+if (-not (Test-Path $path) -or (Get-Item $path).Length -eq 0) { Invoke-WebRequest -Uri "https://github.com/GinCz/Windows_scripts/raw/main/Windows/GIN-Win-Optimizer/versions/GIN-Win-Optimizer_v079.cmd" -OutFile $path }
 Start-Process $path
 ```
 
