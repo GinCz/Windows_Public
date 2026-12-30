@@ -1,1 +1,1 @@
-vless://027a77be-3507-48c5-bf61-ff4c38cdb5e0@35.229.169.241:443?security=reality&encryption=none&pbk=x0wk_mbiSjWea0E9WVxjIsr7N6EJeC08GQx7mL29JEE&sni=www.intel.com&sid=4f7bc5f8990f34c1&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B9%F0%9F%87%BC%20GIN-TW-01
+vless://464a5541-f5b0-436c-8a6c-10c8e1a82f32@43.198.108.93:443?security=reality&encryption=none&pbk=iSWW4-lBkY-lJBEDlAY-0uwOWZabZYfwoaFkuZVyH3k&sni=www.a-1bakery.com.hk&sid=1b041866d574803c&fp=chrome&type=tcp&flow=xtls-rprx-vision&spx=%2F#%F0%9F%87%AD%F0%9F%87%B0%20GIN-HK-01
