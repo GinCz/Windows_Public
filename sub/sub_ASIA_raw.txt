@@ -1,1 +1,2 @@
-vless://e3c64d9b-ae65-4c95-b262-0821b77d0b69@35.236.181.93:443?security=reality&encryption=none&pbk=uIIATCsIbBkFm2RPUL6ZS4dGnebgpuZT__F-ZFY2j3U&sni=www.apple.com&sid=af7c64&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B9%F0%9F%87%BC%20GIN-TW-01
+vless://7e68e32f-8015-4f37-9082-70e8b0b58043@13.212.95.128:443?security=reality&encryption=none&pbk=x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g&sni=reportstaging.spanasiacarrier.com&sid=819a87bf1651bf44&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-01
+vless://a7c5d30b-ce9b-4e34-b5cb-66f8308790ef@95.40.61.101:2105?security=reality&encryption=none&pbk=o1D-9s7_1YruUbZCI-n-Js0ajm8tRhg7Z7OY0UOlKDg&sni=makona.is&sid=c6c33208&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B8%F0%9F%87%AC%20GIN-SG-02
