@@ -98,7 +98,7 @@
 - **Fixes (`GIN-PDF-RW/src/App.cs`, `Setup.cs`, `Uninstall.cs`, `build.cmd`):**
   1. Reordered `ExitFullscreenToWindow()` to restore `WindowState.Normal` before `WindowStyle.SingleBorderWindow`, reduced initial `BuildUi()` size to `720x920`, and re-applied the calculated tight PDF bounds (`Width`, `Height`, `Left`, `Top`) + `DoFitPage()` via `DispatcherPriority.Background`.
   2. Enabled `UserPageRangeEnabled`, `CurrentPageEnabled`, `MinPage = 1`, `MaxPage = totalPages` in `ExecutePrint()` and added `PdfPageRangePaginator : DocumentPaginator` to render and print `AllPages`, `CurrentPage`, or `UserPages` (e.g. page `3` or `2-5`) at high resolution via `NativePdfRenderer.RenderPage`.
-- **Build & Delivery:** Built `GIN-PDF-RW_v037_Setup.exe` via GitHub Actions (`windows-latest`, run `51335349500`), updated `GIN-PDF-RW/releases/` and `src/version.json`, and uploaded `GIN-Voice_Setup_v037_Setup.exe` -> `/MEGA/DOCS/desktop/`.
+- **Build & Delivery:** Built `GIN-PDF-RW_v037_Setup.exe` via GitHub Actions (`windows-latest`, run `51335349500`), updated `GIN-PDF-RW/releases/` and `src/version.json`, and uploaded `GIN-PDF-RW_v037_Setup.exe` to `/MEGA/DOCS/desktop/`.
 
 ## [2026-12-30 12:18] GIN-Voice v073 — Bulletproof Auto-Paste Release [Antigravity_Home]
 - Released `GIN-Voice_Setup_v073.exe` and `GIN-Voice.exe` (`v073`, SHA-256 `E69E98A6FC46A2F032D400DBDB7056E634FE62F0D66250492AB5CAD9CCE9597D`).
