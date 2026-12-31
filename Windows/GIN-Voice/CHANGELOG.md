@@ -12,6 +12,16 @@
 *(Нажмите на заголовок любого релиза ниже, чтобы раскрыть или свернуть подробности)*
 
 <details open>
+<summary><b>🧠 Релиз v074 (31.12.2026) — Optional Offline TinyASR Engine (Disabled by Default, Replaces 3 Groq Keys)</b></summary>
+
+- **Добавлена опциональная поддержка офлайн-распознавания речи TinyASR (`use_tinyasr: false` по умолчанию):**
+  - В окне настроек добавлен переключатель **«Использовать TinyASR офлайн (вместо 3 ключей Groq)»**. По умолчанию функция выключена, и программа работает на стандартном движке **Groq Whisper Large v3 + Qwen 27B** без лишних файлов и расхода памяти.
+  - При включении TinyASR три поля Groq API Key скрываются, и на их месте отображается панель TinyASR со статусом компонентов, кнопкой автозагрузки **`tinyasr.dll` + `silero_vad.onnx` + `tinylid.bin` + языковых пакетов `.tzf`** в `%LOCALAPPDATA%\GIN-Voice\tinyasr\` и кнопкой проверки **`Test TinyASR`**.
+  - Реализована динамическая загрузка `tinyasr.dll` через `syscall.NewLazyDLL` (без CGO, с сохранением лёгкого 10 МБ бинарника) и автоматическое определение языка через `tinylid_detect` при выборе нескольких языков (например, `EN + RU`).
+
+</details>
+
+<details>
 <summary><b>🔧 Релиз v073 (30.12.2026) — Bulletproof Auto-Paste (SendInput + Clipboard Lock Guard + AttachThreadInput Focus)</b></summary>
 
 - **Устранена плавающая причина пропуска вставки после второго нажатия F4 (когда текст уже распознан и сохранён в истории/буфере, но не вставился в Anti-Gravity или адресную строку браузера):**
