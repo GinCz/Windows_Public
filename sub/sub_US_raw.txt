@@ -1,1 +1,2 @@
-vless://63258e39-50e8-401c-948b-b8a59c646d2d@64.188.1.142:443?security=reality&encryption=none&pbk=OOXs7AeuYWLIN8cjcj2DKZpNkndVHo30FeEDPw6cmgY&sni=www.caltech.edu&sid=6ba85179e30d4fc2&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://93e9c702-cc67-48ee-a3da-7e4a995cbf3a@216.167.98.243:443?security=reality&encryption=none&pbk=hU0ECVDWyxsKd4TsVgqo5ujMddFWSBXuNZ1Sc9fFYD4&sni=www.apple.com&sid=07136572e2017186&fp=firefox&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://63258e39-50e8-401c-948b-b8a59c646d2d@64.188.1.142:443?security=reality&encryption=none&pbk=OOXs7AeuYWLIN8cjcj2DKZpNkndVHo30FeEDPw6cmgY&sni=www.caltech.edu&sid=6ba85179e30d4fc2&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-02
