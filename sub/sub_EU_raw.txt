@@ -1,1 +1,1 @@
-vless://ef52d135-09a8-4a4d-990b-c63a1df4dda1@185.186.76.37:443?security=reality&encryption=none&pbk=8-DLo66aDgcliFsdGULhe5QYOJf0cG6WpHvRF8i_h2E&sni=www.googletagmanager.com&sid=fcea5dee&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%A8%F0%9F%87%AD%20GIN-CH-01
+vless://ef52d135-09a8-4a4d-990b-c63a1df4dda1@185.186.76.37:443?security=reality&encryption=none&pbk=8-DLo66aDgcliFsdGULhe5QYOJf0cG6WpHvRF8i_h2E&sni=www.googletagmanager.com&sid=fcea5dee&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%A8%F0%9F%87%AD%20GIN-CH-01
