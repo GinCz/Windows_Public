@@ -1,1 +1,1 @@
-vless://0656dfce-6bdc-4dec-8c0b-c4a1291678e6@cst2423asjhdwgajas.0816bet.top:443?security=reality&encryption=none&pbk=PSZE2TrEOaMG-k4h-Q7k3891yIn0FY8BOedBnscnPC8&sni=e-business.co.jp&sid=0a8659461d&fp=chrome&type=tcp&flow=xtls-rprx-vision&spx=%2F089b60b96cc8be4#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
+vless://029811ae-b7bd-4184-beda-81da0cdb1f25@168.110.7.136:443?security=reality&encryption=none&pbk=QAV-C5tzBFhLPUsexbK77xal8QFZiT918gS1WXcIbmw&sni=www.microsoft.com&sid=e6130a07&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
