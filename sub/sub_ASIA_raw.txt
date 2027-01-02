@@ -1,1 +1,2 @@
-vless://029811ae-b7bd-4184-beda-81da0cdb1f25@168.110.7.136:443?security=reality&encryption=none&pbk=QAV-C5tzBFhLPUsexbK77xal8QFZiT918gS1WXcIbmw&sni=www.microsoft.com&sid=e6130a07&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-01
+vless://679ac476-f488-4491-983e-c916c0972bbc@72.155.88.50:443?security=reality&encryption=none&pbk=s0MV-5CfLpqjx0-lGaYOuLZYoUDIX1RPsOfu2ieHuk4&sni=gateway.icloud.com&sid=b78b992ea8516674&fp=chrome&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%B0%F0%9F%87%B7%20GIN-KR-01
+vless://029811ae-b7bd-4184-beda-81da0cdb1f25@168.110.7.136:443?security=reality&encryption=none&pbk=QAV-C5tzBFhLPUsexbK77xal8QFZiT918gS1WXcIbmw&sni=www.microsoft.com&sid=e6130a07&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%AF%F0%9F%87%B5%20GIN-JP-02
