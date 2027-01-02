@@ -1,1 +1,1 @@
-vless://aad8f18e-9ec8-42a7-8b9b-738b22ac9e18@81.163.22.118:443?security=reality&encryption=none&pbk=r3YuHAE5GxO2URYSEJGfOmS8gB2alPns-dKg1vFp1So&sni=get.videostreamer.ru&sid=cce3fa8e19a5df&fp=edge&type=grpc&serviceName=&mode=gun&spx=%2F#%F0%9F%87%B7%F0%9F%87%BA%20GIN-RU-01%20%5BRU-Access%5D
+vless://44d5a68b-3d8c-4a64-9429-aea3a66adc22@ru4.fghy27.top:443?security=reality&encryption=none&pbk=RsQUf6qNqpqXxRC_7UQOv-asm6YNbdTmeeXV0jedahE&sni=ru4.fghy27.top&sid=bda91e052efe830f&fp=firefox&type=tcp&flow=xtls-rprx-vision&spx=%2F#%F0%9F%87%B7%F0%9F%87%BA%20GIN-RU-01%20%5BRU-Access%5D
