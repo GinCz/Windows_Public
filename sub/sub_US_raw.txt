@@ -1,1 +1,1 @@
-vless://63258e39-50e8-401c-948b-b8a59c646d2d@64.188.1.142:443?security=reality&encryption=none&pbk=OOXs7AeuYWLIN8cjcj2DKZpNkndVHo30FeEDPw6cmgY&sni=www.caltech.edu&sid=6ba85179e30d4fc2&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
+vless://f2adcaac-4855-49ed-80a2-d20e05e9f05e@209.127.114.231:443?security=reality&encryption=none&pbk=I-ExJld14uwZavqqMZd_zJe7Gu4CZBMXsgAbSQ_bHX0&sni=is1-ssl.mzstatic.com&sid=08ddf49f69&fp=firefox&type=tcp&flow=xtls-rprx-vision#%F0%9F%87%BA%F0%9F%87%B8%20GIN-US-01
